@@ -1,35 +1,53 @@
 # NOTICE
 
-Sonavia dibangun di atas karya open-source. File ini mencatat asal kode, lisensi, dan perubahan agar kewajiban GPL-3.0 terpenuhi.
+Sonavia dibangun di atas karya open-source. Dokumen ini mencatat asal kode, lisensi, struktur pemasukan, serta perubahan identitas proyek.
 
 ## Basis kode
 
-| Komponen | Sumber | Commit | Lisensi |
+| Komponen | Sumber | Commit asal | Lisensi |
 |---|---|---|---|
 | SimpMusic | https://github.com/maxrave-dev/SimpMusic (branch `dev`) | `a48c68812aa1e4a998a88031e46382da52bf417a` | GPL-3.0 |
-| core (submodule SimpMusic) | https://github.com/maxrave-dev/core | `1670c8cc14910f9d168d28f6d5551eed84868e62` | Lihat repo asal |
+| core | https://github.com/maxrave-dev/core | `1670c8cc14910f9d168d28f6d5551eed84868e62` | Periksa lisensi repositori asal |
 
-Hak cipta atas kode asli tetap milik para penulisnya (maxrave-dev dan kontributor SimpMusic). Header hak cipta di file sumber dipertahankan.
+Hak cipta kode upstream tetap milik penulis dan kontributor masing-masing. Header hak cipta pada file sumber harus dipertahankan.
 
-## Cara kode dimasukkan
+## Struktur pemasukan
 
-- Kode diambil dengan `git clone --depth 1` (tanpa riwayat commit). Riwayat lengkap ada di repo asal pada commit di atas.
-- Submodule `core` dimasukkan sebagai berkas biasa pada commit yang ditunjuk SimpMusic, supaya proyek bisa dibaca dan dibangun tanpa inisialisasi submodule. Entri `.gitmodules` dihapus.
-- Berkas asli README, CONTRIBUTING, dan CODE_OF_CONDUCT SimpMusic disimpan di `docs/upstream/`.
+- Basis kode dimasukkan ke repositori Sonavia tanpa riwayat commit upstream; riwayat asal dapat ditelusuri melalui SHA di atas.
+- Direktori `core/` disimpan sebagai berkas biasa di repositori Sonavia, bukan git submodule. Isinya berasal dari commit yang tercatat di atas.
+- Berkas dokumentasi upstream yang dipertahankan berada di `docs/upstream/`.
+- `.github/` dan konfigurasi alat internal maintainer upstream tidak disalin.
 
-## Yang tidak ikut disalin
+## Perubahan identitas Fase 0
 
-- `.github/` (alur kerja CI milik SimpMusic, bergantung pada rahasia dan pengaturan mereka).
-- `.claude/`, `CLAUDE.md`, `skills-lock.json` (konfigurasi alat pengembangan milik maintainer SimpMusic).
+- Nama proyek Gradle diubah menjadi `Sonavia`.
+- Nama aplikasi Android dan nama aplikasi Compose diubah menjadi `Sonavia`; build debug menggunakan `Sonavia Dev`.
+- Android `applicationId` ditetapkan ke `app.sonavia`.
+- Namespace dan package internal sumber Kotlin masih menggunakan namespace upstream pada tahap ini agar perubahan package massal tidak merusak referensi lintas modul sebelum verifikasi build.
+- Ikon launcher dan sebagian identitas visual internal masih menunggu penyelesaian rebrand; jangan menganggap seluruh merek upstream telah dibersihkan.
+- Modul Cast dan Crash reporting belum dihapus. Lihat catatan keputusan di bawah.
+
+## Catatan modul
+
+| Modul | Dependensi utama | Penggunaan dan keputusan |
+|---|---|---|
+| `:cast` | Media3 Cast, Media3 Common, Google Play Services Cast Framework, AndroidX MediaRouter, Compose, Common | Implementasi Cast nyata untuk build penuh; dipakai oleh `:composeApp`. Dipertahankan. |
+| `:cast-empty` | Media3 Common, Compose, AndroidX Core/AppCompat, Common | Stub no-op tanpa Google Cast untuk build non-full/FOSS. Dipakai sebagai pasangan pengganti `:cast`. Dipertahankan. |
+| `:crashlytics` | Sentry Android, Domain, AndroidX Core/AppCompat/Material | Pelaporan crash dan telemetry melalui Sentry pada build penuh. Dipertahankan. |
+| `:crashlytics-empty` | Domain, Common, AndroidX Core/AppCompat/Material | Implementasi no-op/non-Sentry untuk build non-full/FOSS. Dipertahankan. |
+
+Pemilihan modul dilakukan secara kondisional melalui flag `isFullBuild` pada `androidApp/build.gradle.kts` dan `composeApp/build.gradle.kts`. Menghapus salah satu pasangan tanpa mengganti seluruh pemanggil dan konfigurasi build dapat menyebabkan kegagalan kompilasi atau mengubah perilaku build FOSS.
 
 ## Lisensi
 
-Sonavia dirilis di bawah GNU General Public License v3.0. Teks lengkap ada di `LICENSE` (dari SimpMusic). Bila Sonavia dibagikan ke pihak lain, kode sumber lengkap beserta perubahannya wajib tersedia di bawah lisensi yang sama.
+Sonavia menggunakan GNU General Public License v3.0. Teks lengkap lisensi asli dipertahankan di `LICENSE`. Jika Sonavia atau turunannya didistribusikan, kewajiban penyediaan Corresponding Source dan ketentuan GPL-3.0 harus dipenuhi.
 
-## Merek dan afiliasi
+## Kredit dan afiliasi
 
-Nama dan logo SimpMusic tidak dipakai di Sonavia. Sonavia tidak berafiliasi dengan, tidak didukung oleh, dan tidak diresmikan oleh YouTube, Google, Spotify, Tidal, Qobuz, atau SimpMusic. Semua merek dagang milik pemiliknya masing-masing. Penggunaan layanan pihak ketiga tunduk pada ketentuan layanan mereka.
+Kredit untuk maxrave-dev/SimpMusic dan seluruh pustaka pihak ketiga harus tersedia di README serta layar **Tentang** aplikasi. Inventaris lisensi dependensi lengkap perlu dihasilkan dan diverifikasi dari metadata dependensi proyek sebelum Fase 0 dinyatakan selesai.
+
+Sonavia tidak berafiliasi dengan, tidak didukung oleh, dan tidak diresmikan oleh YouTube, Google, Spotify, Tidal, atau Qobuz. Sonavia juga bukan produk resmi SimpMusic. Merek dagang pihak ketiga tetap milik pemiliknya masing-masing.
 
 ## Status
 
-Tahap Fase 0: kode basis sudah dimasukkan, belum di-rebrand dan belum dibangun atau diuji di repo ini.
+Fase 0 masih berlangsung. Nama aplikasi, applicationId Android, nama proyek Gradle, dan README telah diperbarui. Ikon launcher, pembersihan seluruh referensi merek internal, inventaris kredit pustaka, build Android, dan uji jalan aplikasi belum diverifikasi. Tidak ada klaim bahwa proyek sudah berhasil dibangun.
