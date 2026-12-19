@@ -1,2 +1,99 @@
-# Sonavia
-Sonavia: pemutar musik Android pribadi. Jalur suara milikmu sendiri.
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/brand/banner-mobile.svg"><img src="assets/brand/banner-desktop.svg" width="100%" alt="Sonavia — Jalur suara milikmu sendiri."></picture></div>
+
+<div align="center">
+
+![Android](https://img.shields.io/badge/Android-0B1216?logo=android&logoColor=FF6A45)
+![Kotlin](https://img.shields.io/badge/Kotlin-0B1216?logo=kotlin&logoColor=FF6A45)
+![GPL--3.0](https://img.shields.io/badge/License-GPL--3.0-0B1216?logo=gnu&logoColor=FF6A45)
+![Status](https://img.shields.io/badge/Status-Dalam%20pengembangan-0B1216?logo=git&logoColor=FF6A45)
+
+</div>
+
+<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
+
+## Tentang
+
+Sonavia adalah pemutar musik pribadi yang sedang dikembangkan untuk Android, dengan arah pengembangan lintas desktop. Namanya menggabungkan *sonus* (suara) dan *via* (jalur): audio bergerak sejernih mungkin dari sumber menuju telinga. Fokus Sonavia adalah kendali pengguna atas sumber, kualitas, dan jalur audio. Tagline Sonavia adalah **“Jalur suara milikmu sendiri.”**
+
+<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
+
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/jalur-mobile.svg"><img src="assets/header/jalur-desktop.svg" width="100%" alt="Jalur sinyal audio Sonavia"></picture></div>
+
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/signal/jalur-mobile.svg"><img src="assets/signal/jalur-desktop.svg" width="100%" alt="Diagram jalur sinyal audio dari sumber hingga perangkat keluaran"></picture></div>
+
+<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
+
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/fitur-mobile.svg"><img src="assets/header/fitur-desktop.svg" width="100%" alt="Fitur Sonavia"></picture></div>
+
+### Dari basis (SimpMusic)
+
+Fitur berikut merupakan kemampuan yang tercantum pada proyek basis. **Belum semuanya diverifikasi pada build Sonavia.**
+
+| Kemampuan | Status di Sonavia |
+|---|---|
+| Streaming YouTube Music dan pemutaran latar | Diwarisi dari basis; belum diverifikasi |
+| Impor playlist Spotify | Diwarisi dari basis; belum diverifikasi |
+| Lirik tersinkron kata per kata dan romanisasi | Diwarisi dari basis; belum diverifikasi |
+| SponsorBlock | Diwarisi dari basis; belum diverifikasi |
+| Equalizer 10 band dan AutoEq | Diwarisi dari basis; belum diverifikasi |
+| Crossfade | Diwarisi dari basis; belum diverifikasi |
+| Listen Together | Diwarisi dari basis; belum diverifikasi |
+| Sinkronisasi pustaka dan playlist | Diwarisi dari basis; belum diverifikasi |
+| Unduhan dan pemutaran offline | Diwarisi dari basis; belum diverifikasi |
+| Aplikasi desktop | Ada dalam basis; belum diverifikasi |
+
+### Akan dibangun
+
+| Kemampuan | Status |
+|---|---|
+| USB DAC bit-perfect hingga target 24-bit / 192 kHz | Belum dibangun |
+| Penyedia sumber lossless Tidal dan Qobuz dengan akun pengguna | Belum dibangun |
+
+<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
+
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/pembeda-mobile.svg"><img src="assets/header/pembeda-desktop.svg" width="100%" alt="Pembeda Sonavia"></picture></div>
+
+<div align="center">
+<img src="assets/cards/inspector.svg" width="48%" alt="Signal Path Inspector">
+<img src="assets/cards/tangga.svg" width="48%" alt="Quality Ladder">
+<img src="assets/cards/profil.svg" width="48%" alt="Device Profiles">
+<img src="assets/cards/jam.svg" width="48%" alt="Jam Bersama">
+<img src="assets/cards/mixer.svg" width="48%" alt="Harmonic Mix">
+<img src="assets/cards/catatan.svg" width="48%" alt="Time Notes">
+<img src="assets/cards/mesin.svg" width="48%" alt="Library Time Machine">
+<img src="assets/cards/privasi.svg" width="48%" alt="Privacy Ledger">
+</div>
+
+Delapan kemampuan di atas merupakan arah desain dan pembeda yang ingin dikembangkan, bukan klaim bahwa belum ada aplikasi lain yang menawarkan kemampuan serupa. Seluruhnya masih berstatus target desain.
+
+<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
+
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/peta-mobile.svg"><img src="assets/header/peta-desktop.svg" width="100%" alt="Peta jalan pengembangan Sonavia"></picture></div>
+
+- [ ] **Fase 0 — Basis dan rebrand:** basis kode, identitas Sonavia, dokumentasi, serta verifikasi build.
+- [ ] **Fase 1 — USB DAC bit-perfect:** jalur audio USB langsung dan bypass pemrosesan yang mengubah sinyal.
+- [ ] **Fase 2 — Sumber lossless:** integrasi penyedia Tidal dan Qobuz melalui akun pengguna.
+- [ ] **Fase 3 — Kendali kualitas:** Signal Path Inspector, Quality Ladder, dan Device Profiles.
+- [ ] **Fase 4 — Fitur pembeda:** Jam Bersama, Harmonic Mix, Time Notes, Library Time Machine, dan Privacy Ledger.
+
+<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
+
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/kredit-mobile.svg"><img src="assets/header/kredit-desktop.svg" width="100%" alt="Kredit dan lisensi"></picture></div>
+
+### Basis kode
+
+Sonavia menggunakan [maxrave-dev/SimpMusic](https://github.com/maxrave-dev/SimpMusic) sebagai basis kode, termasuk kode dari repositori [maxrave-dev/core](https://github.com/maxrave-dev/core). Rincian sumber, commit asal, dan cara pemasukan kode dicatat dalam [NOTICE.md](NOTICE.md).
+
+### Lisensi
+
+Sonavia menggunakan **GNU General Public License v3.0**. Teks lisensi asli dipertahankan di [LICENSE](LICENSE). Jika aplikasi atau turunannya didistribusikan, sumber lengkap yang sesuai dengan GPL-3.0 harus disediakan kepada penerima sesuai ketentuan lisensi.
+
+### Kredit pustaka
+
+Sonavia menggunakan pustaka pihak ketiga dari ekosistem Android, Kotlin, Compose Multiplatform, dan dependensi lain yang tercatat pada konfigurasi proyek. Kredit dan informasi lisensi setiap pustaka wajib ditampilkan pada layar **Tentang** aplikasi serta didokumentasikan bersama distribusi sumber. Inventaris lisensi lengkap masih perlu diverifikasi dari metadata dependensi hasil build.
+
+### Pernyataan afiliasi
+
+Sonavia adalah proyek independen dan tidak berafiliasi dengan, tidak didukung oleh, serta tidak diresmikan oleh YouTube, Google, Spotify, Tidal, atau Qobuz. Nama dan merek dagang pihak ketiga tetap menjadi milik pemiliknya masing-masing. Penggunaan layanan tersebut harus mematuhi ketentuan layanan yang berlaku.
+
+<div align="center"><img src="assets/footer.svg" width="100%" alt="Sonavia"></div>
