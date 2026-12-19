@@ -17,7 +17,7 @@
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
     <uses-permission android:name="androidx.car.app.MEDIA_TEMPLATES" />
-    <!-- Login sync: scanning the QR shown by SimpMusic Desktop. -->
+    <!-- Login sync: scanning the QR shown by Sonavia Desktop. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Login sync reaches the computer by its LAN address. Only enforced for apps targeting
          Android 17 (API 37) and up, where it is a runtime permission; LoginSync.android.kt asks
@@ -56,7 +56,7 @@
         </intent>
     </queries>
     <queries>
-        <package android:name="com.maxrave.simpmusic" />
+        <package android:name="app.sonavia" />
     </queries>
     <queries>
         <intent>
@@ -171,14 +171,14 @@
                 <data android:pathPrefix="/app/" />
             </intent-filter>
 
-            <!-- SimpMusic deep link filter (custom scheme) -->
+            <!-- Sonavia deep link filter (custom scheme) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="simpmusic" />
+                <data android:scheme="sonavia" />
             </intent-filter>
 
             <!-- Last.fm auth callback. The scheme is fixed by the callback URL registered on the
