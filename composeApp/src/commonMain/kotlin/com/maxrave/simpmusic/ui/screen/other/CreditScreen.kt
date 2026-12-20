@@ -6,6 +6,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -20,12 +23,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -33,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.style.TextAlign
@@ -52,6 +61,8 @@ import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.theme.scaledSp
 import com.maxrave.simpmusic.ui.theme.typo
 import com.maxrave.simpmusic.utils.VersionManager
+import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
+import com.mikepenz.aboutlibraries.ui.compose.produceLibraries
 import com.mikepenz.markdown.m3.Markdown
 import com.mikepenz.markdown.m3.markdownTypography
 import dev.chrisbanes.haze.HazeInput
@@ -70,6 +81,7 @@ fun CreditScreen(
 ) {
     val hazeState = rememberHazeState()
     val scrollState = rememberScrollState()
+    var showLibraries by remember { mutableStateOf(false) }
     Column(
         modifier =
             Modifier
@@ -149,11 +161,9 @@ fun CreditScreen(
                 Text(text = stringResource(Res.string.website))
             }
 
-            // Third-party dependency and license inventory
+            // Show the bundled dependency and license inventory inside the app.
             TextButton(
-                onClick = {
-                    openUrl("https://github.com/LucAetheryn/Sonavia/blob/main/docs/THIRD_PARTY_LICENSES.md")
-                },
+                onClick = { showLibraries = true },
                 modifier =
                     Modifier
                         .align(Alignment.Start)
@@ -233,6 +243,29 @@ fun CreditScreen(
         // Bottom spacing
         Spacer(modifier = Modifier.height(200.dp))
     }
+    if (showLibraries) {
+        val libraries by produceLibraries {
+            Res.readBytes("files/aboutlibraries.json").decodeToString()
+        }
+        val lazyListState = rememberLazyListState()
+        ModalBottomSheet(
+            modifier = Modifier.fillMaxHeight(),
+            onDismissRequest = { showLibraries = false },
+            containerColor = MaterialTheme.colorScheme.surface,
+            dragHandle = {},
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
+            shape = RectangleShape,
+        ) {
+            LibrariesContainer(
+                libraries,
+                Modifier.fillMaxSize(),
+                lazyListState = lazyListState,
+                contentPadding = PaddingValues(horizontal = 25.dp, vertical = 12.dp),
+            )
+        }
+    }
+
     VerticalScrollBar(
         scrollState = scrollState,
         modifier = Modifier.padding(top = paddingValues.calculateTopPadding() + 64.dp, bottom = DesktopMiniPlayerClearance),
