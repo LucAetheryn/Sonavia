@@ -55,13 +55,23 @@ Fitur berikut merupakan kemampuan yang tercantum pada proyek basis. **Belum semu
 
 <div align="center">
 
-<img src="assets/preview/beranda.svg" width="23%" alt="Pratinjau layar Beranda"> <img src="assets/preview/pemutar.svg" width="23%" alt="Pratinjau layar Sedang Diputar"> <img src="assets/preview/jalur.svg" width="23%" alt="Pratinjau Jalur sinyal"> <img src="assets/preview/profil.svg" width="23%" alt="Pratinjau layar Profil">
+<img src="docs/design/screens/01-beranda.jpg" width="23%" alt="Desain layar Beranda"> <img src="docs/design/screens/02-cari.jpg" width="23%" alt="Desain layar Cari"> <img src="docs/design/screens/03-pustaka.jpg" width="23%" alt="Desain layar Pustaka"> <img src="docs/design/screens/04-sedang-diputar.jpg" width="23%" alt="Desain layar Sedang Diputar">
 
-<sub><b>Beranda</b> · <b>Sedang Diputar</b> · <b>Jalur sinyal</b> · <b>Profil</b></sub>
+<sub><b>Beranda</b> · <b>Cari</b> · <b>Pustaka</b> · <b>Sedang Diputar</b></sub>
+
+
+<img src="docs/design/screens/05-lirik.jpg" width="23%" alt="Desain layar Lirik"> <img src="docs/design/screens/06-antrean.jpg" width="23%" alt="Desain layar Antrean"> <img src="docs/design/screens/07-detail-playlist.jpg" width="23%" alt="Desain layar Detail Playlist"> <img src="docs/design/screens/08-impor-spotify.jpg" width="23%" alt="Desain layar Impor Spotify">
+
+<sub><b>Lirik</b> · <b>Antrean</b> · <b>Detail Playlist</b> · <b>Impor Spotify</b></sub>
+
+
+<img src="docs/design/screens/09-dengarkan-bersama.jpg" width="23%" alt="Desain layar Dengarkan Bersama"> <img src="docs/design/screens/10-suara-keluaran.jpg" width="23%" alt="Desain layar Suara & Keluaran"> <img src="docs/design/screens/11-setelan.jpg" width="23%" alt="Desain layar Setelan">
+
+<sub><b>Dengarkan Bersama</b> · <b>Suara &amp; Keluaran</b> · <b>Setelan</b></sub>
 
 </div>
 
-> Gambar di atas adalah **pratinjau desain** (ilustrasi SVG), bukan tangkapan layar aplikasi. Tampilan asli di perangkat dapat berbeda dan masih dalam pengerjaan. Tangkapan layar asli akan ditambahkan setelah antarmuka stabil.
+> Gambar di atas adalah **desain target** (mockup rancangan), bukan tangkapan layar aplikasi. Isinya data contoh, dan sebagian elemen (misalnya label FLAC atau Bit-perfect) menunjukkan fitur yang masih direncanakan. Tampilan asli terus disesuaikan dengan desain ini. Detail per layar: [`docs/design/SCREENS.md`](docs/design/SCREENS.md).
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
