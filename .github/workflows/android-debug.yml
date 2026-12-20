@@ -44,9 +44,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
+          mapfile -t APKS < <(find androidApp/build/outputs/apk -name "*.apk")
+          printf '%s\n' "${APKS[@]}"
           TAG=debug-terbaru
           gh release delete "$TAG" --cleanup-tag --yes -R "$GITHUB_REPOSITORY" || true
           gh release create "$TAG" --prerelease --target "$GITHUB_SHA" \
             --title "Sonavia debug terbaru" \
             --notes "Build uji otomatis dari commit ${GITHUB_SHA::7}. Ini APK debug pra-rilis, belum stabil. Pasang arm64-v8a untuk hampir semua HP modern. Sonavia gratis; unduh hanya dari repositori ini." \
-            -R "$GITHUB_REPOSITORY" androidApp/build/outputs/apk/*/debug/*.apk
+            -R "$GITHUB_REPOSITORY" "${APKS[@]}"
