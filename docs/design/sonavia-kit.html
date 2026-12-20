@@ -214,7 +214,7 @@ input[type=range].rg{width:100%;accent-color:var(--accent);height:32px}
   <!-- ===== STITCH ===== -->
   <section class="pane" id="p-stitch" role="tabpanel" aria-labelledby="t-stitch">
     <h1>Prompt Stitch</h1>
-    <p class="lead">11 halaman Sonavia. Pilih Mobile atau Desktop, lalu salin prompt per halaman. Setiap prompt berdiri sendiri dan sudah memuat gaya visual.</p>
+    <p class="lead">17 halaman Sonavia (11 layar utama dan 6 layar tambahan: Profil, Info Sonavia, Jalur Sinyal, Unduhan, Pewaktu Tidur, Masuk Akun). Pilih Mobile atau Desktop, lalu salin prompt per halaman. Setiap prompt berdiri sendiri dan sudah memuat gaya visual.</p>
     <div class="stitch-top">
       <div class="seg" role="group" aria-label="Platform">
         <button type="button" data-pl="m" aria-pressed="true">Mobile 390×844</button>
@@ -491,7 +491,37 @@ var P=[
  c:'Grouped list. "Akun & sinkron": Masuk, Sinkron pustaka. "Pemutaran": Kualitas streaming, Gapless, Crossfade. "Unduhan": Lokasi, Kualitas unduhan, a switch "Unduh hanya lewat Wi-Fi". "Tampilan": Tema as a segmented control Otomatis / Terang / Gelap, and an accent color swatch row. "Tentang": Versi in mono, "Lisensi dan kredit", "Kode sumber". Rows have a left icon, label, right value and chevron.',
  m:'Grouped lists at full width. Setelan tab is active.',
  d:'Two panes: a 220px category list on the left and the detail of "Pemutaran" on the right. Sidebar item Setelan is active.',
- e:'Not signed in: the "Akun & sinkron" group shows a single row "Belum masuk" with a button "Masuk".'}
+ e:'Not signed in: the "Akun & sinkron" group shows a single row "Belum masuk" with a button "Masuk".'},
+{id:'profil',n:'Profil',s:'Akun, level pendengar, rangkaian harian.',
+ c:'Header with a large round avatar with a 2px signal orange ring, the account name (bold) and the line "Masuk dengan akun YouTube Music". Card "JALUR AKTIF" (mono caps label): "YouTube Music terhubung" and "Total 1.240 menit didengar". Card "LEVEL PENDENGAR": "Level 7", "86 menit lagi ke level berikutnya", a mono percentage "62%" in orange at the right and a thin orange progress bar. Card "RANGKAIAN HARIAN": "5 hari berturut-turut", "5/7 hari aktif minggu ini" and seven circles labelled S S R K J S M; filled orange circles with a check for active days, today outlined orange.',
+ m:'Back chevron and title "Profil" on top, cards stacked at full width. No bottom nav selection (opened from Setelan).',
+ d:'Two columns: avatar and identity on the left, the three cards on the right. Sidebar item Setelan is active.',
+ e:'Not signed in: avatar shows the initial "S", name "Pendengar Sonavia" and the line "Belum masuk. Masuk lewat Pengaturan". No listening history: level 1, streak 0, all circles empty.'},
+{id:'info',n:'Info Sonavia',s:'Pembuat, pembaruan, lisensi, kredit.',
+ c:'App card: rounded square logo with the letter S and one orange dot, "Sonavia", version in mono "Versi 1.0.0", tagline "Jalur suara milikmu sendiri.". Card "PEMBUAT": "Lucky Praditya", "@LucAetheryn · pembuat dan pemilik Sonavia" and two pill buttons "GitHub" and "Repositori". Grouped list: "Cari versi baru", "Laporkan masalah", "Lisensi sumber terbuka", each with a helper line and a chevron. Card "KREDIT UPSTREAM" about SimpMusic by maxrave-dev under GPL-3.0. Card "UNDUH RESMI" with an orange mono label: free app, never pay, download only from the official repository. Small footnote with the non-affiliation statement (YouTube, Google, Spotify, Tidal, Qobuz).',
+ m:'Back chevron and title on top, cards stacked.',
+ d:'Centered column 640px wide with the same cards.',
+ e:'Offline: "Cari versi baru" still opens the releases page; no empty state needed.'},
+{id:'jalur',n:'Jalur Sinyal',s:'Penampil jalur suara lagu yang diputar.',
+ c:'Bottom sheet titled "Jalur sinyal" opened from a pill under the player controls ("JALUR SINYAL · 154 kbps · 48 kHz"). Four numbered steps connected by a dashed vertical line, numbers in orange mono inside thin circles: 1 "Sumber" - "YouTube Music"; 2 "Format diterima" - codec, bitrate and sample rate in mono; 3 "Pemrosesan" - "Equalizer, crossfade, normalisasi" with each active stage as a small chip; 4 "Keluaran" - the active output device name and mode ("Speaker ponsel", "USB DAC · bit-perfect"). Steps whose data is unknown read "belum terbaca" in muted text and are never guessed. A footnote explains this is the first version.',
+ m:'Sheet covers about 60% of the screen over the dimmed player; drag handle on top.',
+ d:'Right side panel 420px wide beside the player.',
+ e:'Nothing playing: the sheet shows "Putar lagu untuk melihat jalur sinyalnya".'},
+{id:'unduhan',n:'Unduhan',s:'Tab Unduhan di Pustaka.',
+ c:'The Pustaka screen with the tab "Unduhan" selected. Top summary line in mono: "12 lagu · 1,4 GB dari 4 GB". Rows with cover, title, artist, size in mono and a state at the right: a green check "Tersimpan", an orange circular progress for downloading, a muted clock for "Menunggu". A swipe or menu action "Hapus unduhan". A switch at the top "Unduh hanya lewat Wi-Fi".',
+ m:'Bottom nav with Pustaka active, mini player above it.',
+ d:'Table-like list with columns Judul, Artis, Ukuran, Status.',
+ e:'No downloads: folder illustration, "Belum ada unduhan", helper "Unduh lagu agar bisa diputar tanpa internet", and a button "Cari lagu".'},
+{id:'pewaktu',n:'Pewaktu Tidur',s:'Hentikan musik otomatis.',
+ c:'Bottom sheet "Pewaktu tidur" opened from the Pewaktu tile in the player. Option rows with radio buttons: "Matikan", "15 menit", "30 menit", "45 menit", "60 menit", "Setelah lagu ini selesai", and "Atur sendiri" with a number stepper in minutes. When active, a top banner in orange outline reads "Berhenti dalam 24:18" in mono with a button "Batalkan". Primary button "Mulai".',
+ m:'Sheet over the dimmed player.',
+ d:'Centered dialog 420px wide.',
+ e:'Timer off: "Matikan" is selected and "Mulai" is disabled until another option is chosen.'},
+{id:'masuk',n:'Masuk Akun',s:'Masuk untuk sinkron dan rekomendasi.',
+ c:'Back chevron, large title "Masuk", helper "Masuk dengan akun YouTube Music untuk menyinkronkan playlist dan rekomendasi." One primary orange button "Masuk dengan YouTube Music". Below, a muted note "Sonavia tidak menyimpan kata sandimu. Proses masuk berjalan lewat halaman resmi." and a text button "Lanjutkan tanpa masuk". At the bottom the non-affiliation footnote.',
+ m:'Content vertically centered, button full width.',
+ d:'Centered card 480px wide on the dark background.',
+ e:'Sign-in failed: an inline error card in muted red "Gagal masuk. Coba lagi." with a button "Coba lagi".'}
 ];
 var plat='m';
 function prompt(p,pl){
