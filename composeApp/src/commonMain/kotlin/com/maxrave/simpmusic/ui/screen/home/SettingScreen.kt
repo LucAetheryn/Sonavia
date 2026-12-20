@@ -4016,6 +4016,12 @@ private fun ImportProgressDialog(
     onDismiss: () -> Unit,
 ) {
     val finished = progress is ImportProgress.Success || progress is ImportProgress.Error
+    val activeStep =
+        when (progress) {
+            is ImportProgress.Preparing -> 0
+            is ImportProgress.Matching -> 1
+            is ImportProgress.Importing, is ImportProgress.Success, is ImportProgress.Error -> 2
+        }
     AlertDialog(
         onDismissRequest = { if (finished) onDismiss() },
         properties =
@@ -4034,6 +4040,29 @@ private fun ImportProgressDialog(
         },
         text = {
             Column {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    listOf("Pilih data", "Cocokkan", "Simpan").forEachIndexed { index, label ->
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = label,
+                                style = typo().labelSmall,
+                                color = if (index <= activeStep) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                            )
+                            Spacer(Modifier.height(5.dp))
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(3.dp)
+                                    .background(
+                                        if (index <= activeStep) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                        RoundedCornerShape(3.dp),
+                                    ),
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
                 when (progress) {
                     is ImportProgress.Preparing -> {
                         Text(
