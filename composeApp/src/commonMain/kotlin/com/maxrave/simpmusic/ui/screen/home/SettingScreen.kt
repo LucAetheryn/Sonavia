@@ -100,6 +100,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.eygraber.uri.toKmpUri
 import com.maxrave.common.ITAG
+import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
 import com.maxrave.common.LIMIT_CACHE_SIZE
 import com.maxrave.common.QUALITY
@@ -920,23 +921,18 @@ fun SettingScreen(
                             subtitle = "Akun, level pendengar, dan rangkaian harian",
                             onClick = { navController.navigate(ProfileDestination) },
                         )
+                        SettingItem(
+                            title = "Info Sonavia",
+                            subtitle = "Pembuat, pembaruan, lisensi, dan kredit",
+                            onClick = { navController.navigate(InfoSonaviaDestination) },
+                        )
                     }
                     // First of all, so a user with a problem finds where to ask before anything else.
                     SettingGroup(title = stringResource(Res.string.help_and_feedback)) {
                         SettingItem(
-                            title = stringResource(Res.string.help_discord),
-                            subtitle = stringResource(Res.string.help_discord_description),
-                            onClick = { uriHandler.openUri(HelpLinks.DISCORD) },
-                        )
-                        SettingItem(
                             title = stringResource(Res.string.help_report_bug),
                             subtitle = stringResource(Res.string.help_report_bug_description),
                             onClick = { uriHandler.openUri(HelpLinks.GITHUB_ISSUES) },
-                        )
-                        SettingItem(
-                            title = stringResource(Res.string.help_reddit),
-                            subtitle = stringResource(Res.string.help_reddit_description),
-                            onClick = { uriHandler.openUri(HelpLinks.REDDIT) },
                         )
                     }
                     // Above every section, and inside item 0 rather than an item of its own, for the

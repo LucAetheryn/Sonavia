@@ -21,7 +21,9 @@ import androidx.navigation.compose.composable
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.getPlatform
 import com.maxrave.simpmusic.ui.navigation.destination.home.AnalyticsDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
+import com.maxrave.simpmusic.ui.screen.home.InfoSonaviaScreen
 import com.maxrave.simpmusic.ui.screen.home.ProfileScreen
 import com.maxrave.simpmusic.ui.navigation.destination.home.HomeDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.WrappedDestination
@@ -112,6 +114,12 @@ fun AppNavigationGraph(
         // ForceDarkContent for the same reason as album/playlist/artist: the page background comes
         // from the artwork via toImmersiveBackground(), which always lands dark, so the light
         // theme's dark-on-light text and icons would be unreadable on it.
+        screen<InfoSonaviaDestination> {
+            InfoSonaviaScreen(
+                innerPadding = innerPadding,
+                navController = navController,
+            )
+        }
         screen<ProfileDestination> {
             ProfileScreen(
                 innerPadding = innerPadding,
