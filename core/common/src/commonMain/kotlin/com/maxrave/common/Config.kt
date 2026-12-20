@@ -10,8 +10,8 @@ import kotlinx.datetime.Month
 
 object Config {
     /**
-     * Anything else is our APK renamed and re-signed by someone. The last one is the vivo build
-     * (vivoAndroidApp): vivo's Origin Island only follows packages on vivo's own list.
+     * Package IDs produced by Sonavia's Android variants. The vivoAndroidApp variant now uses
+     * the same Sonavia application ID and no longer spoofs a third-party package for Origin Island.
      */
     val OFFICIAL_PACKAGE_NAMES =
         setOf(
