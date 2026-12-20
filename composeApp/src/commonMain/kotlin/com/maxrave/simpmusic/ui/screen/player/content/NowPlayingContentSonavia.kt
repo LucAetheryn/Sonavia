@@ -63,7 +63,7 @@ fun NowPlayingContentSonavia(
     val accent = Color(0xFFFF6A45)
     val duration = state.timelineState.total.coerceAtLeast(0L)
     val position = state.timelineState.current.coerceIn(0L, duration.coerceAtLeast(0L))
-    val progress = if (duration > 0L) position.toFloat() / duration.toFloat() else 0f
+    val progress = (state.sliderValue / 100f).coerceIn(0f, 1f)
 
     Column(
         modifier = Modifier
@@ -133,7 +133,7 @@ fun NowPlayingContentSonavia(
             Spacer(Modifier.height(14.dp))
             Slider(
                 value = progress,
-                onValueChange = { actions.onSliderChange(it * duration.toFloat()) },
+                onValueChange = { actions.onSliderChange(it * 100f) },
                 onValueChangeFinished = actions.onSliderChangeFinished,
                 valueRange = 0f..1f,
                 colors = androidx.compose.material3.SliderDefaults.colors(
@@ -153,7 +153,7 @@ fun NowPlayingContentSonavia(
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = { actions.onUIEvent(UIEvent.Backward) }) {
+            IconButton(onClick = { actions.onUIEvent(UIEvent.Previous) }) {
                 Icon(SimpIcons.SkipPrevious, contentDescription = "Sebelumnya", tint = ink, modifier = Modifier.size(30.dp))
             }
             PlayPauseButton(
@@ -163,7 +163,7 @@ fun NowPlayingContentSonavia(
             ) {
                 actions.onUIEvent(UIEvent.PlayPause)
             }
-            IconButton(onClick = { actions.onUIEvent(UIEvent.Forward) }) {
+            IconButton(onClick = { actions.onUIEvent(UIEvent.Next) }) {
                 Icon(SimpIcons.SkipNext, contentDescription = "Berikutnya", tint = ink, modifier = Modifier.size(30.dp))
             }
         }
