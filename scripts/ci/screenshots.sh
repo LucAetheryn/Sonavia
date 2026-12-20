@@ -16,8 +16,11 @@ shot() {
 }
 tap() { python3 scripts/ci/ui_tap.py "$@" || true; }
 
-adb shell am start -n "$PKG/com.maxrave.simpmusic.ui.MainActivity" >/dev/null 2>&1 || \
-  adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+echo "--- resolusi aktivitas peluncur"
+adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tee "$OUT/resolve.txt"
+COMP=$(tail -1 "$OUT/resolve.txt" | tr -d '\r')
+echo "komponen: $COMP"
+adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$COMP" 2>&1 | tee "$OUT/start.txt" || true
 sleep 25
 shot 00-awal
 
@@ -36,6 +39,8 @@ adb shell input keyevent 4; sleep 2
 tap "Info Sonavia"; shot 06-info
 adb shell input keyevent 4; sleep 2
 
-adb logcat -d -s AndroidRuntime:E > "$OUT/crash.log" 2>&1
+adb logcat -d -s AndroidRuntime:E DEBUG:F libc:F > "$OUT/crash.log" 2>&1
+adb logcat -d -t 400 > "$OUT/logcat-tail.txt" 2>&1
+adb shell dumpsys activity activities | grep -m5 -i "mResumedActivity\|topResumed" > "$OUT/resumed.txt" 2>&1 || true
 wc -l "$OUT/crash.log"
 echo selesai
