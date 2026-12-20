@@ -55,6 +55,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -166,6 +167,7 @@ import com.maxrave.simpmusic.ui.component.rememberHolderPainter
 import com.maxrave.simpmusic.ui.icon.Help
 import com.maxrave.simpmusic.ui.icon.Notifications
 import com.maxrave.simpmusic.ui.icon.Person
+import com.maxrave.simpmusic.ui.icon.Settings
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.navigation.destination.home.HomeDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.MoodDestination
@@ -1092,6 +1094,9 @@ fun HomeScreen(
                                 WindowInsets.statusBars,
                             ),
                 )
+                SonaviaHomeGreeting(
+                    onOpenSettings = { navController.navigate(SettingsDestination) },
+                )
                 // The avatar stays put and the chips scroll only to its right, clipped there instead of
                 // passing over it, each end faded while chips wait past that edge. On a phone held
                 // upright Create rides at the end of the chip row: the row is at least as wide as its
@@ -1707,6 +1712,42 @@ fun ChartData(
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                 scrollState = podcastGridState,
                 flingBehavior = podcastFlingBehavior,
+            )
+        }
+    }
+}
+
+/** A dedicated greeting row above Home's discovery filters, as specified by the Sonavia screen kit. */
+@Composable
+private fun SonaviaHomeGreeting(
+    onOpenSettings: () -> Unit,
+) {
+    val hour = remember { now().time.hour }
+    val greeting = stringResource(
+        when (hour) {
+            in 6..12 -> Res.string.good_morning
+            in 13..17 -> Res.string.good_afternoon
+            in 18..23 -> Res.string.good_evening
+            else -> Res.string.good_night
+        },
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = greeting,
+            style = typo().headlineMedium,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(onClick = onOpenSettings) {
+            Icon(
+                imageVector = SimpIcons.Settings,
+                contentDescription = "Setelan",
+                tint = MaterialTheme.colorScheme.onSurface,
             )
         }
     }
