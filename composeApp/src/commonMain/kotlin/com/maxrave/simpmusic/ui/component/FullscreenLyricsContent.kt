@@ -136,7 +136,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 // The gutter this sheet has always used for its lyrics column.
-private val FULLSCREEN_LYRICS_GUTTER = 50.dp
+private val FULLSCREEN_LYRICS_GUTTER = 24.dp
 
 // Landscape insets. Desktop's top leaves room for the chrome row drawn over the layout (a 48dp
 // pill inside 12dp of padding); Android's sits below the status bar instead.
