@@ -392,100 +392,27 @@ fun PlaylistScreen(
                                         horizontalAlignment = Alignment.Start,
                                     ) {
                                         if (isPortrait) {
-                                            // Apple Music-style: edge-to-edge artwork + liquid glass buttons.
-                                            // Glass buttons MUST be siblings of the backdrop source (not children)
-                                            // to avoid render feedback loop / RuntimeShader crash.
-                                            val artworkBackdrop = rememberBackdrop(Color.Black)
-                                            Box(
-                                                modifier =
-                                                    Modifier
-                                                        .fillMaxWidth()
-                                                        .height((screenInfo.hDP / 2).dp),
-                                            ) {
-                                                // Inner Box — backdrop SOURCE (artwork + overlays only, NO glass)
-                                                Box(modifier = Modifier.fillMaxSize().layerBackdrop(artworkBackdrop)) {
-                                                    AsyncImage(
-                                                        model =
-                                                            ImageRequest
-                                                                .Builder(LocalPlatformContext.current)
-                                                                .data(data.thumbnail)
-                                                                .diskCachePolicy(CachePolicy.ENABLED)
-                                                                .memoryCachePolicy(CachePolicy.ENABLED)
-                                                                .diskCacheKey(data.thumbnail)
-                                                                .memoryCacheKey(data.thumbnail)
-                                                                .crossfade(550)
-                                                                .build(),
-                                                        placeholder = rememberHolderPainter(),
-                                                        error = rememberHolderPainter(),
-                                                        contentDescription = null,
-                                                        contentScale = ContentScale.Crop,
-                                                        onSuccess = {
-                                                            bitmap = it.result.image.toImageBitmap()
-                                                        },
-                                                        modifier = Modifier.fillMaxSize(),
-                                                    )
-                                                    // Scrim spans 70% of the artwork (not a fixed 200dp): the
-                                                    // shorter the ramp, the steeper the alpha, and a steep ramp
-                                                    // is what makes the fade read as an edge. See
-                                                    // artworkScrimBrush for the curve itself.
-                                                    Box(
-                                                        modifier =
-                                                            Modifier
-                                                                .fillMaxWidth()
-                                                                .height((screenInfo.hDP * 0.35f).dp)
-                                                                .align(Alignment.BottomCenter)
-                                                                .background(artworkScrimBrush(mutedPaletteBg)),
-                                                    )
-                                                    Column(
-                                                        modifier =
-                                                            Modifier
-                                                                .align(Alignment.BottomCenter)
-                                                                .fillMaxWidth()
-                                                                .padding(horizontal = 20.dp)
-                                                                .padding(bottom = 16.dp),
-                                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                                    ) {
-                                                        Text(
-                                                            text = data.title,
-                                                            style = typo().titleLarge,
-                                                            color = Color.White,
-                                                            maxLines = 2,
-                                                            textAlign = TextAlign.Center,
-                                                        )
-                                                        Spacer(modifier = Modifier.height(4.dp))
-                                                        CompositionLocalProvider(
-                                                            LocalMinimumInteractiveComponentSize provides Dp.Unspecified,
-                                                        ) {
-                                                            TextButton(
-                                                                modifier =
-                                                                    Modifier
-                                                                        .wrapContentHeight()
-                                                                        .defaultMinSize(minHeight = 1.dp, minWidth = 1.dp),
-                                                                contentPadding = PaddingValues(vertical = 1.dp),
-                                                                onClick = {
-                                                                    if (data.author.id.isNotEmpty()) {
-                                                                        navController.navigate(
-                                                                            ArtistDestination(
-                                                                                data.author.id,
-                                                                            ),
-                                                                        )
-                                                                    }
-                                                                },
-                                                            ) {
-                                                                Text(
-                                                                    text = data.author.name,
-                                                                    style = typo().titleSmall,
-                                                                    color = Color.White,
-                                                                    textAlign = TextAlign.Center,
-                                                                )
-                                                            }
-                                                        }
-                                                        Spacer(modifier = Modifier.height(2.dp))
-                                                        Text(
-                                                            text = "${
-                                                                if (data.isRadio) {
-                                                                    stringResource(Res.string.radio)
-                                                                } else {
+                                            SonaviaPlaylistHero(
+                                                title = data.title,
+                                                author = data.author.name,
+                                                thumbnail = data.thumbnail,
+                                                playlistType = if (data.isRadio) "RADIO" else "PLAYLIST",
+                                                year = data.year.toString(),
+                                                trackCount = tracks.size,
+                                                isLiked = liked,
+                                                onBack = { navController.navigateUp() },
+                                                onAuthorClick = {
+                                                    if (data.author.id.isNotEmpty()) {
+                                                        navController.navigate(ArtistDestination(data.author.id))
+                                                    }
+                                                },
+                                                onPlay = { viewModel.onUIEvent(PlaylistUIEvent.PlayAll) },
+                                                onShuffle = { viewModel.onUIEvent(PlaylistUIEvent.Shuffle) },
+                                                onLike = { viewModel.onUIEvent(PlaylistUIEvent.Favorite) },
+                                                onSearch = { showSearchBar = !showSearchBar },
+                                                onMore = onPlaylistMoreClick,
+                                            )
+                                        } else {
                                                                     stringResource(Res.string.playlist)
                                                                 }
                                                             } • ${data.year}",
@@ -1402,6 +1329,120 @@ fun PlaylistScreen(
             is PlaylistUIState.Error -> {
                 viewModel.makeToast("Error: ${state.message}")
                 navController.navigateUp()
+            }
+        }
+    }
+}
+
+/**
+ * Sonavia's playlist hero: a compact centered cover, clear playlist metadata and explicit primary
+ * actions. The track list remains the screen's existing paged list below this header.
+ */
+@Composable
+private fun SonaviaPlaylistHero(
+    title: String,
+    author: String,
+    thumbnail: String,
+    playlistType: String,
+    year: String,
+    trackCount: Int,
+    isLiked: Boolean,
+    onBack: () -> Unit,
+    onAuthorClick: () -> Unit,
+    onPlay: () -> Unit,
+    onShuffle: () -> Unit,
+    onLike: () -> Unit,
+    onSearch: () -> Unit,
+    onMore: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color.Transparent)
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(SimpIcons.ArrowBackIosNew, contentDescription = "Kembali")
+            }
+            Spacer(Modifier.weight(1f))
+            IconButton(onClick = onSearch) {
+                Icon(SimpIcons.Search, contentDescription = "Cari lagu")
+            }
+            IconButton(onClick = onMore) {
+                Icon(SimpIcons.MoreVert, contentDescription = "Lainnya")
+            }
+        }
+        AsyncImage(
+            model = ImageRequest.Builder(LocalPlatformContext.current)
+                .data(thumbnail)
+                .diskCachePolicy(CachePolicy.ENABLED)
+                .memoryCachePolicy(CachePolicy.ENABLED)
+                .crossfade(350)
+                .build(),
+            placeholder = rememberHolderPainter(),
+            error = rememberHolderPainter(),
+            contentDescription = "Sampul $title",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(220.dp)
+                .clip(RoundedCornerShape(14.dp)),
+        )
+        Spacer(Modifier.height(18.dp))
+        Text(
+            playlistType,
+            style = typo().labelSmall,
+            color = MaterialTheme.colorScheme.primary,
+            letterSpacing = 1.4.sp,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            title,
+            style = typo().headlineMedium,
+            color = MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+        )
+        TextButton(onClick = onAuthorClick) {
+            Text(author, style = typo().bodyMedium)
+        }
+        Text(
+            "$trackCount lagu · $year",
+            style = typo().bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(16.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TextButton(
+                onClick = onPlay,
+                modifier = Modifier
+                    .weight(1f)
+                    .background(Color(0xFFFF6A45), RoundedCornerShape(50))
+                    .padding(vertical = 4.dp),
+            ) {
+                Text("Putar", color = Color(0xFF0B1216), style = typo().titleSmall)
+            }
+            TextButton(
+                onClick = onShuffle,
+                modifier = Modifier
+                    .weight(1f)
+                    .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(50))
+                    .padding(vertical = 4.dp),
+            ) {
+                Icon(SimpIcons.Shuffle, contentDescription = null)
+                Spacer(Modifier.width(6.dp))
+                Text("Acak", color = MaterialTheme.colorScheme.onSurface)
+            }
+            IconButton(onClick = onLike) {
+                HeartCheckBox(checked = isLiked, size = 26, onStateChange = { onLike() })
             }
         }
     }
