@@ -10,8 +10,8 @@ adb install -r -g "$APK" || { echo "pasang gagal"; exit 1; }
 
 shot() {
   sleep 3
-  adb exec-out screencap -p > "$OUT/$1.png"
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1
+  timeout 30 adb exec-out screencap -p > "$OUT/$1.png"
+  timeout 30 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1
   echo "foto $1"
 }
 tap() { python3 scripts/ci/ui_tap.py "$@" || true; }
@@ -20,7 +20,7 @@ echo "--- resolusi aktivitas peluncur"
 adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tee "$OUT/resolve.txt"
 COMP=$(tail -1 "$OUT/resolve.txt" | tr -d '\r')
 echo "komponen: $COMP"
-adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$COMP" 2>&1 | tee "$OUT/start.txt" || true
+timeout 40 adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$COMP" 2>&1 | tee "$OUT/start.txt" || true
 sleep 25
 shot 00-awal
 
@@ -40,7 +40,7 @@ tap "Info Sonavia"; shot 06-info
 adb shell input keyevent 4; sleep 2
 
 adb logcat -d -s AndroidRuntime:E DEBUG:F libc:F > "$OUT/crash.log" 2>&1
-adb logcat -d -t 400 > "$OUT/logcat-tail.txt" 2>&1
+timeout 30 adb logcat -d -t 400 > "$OUT/logcat-tail.txt" 2>&1
 adb shell dumpsys activity activities | grep -m5 -i "mResumedActivity\|topResumed" > "$OUT/resumed.txt" 2>&1 || true
 wc -l "$OUT/crash.log"
 echo selesai

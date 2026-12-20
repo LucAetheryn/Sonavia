@@ -7,7 +7,10 @@ import xml.etree.ElementTree as ET
 
 
 def adb(*args):
-    return subprocess.run(["adb", *args], capture_output=True, text=True).stdout
+    try:
+        return subprocess.run(["adb", *args], capture_output=True, text=True, timeout=30).stdout
+    except subprocess.TimeoutExpired:
+        return ""
 
 
 def dump(path="/tmp/ui.xml"):
