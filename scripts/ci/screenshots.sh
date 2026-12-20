@@ -16,6 +16,7 @@ shot() {
 }
 tap() { python3 scripts/ci/ui_tap.py "$@" || true; }
 
+adb shell cmd locale set-app-locales "$PKG" --locales id >/dev/null 2>&1 || true
 echo "--- resolusi aktivitas peluncur"
 adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tee "$OUT/resolve.txt"
 COMP=$(tail -1 "$OUT/resolve.txt" | tr -d '\r')
@@ -24,16 +25,16 @@ timeout 40 adb shell am start -a android.intent.action.MAIN -c android.intent.ca
 sleep 25
 shot 00-awal
 
-# lewati dialog atau layar sambutan yang mungkin muncul
+# tutup dialog atau layar sambutan yang mungkin muncul
 for i in 1 2 3; do
-  tap "Lewati" "Skip" "Mulai" "Nanti" "Tolak" "Izinkan" "Allow" "OK" "Oke" "Lanjut" "Lanjutkan"
+  tap "Batal" "Cancel" "Lewati" "Skip" "Nanti" "Tolak" "Izinkan" "Allow" "OK" "Oke"
   sleep 3
 done
 shot 01-beranda
 
-tap "Cari";    shot 02-cari
-tap "Pustaka"; shot 03-pustaka
-tap "Setelan"; shot 04-setelan
+tap "Cari" "Search" "Pencarian"; shot 02-cari
+tap "Pustaka" "Library"; shot 03-pustaka
+tap "Setelan" "Pengaturan" "Settings"; shot 04-setelan
 tap "Profil";  shot 05-profil
 adb shell input keyevent 4; sleep 2
 tap "Info Sonavia"; shot 06-info
