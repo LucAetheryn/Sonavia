@@ -100,6 +100,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.eygraber.uri.toKmpUri
 import com.maxrave.common.ITAG
+import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
 import com.maxrave.common.LIMIT_CACHE_SIZE
 import com.maxrave.common.QUALITY
 import com.maxrave.common.SUPPORTED_LANGUAGE
@@ -913,6 +914,13 @@ fun SettingScreen(
                         shape = SettingGroupShape,
                         containerColor = settingGroupBackground(),
                     )
+                    SettingGroup(title = "Sonavia") {
+                        SettingItem(
+                            title = "Profil",
+                            subtitle = "Akun, level pendengar, dan rangkaian harian",
+                            onClick = { navController.navigate(ProfileDestination) },
+                        )
+                    }
                     // First of all, so a user with a problem finds where to ask before anything else.
                     SettingGroup(title = stringResource(Res.string.help_and_feedback)) {
                         SettingItem(

@@ -3,6 +3,7 @@ package com.maxrave.simpmusic.di
 import com.maxrave.simpmusic.viewModel.AlbumViewModel
 import com.maxrave.simpmusic.utils.VersionManager
 import com.maxrave.simpmusic.viewModel.AnalyticsViewModel
+import com.maxrave.simpmusic.viewModel.ProfileViewModel
 import com.maxrave.simpmusic.viewModel.BlockedContentViewModel
 import com.maxrave.simpmusic.viewModel.ListenTogetherSettingsViewModel
 import com.maxrave.simpmusic.viewModel.ListenTogetherViewModel
@@ -225,6 +226,12 @@ val viewModelModule =
         }
         viewModel {
             MoodViewModel(
+                get(),
+                get(),
+            )
+        }
+        viewModel {
+            ProfileViewModel(
                 get(),
                 get(),
             )
