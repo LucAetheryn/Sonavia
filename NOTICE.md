@@ -22,9 +22,11 @@ Hak cipta kode upstream tetap milik penulis dan kontributor masing-masing. Heade
 
 - Nama proyek Gradle diubah menjadi `Sonavia`.
 - Nama aplikasi Android dan nama aplikasi Compose diubah menjadi `Sonavia`; build debug menggunakan `Sonavia Dev`.
-- Android `applicationId` ditetapkan ke `app.sonavia`.
+- Android `applicationId` utama ditetapkan ke `app.sonavia`.
+- `vivoAndroidApp` tetap memakai `com.spotify.music` dengan sengaja: `Config.OFFICIAL_PACKAGE_NAMES` dan catatan modul menyatakan Vivo Origin Island hanya mengenali paket pada daftar Vivo. Mengubahnya menjadi `app.sonavia` akan menghilangkan integrasi Origin Island; jangan ubah tanpa keputusan eksplisit untuk menerima konsekuensi tersebut.
 - Namespace dan package internal sumber Kotlin masih menggunakan namespace upstream pada tahap ini agar perubahan package massal tidak merusak referensi lintas modul sebelum verifikasi build.
-- Ikon launcher dan sebagian identitas visual internal masih menunggu penyelesaian rebrand; jangan menganggap seluruh merek upstream telah dibersihkan.
+- Ikon launcher memakai konsep **Tombol putar** dari `docs/design/logo/putar.svg`; implementasi Android ada di `androidApp/src/main/res/drawable/ic_launcher_sonavia.xml`, dan aset SVG dipakai pada layar Tentang.
+- Semua berkas `strings.xml` yang terdaftar pada tree proyek telah diperiksa; teks merek aplikasi `SimpMusic` diganti menjadi `Sonavia`. URL upstream yang masih dipakai sebagai alat konversi atau deep link tidak otomatis diganti ke domain yang belum dimiliki proyek.
 - Modul Cast dan Crash reporting belum dihapus. Lihat catatan keputusan di bawah.
 
 ## Catatan modul
@@ -44,10 +46,10 @@ Sonavia menggunakan GNU General Public License v3.0. Teks lengkap lisensi asli d
 
 ## Kredit dan afiliasi
 
-Kredit untuk maxrave-dev/SimpMusic dan seluruh pustaka pihak ketiga harus tersedia di README serta layar **Tentang** aplikasi. Inventaris lisensi dependensi lengkap perlu dihasilkan dan diverifikasi dari metadata dependensi proyek sebelum Fase 0 dinyatakan selesai.
+Kredit basis kode maxrave-dev/SimpMusic ditampilkan pada layar **Tentang**. Layar tersebut juga menautkan inventaris pustaka pihak ketiga. `docs/THIRD_PARTY_LICENSES.md` dibuat dari metadata AboutLibraries yang dibundel: 380 entri, 15 identifier lisensi, dan 5 entri tanpa metadata lisensi. Entri yang belum terklasifikasi serta lisensi inti `core` tetap harus diverifikasi sebelum distribusi.
 
 Sonavia tidak berafiliasi dengan, tidak didukung oleh, dan tidak diresmikan oleh YouTube, Google, Spotify, Tidal, atau Qobuz. Sonavia juga bukan produk resmi SimpMusic. Merek dagang pihak ketiga tetap milik pemiliknya masing-masing.
 
 ## Status
 
-Fase 0 masih berlangsung. Nama aplikasi, applicationId Android, nama proyek Gradle, dan README telah diperbarui. Ikon launcher, pembersihan seluruh referensi merek internal, inventaris kredit pustaka, build Android, dan uji jalan aplikasi belum diverifikasi. Tidak ada klaim bahwa proyek sudah berhasil dibangun.
+Fase 0 masih berlangsung. Nama aplikasi, applicationId Android utama, ikon launcher, string resource, kredit Tentang, README, dan inventaris metadata lisensi telah diperbarui. `vivoAndroidApp` mempertahankan package ID khusus untuk Origin Island. Build Android dan uji jalan aplikasi belum dijalankan; lima entri lisensi belum memiliki metadata dan lisensi repositori `core` belum dipastikan. Tidak ada klaim bahwa proyek sudah berhasil dibangun.
