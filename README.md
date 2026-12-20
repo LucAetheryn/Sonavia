@@ -51,6 +51,20 @@ Fitur berikut merupakan kemampuan yang tercantum pada proyek basis. **Belum semu
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/pratinjau-mobile.svg"><img src="assets/header/pratinjau-desktop.svg" width="100%" alt="Pratinjau tampilan Sonavia"></picture></div>
+
+<div align="center">
+
+<img src="assets/preview/beranda.svg" width="23%" alt="Pratinjau layar Beranda"> <img src="assets/preview/pemutar.svg" width="23%" alt="Pratinjau layar Sedang Diputar"> <img src="assets/preview/jalur.svg" width="23%" alt="Pratinjau Jalur sinyal"> <img src="assets/preview/profil.svg" width="23%" alt="Pratinjau layar Profil">
+
+<sub><b>Beranda</b> · <b>Sedang Diputar</b> · <b>Jalur sinyal</b> · <b>Profil</b></sub>
+
+</div>
+
+> Gambar di atas adalah **pratinjau desain** (ilustrasi SVG), bukan tangkapan layar aplikasi. Tampilan asli di perangkat dapat berbeda dan masih dalam pengerjaan. Tangkapan layar asli akan ditambahkan setelah antarmuka stabil.
+
+<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
+
 <div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/pembeda-mobile.svg"><img src="assets/header/pembeda-desktop.svg" width="100%" alt="Pembeda Sonavia"></picture></div>
 
 <div align="center">
@@ -75,6 +89,21 @@ Delapan kemampuan di atas merupakan arah desain dan pembeda yang ingin dikembang
 - [ ] **Fase 2 — Sumber lossless:** integrasi penyedia Tidal dan Qobuz melalui akun pengguna.
 - [ ] **Fase 3 — Kendali kualitas:** Signal Path Inspector, Quality Ladder, dan Device Profiles.
 - [ ] **Fase 4 — Fitur pembeda:** Jam Bersama, Harmonic Mix, Time Notes, Library Time Machine, dan Privacy Ledger.
+
+<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
+
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/unduh-mobile.svg"><img src="assets/header/unduh-desktop.svg" width="100%" alt="Unduh dan coba Sonavia"></picture></div>
+
+Build uji (APK debug) tersedia di halaman **[Rilis](https://github.com/LucAetheryn/Sonavia/releases)**.
+
+| Berkas | Untuk |
+|---|---|
+| `arm64-v8a` | Hampir semua HP Android modern (disarankan) |
+| `armeabi-v7a` | HP 32-bit lama |
+| `x86_64` | Emulator dan perangkat Intel |
+| `universal` | Semua jenis prosesor, ukuran lebih besar |
+
+> Ini build debug pra-rilis, bukan versi stabil. Sonavia gratis: jangan membayar siapa pun untuk aplikasi ini, dan unduh hanya dari repositori resmi ini. Bug dapat dilaporkan di [Issues](https://github.com/LucAetheryn/Sonavia/issues).
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
