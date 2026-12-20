@@ -23,7 +23,7 @@ Hak cipta kode upstream tetap milik penulis dan kontributor masing-masing. Heade
 - Nama proyek Gradle diubah menjadi `Sonavia`.
 - Nama aplikasi Android dan nama aplikasi Compose diubah menjadi `Sonavia`; build debug menggunakan `Sonavia Dev`.
 - Android `applicationId` utama ditetapkan ke `app.sonavia`.
-- `vivoAndroidApp` tetap memakai `com.spotify.music` dengan sengaja: `Config.OFFICIAL_PACKAGE_NAMES` dan catatan modul menyatakan Vivo Origin Island hanya mengenali paket pada daftar Vivo. Mengubahnya menjadi `app.sonavia` akan menghilangkan integrasi Origin Island; jangan ubah tanpa keputusan eksplisit untuk menerima konsekuensi tersebut.
+- `vivoAndroidApp` kini memakai `applicationId = app.sonavia`, selaras dengan aplikasi Android utama. Konsekuensinya, build ini tidak lagi menyamar sebagai `com.spotify.music`; integrasi Vivo Origin Island yang bergantung pada allowlist paket Vivo tidak dijanjikan dan belum diverifikasi.
 - Namespace dan package internal sumber Kotlin masih menggunakan namespace upstream pada tahap ini agar perubahan package massal tidak merusak referensi lintas modul sebelum verifikasi build.
 - Ikon launcher memakai konsep **Tombol putar** dari `docs/design/logo/putar.svg`; implementasi Android ada di `androidApp/src/main/res/drawable/ic_launcher_sonavia.xml`, dan aset SVG dipakai pada layar Tentang.
 - Semua berkas `strings.xml` yang terdaftar pada tree proyek telah diperiksa; teks merek aplikasi `SimpMusic` diganti menjadi `Sonavia`. URL upstream yang masih dipakai sebagai alat konversi atau deep link tidak otomatis diganti ke domain yang belum dimiliki proyek.
@@ -52,4 +52,4 @@ Sonavia tidak berafiliasi dengan, tidak didukung oleh, dan tidak diresmikan oleh
 
 ## Status
 
-Fase 0 masih berlangsung. Nama aplikasi, applicationId Android utama, ikon launcher, string resource, kredit Tentang, README, dan inventaris metadata lisensi telah diperbarui. `vivoAndroidApp` mempertahankan package ID khusus untuk Origin Island. Build Android dan uji jalan aplikasi belum dijalankan; lima entri lisensi belum memiliki metadata dan lisensi repositori `core` belum dipastikan. Tidak ada klaim bahwa proyek sudah berhasil dibangun.
+Fase 0 masih berlangsung. Nama aplikasi, applicationId Android utama, ikon launcher, string resource, kredit Tentang, README, dan inventaris metadata lisensi telah diperbarui. `vivoAndroidApp` memakai `app.sonavia`; kompatibilitas Origin Island tidak dijanjikan. Build Android dan uji jalan aplikasi belum dijalankan; lima entri lisensi belum memiliki metadata dan lisensi repositori `core` belum dipastikan. Tidak ada klaim bahwa proyek sudah berhasil dibangun.
