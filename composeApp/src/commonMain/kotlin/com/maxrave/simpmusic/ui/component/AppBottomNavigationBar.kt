@@ -46,10 +46,10 @@ import com.maxrave.simpmusic.ui.navigation.destination.library.LibraryDestinatio
 import com.maxrave.simpmusic.ui.navigation.destination.library.MixForYouDestination
 import com.maxrave.simpmusic.ui.navigation.destination.search.SearchDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsDestination
-import com.maxrave.simpmusic.ui.icon.Home as HomeIcon
-import com.maxrave.simpmusic.ui.icon.Search as SearchIcon
-import com.maxrave.simpmusic.ui.icon.LibraryMusic as LibraryMusicIcon
-import com.maxrave.simpmusic.ui.icon.Settings as SettingsIcon
+import com.maxrave.simpmusic.ui.icon.Home
+import com.maxrave.simpmusic.ui.icon.Search
+import com.maxrave.simpmusic.ui.icon.LibraryMusic
+import com.maxrave.simpmusic.ui.icon.Settings
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.theme.typo
 import org.jetbrains.compose.resources.painterResource
