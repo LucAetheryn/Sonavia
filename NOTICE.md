@@ -44,6 +44,10 @@ Pemilihan modul dilakukan secara kondisional melalui flag `isFullBuild` pada `an
 
 Sonavia menggunakan GNU General Public License v3.0. Teks lengkap lisensi asli dipertahankan di `LICENSE`. Jika Sonavia atau turunannya didistribusikan, kewajiban penyediaan Corresponding Source dan ketentuan GPL-3.0 harus dipenuhi.
 
+## Pemilik Sonavia
+
+Sonavia dibuat dan dimiliki oleh Lucky Praditya (GitHub: LucAetheryn). Hak cipta © 2026 Lucky Praditya atas modifikasi, fitur baru, identitas visual (nama, logo, ikon, palet), dan dokumentasi Sonavia. Hak cipta atas kode asal tetap pada penulis asalnya dan tidak diklaim ulang. Seluruh karya turunan didistribusikan di bawah GPL-3.0.
+
 ## Kredit dan afiliasi
 
 Kredit basis kode maxrave-dev/SimpMusic ditampilkan pada layar **Tentang**. Layar tersebut menyediakan daftar pustaka dan lisensi pihak ketiga secara langsung melalui AboutLibraries. `docs/THIRD_PARTY_LICENSES.md` dibuat dari metadata AboutLibraries yang dibundel: 380 entri, 15 identifier lisensi, dan 5 entri tanpa metadata lisensi. Entri yang belum terklasifikasi serta lisensi inti `core` tetap harus diverifikasi sebelum distribusi.

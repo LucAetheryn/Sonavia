@@ -84,6 +84,10 @@ Delapan kemampuan di atas merupakan arah desain dan pembeda yang ingin dikembang
 
 Sonavia menggunakan [maxrave-dev/SimpMusic](https://github.com/maxrave-dev/SimpMusic) sebagai basis kode, termasuk kode dari repositori [maxrave-dev/core](https://github.com/maxrave-dev/core). Rincian sumber, commit asal, dan cara pemasukan kode dicatat dalam [NOTICE.md](NOTICE.md).
 
+### Pemilik proyek
+
+Sonavia dibuat dan dimiliki oleh **Lucky Praditya** ([@LucAetheryn](https://github.com/LucAetheryn)). Hak cipta © 2026 Lucky Praditya berlaku untuk modifikasi, fitur baru, identitas visual, dan dokumentasi Sonavia. Kode asal dari SimpMusic dan core tetap berhak cipta penulis aslinya (maxrave-dev dan kontributor), dan pemberitahuan hak ciptanya dipertahankan sesuai GPL-3.0.
+
 ### Lisensi
 
 Sonavia menggunakan **GNU General Public License v3.0**. Teks lisensi asli dipertahankan di [LICENSE](LICENSE). Jika aplikasi atau turunannya didistribusikan, sumber lengkap yang sesuai dengan GPL-3.0 harus disediakan kepada penerima sesuai ketentuan lisensi.

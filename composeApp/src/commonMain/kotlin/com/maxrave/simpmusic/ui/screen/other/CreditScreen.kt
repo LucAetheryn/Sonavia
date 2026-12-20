@@ -229,7 +229,18 @@ fun CreditScreen(
             )
         }
 
-        // Copyright text
+        // Pemilik Sonavia: hanya untuk modifikasi dan fitur Sonavia; hak cipta upstream tetap di bawah.
+        Text(
+            text = "Sonavia dibuat dan dimiliki oleh Lucky Praditya (LucAetheryn). ©2026 untuk modifikasi dan fitur Sonavia.",
+            style = typo().bodySmall,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 25.dp, vertical = 5.dp),
+            textAlign = TextAlign.Start,
+        )
+
+        // Copyright text (upstream, wajib dipertahankan oleh GPL-3.0)
         Text(
             text = stringResource(Res.string.copyright, now().year.toString()),
             style = typo().bodySmall,
