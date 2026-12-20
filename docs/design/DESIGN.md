@@ -25,7 +25,10 @@ SVG siap pakai: `icons/` (25 ikon, grid 24px) dan `logo/` (5 konsep, viewBox 64)
 Garis 24px, stroke 1.75, ujung bulat. Setiap ikon punya satu detail kecil berwarna aksen (grup `<g stroke="#FF6A45">`). Pada Android, ubah ke vector drawable dengan `currentColor`/tema Material.
 
 ## Logo
-Konsep: Jalur, Batang, Sinyal, **Tombol putar**, Piringan. Rekomendasi untuk ikon launcher: *Tombol putar* (paling terbaca di ukuran kecil). Keputusan akhir ada pada pemilik proyek; tunggu konfirmasi sebelum membuat aset launcher.
+**Logo terpilih: Jalur** (huruf S sebagai satu garis jalan dengan titik aksen oranye). File: `logo/jalur.svg`. Papan identitas lengkap (varian gelap dan terang, lockup horizontal dan vertikal, ikon aplikasi, favicon): `brand-board.png`.
+
+Ikon launcher harus memakai **Jalur**, bukan Tombol putar. Ikon Tombol putar yang dibuat sebelumnya bersifat sementara dan perlu diganti.
+Lockup: "Sonavia" huruf Bricolage Grotesque 800 dengan titik oranye di akhir.
 
 ## Aturan
 - Sampul album: gradien hasil generate, tanpa foto, tanpa emoji.
