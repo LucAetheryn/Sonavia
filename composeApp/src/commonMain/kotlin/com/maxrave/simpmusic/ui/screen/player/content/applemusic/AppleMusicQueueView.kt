@@ -376,7 +376,7 @@ private fun AppleMusicQueuePill(
                 // the full inflate would visibly overlap its neighbour on every tap.
                 .appleMusicPressInflate(pressedScale = 1.08f)
                 .height(40.dp)
-                .clip(RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(14.dp))
                 .background(if (active) activeContainer else AppleMusicPillInactive)
                 .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
