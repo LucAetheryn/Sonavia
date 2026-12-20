@@ -19,7 +19,10 @@ jobs:
       - name: Terima lisensi Android SDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - name: Build
-        run: ./gradlew :androidApp:assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew :androidApp:assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log
       - name: Unggah APK
         if: success()
         uses: actions/upload-artifact@v4

@@ -35,6 +35,8 @@ plugins {
 // Force it to `always` so `Res` is generated for this app module.
 compose.resources {
     generateResClass = always
+    // Dikunci agar tidak ikut berubah saat nama proyek Gradle diganti (kode mengimpor paket ini).
+    packageOfResClass = "simpmusic.composeapp.generated.resources"
 }
 
 kotlin {
