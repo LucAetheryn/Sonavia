@@ -36,11 +36,9 @@ import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import com.maxrave.simpmusic.ui.component.PlayPauseButton
+import com.maxrave.simpmusic.ui.component.PlayerControlLayout
 import com.maxrave.simpmusic.ui.icon.PlayArrow
 import com.maxrave.simpmusic.ui.icon.QueueMusic
-import com.maxrave.simpmusic.ui.icon.SkipNext
-import com.maxrave.simpmusic.ui.icon.SkipPrevious
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.icon.Lyrics
 import com.maxrave.simpmusic.viewModel.UIEvent
@@ -148,25 +146,13 @@ fun NowPlayingContentSonavia(
             }
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconButton(onClick = { actions.onUIEvent(UIEvent.Previous) }) {
-                Icon(SimpIcons.SkipPrevious, contentDescription = "Sebelumnya", tint = ink, modifier = Modifier.size(30.dp))
-            }
-            PlayPauseButton(
-                isPlaying = state.controllerState.isPlaying,
-                modifier = Modifier.size(68.dp),
-                tint = Color(0xFF0B1216),
-            ) {
-                actions.onUIEvent(UIEvent.PlayPause)
-            }
-            IconButton(onClick = { actions.onUIEvent(UIEvent.Next) }) {
-                Icon(SimpIcons.SkipNext, contentDescription = "Berikutnya", tint = ink, modifier = Modifier.size(30.dp))
-            }
-        }
+        PlayerControlLayout(
+            controllerState = state.controllerState,
+            horizontalPadding = 0.dp,
+            activeColor = accent,
+            contentColor = ink,
+            onUIEvent = actions.onUIEvent,
+        )
 
         Row(
             modifier = Modifier.fillMaxWidth(),
