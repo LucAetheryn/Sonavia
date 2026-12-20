@@ -888,7 +888,7 @@ private fun Suggestions(
                 Box(
                     Modifier
                         .size(44.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(14.dp))
                         .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.12f)),
                 )
                 Column(Modifier.weight(1f)) {
