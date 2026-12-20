@@ -7,7 +7,7 @@ Sonavia dibangun di atas karya open-source. Dokumen ini mencatat asal kode, lise
 | Komponen | Sumber | Commit asal | Lisensi |
 |---|---|---|---|
 | SimpMusic | https://github.com/maxrave-dev/SimpMusic (branch `dev`) | `a48c68812aa1e4a998a88031e46382da52bf417a` | GPL-3.0 |
-| core | https://github.com/maxrave-dev/core | `1670c8cc14910f9d168d28f6d5551eed84868e62` | Periksa lisensi repositori asal |
+| core | https://github.com/maxrave-dev/core | `1670c8cc14910f9d168d28f6d5551eed84868e62` | GPL-3.0 (`core/LICENSE`) |
 
 Hak cipta kode upstream tetap milik penulis dan kontributor masing-masing. Header hak cipta pada file sumber harus dipertahankan.
 
