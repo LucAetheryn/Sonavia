@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: sonavia-build
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
