@@ -397,7 +397,7 @@ fun PlaylistScreen(
                                             SonaviaPlaylistHero(
                                                 title = data.title,
                                                 author = data.author.name,
-                                                thumbnail = data.thumbnail,
+                                                thumbnail = data.thumbnail.orEmpty(),
                                                 playlistType = if (data.isRadio) "RADIO" else "PLAYLIST",
                                                 year = data.year.toString(),
                                                 trackCount = tracks.size,
