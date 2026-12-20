@@ -90,7 +90,7 @@ Sonavia menggunakan **GNU General Public License v3.0**. Teks lisensi asli diper
 
 ### Kredit pustaka
 
-Sonavia menggunakan pustaka pihak ketiga dari ekosistem Android, Kotlin, Compose Multiplatform, dan dependensi lain yang tercatat pada konfigurasi proyek. Kredit dan informasi lisensi setiap pustaka wajib ditampilkan pada layar **Tentang** aplikasi serta didokumentasikan bersama distribusi sumber. Inventaris lisensi lengkap masih perlu diverifikasi dari metadata dependensi hasil build.
+Sonavia menggunakan pustaka pihak ketiga dari ekosistem Android, Kotlin, Compose Multiplatform, dan dependensi lain. Kredit tersedia melalui bagian **Pustaka pihak ketiga** pada layar Tentang. Inventaris metadata lisensi saat ini mencakup 380 entri dan dapat dibaca di [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md); lima entri masih belum memiliki metadata lisensi dan harus diverifikasi sebelum distribusi.
 
 ### Pernyataan afiliasi
 
