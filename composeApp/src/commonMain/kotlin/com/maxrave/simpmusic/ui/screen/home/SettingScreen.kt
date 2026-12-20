@@ -2846,7 +2846,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.downloadCache * width).dp,
                                                     ).background(
-                                                        Color(0xD540FF17),
+                                                        Color(0xFFFF6A45),
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2857,7 +2857,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.playerCache * width).dp,
                                                     ).background(
-                                                        Color(0xD5FFFF00),
+                                                        Color(0xFF8FA0AA),
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2868,7 +2868,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.canvasCache * width).dp,
                                                     ).background(
-                                                        Color.Cyan,
+                                                        Color(0xFF55646E),
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2879,7 +2879,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.thumbCache * width).dp,
                                                     ).background(
-                                                        Color.Magenta,
+                                                        Color(0xFF223038),
                                                     ).fillMaxHeight(),
                                         )
                                     }
