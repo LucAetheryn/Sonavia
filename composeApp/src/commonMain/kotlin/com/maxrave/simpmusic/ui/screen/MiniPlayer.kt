@@ -280,7 +280,7 @@ fun MiniPlayer(
         // One shape for both the Card and the clip below. They must not diverge: the clip wraps
         // the Card's own background draw, so the larger radius wins and silently becomes the
         // visible one.
-        val miniPlayerShape = CircleShape
+        val miniPlayerShape = RoundedCornerShape(14.dp)
         // Without glass the card follows the theme, not the playing artwork.
         val cardColor =
             if (isLiquidGlassEnabled == DataStoreManager.TRUE) {
@@ -432,8 +432,8 @@ fun MiniPlayer(
                                     contentScale = if (isFlat) ContentScale.Crop else ContentScale.FillWidth,
                                     modifier =
                                         Modifier
-                                            .size(if (isFlat) 26.dp else 40.dp)
-                                            .clip(if (isFlat) CircleShape else ArtworkShape),
+                                            .size(if (isFlat) 44.dp else 40.dp)
+                                            .clip(if (isFlat) RoundedCornerShape(8.dp) else ArtworkShape),
                                 )
                             }
                             Spacer(modifier = Modifier.width(10.dp))
