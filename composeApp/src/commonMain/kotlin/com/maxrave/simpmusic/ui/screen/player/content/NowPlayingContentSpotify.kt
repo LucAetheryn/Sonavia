@@ -1102,7 +1102,7 @@ fun NowPlayingContentSpotify(
                                                                 state.castState.deviceName ?: "Cast",
                                                             ),
                                                         style = typo().bodySmall,
-                                                        color = Color.Cyan,
+                                                        color = Color(0xFFFF6A45),
                                                         maxLines = 1,
                                                         overflow = TextOverflow.Ellipsis,
                                                     )
@@ -1766,7 +1766,7 @@ fun NowPlayingContentSpotify(
                                     )
                                 }
                             } else {
-                                PlayPauseButton(isPlaying = state.controllerState.isPlaying, modifier = Modifier.size(48.dp)) {
+                                PlayPauseButton(isPlaying = state.controllerState.isPlaying, modifier = Modifier.size(56.dp)) {
                                     actions.onUIEvent(UIEvent.PlayPause)
                                 }
                             }
@@ -1783,13 +1783,13 @@ fun NowPlayingContentSpotify(
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
-                                    .height(1.dp)
+                                    .height(3.dp)
                                     .background(
                                         color = Color.Transparent,
                                         shape = RoundedCornerShape(4.dp),
                                     ),
-                            color = Color.White,
-                            trackColor = Color.Gray.copy(alpha = 0.4f),
+                            color = Color(0xFFFF6A45),
+                            trackColor = Color(0xFF223038),
                             strokeCap = StrokeCap.Round,
                             drawStopIndicator = {},
                         )
