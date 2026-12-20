@@ -84,7 +84,7 @@ fun CreditScreen(
 
         // App icon
         Image(
-            painter = painterResource(Res.drawable.app_icon),
+            painter = painterResource(Res.drawable.sonavia_icon),
             contentDescription = "App Icon",
             modifier =
                 Modifier
@@ -110,12 +110,12 @@ fun CreditScreen(
 
         // Developer - clickable, opens dev blog
         Text(
-            text = stringResource(Res.string.maxrave_dev),
+            text = "Basis kode: maxrave-dev / SimpMusic",
             style = typo().bodyMedium,
             textDecoration = TextDecoration.Underline,
             modifier =
                 Modifier.clickable {
-                    openUrl("https://maxrave.dev")
+                    openUrl("https://github.com/maxrave-dev/SimpMusic")
                 },
         )
 
@@ -147,6 +147,20 @@ fun CreditScreen(
                         .defaultMinSize(minHeight = 1.dp, minWidth = 1.dp),
             ) {
                 Text(text = stringResource(Res.string.website))
+            }
+
+            // Third-party dependency and license inventory
+            TextButton(
+                onClick = {
+                    openUrl("https://github.com/LucAetheryn/Sonavia/blob/main/docs/THIRD_PARTY_LICENSES.md")
+                },
+                modifier =
+                    Modifier
+                        .align(Alignment.Start)
+                        .padding(horizontal = 25.dp)
+                        .defaultMinSize(minHeight = 1.dp, minWidth = 1.dp),
+            ) {
+                Text(text = stringResource(Res.string.third_party_libraries))
             }
 
             // Developer blog button
