@@ -3,7 +3,7 @@ name: Build APK debug
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches-ignore: [screenshots]
 
 concurrency:
   group: sonavia-build
@@ -56,3 +56,60 @@ jobs:
             --title "Sonavia debug terbaru" \
             --notes "Build uji otomatis dari commit ${GITHUB_SHA::7}. Ini APK debug pra-rilis, belum stabil. Pasang arm64-v8a untuk hampir semua HP modern. Sonavia gratis; unduh hanya dari repositori ini." \
             -R "$GITHUB_REPOSITORY" "${APKS[@]}"
+
+  screenshots:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sonavia-debug-apk
+          path: apks
+      - name: Susun APK
+        run: find apks -name "*.apk" -exec mv {} apks/ \; ; ls apks
+      - name: Aktifkan KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulator dan tangkapan layar
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash scripts/ci/screenshots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots
+      - name: Simpan ke cabang screenshots
+        if: always()
+        env:
+          BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -e
+          SAFE=$(echo "$BRANCH" | tr '/' '_')
+          git config user.name "sonavia-ci"
+          git config user.email "ci@users.noreply.github.com"
+          mkdir -p /tmp/keep && cp -r shots /tmp/keep/ || true
+          git fetch origin screenshots:screenshots 2>/dev/null || true
+          if git rev-parse --verify screenshots >/dev/null 2>&1; then
+            git checkout -f screenshots
+          else
+            git checkout --orphan screenshots
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          rm -rf "$SAFE"; mkdir -p "$SAFE"
+          cp -r /tmp/keep/shots/. "$SAFE"/
+          echo "$SHA" > "$SAFE/COMMIT.txt"
+          git add "$SAFE"
+          git commit -m "Tangkapan layar $BRANCH @ ${SHA::7}" || true
+          git push origin screenshots
