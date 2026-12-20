@@ -1,0 +1,683 @@
+<title>Sonavia Kit</title>
+<meta name="claude:search" content="Kotak alat desain untuk aplikasi musik Sonavia. Empat tab: prompt Stitch per halaman untuk mobile dan desktop, set ikon dan logo SVG, empat desain dropdown yang bisa dicoba, dan kontrol formulir pengganti bawaan browser. Ada tombol salin pesan untuk GPT.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bilah atas lengket dengan empat tab bergaris bawah, isi satu kolom lebar 1080px.
+   Warna dan tipe sama dengan halaman konsep Sonavia: grafit kebiruan, aksen oranye sinyal. */
+:root{
+  --bg:#edf0f2; --surface:#ffffff; --raise:#f5f7f8; --fg:#0f1a20; --muted:#55646e; --line:#d3dadf;
+  --accent:#e4502a; --accent-ink:#ffffff; --ok:#1d7a58; --warn:#9a5f0a; --bad:#b3372a; --ic-accent:var(--accent);
+  --display:"Bricolage Grotesque",Georgia,sans-serif; --body:Inter,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1216; --surface:#121c22; --raise:#182830; --fg:#e8eef1; --muted:#8fa0aa; --line:#223038;
+  --accent:#ff6a45; --accent-ink:#1a0a05; --ok:#4fc79b; --warn:#e3a94a; --bad:#ff8a7a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1216; --surface:#121c22; --raise:#182830; --fg:#e8eef1; --muted:#8fa0aa; --line:#223038;
+  --accent:#ff6a45; --accent-ink:#1a0a05; --ok:#4fc79b; --warn:#e3a94a; --bad:#ff8a7a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);padding-bottom:72px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.label{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+button{font:inherit;color:inherit}
+
+/* bilah atas */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-block:12px 0}
+.brand{font:800 19px/1 var(--display);letter-spacing:-.01em;padding-bottom:12px}
+.brand i{font-style:normal;color:var(--accent)}
+.tabs{display:flex;gap:4px;overflow-x:auto;min-width:0;flex:1 1 360px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px 11px;cursor:pointer;color:var(--muted);font:600 14px/1 var(--body);white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+
+.pane{padding-top:36px}
+.pane>h1{font:800 clamp(30px,5vw,48px)/1 var(--display);letter-spacing:-.03em;margin:0 0 10px}
+.pane>.lead{margin:0 0 24px;max-width:66ch;color:var(--muted);font-size:16px}
+h2{font:700 22px/1.15 var(--display);letter-spacing:-.01em;margin:0}
+h3{font:600 16px/1.3 var(--body);margin:0}
+.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+/* umum */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 14px/1 var(--body);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);max-width:100%}
+.seg button{border:0;background:none;border-radius:999px;padding:9px 16px;cursor:pointer;color:var(--muted);font:600 13px/1 var(--body);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.note{margin:14px 0 0;font-size:13px;color:var(--muted)}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 12.5px/1.55 var(--mono);color:var(--muted)}
+
+/* stitch */
+.stitch-top{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.rules{display:grid;gap:8px;margin:0 0 22px;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.rules li{padding-left:18px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--accent)}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+@media (max-width:760px){.plist{grid-template-columns:minmax(0,1fr)}}
+.pc{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pc header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pc details summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.pc details pre{margin-top:10px;max-height:260px;overflow:auto;padding:12px;background:var(--raise);border-radius:10px}
+.tag{font:500 11px/1 var(--mono);border:1px solid var(--line);border-radius:999px;padding:6px 9px;color:var(--muted);white-space:nowrap}
+
+/* ikon */
+.sec{margin-top:40px}
+.sec>.sub{margin-bottom:14px}
+.ic{display:block;flex:none}
+.prev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:760px){.prev{grid-template-columns:minmax(0,1fr)}}
+.bnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--raise);border:1px solid var(--line);border-radius:18px;padding:6px}
+.bnav button{background:none;border:0;border-radius:12px;padding:9px 4px 8px;display:grid;justify-items:center;gap:4px;cursor:pointer;color:var(--muted);font:500 11px/1 var(--body)}
+.bnav button[aria-current="true"]{color:var(--fg);background:var(--surface)}
+.side{display:grid;gap:2px}
+.side button{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--muted);font:500 14px/1 var(--body);text-align:left}
+.side button[aria-current="true"]{background:var(--raise);color:var(--fg)}
+.pl{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.pl button{background:none;border:0;cursor:pointer;color:var(--fg);padding:8px;border-radius:50%}
+.pl .big{background:var(--accent);color:var(--accent-ink);width:56px;height:56px;display:grid;place-items:center;padding:0;--ic-accent:var(--accent-ink)}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.itile{display:grid;justify-items:center;gap:10px;padding:16px 8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.itile span{font-size:12px;color:var(--muted)}
+.itile button{font-size:12px;border:0;background:none;color:var(--accent);cursor:pointer;padding:2px 4px;font-weight:600}
+.sizes{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
+.sizes div{display:flex;gap:10px;align-items:center}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.lg{display:flex;flex-direction:column;gap:10px;cursor:pointer;position:relative}
+.lg input{position:absolute;opacity:0}
+.lg .mark{display:grid;place-items:center;height:120px;background:var(--raise);border-radius:10px}
+.lg:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.lg:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.lg b{font:700 15px/1.2 var(--display)}
+.lg small{color:var(--muted);font-size:13px;line-height:1.4}
+.appic{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.ai{--ic-accent:#ff6a45;color:#e8eef1;background:#0b1216;display:grid;place-items:center}
+.tabmock{display:flex;align-items:center;gap:8px;background:var(--raise);border:1px solid var(--line);border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;color:var(--muted)}
+
+/* dropdown */
+.ddgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.ddgrid{grid-template-columns:minmax(0,1fr)}}
+.demo{display:flex;flex-direction:column;gap:14px;min-width:0}
+.demo .pickrow{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.demo .pickrow input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.dd{position:relative}
+.dd-l{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.dd-b{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;background:var(--raise);border:1px solid var(--line);border-radius:12px;cursor:pointer;text-align:left;font:500 15px/1.2 var(--body)}
+.dd-b[aria-expanded="true"]{border-color:var(--accent)}
+.dd-b .dd-v{display:flex;align-items:center;gap:10px;min-width:0}
+.dd-b .ic{transition:transform .15s}
+.dd-b[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.dd-m{position:absolute;z-index:25;left:0;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:6px}
+.dd-s{width:100%;min-height:40px;margin-bottom:6px;border-radius:9px;border:1px solid var(--line);background:var(--raise);color:var(--fg);padding:0 12px;font:inherit}
+.dd-m ul{list-style:none;margin:0;padding:0;max-height:264px;overflow:auto;outline:none}
+.dd-m li[role="option"]{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:9px;cursor:pointer;min-height:44px}
+.dd-m li[role="option"].act{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.dd-m li .tx{display:grid;min-width:0;flex:1}
+.dd-m li .tx small{color:var(--muted);font-size:12.5px;line-height:1.3}
+.dd-m li .ck{margin-left:auto;color:var(--accent);--ic-accent:var(--accent)}
+.dd-m .dd-g{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 10px 6px}
+.dd-back{display:none}
+@media (max-width:640px){
+  .dd-m.sheet{position:fixed;left:0;right:0;top:auto;bottom:0;border-radius:20px 20px 0 0;padding:14px max(12px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px));z-index:60}
+  .dd-m.sheet::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+  .dd-back.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55}
+}
+
+/* kontrol */
+.ctl{margin-top:16px}
+.ctl .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:760px){.ctl .opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;flex-direction:column;gap:14px;background:var(--raise);border-radius:12px;padding:16px;min-width:0}
+.opt .oh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.opt .oh label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;flex:none}
+.opt .oh input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.readout{font:500 13px/1.3 var(--mono);color:var(--muted)}
+.step{display:inline-grid;grid-template-columns:auto auto auto;align-items:center;gap:8px}
+.sbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center}
+.sval{min-width:56px;text-align:center;font:500 26px/1 var(--mono)}
+.colon{font:500 26px/1 var(--mono);color:var(--muted)}
+.ts{display:flex;align-items:center;gap:10px}
+.ts .col{display:grid;gap:6px;justify-items:center}
+.wheels{display:flex;gap:6px;align-items:center;position:relative}
+.wheel{height:144px;width:76px;overflow-y:auto;scroll-snap-type:y mandatory;padding-block:54px;scrollbar-width:none;background:var(--surface);border-radius:12px;border:1px solid var(--line);outline:none}
+.wheel::-webkit-scrollbar{display:none}
+.wheel div{height:36px;line-height:36px;text-align:center;scroll-snap-align:center;font:500 20px/36px var(--mono);color:var(--muted)}
+.wheelwrap{position:relative}
+.wheelwrap::after{content:"";position:absolute;left:4px;right:4px;top:54px;height:36px;border-top:2px solid var(--accent);border-bottom:2px solid var(--accent);border-radius:6px;pointer-events:none}
+.sw{width:56px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--surface);position:relative;cursor:pointer;padding:0;flex:none}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+.sw[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+.sw[aria-checked="true"] i{transform:translateX(24px);background:var(--accent-ink)}
+.segc{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--surface)}
+.segc button{border:0;background:none;padding:10px 18px;border-radius:9px;cursor:pointer;color:var(--muted);font:600 14px/1 var(--body)}
+.segc button[aria-checked="true"]{background:var(--accent);color:var(--accent-ink)}
+.drop{display:grid;place-items:center;gap:6px;text-align:center;padding:22px 14px;border:1.5px dashed var(--line);border-radius:12px;cursor:pointer;background:var(--surface);font-size:14px;color:var(--muted)}
+.drop.on,.drop:hover{border-color:var(--accent);color:var(--fg)}
+.files{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.files li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;background:var(--surface);font-size:13px;min-width:0}
+.files li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chipf{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 12px;font-size:13px;max-width:100%}
+.chipf button{border:0;background:var(--raise);width:22px;height:22px;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0}
+.qc{display:flex;gap:6px;flex-wrap:wrap}
+.qc label{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:500}
+.qc input:checked+label{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.qc input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.rcs{display:grid;gap:8px}
+.rc{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.rc:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.rc input{accent-color:var(--accent);margin:3px 0 0;width:18px;height:18px}
+.rc b{font-weight:600;font-size:14px}.rc small{display:block;color:var(--muted);font-size:12.5px}
+input[type=range].rg{width:100%;accent-color:var(--accent);height:32px}
+.sws{display:flex;gap:10px;flex-wrap:wrap}
+.swc{width:40px;height:40px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:grid;place-items:center;padding:0;color:#111}
+.swc[aria-checked="true"]{border-color:var(--fg);box-shadow:inset 0 0 0 3px var(--surface)}
+.hue{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:7px;background:linear-gradient(90deg,hsl(0 85% 60%),hsl(60 85% 60%),hsl(120 85% 60%),hsl(180 85% 60%),hsl(240 85% 60%),hsl(300 85% 60%),hsl(360 85% 60%));outline-offset:4px}
+.hue::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #111}
+.hue::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #111}
+.hex{width:110px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:0 10px;font:500 14px/1 var(--mono)}
+.mini{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:14px}
+.mini .art{width:44px;height:44px;border-radius:9px;background:linear-gradient(135deg,var(--c1,#ff6a45),#182830)}
+.mini .meta{flex:1;min-width:0}
+.mini .bar{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}
+.mini .bar i{display:block;height:100%;width:38%;background:var(--c1,#ff6a45)}
+.mini .pb{width:40px;height:40px;border-radius:50%;background:var(--c1,#ff6a45);display:grid;place-items:center;color:#111;--ic-accent:#111}
+
+/* salin manual */
+#fb{position:fixed;z-index:70;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+#fb textarea{width:100%;height:150px;background:var(--raise);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;font:12.5px/1.5 var(--mono);margin:8px 0}
+.sendbox{margin-top:36px;display:grid;gap:10px}
+</style>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand">Sonavia<i>.</i> Kit</div>
+    <div class="tabs" role="tablist" aria-label="Bagian">
+      <button role="tab" id="t-stitch" aria-selected="true" aria-controls="p-stitch" data-t="stitch">Prompt Stitch</button>
+      <button role="tab" id="t-ikon" aria-selected="false" aria-controls="p-ikon" data-t="ikon">Ikon &amp; logo</button>
+      <button role="tab" id="t-dropdown" aria-selected="false" aria-controls="p-dropdown" data-t="dropdown">Dropdown</button>
+      <button role="tab" id="t-kontrol" aria-selected="false" aria-controls="p-kontrol" data-t="kontrol">Kontrol</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- ===== STITCH ===== -->
+  <section class="pane" id="p-stitch" role="tabpanel" aria-labelledby="t-stitch">
+    <h1>Prompt Stitch</h1>
+    <p class="lead">11 halaman Sonavia. Pilih Mobile atau Desktop, lalu salin prompt per halaman. Setiap prompt berdiri sendiri dan sudah memuat gaya visual.</p>
+    <div class="stitch-top">
+      <div class="seg" role="group" aria-label="Platform">
+        <button type="button" data-pl="m" aria-pressed="true">Mobile 390×844</button>
+        <button type="button" data-pl="d" aria-pressed="false">Desktop 1440×900</button>
+      </div>
+      <button type="button" class="btn ghost sm" id="copyStyle">Salin gaya saja</button>
+    </div>
+    <ul class="rules">
+      <li>Cara pakai: tekan Salin, tempel ke Stitch, lalu kirim hasil visualnya ke GPT atau Claude. Kerjakan satu per satu.</li>
+      <li>Aturan di semua prompt: tanpa foto stok, tanpa orang asli, tanpa nama artis atau lagu asli, tanpa angka statistik karangan.</li>
+      <li>Setiap daftar punya keadaan kosong yang dirancang. Teks antarmuka berbahasa Indonesia, instruksi ke Stitch berbahasa Inggris supaya hasilnya lebih stabil.</li>
+    </ul>
+    <div class="plist" id="plist"></div>
+  </section>
+
+  <!-- ===== IKON ===== -->
+  <section class="pane" id="p-ikon" role="tabpanel" aria-labelledby="t-ikon" hidden>
+    <h1>Ikon &amp; logo</h1>
+    <p class="lead">Satu keluarga ikon dengan garis lembut dan satu aksen oranye kecil di tiap ikon (titik, busur, atau garis pendek). Grid 24×24, garis 1,75px berujung bulat, warna garis mengikuti teks, aksen lewat variabel <span class="mono">--ic-accent</span>. Tanpa gambar dan tanpa CDN.</p>
+
+    <div class="sec">
+      <h2>Pratinjau</h2>
+      <p class="sub">Ketuk item untuk melihat keadaan aktif.</p>
+      <div class="prev">
+        <div class="card"><div class="label" style="margin-bottom:12px">Navigasi bawah (mobile)</div><div class="bnav" id="bnav"></div>
+          <div class="label" style="margin:20px 0 4px">Kontrol pemutar</div><div class="pl" id="pl"></div></div>
+        <div class="card"><div class="label" style="margin-bottom:12px">Sidebar (desktop)</div><div class="side" id="side"></div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Semua ikon</h2>
+      <p class="sub">25 ikon. Tombol Salin mengambil kode SVG satu ikon.</p>
+      <div class="igrid" id="igrid"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Uji ukuran</h2>
+      <p class="sub">16px, 20px, dan 28px. Kalau ada ikon yang kurang jelas di 16px, sebutkan namanya.</p>
+      <div class="card sizes" id="sizes"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Logo</h2>
+      <p class="sub">Lima konsep. Pilih satu, pratinjau di bawah mengikuti pilihanmu.</p>
+      <div class="logos" id="logos" role="radiogroup" aria-label="Konsep logo"></div>
+      <div class="card" style="margin-top:14px">
+        <div class="label" style="margin-bottom:14px">Ukuran dan ikon aplikasi</div>
+        <div class="appic" id="appic"></div>
+        <div class="tabmock" style="margin-top:20px;max-width:260px" id="tabmock"></div>
+      </div>
+    </div>
+
+    <div class="sendbox">
+      <h2>Kirim ke GPT</h2>
+      <p class="sub">Tombol ini menyalin satu pesan lengkap: instruksi beserta kode SVG. Tinggal tempel.</p>
+      <div class="row">
+        <button type="button" class="btn" id="cpIcons">Salin pesan ikon</button>
+        <button type="button" class="btn" id="cpLogo">Salin pesan logo</button>
+        <button type="button" class="btn ghost" id="cpAll">Salin semua SVG ikon</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DROPDOWN ===== -->
+  <section class="pane" id="p-dropdown" role="tabpanel" aria-labelledby="t-dropdown" hidden>
+    <h1>Dropdown</h1>
+    <p class="lead">Empat desain dropdown pengganti <span class="mono">&lt;select&gt;</span> bawaan. Semuanya bisa dicoba: klik, panah atas/bawah, Home, End, Enter, Esc. Isinya contoh. Di layar sempit, pilihan D muncul sebagai lembar dari bawah.</p>
+    <div class="card" style="margin-bottom:14px">
+      <h3>Kenapa bukan daftar bawaan</h3>
+      <ul class="rules" style="margin-top:10px">
+        <li>Daftar terbuka digambar oleh browser atau ponsel, jadi warna, ikon, dan keterangan tidak bisa dipasang.</li>
+        <li>Tampilannya berbeda di tiap perangkat, padahal Sonavia perlu terasa sama di mana pun.</li>
+        <li>Daftar panjang, seperti playlist, tidak punya kolom cari dan pengelompokan.</li>
+      </ul>
+    </div>
+    <div class="ddgrid" id="ddgrid"></div>
+    <div class="sendbox">
+      <h2>Kirim ke GPT</h2>
+      <p class="sub">Pesan menyesuaikan pilihanmu. Elemen <span class="mono">&lt;select&gt;</span> lama tidak dibuang: GPT membungkusnya, jadi ID, nilai, dan logika halaman tetap sama.</p>
+      <div class="row"><button type="button" class="btn" id="cpDd">Salin pesan untuk GPT</button><span class="readout" id="ddpicked"></span></div>
+    </div>
+  </section>
+
+  <!-- ===== KONTROL ===== -->
+  <section class="pane" id="p-kontrol" role="tabpanel" aria-labelledby="t-kontrol" hidden>
+    <h1>Kontrol</h1>
+    <p class="lead">Pengganti kontrol bawaan browser: jam, saklar, unggah berkas, pilihan ganda, angka, dan warna. Setiap bagian punya dua pilihan yang bisa dicoba. Pilih satu per bagian, lalu salin satu pesan untuk GPT. Isinya contoh, berkas yang dipilih tidak dikirim ke mana pun.</p>
+    <div id="ctls"></div>
+    <div class="sendbox">
+      <h2>Kirim ke GPT</h2>
+      <p class="sub">Kontrol asli (<span class="mono">input</span>, <span class="mono">checkbox</span>, <span class="mono">select</span>) tidak dibuang: GPT membungkusnya, jadi ID, nilai, event, dan logika halaman tetap sama.</p>
+      <div class="row"><button type="button" class="btn" id="cpCtl">Salin pesan untuk GPT</button></div>
+    </div>
+  </section>
+</main>
+
+<div id="fb" hidden role="dialog" aria-label="Salin manual">
+  <div class="row" style="justify-content:space-between"><b>Salin manual</b><button type="button" class="btn ghost sm" id="fbx">Tutup</button></div>
+  <div class="sub">Tombol salin ditolak di sini. Teks sudah terpilih: tekan lama lalu pilih Salin, atau Ctrl+C.</div>
+  <textarea id="fbt" readonly aria-label="Teks untuk disalin"></textarea>
+</div>
+
+<script>
+(function(){
+/* ================= util ================= */
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function flash(btn,txt){if(!btn)return;var o=btn.dataset.o||btn.textContent;btn.dataset.o=o;btn.textContent=txt;clearTimeout(btn._t);btn._t=setTimeout(function(){btn.textContent=o},1600)}
+function manual(text){var fb=$('#fb'),ta=$('#fbt');ta.value=text;fb.hidden=false;ta.focus();ta.select()}
+function copy(text,btn){
+  function ok(){flash(btn,'Tersalin')}
+  function fall(){manual(text);flash(btn,'Salin manual di bawah')}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fall);return}}catch(e){}
+  fall();
+}
+$('#fbx').addEventListener('click',function(){$('#fb').hidden=true});
+
+/* ================= tab ================= */
+var TABS=['stitch','ikon','dropdown','kontrol'];
+function openTab(k){
+  if(TABS.indexOf(k)<0)k='stitch';
+  TABS.forEach(function(t){$('#p-'+t).hidden=t!==k;$('#t-'+t).setAttribute('aria-selected',String(t===k))});
+  try{if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)}catch(e){}
+  if(k==='kontrol'){var wh=$('#wh'),wm=$('#wm');if(wh&&wm){wh.scrollTop=st.hB*36;wm.scrollTop=st.mB/5*36}}
+}
+$('.tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)openTab(b.dataset.t)});
+$('.tabs').addEventListener('keydown',function(e){
+  var i=TABS.indexOf(document.activeElement.dataset.t);if(i<0)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];openTab(n);$('#t-'+n).focus()}
+});
+window.addEventListener('hashchange',function(){openTab(location.hash.slice(1))});
+
+/* ================= ikon ================= */
+var IC={
+home:['<path d="M4 11.5 12 4l8 7.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>','<path d="M12 10.2h.01" stroke-width="3"/>','Beranda'],
+search:['<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/>','<path d="M8 9.8a2.8 2.8 0 0 1 2.2-2"/>','Cari'],
+library:['<rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/>','<path d="m17 6.5 3.2 12.6"/>','Pustaka'],
+play:['<path d="M8.5 5.5v13l10.5-6.5z"/>','<path d="M4.5 9v6"/>','Putar'],
+pause:['<rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/>','<path d="M12 12h.01" stroke-width="3"/>','Jeda'],
+next:['<path d="M5.5 5.5v13l9.5-6.5z"/>','<path d="M18.5 5.5v13"/>','Berikutnya'],
+prev:['<path d="M18.5 5.5v13L9 12z"/>','<path d="M5.5 5.5v13"/>','Sebelumnya'],
+shuffle:['<path d="M3.5 7h3c4.5 0 5.5 10 10 10h3M3.5 17h3c1.4 0 2.5-.9 3.4-2.3M14 9.3C14.9 8 16 7 17.5 7h3"/>','<path d="m17.5 14.5 3 2.5-3 2.5M17.5 4.5l3 2.5-3 2.5"/>','Acak'],
+repeat:['<path d="M4 11V9.5A2.5 2.5 0 0 1 6.5 7H19M20 13v1.5a2.5 2.5 0 0 1-2.5 2.5H5"/>','<path d="m16.5 4.5 2.5 2.5-2.5 2.5M7.5 14.5 5 17l2.5 2.5"/>','Ulangi'],
+queue:['<path d="M4 7h11M4 12h11M4 17h6"/>','<path d="M17.5 13.5v7l4.5-3.5z"/>','Antrean'],
+lyrics:['<path d="M4 12h16M4 17h9"/>','<path d="M4 7h12"/>','Lirik'],
+heart:['<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>','<path d="M7.6 10a2.4 2.4 0 0 1 1.8-2.3"/>','Suka'],
+download:['<path d="M12 4v11M7.5 11 12 15.5 16.5 11"/>','<path d="M5 19.5h14"/>','Unduh'],
+together:['<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/>','<path d="M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.4c1.7.7 2.7 2.2 3 4.6"/>','Bersama'],
+eq:['<path d="M6 4v5M6 14v6M12 4v9M12 18v2M18 4v3M18 12v8"/>','<circle cx="6" cy="11.5" r="2"/><circle cx="12" cy="15.5" r="2"/><circle cx="18" cy="9.5" r="2"/>','Equalizer'],
+output:['<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="4" y="14" width="4" height="6" rx="1.5"/><rect x="16" y="14" width="4" height="6" rx="1.5"/>','<path d="M8.8 9.2a4.8 4.8 0 0 1 6.4 0"/>','Keluaran'],
+speaker:['<path d="M5 9.5h3l4.5-3.5v12L8 14.5H5z"/>','<path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/>','Speaker'],
+settings:['<path d="M4 7h8M18 7h2M4 17h2M12 17h8"/>','<circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>','Setelan'],
+import:['<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>','<path d="M12 12h.01" stroke-width="3"/>','Impor'],
+more:['<path d="M5 12h.01M19 12h.01" stroke-width="3"/>','<path d="M12 12h.01" stroke-width="3"/>','Lainnya'],
+close:['<path d="m6.5 6.5 11 11"/>','<path d="m17.5 6.5-11 11"/>','Tutup'],
+chevron:['<path d="m6 9.5 6 6 6-6"/>','<path d="M10 19.5h4"/>','Panah bawah'],
+check:['<path d="m5 12.5 5 5 7.5-9.5"/>','<path d="M20.5 6h.01" stroke-width="3"/>','Centang'],
+timer:['<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5"/>','<path d="M9.5 3h5"/>','Pewaktu'],
+note:['<path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>','<path d="m9 9.5 10-2"/>','Lagu']
+};
+var AC='style="stroke:var(--ic-accent,#ff6a45)"';
+function icon(n,s){var i=IC[n];return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i[0]+'<g '+AC+'>'+i[1]+'</g></svg>'}
+
+/* logo (viewBox 64) */
+var FA='style="fill:var(--ic-accent,#ff6a45)"',SA='style="stroke:var(--ic-accent,#ff6a45)"';
+var LG=[
+ {id:'jalur',n:'Jalur',d:'Huruf S sebagai satu garis jalan. Ujung atas diberi titik aksen.',
+  s:'<path d="M46 17C40 10 22 12 22 24c0 12 20 4 20 16 0 12-18 14-24 7" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><circle cx="47" cy="17" r="4.5" '+FA+'/>'},
+ {id:'batang',n:'Batang',d:'Lima batang gelombang suara, batang tengah beraksen.',
+  s:'<rect x="7" y="24" width="7" height="16" rx="3.5" fill="currentColor"/><rect x="18" y="16" width="7" height="32" rx="3.5" fill="currentColor"/><rect x="29" y="8" width="7" height="48" rx="3.5" '+FA+'/><rect x="40" y="18" width="7" height="28" rx="3.5" fill="currentColor"/><rect x="51" y="25" width="7" height="14" rx="3.5" fill="currentColor"/>'},
+ {id:'sinyal',n:'Sinyal',d:'Titik sumber dengan dua busur yang merambat ke kanan.',
+  s:'<circle cx="16" cy="32" r="5.5" '+FA+'/><path d="M28 20a16 16 0 0 1 0 24M40 12a26 26 0 0 1 0 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>'},
+ {id:'putar',n:'Tombol putar',d:'Lingkaran dengan segitiga putar beraksen. Paling mudah dibaca kecil.',
+  s:'<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5"/><path d="M27 22.5v19l16-9.5z" '+FA+' stroke-linejoin="round" '+SA+' stroke-width="3"/>'},
+ {id:'piringan',n:'Piringan',d:'Piringan hitam dengan alur dan titik tengah beraksen.',
+  s:'<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/><path d="M17 32a15 15 0 0 1 15-15" fill="none" '+SA+' stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="4" '+FA+'/>'}
+];
+function logo(i,s){return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 64 64" role="img" aria-label="Logo Sonavia">'+LG[i].s+'</svg>'}
+var logoPick=0;
+
+function buildIcons(){
+  var nav=['home','search','library','settings'];
+  $('#bnav').innerHTML=nav.map(function(n,i){return '<button type="button"'+(i===0?' aria-current="true"':'')+'>'+icon(n,24)+IC[n][2]+'</button>'}).join('');
+  $('#bnav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#bnav button').forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true')});
+  var sd=['home','search','library','import','together','eq','settings'];
+  $('#side').innerHTML=sd.map(function(n,i){return '<button type="button"'+(i===0?' aria-current="true"':'')+'>'+icon(n,20)+IC[n][2]+'</button>'}).join('');
+  $('#side').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#side button').forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true')});
+  var playing=false;
+  function pl(){$('#pl').innerHTML='<button type="button" aria-label="Acak">'+icon('shuffle',24)+'</button><button type="button" aria-label="Sebelumnya">'+icon('prev',28)+'</button><button type="button" class="big" id="pp" aria-label="'+(playing?'Jeda':'Putar')+'">'+icon(playing?'pause':'play',28)+'</button><button type="button" aria-label="Berikutnya">'+icon('next',28)+'</button><button type="button" aria-label="Ulangi">'+icon('repeat',24)+'</button>'}
+  pl();$('#pl').addEventListener('click',function(e){if(e.target.closest('#pp')){playing=!playing;pl();$('#pp').focus()}});
+  $('#igrid').innerHTML=Object.keys(IC).map(function(n){return '<div class="itile">'+icon(n,28)+'<span>'+IC[n][2]+' · <span class="mono">'+n+'</span></span><button type="button" data-n="'+n+'">Salin SVG</button></div>'}).join('');
+  $('#igrid').addEventListener('click',function(e){var b=e.target.closest('button');if(b)copy(svgOf(b.dataset.n),b)});
+  var sz=['home','search','library','heart','eq','together','queue','download'];
+  $('#sizes').innerHTML=[16,20,28].map(function(s){return '<div><span class="readout">'+s+'px</span>'+sz.map(function(n){return icon(n,s)}).join('')+'</div>'}).join('');
+  $('#logos').innerHTML=LG.map(function(l,i){return '<label class="card lg"><input type="radio" name="lg" value="'+i+'"'+(i===0?' checked':'')+'><div class="mark">'+logo(i,72)+'</div><b>'+l.n+'</b><small>'+l.d+'</small></label>'}).join('');
+  $('#logos').addEventListener('change',function(e){logoPick=+e.target.value;paintLogo()});
+  paintLogo();
+}
+function paintLogo(){
+  $('#appic').innerHTML=[16,32,64,128].map(function(s){return '<div style="display:grid;gap:6px;justify-items:center">'+logo(logoPick,s)+'<span class="readout">'+s+'px</span></div>'}).join('')
+   +'<div style="display:grid;gap:6px;justify-items:center"><div class="ai" style="width:96px;height:96px;border-radius:50%">'+logo(logoPick,56)+'</div><span class="readout">bulat</span></div>'
+   +'<div style="display:grid;gap:6px;justify-items:center"><div class="ai" style="width:96px;height:96px;border-radius:22%">'+logo(logoPick,56)+'</div><span class="readout">kotak</span></div>';
+  $('#tabmock').innerHTML=logo(logoPick,16)+'<span>Sonavia</span>';
+}
+function svgOf(n){var i=IC[n];return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+i[0]+'<g '+AC+'>'+i[1]+'</g></svg>'}
+function logoSvg(i){return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'+LG[i].s+'</svg>'}
+$('#cpAll').addEventListener('click',function(e){copy(Object.keys(IC).map(function(n){return '<!-- '+n+' -->\n'+svgOf(n)}).join('\n\n'),e.currentTarget)});
+$('#cpIcons').addEventListener('click',function(e){
+  var msg=['Kamu mengerjakan antarmuka aplikasi musik bernama Sonavia. Pakai set ikon di bawah untuk semua ikon navigasi, pemutar, dan menu. Jangan pakai emoji atau simbol teks sebagai ikon.',
+  '','Aturan set ikon:','- Grid 24 x 24, garis 1,75px, ujung dan sambungan bulat, tanpa isi (kecuali titik).','- Warna garis utama = currentColor, jadi mengikuti warna teks dan tema.','- Aksen kecil di tiap ikon memakai variabel CSS --ic-accent. Atur --ic-accent: var(--accent) di :root. Di atas tombol berlatar aksen, ganti --ic-accent ke warna teks tombol.','- Tampilkan ikon sebagai SVG inline, jangan sebagai gambar.','- Ukuran umum: 20px di sidebar, 24px di navigasi bawah, 28px di kontrol pemutar. Pastikan terbaca di 16px.','- Warna aksen aplikasi: terang #E4502A, gelap #FF6A45.','','Daftar ikon:',
+  Object.keys(IC).map(function(n){return '['+n+'] '+IC[n][2]+'\n'+svgOf(n)}).join('\n\n')].join('\n');
+  copy(msg,e.currentTarget)});
+$('#cpLogo').addEventListener('click',function(e){
+  var l=LG[logoPick];
+  var msg=['Pasang logo Sonavia (konsep "'+l.n+'") di aplikasi musik Sonavia.','','Deskripsi: '+l.d,'','Penggunaan:','- Logo SVG inline, ukuran bawaan 64 x 64. Warna utama = currentColor, aksen = --ic-accent (fallback #FF6A45).','- Buat favicon 16px dan 32px, ikon PWA 192px dan 512px (latar #0B1216, logo putih #E8EEF1, aksen #FF6A45), dan versi bulat untuk ikon aplikasi.','- Di header: logo 24px di sebelah kata "Sonavia" dalam Bricolage Grotesque 800.','- Beri ruang kosong di sekeliling logo minimal seperempat lebarnya.','','Kode SVG:',logoSvg(logoPick)].join('\n');
+  copy(msg,e.currentTarget)});
+
+/* ================= stitch ================= */
+var STYLE='Dark music player app called Sonavia (personal use, Android and web). Background #0B1216, raised surfaces #121C22 and #182830 with 1px borders #223038, primary text #E8EEF1, secondary text #8FA0AA. One accent only: signal orange #FF6A45, used for the active tab, the play button, progress and focus. Headings in Bricolage Grotesque bold, body text in Inter, technical values such as time codes, bitrates and sample rates in JetBrains Mono. Cards have 14px corner radius, chips and the play button are fully round. Line icons only: 24px grid, 1.75px stroke, round caps, one small orange detail per icon. Album art is generated, never a photo: square tiles with soft two-tone gradients and a simple geometric mark. No stock photos, no real people, no real artist, album or song names (use placeholders such as "Judul Lagu" and "Nama Artis"). No invented statistics, play counts or percentages. Every list needs a designed empty state with one line of text and one action. All interface text in Indonesian.';
+var MSHELL='Persistent bottom area: a mini player bar (44px album tile, title, artist, play/pause) sitting above a bottom tab bar with four tabs: Beranda, Cari, Pustaka, Setelan. The active tab is white with an orange detail; others are muted. 16px side gutter, respect safe areas.';
+var MFULL='Full-screen view with no bottom tab bar and no mini player. A back or close button at the top left. 16px side gutter, respect safe areas.';
+var DSHELL='Left sidebar 240px: the Sonavia wordmark, navigation items Beranda, Cari, Pustaka, Impor, Dengarkan Bersama, Setelan, then a list of the user\'s playlists. A main content area that scrolls. A persistent player bar 88px high at the bottom: track info on the left, transport controls and a progress bar in the center, output device, volume and queue buttons on the right.';
+var P=[
+{id:'beranda',n:'Beranda',s:'Sapaan, lanjutkan mendengarkan, playlist, riwayat.',
+ c:'A greeting "Selamat sore" in display type with a settings icon button. Section "Lanjutkan mendengarkan": six square album tiles with title and artist underneath. Section "Playlist kamu": playlist tiles with the name and a mono label such as "00 lagu". Section "Diputar baru-baru ini": five track rows (48px art, title, artist, duration in mono, more button).',
+ m:'Single column. Tile rows scroll horizontally with snap. Beranda tab is active.',
+ d:'"Lanjutkan mendengarkan" as a 3-column tile grid in two rows, playlists as a 5-column grid, history as a table with columns Judul, Album, Durasi. Sidebar item Beranda is active.',
+ e:'Nothing played yet: a calm waveform drawn with thin lines, the text "Belum ada yang diputar", and two buttons "Impor dari Spotify" and "Cari lagu".'},
+{id:'cari',n:'Cari',s:'Kolom cari, filter, pencarian terakhir, hasil.',
+ c:'A search field with a leading search icon and a clear button. Filter chips: Semua, Lagu, Album, Artis, Playlist. Section "Pencarian terakhir": rows with a clock-like icon and a remove button. Results list: track rows each with a small mono source tag, either "YT Music" or "Lokal".',
+ m:'Search field pinned at the top, chips scroll horizontally, results as one list. Cari tab is active.',
+ d:'Search field centered at 640px max width. Results split in two columns: "Lagu" list on the left (60%), "Album" and "Artis" tiles on the right (40%).',
+ e:'No results: the text "Tidak ada hasil untuk kata ini" with a tip "Coba kata kunci lain atau impor playlist" and a button "Impor playlist".'},
+{id:'pustaka',n:'Pustaka',s:'Playlist, album, artis, unduhan.',
+ c:'Title "Pustaka". Tabs: Playlist, Album, Artis, Unduhan. A toolbar with a closed sort dropdown reading "Terbaru ditambahkan" and a grid/list toggle. Items as tiles with name and a mono count. In the Unduhan tab each row shows a download state icon (downloaded, downloading, waiting).',
+ m:'Two-column tile grid, a "+" icon button in the header. Pustaka tab is active.',
+ d:'Five to six column tile grid, toolbar above the grid. Sidebar item Pustaka is active.',
+ e:'Library empty: "Pustaka masih kosong" with buttons "Buat playlist" and "Impor dari Spotify".'},
+{id:'putar',n:'Sedang Diputar',s:'Pemutar penuh: sampul, progres, kontrol, kualitas.',
+ c:'A large square generated album art, the title and artist, a heart button and a more button. A progress bar with mono times "01:24" and "03:48". A transport row: shuffle, previous, a large orange round play button, next, repeat. A secondary row of four icon buttons with labels: Lirik, Antrean, Keluaran, Pewaktu. Two small mono chips: source "YT Music" and quality "FLAC 24-bit / 96 kHz" (example values).',
+ m:MFULL,d:'Hide the bottom player bar on this screen. Two columns: left has art, title and controls; right has a three-line lyrics preview and a "Berikutnya" list with three rows.',
+ e:'No track playing: "Tidak ada lagu diputar" with a button "Pilih lagu".',full:true},
+{id:'lirik',n:'Lirik',s:'Lirik tersinkron layar penuh.',
+ c:'Top bar with a 40px art, title, artist, and a switch labelled "Tersinkron". Synced lyrics as a vertical list: the current line large and white with an orange left marker, previous lines at 40% opacity, upcoming lines at 60%. Use placeholder lines such as "Baris lirik pertama", "Baris lirik kedua". A small play/pause button fixed at the bottom.',
+ m:MFULL,d:'Centered column 720px wide with larger type. Queue panel hidden. Player bar visible at the bottom.',
+ e:'No lyrics: "Lirik belum tersedia untuk lagu ini" and a button "Cari lirik".',full:true},
+{id:'antrean',n:'Antrean',s:'Lagu berikutnya, urutkan, hapus.',
+ c:'Header with "Antrean" and two text buttons "Acak antrean" and "Hapus semua". A highlighted row "Sedang diputar". Section "Berikutnya": rows with a drag handle, 40px art, title, artist, remove button. A footer row with a switch "Putar lagu serupa setelah antrean habis".',
+ m:'A bottom sheet covering 85% of the screen with a grabber and the dimmed Now Playing screen behind it. Close with a chevron.',
+ d:'A 360px right panel next to the main content, with the same list.',
+ e:'Empty queue: "Antrean kosong" and a button "Tambah lagu".',full:true},
+{id:'detail',n:'Detail Playlist',s:'Header playlist, aksi, daftar lagu.',
+ c:'A header with generated art, a mono label "PLAYLIST", the title, and a meta line "00 lagu · 00:00" as placeholders, plus source tags. Actions: a large orange "Putar" button, "Acak", and icon buttons for unduh, suka and more. A track list: index, title and artist, duration in mono, and a state icon for downloaded tracks.',
+ m:'Header stacked and centered with 220px art. Rows are compact. No bottom tab change: Pustaka tab is active.',
+ d:'Header in a row with 232px art on the left. The list is a table with header cells #, Judul, Durasi. Sidebar item Pustaka is active.',
+ e:'Playlist with no tracks: "Playlist ini belum berisi lagu" and a button "Tambah lagu".'},
+{id:'impor',n:'Impor Spotify',s:'Tempel tautan, cocokkan, simpan.',
+ c:'A three-step indicator: "Tempel tautan", "Cocokkan lagu", "Simpan". A field "Tempel tautan playlist Spotify" with a Paste button and helper text "Playlist harus bisa dilihat publik". A results list for step 2: each row has art, title, artist and a status chip, one of "Cocok", "Perlu dicek" (with a "Ganti" action) or "Tidak ditemukan". A bottom button "Simpan sebagai playlist". Show one inline error example "Tautan tidak dikenali" in a muted red.',
+ m:'Stepper as three dots at the top. '+MFULL,
+ d:'Two columns: the form and steps on the left, the match results on the right. Sidebar item Impor is active.',
+ e:'Before a link is pasted: a quiet illustration of two playlists connected by a thin line and the text "Tempel tautan untuk mulai".',full:true},
+{id:'bersama',n:'Dengarkan Bersama',s:'Ruang bersama: kode, peserta, antrean.',
+ c:'The in-room state. A large room code in mono such as "AB12CD" with a copy button. A row of round participants with initials only (no photos) and a "Host" label on the first. A sync indicator "Tersinkron" with a small green dot. A shared queue list where each row has the initial of who added it. A button "Keluar dari ruang".',
+ m:'Single column. Bottom tab bar with Beranda active.',
+ d:'Left column: code and participants. Right column: the shared queue. Sidebar item Dengarkan Bersama is active.',
+ e:'No room yet: two cards. "Buat ruang" with a button, and "Gabung ruang" with a 6-character code field in mono and a "Gabung" button. Design this as a second frame.'},
+{id:'suara',n:'Suara & Keluaran',s:'Perangkat keluaran, bit-perfect, equalizer.',
+ c:'Section "Keluaran": radio rows Speaker ponsel, Bluetooth, USB DAC, each with an icon and a status such as "Terhubung" or "Tidak terhubung". Under USB DAC a switch "Bit-perfect" with the helper "Lewati equalizer dan volume sistem". Section "Equalizer": a preset dropdown "Datar", a preamp slider, and ten vertical sliders labelled 31, 62, 125, 250, 500, 1k, 2k, 4k, 8k, 16k in mono, range plus and minus 12 dB. Switches: "ReplayGain", "Gapless". A slider "Crossfade" from 0 to 12 dtk.',
+ m:'Sections stacked, ten equalizer sliders fit across the width. Setelan tab is active.',
+ d:'Two columns: output and switches on the left, a large equalizer on the right. Sidebar item Setelan is active.',
+ e:'No USB DAC connected: show the USB DAC row as "Tidak terhubung" with the Bit-perfect switch disabled.'},
+{id:'setelan',n:'Setelan',s:'Akun, pemutaran, unduhan, tampilan, tentang.',
+ c:'Grouped list. "Akun & sinkron": Masuk, Sinkron pustaka. "Pemutaran": Kualitas streaming, Gapless, Crossfade. "Unduhan": Lokasi, Kualitas unduhan, a switch "Unduh hanya lewat Wi-Fi". "Tampilan": Tema as a segmented control Otomatis / Terang / Gelap, and an accent color swatch row. "Tentang": Versi in mono, "Lisensi dan kredit", "Kode sumber". Rows have a left icon, label, right value and chevron.',
+ m:'Grouped lists at full width. Setelan tab is active.',
+ d:'Two panes: a 220px category list on the left and the detail of "Pemutaran" on the right. Sidebar item Setelan is active.',
+ e:'Not signed in: the "Akun & sinkron" group shows a single row "Belum masuk" with a button "Masuk".'}
+];
+var plat='m';
+function prompt(p,pl){
+  return ['Design one screen: "'+p.n+'" for Sonavia, a personal music player. Platform: '+(pl==='m'?'mobile app, 390x844 portrait.':'desktop web app, 1440x900.'),'',
+  'APP SHELL',pl==='m'?(p.full?MFULL:MSHELL):DSHELL,'','SCREEN CONTENT',p.c,'','LAYOUT NOTES',pl==='m'?p.m:p.d,'','EMPTY STATE',p.e,'','VISUAL STYLE',STYLE,'',
+  'Output exactly one screen. Do not add extra pages, onboarding or marketing sections.'].join('\n');
+}
+function paintStitch(){
+  $('#plist').innerHTML=P.map(function(p,i){
+    return '<article class="card pc"><header><div><h3>'+(i+1<10?'0':'')+(i+1)+' · '+esc(p.n)+'</h3><p class="sub">'+esc(p.s)+'</p></div><span class="tag">'+(plat==='m'?'390×844':'1440×900')+'</span></header>'
+    +'<div class="row"><button type="button" class="btn sm" data-i="'+i+'">Salin prompt</button></div>'
+    +'<details><summary>Lihat prompt</summary><pre>'+esc(prompt(p,plat))+'</pre></details></article>';
+  }).join('');
+}
+$('#plist').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)copy(prompt(P[+b.dataset.i],plat),b)});
+$('.stitch-top .seg').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;plat=b.dataset.pl;
+  $$('.stitch-top .seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});paintStitch();
+});
+$('#copyStyle').addEventListener('click',function(e){copy('VISUAL STYLE\n'+STYLE,e.currentTarget)});
+
+/* ================= dropdown ================= */
+var uidn=0,DDPICK='A',DDV={};
+function Dd(host,cfg){
+  var id='dd'+(++uidn),items=cfg.items,sel=cfg.value||items[0].v,act=-1,vis=items.slice(),isOpen=false,search=cfg.type==='search',rich=cfg.type==='rich';
+  host.innerHTML='<div class="dd-l" id="'+id+'-l">'+esc(cfg.label)+'</div><div class="dd"><button type="button" class="dd-b" id="'+id+'-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="'+id+'-l '+id+'-b"><span class="dd-v"></span>'+icon('chevron',18)+'</button>'
+   +'<div class="dd-m'+(cfg.type==='sheet'?' sheet':'')+'" hidden>'+(search?'<input class="dd-s" type="search" placeholder="Cari playlist" aria-label="Cari playlist" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="'+id+'-ul">':'')
+   +'<ul id="'+id+'-ul" role="listbox" tabindex="'+(search?-1:0)+'" aria-labelledby="'+id+'-l"></ul></div></div>';
+  var btn=$('.dd-b',host),menu=$('.dd-m',host),ul=$('ul',host),inp=$('.dd-s',host),val=$('.dd-v',host),back=null;
+  if(cfg.type==='sheet'){back=document.createElement('div');back.className='dd-back';document.body.appendChild(back);back.addEventListener('click',function(){close(true)})}
+  var tgt=search?inp:ul;
+  function cur(){return items.filter(function(x){return x.v===sel})[0]}
+  function paintBtn(){var c=cur();val.innerHTML=(rich&&c.ic?icon(c.ic,20):'')+'<span>'+esc(c.t)+'</span>'}
+  function paint(){
+    var g=null,h='';
+    vis.forEach(function(x,i){
+      if(x.g&&x.g!==g){g=x.g;h+='<li role="presentation" class="dd-g">'+esc(g)+'</li>'}
+      h+='<li role="option" id="'+id+'-o'+i+'" data-i="'+i+'" aria-selected="'+(x.v===sel)+'" class="'+(i===act?'act':'')+'">'+(rich&&x.ic?icon(x.ic,22):'')+'<span class="tx"><span>'+esc(x.t)+'</span>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</span>'+(x.v===sel?'<span class="ck">'+icon('check',18)+'</span>':'')+'</li>';
+    });
+    if(!vis.length)h='<li role="presentation" class="dd-g">Tidak ada hasil</li>';
+    ul.innerHTML=h;
+    if(act>=0){tgt.setAttribute('aria-activedescendant',id+'-o'+act);var a=$('#'+id+'-o'+act);if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'})}else tgt.removeAttribute('aria-activedescendant');
+  }
+  function open(){
+    if(isOpen)return;isOpen=true;vis=items.slice();if(inp)inp.value='';
+    act=Math.max(0,vis.map(function(x){return x.v}).indexOf(sel));paint();
+    menu.hidden=false;btn.setAttribute('aria-expanded','true');if(back)back.classList.add('on');tgt.focus();
+  }
+  function close(refocus){
+    if(!isOpen)return;isOpen=false;menu.hidden=true;btn.setAttribute('aria-expanded','false');if(back)back.classList.remove('on');if(refocus)btn.focus();
+  }
+  function choose(i){var x=vis[i];if(!x)return;sel=x.v;DDV[cfg.key]=x.t;paintBtn();close(true)}
+  function move(d){if(!vis.length)return;act=(act+d+vis.length)%vis.length;paint()}
+  btn.addEventListener('click',function(){isOpen?close(false):open()});
+  btn.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open()}});
+  menu.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowDown'){e.preventDefault();move(1)}
+    else if(k==='ArrowUp'){e.preventDefault();move(-1)}
+    else if(k==='Home'&&!search){e.preventDefault();act=0;paint()}
+    else if(k==='End'&&!search){e.preventDefault();act=vis.length-1;paint()}
+    else if(k==='Enter'){e.preventDefault();if(act>=0)choose(act)}
+    else if(k==='Escape'){e.preventDefault();close(true)}
+    else if(k==='Tab'){close(false)}
+  });
+  menu.addEventListener('click',function(e){var li=e.target.closest('li[role="option"]');if(li)choose(+li.dataset.i)});
+  menu.addEventListener('mousemove',function(e){var li=e.target.closest('li[role="option"]');if(li&&+li.dataset.i!==act){act=+li.dataset.i;$$('li.act',ul).forEach(function(x){x.classList.remove('act')});li.classList.add('act')}});
+  if(inp)inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();vis=items.filter(function(x){return x.t.toLowerCase().indexOf(q)>=0});act=vis.length?0:-1;paint()});
+  document.addEventListener('click',function(e){if(isOpen&&!host.contains(e.target))close(false)});
+  DDV[cfg.key]=cur().t;paintBtn();
+}
+var DD=[
+ {k:'A',n:'A · Menu ringkas',d:'Teks saja, tanda centang di pilihan aktif. Cocok untuk daftar pendek seperti pengurutan.',cfg:{type:'plain',label:'Urutkan pustaka',items:[{v:'new',t:'Terbaru ditambahkan'},{v:'az',t:'Abjad A–Z'},{v:'most',t:'Paling sering diputar'},{v:'dur',t:'Durasi'}]}},
+ {k:'B',n:'B · Ikon dan keterangan',d:'Tiap pilihan punya ikon dan satu baris keterangan. Cocok untuk pilihan yang perlu dijelaskan.',cfg:{type:'rich',label:'Keluaran audio',items:[{v:'spk',t:'Speaker ponsel',d:'Volume sistem',ic:'speaker'},{v:'bt',t:'Bluetooth',d:'Headset atau speaker nirkabel',ic:'output'},{v:'dac',t:'USB DAC',d:'Bit-perfect, contoh hingga 24-bit / 192 kHz',ic:'eq'}]}},
+ {k:'C',n:'C · Cari dan kelompok',d:'Kolom cari di atas dan judul kelompok. Cocok untuk daftar panjang seperti playlist.',cfg:{type:'search',label:'Tambah ke playlist',items:[
+   {v:'1',t:'Santai sore',g:'Dibuat saya'},{v:'2',t:'Fokus kerja',g:'Dibuat saya'},{v:'3',t:'Perjalanan malam',g:'Dibuat saya'},{v:'4',t:'Latihan pagi',g:'Dibuat saya'},
+   {v:'5',t:'Favorit lama',g:'Diimpor dari Spotify'},{v:'6',t:'Akhir pekan',g:'Diimpor dari Spotify'},{v:'7',t:'Klasik pilihan',g:'Diimpor dari Spotify'},
+   {v:'8',t:'Semua unduhan',g:'Unduhan'},{v:'9',t:'Lagu lokal',g:'Unduhan'}]}},
+ {k:'D',n:'D · Lembar dari bawah',d:'Di layar sempit muncul sebagai lembar dari bawah dengan latar redup. Di layar lebar tampil sebagai menu biasa.',cfg:{type:'sheet',label:'Kualitas streaming',items:[{v:'lo',t:'Hemat data',d:'Contoh sekitar 96 kbps'},{v:'mid',t:'Normal',d:'Contoh sekitar 160 kbps'},{v:'hi',t:'Tinggi',d:'Contoh sekitar 256 kbps'},{v:'fl',t:'Lossless (FLAC)',d:'Butuh sumber lossless dan Wi-Fi'}]}}
+];
+function buildDd(){
+  $('#ddgrid').innerHTML=DD.map(function(x){return '<div class="card demo"><div><h3>'+x.n+'</h3><p class="sub">'+x.d+'</p></div><div id="dd-'+x.k+'"></div><label class="pickrow"><input type="radio" name="ddpick" value="'+x.k+'"'+(x.k==='A'?' checked':'')+'> Pakai desain ini</label></div>'}).join('');
+  DD.forEach(function(x){x.cfg.key=x.k;Dd($('#dd-'+x.k),x.cfg)});
+  $('#ddgrid').addEventListener('change',function(e){if(e.target.name==='ddpick'){DDPICK=e.target.value;$('#ddpicked').textContent='Pilihan: '+DDPICK}});
+  $('#ddpicked').textContent='Pilihan: A';
+}
+$('#cpDd').addEventListener('click',function(e){
+  var x=DD.filter(function(d){return d.k===DDPICK})[0];
+  var msg=['Ganti semua dropdown <select> di aplikasi Sonavia dengan komponen dropdown kustom. Desain yang dipilih: '+x.n+'.',
+  '','Cara kerja (wajib):','- Jangan hapus <select> asli. Sembunyikan secara visual tapi tetap di DOM, sinkronkan nilainya dua arah, dan picu event "change" saat pilihan berubah, supaya ID, nilai, dan logika halaman tidak berubah.','- Satu komponen dipakai di semua halaman.','',
+  'Tampilan:','- Tombol: tinggi 46px, latar #182830, garis 1px #223038, sudut 12px, teks Inter 15px, panah ikon chevron di kanan yang berputar saat terbuka. Garis berubah jadi oranye #FF6A45 saat terbuka.','- Menu: latar #121C22, garis 1px #223038, sudut 14px, bayangan lembut, jarak 6px dari tombol, tinggi maksimal 264px dengan gulir.','- Baris pilihan: tinggi minimal 44px. Baris yang disorot memakai oranye 16% transparan. Pilihan aktif diberi ikon centang oranye di kanan.','- Warna terang: latar #FFFFFF dan #F5F7F8, garis #D3DADF, aksen #E4502A.','',
+  'Perilaku:','- Buka dengan klik, Enter, Spasi, atau panah bawah. Panah atas/bawah memindahkan sorotan, Home/End ke awal/akhir, Enter memilih, Esc menutup dan mengembalikan fokus ke tombol, klik di luar menutup, Tab menutup.','- ARIA: tombol aria-haspopup="listbox" dan aria-expanded; daftar role="listbox"; baris role="option" dengan aria-selected; aria-activedescendant untuk sorotan.','',
+  'Rincian desain "'+x.n+'": '+x.d,
+  x.k==='B'?'- Setiap baris: ikon 22px, judul, dan keterangan satu baris berukuran 12,5px berwarna #8FA0AA.':'',
+  x.k==='C'?'- Kolom cari di atas daftar yang menyaring saat mengetik. Judul kelompok memakai JetBrains Mono 11px huruf kapital berwarna #8FA0AA. Jika kosong tampilkan "Tidak ada hasil".':'',
+  x.k==='D'?'- Di lebar layar 640px ke bawah: menu menjadi lembar dari bawah selebar layar, sudut atas 20px, ada pegangan kecil di atas, latar belakang redup 50%, dan padding bawah mengikuti safe area. Di atas 640px tampil sebagai menu biasa.':'',
+  '','Contoh isi untuk uji coba: '+JSON.stringify(x.cfg.items.map(function(i){return i.t}))].filter(function(l){return l!==''||true}).join('\n');
+  copy(msg,e.currentTarget)});
+
+/* ================= kontrol ================= */
+var PICK={},CTL=[];
+function pad(n){return (n<10?'0':'')+n}
+function hex(h){h/=360;var s=.85,l=.6,a=s*Math.min(l,1-l);function f(n){var k=(n+h*12)%12,c=l-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(c*255).toString(16).padStart(2,'0')}return ('#'+f(0)+f(8)+f(4)).toUpperCase()}
+var ACC=['#FF6A45','#4FC79B','#5AB0FF','#9C8CFF','#F2B84B','#FF7AA8'];
+var st={hA:3,mA:0,hB:3,mB:0,sw:true,swB:1,num:6,numB:6,q:'hi',qB:'hi',colA:ACC[0],hue:14,files:[],filesB:[]};
+function fsz(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+function fileList(arr,mode){
+  if(!arr.length)return '<div class="readout">Belum ada berkas. Contoh: FLAC, MP3, LRC.</div>';
+  if(mode==='chips')return '<div class="chips">'+arr.map(function(f,i){return '<span class="chipf"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(f.name)+'</span><button type="button" data-x="'+i+'" aria-label="Hapus '+esc(f.name)+'">'+icon('close',14)+'</button></span>'}).join('')+'</div>';
+  return '<ul class="files">'+arr.map(function(f){return '<li><span>'+esc(f.name)+'</span><span class="mono">'+fsz(f.size)+'</span></li>'}).join('')+'</ul>';
+}
+var SECT=[
+ {k:'time',t:'Jam',d:'Jadwal unduhan otomatis. Tidak memakai pemilih jam bawaan.',
+  A:{n:'A · Dua angka dengan tombol',spec:'Dua kolom angka (jam 00–23 dan menit 00–59) dengan tombol panah naik dan turun 44px di atas dan di bawah tiap kolom, angka dalam JetBrains Mono 26px. Menahan tombol mengulang. Format 24 jam.',
+   html:function(){return '<div class="ts"><div class="col"><button class="sbtn" data-a="h+" aria-label="Jam naik">'+icon('chevron',18).replace('<svg','<svg style="transform:rotate(180deg)"')+'</button><div class="sval" id="tAh"></div><button class="sbtn" data-a="h-" aria-label="Jam turun">'+icon('chevron',18)+'</button></div><div class="colon">:</div><div class="col"><button class="sbtn" data-a="m+" aria-label="Menit naik">'+icon('chevron',18).replace('<svg','<svg style="transform:rotate(180deg)"')+'</button><div class="sval" id="tAm"></div><button class="sbtn" data-a="m-" aria-label="Menit turun">'+icon('chevron',18)+'</button></div></div><div class="readout" id="tAr"></div>'},
+   init:function(r){function p(){$('#tAh',r).textContent=pad(st.hA);$('#tAm',r).textContent=pad(st.mA);$('#tAr',r).textContent='Unduh otomatis pukul '+pad(st.hA)+':'+pad(st.mA)}
+    r.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;if(a==='h+')st.hA=(st.hA+1)%24;if(a==='h-')st.hA=(st.hA+23)%24;if(a==='m+')st.mA=(st.mA+1)%60;if(a==='m-')st.mA=(st.mA+59)%60;p()});p()}},
+  B:{n:'B · Roda gulir',spec:'Dua roda gulir vertikal (jam 00–23, menit per 5: 00–55) dengan scroll-snap. Baris tengah ditandai garis oranye atas dan bawah. Bisa dipakai dengan panah atas/bawah saat roda difokuskan.',
+   html:function(){var h='',m='',i;for(i=0;i<24;i++)h+='<div>'+pad(i)+'</div>';for(i=0;i<60;i+=5)m+='<div>'+pad(i)+'</div>';return '<div class="wheels"><div class="wheelwrap"><div class="wheel" id="wh" tabindex="0" role="spinbutton" aria-label="Jam">'+h+'</div></div><div class="colon">:</div><div class="wheelwrap"><div class="wheel" id="wm" tabindex="0" role="spinbutton" aria-label="Menit">'+m+'</div></div></div><div class="readout" id="tBr"></div>'},
+   init:function(r){var wh=$('#wh',r),wm=$('#wm',r);function p(){$('#tBr',r).textContent='Unduh otomatis pukul '+pad(st.hB)+':'+pad(st.mB)}
+    function wire(w,key,mul,max){w.addEventListener('scroll',function(){clearTimeout(w._t);w._t=setTimeout(function(){var i=Math.max(0,Math.min(max,Math.round(w.scrollTop/36)));st[key]=i*mul;p()},80)});w.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();w.scrollBy({top:e.key==='ArrowDown'?36:-36,behavior:'smooth'})}})}
+    wire(wh,'hB',1,23);wire(wm,'mB',5,11);wh.scrollTop=st.hB*36;wm.scrollTop=st.mB/5*36;p()}}},
+ {k:'sw',t:'Saklar',d:'Mode bit-perfect untuk USB DAC.',
+  A:{n:'A · Saklar geser',spec:'Saklar geser 56x32px dengan bulatan 24px, hidup berwarna oranye. Label di kanan. Elemen role="switch" dengan aria-checked.',
+   html:function(){return '<div class="row" style="flex-wrap:nowrap"><button type="button" class="sw" role="switch" id="swA" aria-checked="true" aria-labelledby="swAl"><i></i></button><span id="swAl">Bit-perfect aktif</span></div>'},
+   init:function(r){var b=$('#swA',r),l=$('#swAl',r);b.addEventListener('click',function(){st.sw=!st.sw;b.setAttribute('aria-checked',String(st.sw));l.textContent=st.sw?'Bit-perfect aktif':'Bit-perfect mati'})}},
+  B:{n:'B · Dua segmen',spec:'Dua segmen berdampingan bertuliskan "Mati" dan "Hidup" (role="radiogroup"). Segmen aktif berlatar oranye. Lebih jelas dari saklar karena keadaan tertulis.',
+   html:function(){return '<div class="segc" role="radiogroup" aria-label="Bit-perfect"><button type="button" role="radio" aria-checked="false">Mati</button><button type="button" role="radio" aria-checked="true">Hidup</button></div>'},
+   init:function(r){var bs=$$('button',r);bs.forEach(function(b,i){b.addEventListener('click',function(){st.swB=i;bs.forEach(function(x,j){x.setAttribute('aria-checked',String(j===i))})})})}}},
+ {k:'file',t:'Unggah berkas',d:'Tambah lagu lokal dan berkas lirik. Berkas tidak dikirim ke mana pun.',
+  A:{n:'A · Area seret',spec:'Area bergaris putus-putus yang bisa diseret berkas atau diketuk untuk memilih. Teks "Seret berkas ke sini atau ketuk untuk memilih". Daftar berkas di bawahnya dengan nama dan ukuran (JetBrains Mono). Menerima .flac, .mp3, .m4a, .wav, .lrc.',
+   html:function(){return '<label class="drop" id="dpA" for="fA">'+icon('download',26)+'<span>Seret berkas ke sini atau ketuk untuk memilih</span><input type="file" id="fA" class="sr" multiple accept=".flac,.mp3,.m4a,.wav,.lrc,audio/*"></label><div id="flA"></div>'},
+   init:function(r){var d=$('#dpA',r),i=$('#fA',r),l=$('#flA',r);function p(){l.innerHTML=fileList(st.files,'list')}
+    i.addEventListener('change',function(){st.files=st.files.concat([].slice.call(i.files));i.value='';p()});
+    ['dragenter','dragover'].forEach(function(n){d.addEventListener(n,function(e){e.preventDefault();d.classList.add('on')})});
+    ['dragleave','drop'].forEach(function(n){d.addEventListener(n,function(e){e.preventDefault();d.classList.remove('on')})});
+    d.addEventListener('drop',function(e){st.files=st.files.concat([].slice.call(e.dataTransfer.files));p()});p()}},
+  B:{n:'B · Tombol dan chip',spec:'Satu tombol "Pilih berkas" dan berkas terpilih tampil sebagai chip dengan tombol hapus (x) 22px. Lebih ringkas, cocok di formulir kecil.',
+   html:function(){return '<div><button type="button" class="btn ghost sm" id="bB">Pilih berkas</button><input type="file" id="fB" class="sr" multiple accept=".flac,.mp3,.m4a,.wav,.lrc,audio/*" tabindex="-1" aria-hidden="true"></div><div id="flB"></div>'},
+   init:function(r){var b=$('#bB',r),i=$('#fB',r),l=$('#flB',r);function p(){l.innerHTML=fileList(st.filesB,'chips')}
+    b.addEventListener('click',function(){i.click()});i.addEventListener('change',function(){st.filesB=st.filesB.concat([].slice.call(i.files));i.value='';p()});
+    l.addEventListener('click',function(e){var x=e.target.closest('[data-x]');if(x){st.filesB.splice(+x.dataset.x,1);p()}});p()}}},
+ {k:'choice',t:'Pilihan ganda',d:'Kualitas streaming. Satu pilihan dari beberapa.',
+  A:{n:'A · Chip',spec:'Radio sungguhan yang disembunyikan visual, ditampilkan sebagai chip bulat. Chip terpilih berlatar teks utama dan teks berlatar kebalikannya. Fokus keyboard terlihat.',
+   html:function(){return '<div class="qc" role="radiogroup" aria-label="Kualitas streaming">'+[['lo','Hemat'],['mid','Normal'],['hi','Tinggi'],['fl','Lossless']].map(function(q){return '<span><input type="radio" class="sr" name="qA" id="qA'+q[0]+'" value="'+q[0]+'"'+(q[0]==='hi'?' checked':'')+'><label for="qA'+q[0]+'">'+q[1]+'</label></span>'}).join('')+'</div>'},
+   init:function(r){r.addEventListener('change',function(e){st.q=e.target.value})}},
+  B:{n:'B · Kartu dengan keterangan',spec:'Radio dalam kartu: judul tebal dan satu baris keterangan. Kartu terpilih diberi garis oranye 2px. Cocok bila tiap pilihan perlu dijelaskan.',
+   html:function(){return '<div class="rcs" role="radiogroup" aria-label="Kualitas streaming">'+[['lo','Hemat data','Contoh sekitar 96 kbps'],['mid','Normal','Contoh sekitar 160 kbps'],['hi','Tinggi','Contoh sekitar 256 kbps'],['fl','Lossless','FLAC, butuh Wi-Fi']].map(function(q){return '<label class="rc"><input type="radio" name="qB" value="'+q[0]+'"'+(q[0]==='hi'?' checked':'')+'><span><b>'+q[1]+'</b><small>'+q[2]+'</small></span></label>'}).join('')+'</div>'},
+   init:function(r){r.addEventListener('change',function(e){st.qB=e.target.value})}}},
+ {k:'num',t:'Angka',d:'Crossfade antar lagu, 0 sampai 12 detik.',
+  A:{n:'A · Tombol kurang dan tambah',spec:'Tombol − dan + 44px mengapit angka JetBrains Mono 26px dengan satuan "dtk". Rentang 0–12, langkah 1. Tombol dinonaktifkan di batas.',
+   html:function(){return '<div class="step"><button type="button" class="sbtn" data-a="-" aria-label="Kurangi">−</button><div class="sval" id="nA" aria-live="polite"></div><button type="button" class="sbtn" data-a="+" aria-label="Tambah">+</button></div>'},
+   init:function(r){var o=$('#nA',r),bs=$$('button',r);function p(){o.textContent=st.num+' dtk';bs[0].disabled=st.num<=0;bs[1].disabled=st.num>=12}
+    r.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;st.num=Math.max(0,Math.min(12,st.num+(b.dataset.a==='+'?1:-1)));p()});p()}},
+  B:{n:'B · Slider dengan nilai',spec:'Slider 0–12 dengan nilai terbaca besar di atasnya (JetBrains Mono), trek berisi oranye sampai nilai, dan tanda skala 0, 6, 12 dtk di bawah.',
+   html:function(){return '<div class="row" style="justify-content:space-between"><span class="sval" id="nB" style="text-align:left"></span></div><input class="rg" id="rB" type="range" min="0" max="12" step="1" value="6" aria-label="Crossfade dalam detik"><div class="row" style="justify-content:space-between"><span class="readout">0</span><span class="readout">6</span><span class="readout">12 dtk</span></div>'},
+   init:function(r){var s=$('#rB',r),o=$('#nB',r);function p(){st.numB=+s.value;o.textContent=s.value+' dtk'}s.addEventListener('input',p);p()}}},
+ {k:'color',t:'Warna',d:'Warna aksen aplikasi. Pratinjau pemutar mini ikut berubah.',
+  A:{n:'A · Deretan warna',spec:'Enam lingkaran warna 40px (#FF6A45, #4FC79B, #5AB0FF, #9C8CFF, #F2B84B, #FF7AA8) berperan role="radio". Terpilih diberi cincin dan centang. Untuk warna bebas, pakai pilihan B.',
+   html:function(){return '<div class="sws" role="radiogroup" aria-label="Warna aksen">'+ACC.map(function(c,i){return '<button type="button" class="swc" role="radio" aria-checked="'+(i===0)+'" aria-label="Warna '+c+'" data-c="'+c+'" style="background:'+c+'">'+(i===0?icon('check',20):'')+'</button>'}).join('')+'</div><div class="mini" id="mA"><div class="art"></div><div class="meta"><b>Judul Lagu</b><div class="readout">Nama Artis</div><div class="bar"><i></i></div></div><div class="pb">'+icon('play',20)+'</div></div>'},
+   init:function(r){var m=$('#mA',r);function p(){m.style.setProperty('--c1',st.colA);$$('.swc',r).forEach(function(b){var on=b.dataset.c===st.colA;b.setAttribute('aria-checked',String(on));b.innerHTML=on?icon('check',20):''})}
+    r.addEventListener('click',function(e){var b=e.target.closest('.swc');if(b){st.colA=b.dataset.c;p()}});p()}},
+  B:{n:'B · Slider rona dan kode hex',spec:'Slider rona berlatar pelangi (0–360, saturasi 85%, terang 60%), kotak pratinjau warna, dan kolom hex yang bisa diketik (#RRGGBB). Keduanya saling menyinkronkan.',
+   html:function(){return '<input class="hue" id="hB" type="range" min="0" max="360" value="14" aria-label="Rona"><div class="row"><span class="swc" style="cursor:default" id="cB"></span><input class="hex" id="xB" type="text" maxlength="7" value="" aria-label="Kode hex" spellcheck="false"></div><div class="mini" id="mB"><div class="art"></div><div class="meta"><b>Judul Lagu</b><div class="readout">Nama Artis</div><div class="bar"><i></i></div></div><div class="pb">'+icon('play',20)+'</div></div>'},
+   init:function(r){var h=$('#hB',r),x=$('#xB',r),c=$('#cB',r),m=$('#mB',r);function set(v){st.colB=v;c.style.background=v;m.style.setProperty('--c1',v);x.value=v}
+    h.addEventListener('input',function(){st.hue=+h.value;set(hex(st.hue))});
+    x.addEventListener('input',function(){var v=x.value.trim();if(v[0]!=='#')v='#'+v;if(/^#[0-9a-fA-F]{6}$/.test(v)){st.colB=v.toUpperCase();c.style.background=v;m.style.setProperty('--c1',v)}});
+    set(hex(st.hue))}}}
+];
+function buildCtl(){
+  $('#ctls').innerHTML=SECT.map(function(s){
+    PICK[s.k]='A';
+    return '<div class="card ctl"><h2>'+s.t+'</h2><p class="sub">'+s.d+'</p><div class="opts">'+['A','B'].map(function(o){return '<div class="opt" id="o-'+s.k+o+'"><div class="oh"><h3>'+s[o].n+'</h3><label><input type="radio" name="pick-'+s.k+'" value="'+o+'"'+(o==='A'?' checked':'')+'> Pakai ini</label></div><div class="body">'+s[o].html()+'</div></div>'}).join('')+'</div></div>';
+  }).join('');
+  SECT.forEach(function(s){['A','B'].forEach(function(o){s[o].init($('#o-'+s.k+o+' .body'))})});
+  $('#ctls').addEventListener('change',function(e){if(e.target.name&&e.target.name.indexOf('pick-')===0)PICK[e.target.name.slice(5)]=e.target.value});
+}
+$('#cpCtl').addEventListener('click',function(e){
+  var msg=['Ganti kontrol formulir bawaan browser di aplikasi Sonavia dengan komponen kustom di bawah. Pilihan saya per bagian ada di daftar.','',
+  'Cara kerja (wajib):','- Jangan hapus kontrol asli (input, checkbox, select). Sembunyikan secara visual tapi tetap di DOM, sinkronkan nilainya dua arah, dan picu event "input" atau "change" seperti biasa, supaya ID, nilai, event, dan logika halaman tidak berubah.','- Semua kontrol bisa dipakai dengan keyboard, punya fokus terlihat, dan target sentuh minimal 44px.','',
+  'Gaya: latar #0B1216, permukaan #121C22 dan #182830, garis #223038, teks #E8EEF1, teks sekunder #8FA0AA, aksen #FF6A45 (terang: #E4502A). Angka dan nilai teknis memakai JetBrains Mono, teks lain Inter.','',
+  'Pilihan:'].concat(SECT.map(function(s){var o=PICK[s.k];return '\n['+s.t+'] '+s[o].n+'\n'+s[o].spec})).join('\n');
+  copy(msg,e.currentTarget)});
+
+/* ================= mulai ================= */
+paintStitch();buildIcons();buildDd();buildCtl();
+openTab(location.hash.slice(1)||'stitch');
+})();
+</script>
