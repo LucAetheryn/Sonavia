@@ -2,7 +2,7 @@
 
 Tujuan: semua fitur penting yang ada di pemutar musik lain tersedia di Sonavia, ditambah pembeda yang belum ada. Ini daftar kebutuhan, bukan klaim bahwa semuanya sudah jadi.
 
-Status: **Basis** = diklaim ada di SimpMusic (belum diuji di build Sonavia) · **Bangun** = harus dibuat · **Pembeda** = fitur khas Sonavia.
+Status: **Basis** = diwarisi dari SimpMusic · **Ada (kode)** = implementasi ditemukan langsung di source Sonavia · **Bangun** = implementasi fitur belum ditemukan. Status kode bukan bukti build atau uji perangkat berhasil.
 Prinsip: kita meniru *fungsi* yang umum, bukan tampilan atau kode aplikasi lain. Kode yang diadaptasi harus berlisensi kompatibel dan dikreditkan.
 
 ## Referensi (hanya dibaca dari halaman publik, bukan disalin)
@@ -12,15 +12,15 @@ Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak 
 | Fitur | Status |
 |---|---|
 | Putar dari YouTube Music, latar belakang, kontrol layar kunci | Basis |
-| Gapless | Verifikasi |
+| Gapless (precache dan transisi antarpemutar; perlu uji perangkat) | Ada (kode) |
 | Crossfade | Basis |
-| Skip silence | Verifikasi |
-| Sleep timer (menit atau jumlah lagu) | Verifikasi |
-| Antrean permanen, urut ulang, putar berikutnya | Verifikasi |
+| Skip silence | Ada (kode) |
+| Sleep timer (menit, jumlah lagu, atau akhir antrean) | Ada (kode) |
+| Antrean tersimpan, urut ulang, putar berikutnya | Ada (kode) |
 | Endless listening (antrean terus bertambah) | Bangun |
 | Kecepatan dan pitch | Bangun |
 | Auto-pause saat telepon atau volume nol | Bangun |
-| Kualitas audio: Auto, Tinggi, Standar, Hemat data | Verifikasi |
+| Kualitas audio: Low/Medium/High (Opus/AAC), Wi-Fi/data seluler/unduhan | Ada (kode) |
 | Pemutar file lokal (MP3, FLAC, dll.) | Bangun |
 | Radio internet | Bangun |
 
@@ -40,7 +40,7 @@ Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak 
 |---|---|
 | Lirik tersinkron per baris | Basis |
 | Lirik per kata (word-by-word) | Bangun |
-| Beberapa penyedia lirik (LRCLIB dan lainnya) | Verifikasi |
+| Beberapa penyedia lirik (LRCLIB, LRC Red, KuGou, NetEase, Better Lyrics, Spotify) | Ada (kode) |
 | Terjemahan dan romanisasi | Bangun |
 | Lirik offline, editor lirik | Bangun |
 | Kartu lirik untuk dibagikan sebagai gambar | Bangun |
@@ -50,10 +50,10 @@ Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak 
 |---|---|
 | Pencarian, halaman artis dan album | Basis |
 | Impor playlist Spotify | Basis |
-| Impor dari YouTube Music dan M3U | Verifikasi |
+| Impor langsung playlist YouTube Music dan berkas M3U | Bangun |
 | Playlist pintar berbasis aturan | Bangun |
 | Statistik dan ringkasan tahunan | Bangun |
-| Riwayat dengar, Most Played | Verifikasi |
+| Riwayat dengar, Most Played | Ada (kode) |
 | Pengenal lagu | Bangun |
 | Editor tag | Bangun |
 | Pustaka waktu (Library Time Machine) | Pembeda |
@@ -65,13 +65,13 @@ Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak 
 | Jam Bersama (antrean bersama, suara, voting) | Pembeda |
 | Scrobble Last.fm dan ListenBrainz | Bangun |
 | Discord Rich Presence | Bangun |
-| Chromecast dan Cast | Verifikasi |
+| Chromecast dan Cast (full build + Google Play services) | Ada (kode) |
 
 ## 6. Offline
 | Fitur | Status |
 |---|---|
-| Unduh lagu dan playlist | Verifikasi |
-| Cache lagu dengan batas ukuran | Verifikasi |
+| Unduh lagu dan playlist | Ada (kode) |
+| Cache lagu dengan batas ukuran | Ada (kode) |
 | Cadangan dan pulihkan data | Bangun |
 
 ## 7. Perangkat dan sistem
@@ -85,10 +85,27 @@ Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak 
 ## 8. Tampilan
 | Fitur | Status |
 |---|---|
-| Tema gelap/terang, warna dinamis dari sampul | Verifikasi |
+| Tema gelap/terang, warna dinamis sistem/wallpaper dan aksen sampul pemutar | Ada (kode) |
 | Wajah Sonavia (UI baru sesuai Sonavia Kit) | Bangun (Fase 0.5) |
 | Beberapa desain pemutar | Bangun |
 | Sampul album bergerak | Bangun |
+
+## Catatan pemeriksaan source (20 Desember 2026)
+
+Pemeriksaan dilakukan pada kode di branch `main`, bukan hanya berdasarkan README atau klaim upstream:
+
+- **Pemutaran:** `CrossfadeExoPlayerAdapter.kt` menyiapkan track berikutnya melalui precache dan memakai `SilenceSkippingAudioProcessor`/properti `skipSilenceEnabled`. Ini menunjukkan jalur implementasi transisi dan skip silence; hasil gapless tetap perlu diuji di perangkat.
+- **Sleep timer:** `core/data/.../SleepTimer.kt` mendukung durasi menit, hitungan lagu, dan akhir antrean, dengan fade sebelum pause. `MediaServiceHandlerImpl.kt` menghubungkannya ke player.
+- **Antrean:** `QueueEntity.kt`, `DataStoreManagerImpl.kt`, dan `MediaServiceHandlerImpl.kt` memuat penyimpanan/pemulihan antrean; `ExoPlayerAdapter.kt` menyediakan insert dan pemindahan item.
+- **Kualitas audio:** `Config.kt` menyediakan Low, Medium, High Opus, dan High AAC; `MediaQualityViewModel.kt` menyimpan pilihan streaming Wi-Fi, data seluler, dan unduhan.
+- **Lirik:** `LyricsSourceSearch.kt` memiliki pencarian LRCLIB, LRC Red, KuGou, dan NetEase; UI sumber juga memuat Better Lyrics dan Spotify.
+- **Impor:** `ImportRepositoryImpl.kt` membaca ekspor JSON dan link-file JSON, lalu mencocokkan track ke YouTube Music. Tidak ditemukan parser M3U atau impor langsung playlist YouTube Music dari URL, sehingga keduanya tetap **Bangun**.
+- **Riwayat/Most Played:** `AnalyticsViewModel.kt` mengambil event pemutaran dan daftar top tracks/artists/albums dari repository analytics.
+- **Cast:** `cast/Cast.kt` dan `CastHandoffManager.kt` mengimplementasikan Cast; ketersediaannya bergantung pada full build dan Google Play services.
+- **Unduhan/cache:** `DownloadUtils.kt`, `MusicDownloadService.kt`, dan `PlaylistScreen.kt` memuat alur unduhan; `SettingScreen.kt` menyediakan batas cache melalui `LIMIT_CACHE_SIZE` (100 MB sampai 32 GB atau tanpa batas).
+- **Tema:** `Theme.kt` menyediakan mode gelap/terang/sistem dan sumber warna wallpaper; `NowPlayingScreen.kt` menghasilkan palet dari artwork untuk warna latar pemutar.
+
+**Batas audit:** status Ada (kode) hanya berarti jalur implementasi terlihat di source. Build Android, perilaku runtime, kualitas transisi gapless, Cast pada perangkat nyata, dan semua skenario unduhan belum diverifikasi dalam audit ini.
 
 ## 9. Pembeda Sonavia
 Signal Path Inspector · Quality Ladder · Device Profiles · Jam Bersama · Harmonic Mix · Time Notes · Library Time Machine · Privacy Ledger (rincian di README).
