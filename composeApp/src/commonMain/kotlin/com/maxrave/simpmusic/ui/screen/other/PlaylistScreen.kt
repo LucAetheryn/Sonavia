@@ -732,7 +732,7 @@ fun PlaylistScreen(
                                                                                     ) {
                                                                                         Icon(
                                                                                             painter = painterResource(Res.drawable.baseline_downloaded),
-                                                                                            tint = Color(0xFF00A0CB),
+                                                                                            tint = Color(0xFFFF6A45),
                                                                                             contentDescription = "",
                                                                                             modifier = Modifier.size(22.dp),
                                                                                         )
