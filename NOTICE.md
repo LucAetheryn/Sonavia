@@ -25,7 +25,7 @@ Hak cipta kode upstream tetap milik penulis dan kontributor masing-masing. Heade
 - Android `applicationId` utama ditetapkan ke `app.sonavia`.
 - `vivoAndroidApp` kini memakai `applicationId = app.sonavia`, selaras dengan aplikasi Android utama. Konsekuensinya, build ini tidak lagi menyamar sebagai `com.spotify.music`; integrasi Vivo Origin Island yang bergantung pada allowlist paket Vivo tidak dijanjikan dan belum diverifikasi.
 - Namespace dan package internal sumber Kotlin masih menggunakan namespace upstream pada tahap ini agar perubahan package massal tidak merusak referensi lintas modul sebelum verifikasi build.
-- Ikon launcher memakai konsep **Tombol putar** dari `docs/design/logo/putar.svg`; implementasi Android ada di `androidApp/src/main/res/drawable/ic_launcher_sonavia.xml`, dan aset SVG dipakai pada layar Tentang.
+- Ikon launcher memakai logo **Jalur** dari `docs/design/logo/jalur.svg`, mengikuti varian ikon aplikasi pada `docs/design/brand-board.png`; implementasi Android ada di `androidApp/src/main/res/drawable/ic_launcher_sonavia.xml` dan `ic_launcher_sonavia_round.xml`.
 - Semua berkas `strings.xml` yang terdaftar pada tree proyek telah diperiksa; teks merek aplikasi `SimpMusic` diganti menjadi `Sonavia`. URL upstream yang masih dipakai sebagai alat konversi atau deep link tidak otomatis diganti ke domain yang belum dimiliki proyek.
 - Modul Cast dan Crash reporting belum dihapus. Lihat catatan keputusan di bawah.
 
