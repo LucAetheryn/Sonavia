@@ -534,7 +534,7 @@ fun LibraryScreen(
                     .padding(horizontal = 15.dp)
                     .padding(bottom = 8.dp)
                     .background(Color.Transparent),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             LibraryChipType.entries.forEach { type ->
                 // Mix for you left this row for a tab of its own.
