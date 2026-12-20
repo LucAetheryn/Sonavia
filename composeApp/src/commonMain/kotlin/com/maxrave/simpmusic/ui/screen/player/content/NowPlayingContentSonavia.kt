@@ -22,6 +22,10 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,6 +66,10 @@ fun NowPlayingContentSonavia(
     val duration = state.timelineState.total.coerceAtLeast(0L)
     val position = state.timelineState.current.coerceIn(0L, duration.coerceAtLeast(0L))
     val progress = (state.sliderValue / 100f).coerceIn(0f, 1f)
+    var showSignalPath by remember { mutableStateOf(false) }
+    if (showSignalPath) {
+        SonaviaSignalPathDialog(qualityLabel = state.audioQualityLabel, onDismiss = { showSignalPath = false })
+    }
 
     Column(
         modifier = Modifier
@@ -182,10 +190,13 @@ fun NowPlayingContentSonavia(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            state.audioQualityLabel?.let {
-                Surface(color = surface, shape = CircleShape) {
-                    Text(it, color = muted, fontSize = 10.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp))
-                }
+            Surface(color = surface, shape = CircleShape, onClick = { showSignalPath = true }) {
+                Text(
+                    "JALUR SINYAL" + (state.audioQualityLabel?.let { " · $it" } ?: ""),
+                    color = muted,
+                    fontSize = 10.sp,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                )
             }
             Surface(color = surface, shape = CircleShape) {
                 Text("SUMBER AUDIO", color = muted, fontSize = 10.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp))
