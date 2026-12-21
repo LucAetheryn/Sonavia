@@ -869,7 +869,8 @@ fun SettingScreen(
     // graphicsLayer reads the state in the DRAW phase, so scrolling redraws without recomposing.
     // Tinted with the app's own primary rather than the song playing: this page is about the app.
     AmbientThemeGlow(
-        tint = MaterialTheme.colorScheme.primary,
+        // Netral biru-hitam Sonavia, bukan turunan seed oranye, agar sama dengan Profil dan Info.
+        tint = Color(0xFF223038),
         modifier =
             Modifier.graphicsLayer {
                 translationY =

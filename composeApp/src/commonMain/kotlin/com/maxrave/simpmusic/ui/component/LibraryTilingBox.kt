@@ -45,16 +45,15 @@ import com.maxrave.simpmusic.ui.screen.library.LibraryDynamicPlaylistType
 import com.maxrave.simpmusic.ui.theme.ArtworkShape
 import com.maxrave.simpmusic.ui.theme.typo
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import simpmusic.composeapp.generated.resources.Res
 import simpmusic.composeapp.generated.resources.cached
 import simpmusic.composeapp.generated.resources.downloaded
 import simpmusic.composeapp.generated.resources.favorite
 import simpmusic.composeapp.generated.resources.followed
-import simpmusic.composeapp.generated.resources.library_artist_count
+import simpmusic.composeapp.generated.resources.sonavia_count_artists
 import simpmusic.composeapp.generated.resources.library_favorite_empty_hint
-import simpmusic.composeapp.generated.resources.liked_songs_count
+import simpmusic.composeapp.generated.resources.sonavia_count_songs
 import simpmusic.composeapp.generated.resources.most_played
 import simpmusic.composeapp.generated.resources.replay_mix
 import simpmusic.composeapp.generated.resources.replay_mix_subtitle
@@ -84,7 +83,7 @@ fun LibraryTilingBox(
         CollectionCard(
             title = Res.string.followed,
             preview = overview?.followed,
-            countText = overview?.followed?.count?.let { pluralStringResource(Res.plurals.library_artist_count, it, it) },
+            countText = overview?.followed?.count?.let { stringResource(Res.string.sonavia_count_artists, it) },
             round = true,
             container = container,
             modifier = modifier,
@@ -94,7 +93,7 @@ fun LibraryTilingBox(
         CollectionCard(
             title = Res.string.most_played,
             preview = overview?.mostPlayed,
-            countText = overview?.mostPlayed?.count?.let { pluralStringResource(Res.plurals.liked_songs_count, it, it) },
+            countText = overview?.mostPlayed?.count?.let { stringResource(Res.string.sonavia_count_songs, it) },
             round = false,
             container = container,
             modifier = modifier,
@@ -104,7 +103,7 @@ fun LibraryTilingBox(
         CollectionCard(
             title = Res.string.downloaded,
             preview = overview?.downloaded,
-            countText = overview?.downloaded?.count?.let { pluralStringResource(Res.plurals.liked_songs_count, it, it) },
+            countText = overview?.downloaded?.count?.let { stringResource(Res.string.sonavia_count_songs, it) },
             round = false,
             container = container,
             modifier = modifier,
@@ -122,7 +121,7 @@ fun LibraryTilingBox(
                     if (it.count == 0) {
                         stringResource(Res.string.library_favorite_empty_hint)
                     } else {
-                        pluralStringResource(Res.plurals.liked_songs_count, it.count, it.count)
+                        stringResource(Res.string.sonavia_count_songs, it.count)
                     }
                 },
             preview = favorite,
@@ -146,7 +145,7 @@ fun LibraryTilingBox(
                 CollectionCard(
                     title = Res.string.cached,
                     preview = cached,
-                    countText = cached?.count?.let { pluralStringResource(Res.plurals.liked_songs_count, it, it) },
+                    countText = cached?.count?.let { stringResource(Res.string.sonavia_count_songs, it) },
                     round = false,
                     container = container,
                     modifier = Modifier.weight(1f),
