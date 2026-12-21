@@ -26,3 +26,7 @@ Navigasi bawah: **Beranda, Cari, Pustaka, Setelan** (empat tab). Profil dan Info
 5. **Logo pihak ketiga.** Ikon YouTube dan Spotify di mockup hanya penanda sumber. Pakai glyph netral atau teks, jangan tampilkan seolah Sonavia produk mereka, dan pertahankan pernyataan non-afiliasi.
 6. **Teks Indonesia.** Semua teks antarmuka berbahasa Indonesia seperti di mockup.
 7. **Profil dan Info Sonavia** sudah ada (`ProfileScreen`, `InfoSonaviaScreen`). Letakkan pintu masuknya di kartu "Akun & sinkron" pada Setelan.
+
+## Keputusan pemilik: navigasi bawah (21 Des 2026)
+
+Navigasi bawah TETAP seperti semula (bar melayang gaya liquid-glass dengan Beranda / Pustaka / Cari), bukan bar empat tab. `AppBottomNavigationBar` empat tab dan perubahan `useFoldingBar` di `App.kt` harus dikembalikan. Yang boleh diubah hanya warna (Signal Orange), label berbahasa Indonesia, dan ikon dari set Sonavia. Setelan tetap dibuka dari ikon di header Beranda dan dari Pustaka, seperti upstream.
