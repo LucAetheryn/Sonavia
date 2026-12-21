@@ -19,6 +19,7 @@ tap() { python3 scripts/ci/ui_tap.py "$@" || true; }
 # dialog "tidak merespons" (ANR) dari peluncur emulator yang lambat: pilih Tunggu
 anr() { tap "Wait" "Tunggu"; }
 
+adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1 || true
 for k in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $k 0 >/dev/null 2>&1 || true; done
 adb shell cmd locale set-app-locales "$PKG" --locales id >/dev/null 2>&1 || true
 echo "--- resolusi aktivitas peluncur"
@@ -37,7 +38,7 @@ for i in 1 2 3 4; do
 done
 shot 01-beranda
 
-tap "Cari" "Search" "Pencarian"; shot 02-cari
+tap "Cari" "Search" "Pencarian" || adb shell input tap 824 2231; sleep 2; shot 02-cari
 tap "Pustaka" "Library"; shot 03-pustaka
 tap "Setelan" "Pengaturan" "Settings"; shot 04-setelan
 tap "Profil";  shot 05-profil
