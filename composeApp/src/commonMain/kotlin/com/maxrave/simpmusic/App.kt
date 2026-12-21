@@ -612,7 +612,7 @@ fun App(
                         // On phones both materials go through the folding bar, which draws the mini player
                         // itself. Desktop has no folding bar, glass or not: it keeps the always-open flat bar
                         // under its own mini player.
-                        val useFoldingBar = getPlatform() == Platform.Android || getPlatform() == Platform.iOS
+                        val useFoldingBar = getPlatform() == Platform.iOS
                         Column {
                             AnimatedVisibility(
                                 isShowMiniPlayer && !useFoldingBar,
