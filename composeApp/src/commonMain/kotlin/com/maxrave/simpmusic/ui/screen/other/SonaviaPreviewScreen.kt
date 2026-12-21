@@ -1,6 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.other
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.ui.graphics.VectorConverter
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
@@ -67,8 +68,8 @@ private fun SonaviaPlayerPreview() {
             artworkQueue = emptyList(),
             currentOrderIndex = 0,
             artworkPagerState = pager,
-            startColor = remember { Animatable(Color(0xFF0B1216)) },
-            endColor = remember { Animatable(Color(0xFF0B1216)) },
+            startColor = remember { Animatable(Color(0xFF0B1216), Color.VectorConverter) },
+            endColor = remember { Animatable(Color(0xFF0B1216), Color.VectorConverter) },
             spotShadowColor = Color.Transparent,
             gradientOffset = GradientOffset(GradientAngle.CW45),
             crossfadeLight = remember { mutableStateOf(Color.Transparent) },
