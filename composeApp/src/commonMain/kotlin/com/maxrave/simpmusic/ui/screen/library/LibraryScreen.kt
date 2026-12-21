@@ -1,4 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.library
+import com.maxrave.simpmusic.ui.component.SonaviaIcon
+import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.simpmusic.ui.component.SonaviaJalurMark
 
 import androidx.compose.ui.Alignment
@@ -20,6 +22,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
@@ -471,13 +475,18 @@ fun LibraryScreen(
             },
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 2.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.statusBars)
+                    .padding(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SonaviaJalurMark(modifier = Modifier.size(30.dp))
             Text("Sonavia", modifier = Modifier.padding(start = 8.dp), style = typo().titleMedium, color = MaterialTheme.colorScheme.onBackground)
         }
         TopAppBar(
+            windowInsets = WindowInsets(0),
             title = {
                 Text(
                     text = stringResource(Res.string.library),
@@ -517,7 +526,7 @@ fun LibraryScreen(
             // which the design canvas puts on Home AND Library.
             actions = {
                 IconButton(onClick = { navController.navigate(SettingsDestination) }) {
-                    Icon(SimpIcons.Settings, contentDescription = "Setelan")
+                    SonaviaIcon(SonaviaIcons.Settings, contentDescription = "Setelan")
                 }
                 IconButton(onClick = { showAddSheet = true }) {
                     Icon(SimpIcons.Add, contentDescription = "Buat playlist")

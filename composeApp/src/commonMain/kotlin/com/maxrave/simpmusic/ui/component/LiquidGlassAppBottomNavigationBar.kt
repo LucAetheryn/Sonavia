@@ -52,10 +52,7 @@ sealed class BottomNavScreen(
         destination = HomeDestination,
         title = Res.string.home,
         icon = {
-            Icon(
-                SimpIcons.Home,
-                contentDescription = null,
-            )
+            SonaviaIcon(SonaviaIcons.Home, contentDescription = null)
         },
     )
 
@@ -64,10 +61,7 @@ sealed class BottomNavScreen(
         destination = SearchDestination,
         title = Res.string.search,
         icon = {
-            Icon(
-                SimpIcons.Search,
-                contentDescription = null,
-            )
+            SonaviaIcon(SonaviaIcons.Search, contentDescription = null)
         },
     )
 
@@ -76,10 +70,7 @@ sealed class BottomNavScreen(
         destination = LibraryDestination,
         title = Res.string.library,
         icon = {
-            Icon(
-                imageVector = SimpIcons.LibraryMusic,
-                contentDescription = null,
-            )
+            SonaviaIcon(SonaviaIcons.Library, contentDescription = null)
         },
     )
 

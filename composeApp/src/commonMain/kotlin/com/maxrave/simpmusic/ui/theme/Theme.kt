@@ -119,6 +119,29 @@ fun parseThemeColorHex(hex: String): Color? {
 }
 
 /**
+ * Sonavia dark neutrals (docs/design/DESIGN.md): blue-black ground instead of the seed-tinted brown
+ * MaterialKolor derives. primary/secondary/tertiary stay seed-derived. Not used for AMOLED.
+ */
+private fun ColorScheme.withSonaviaDarkSurfaces(): ColorScheme =
+    copy(
+        background = Color(0xFF0B1216),
+        surface = Color(0xFF0B1216),
+        surfaceDim = Color(0xFF0B1216),
+        surfaceBright = Color(0xFF223038),
+        surfaceContainerLowest = Color(0xFF080E12),
+        surfaceContainerLow = Color(0xFF0F181D),
+        surfaceContainer = Color(0xFF121C22),
+        surfaceContainerHigh = Color(0xFF182830),
+        surfaceContainerHighest = Color(0xFF1E3039),
+        surfaceVariant = Color(0xFF182830),
+        onBackground = Color(0xFFE8EEF1),
+        onSurface = Color(0xFFE8EEF1),
+        onSurfaceVariant = Color(0xFF8FA0AA),
+        outline = Color(0xFF55646E),
+        outlineVariant = Color(0xFF223038),
+    )
+
+/**
  * Neutral surfaces for the light theme, on a pure neutral-grey ramp (R=G=B, no seed tint);
  * primary/secondary/tertiary stay seed-derived. The page background is #FAFAFA (neutral tone 98,
  * the Material 3 stance) rather than pure white: a full-bleed #FFFFFF expanse glares on a large
@@ -189,7 +212,13 @@ fun AppTheme(
                 // AMOLED theme: MaterialKolor pins background/surface to #000 and onBackground/onSurface to #FFF.
                 isAmoled = isAmoled,
                 style = PaletteStyle.TonalSpot,
-                modifyColorScheme = { cs -> if (isDark) cs else cs.withNeutralLightSurfaces() },
+                modifyColorScheme = { cs ->
+                    if (isDark) {
+                        if (isAmoled) cs else cs.withSonaviaDarkSurfaces()
+                    } else {
+                        cs.withNeutralLightSurfaces()
+                    }
+                },
             )
     // Immersive screens stay dark even at light theme (see [ForceDarkContent]). Resolve their scheme
     // once here instead of letting every such subtree build a palette of its own.

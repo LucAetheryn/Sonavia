@@ -34,11 +34,13 @@ fun ListenTogetherIconButton(onClick: () -> Unit) {
     val room by repository.room.collectAsStateWithLifecycle()
 
     Box {
-        RippleIconButton(
-            imageVector = SimpIcons.Groups,
-            tint = MaterialTheme.colorScheme.onBackground,
-            onClick = onClick,
-        )
+        androidx.compose.material3.IconButton(onClick = onClick) {
+            SonaviaIcon(
+                SonaviaIcons.Together,
+                contentDescription = "Dengarkan Bersama",
+                tint = MaterialTheme.colorScheme.onBackground,
+            )
+        }
         if (room.inRoom) LiveRoomDot()
     }
 }

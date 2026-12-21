@@ -1,4 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.home
+import com.maxrave.simpmusic.ui.component.SonaviaIcon
+import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.simpmusic.ui.component.SonaviaJalurMark
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.Image
@@ -1666,8 +1668,8 @@ private fun SonaviaHomeGreeting(
             Text(greeting, style = typo().bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         IconButton(onClick = onOpenSettings) {
-            Icon(
-                imageVector = SimpIcons.Settings,
+            SonaviaIcon(
+                SonaviaIcons.Settings,
                 contentDescription = "Setelan",
                 tint = MaterialTheme.colorScheme.onSurface,
             )

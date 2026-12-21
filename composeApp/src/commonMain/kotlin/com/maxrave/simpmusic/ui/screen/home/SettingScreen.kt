@@ -121,6 +121,7 @@ import com.maxrave.simpmusic.expect.AppIconStyle
 import com.maxrave.simpmusic.expect.currentAppIcon
 import com.maxrave.simpmusic.expect.setAppIcon
 import com.maxrave.simpmusic.expect.ui.DesktopMiniPlayerClearance
+import com.maxrave.simpmusic.extension.copy
 import com.maxrave.simpmusic.expect.ui.LibrarySyncDialog
 import com.maxrave.simpmusic.expect.ui.LoginSyncDialog
 import com.maxrave.simpmusic.expect.ui.VerticalScrollBar
@@ -882,7 +883,8 @@ fun SettingScreen(
     CompositionLocalProvider(LocalSettingSearch provides searchText) {
         LazyColumn(
             state = settingListState,
-            contentPadding = innerPadding,
+            // Ruang ekstra agar item terakhir tidak tertutup bar navigasi melayang.
+            contentPadding = innerPadding.copy(bottom = innerPadding.calculateBottomPadding() + 96.dp),
             modifier =
                 Modifier
                     .padding(horizontal = listSidePadding)
