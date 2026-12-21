@@ -1,4 +1,5 @@
 package com.maxrave.simpmusic.ui.component
+import org.jetbrains.compose.resources.stringResource
 
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable

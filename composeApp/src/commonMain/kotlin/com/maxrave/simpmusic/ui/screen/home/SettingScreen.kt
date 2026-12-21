@@ -1868,7 +1868,11 @@ fun SettingScreen(
                                     equalizerEnabled &&
                                         settingShown(stringResource(Res.string.equalizer), stringResource(Res.string.equalizer_description)),
                             ) {
-                                EqualizerSection()
+                                SettingItem(
+                                    title = "Atur equalizer",
+                                    subtitle = "Buka pengaturan equalizer 10 band",
+                                    onClick = { navController.navigate(MediaQualityDestination) },
+                                )
                             }
                         }
                     }
@@ -3172,8 +3176,8 @@ fun SettingScreen(
                         },
                     )
                     SettingItem(
-                        title = stringResource(Res.string.import_data),
-                        subtitle = stringResource(Res.string.import_playlists_from_other_apps),
+                        title = "Impor Spotify",
+                        subtitle = "Pilih file ekspor Spotify (JSON) untuk mencocokkan dan menyimpan playlist.",
                         onClick = {
                             coroutineScope.launch {
                                 importLauncher.launch()
@@ -3210,7 +3214,7 @@ fun SettingScreen(
                             if (updateChannel == DataStoreManager.FDROID) {
                                 "F-Droid"
                             } else {
-                                "SimpMusic GitHub Release"
+                                "Rilis GitHub Sonavia"
                             },
                         onClick = {
                             viewModel.setAlertData(
@@ -3221,7 +3225,7 @@ fun SettingScreen(
                                             listSelect =
                                                 listOf(
                                                     (updateChannel == DataStoreManager.FDROID) to "F-Droid",
-                                                    (updateChannel == DataStoreManager.GITHUB) to "SimpMusic GitHub Release",
+                                                    (updateChannel == DataStoreManager.GITHUB) to "Rilis GitHub Sonavia",
                                                 ),
                                         ),
                                     confirm =
@@ -3229,7 +3233,7 @@ fun SettingScreen(
                                             viewModel.setUpdateChannel(
                                                 when (state.selectOne?.getSelected()) {
                                                     "F-Droid" -> DataStoreManager.FDROID
-                                                    "SimpMusic GitHub Release" -> DataStoreManager.GITHUB
+                                                    "Rilis GitHub Sonavia" -> DataStoreManager.GITHUB
                                                     else -> DataStoreManager.GITHUB
                                                 },
                                             )
@@ -3244,41 +3248,6 @@ fun SettingScreen(
                         subtitle = checkForUpdateSubtitle,
                         onClick = {
                             sharedViewModel.checkForUpdate()
-                        },
-                    )
-                    SettingItem(
-                        title = stringResource(Res.string.author),
-                        subtitle = stringResource(Res.string.maxrave_dev),
-                        onClick = {
-                            uriHandler.openUri("https://github.com/maxrave-dev")
-                        },
-                    )
-                    SettingItem(
-                        title = stringResource(Res.string.follow_me_on_x),
-                        subtitle = "@maxrave_dev",
-                        onClick = {
-                            uriHandler.openUri("https://x.com/maxrave_dev")
-                        },
-                    )
-                    SettingItem(
-                        title = stringResource(Res.string.developer_blog),
-                        subtitle = stringResource(Res.string.developer_blog_tagline),
-                        onClick = {
-                            uriHandler.openUri("https://www.simpmusic.org/blogs")
-                        },
-                    )
-                    if (getPlatform() == Platform.Android || getPlatform() == Platform.iOS) {
-                        SettingItem(
-                            title = stringResource(Res.string.blog_notification_title),
-                            subtitle = stringResource(Res.string.blog_notification_description),
-                            switch = (blogNotificationEnabled to { viewModel.setBlogNotificationEnabled(it) }),
-                        )
-                    }
-                    SettingItem(
-                        title = stringResource(Res.string.buy_me_a_coffee),
-                        subtitle = stringResource(Res.string.donation),
-                        onClick = {
-                            uriHandler.openUri("https://github.com/sponsors/maxrave-dev")
                         },
                     )
                     SettingItem(
@@ -3302,7 +3271,7 @@ fun SettingScreen(
                 }
             }
             item(key = "end") {
-                EndOfPage()
+                EndOfPage(withoutCredit = true)
             }
         }
     }

@@ -1,4 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.other
+import simpmusic.composeapp.generated.resources.sonavia_jalur
+import androidx.compose.foundation.Image
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -124,7 +126,6 @@ import com.maxrave.simpmusic.ui.component.EndOfPage
 import com.maxrave.simpmusic.ui.component.NowPlayingBottomSheet
 import com.maxrave.simpmusic.ui.component.PlaylistFullWidthItems
 import com.maxrave.simpmusic.ui.component.ShimmerSearchItem
-import com.maxrave.simpmusic.ui.component.SimpMusicChartButton
 import com.maxrave.simpmusic.ui.component.SongFullWidthItems
 import com.maxrave.simpmusic.ui.component.selection.SelectedSongsBottomSheet
 import com.maxrave.simpmusic.ui.component.selection.SongSelectionTopAppBar
@@ -732,7 +733,7 @@ fun SearchScreen(
                                 }
                             }
                             item(span = { GridItemSpan(maxLineSpan) }) {
-                                EndOfPage()
+                                EndOfPage(withoutCredit = true)
                             }
                         }
                         VerticalScrollBar(
@@ -1057,6 +1058,17 @@ fun SearchScreen(
                         .windowInsetsPadding(WindowInsets.statusBars)
                         .padding(vertical = 10.dp),
             ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Image(
+                painter = painterResource(Res.drawable.sonavia_jalur),
+                contentDescription = "Logo Sonavia",
+                modifier = Modifier.size(30.dp),
+            )
+            Text("Sonavia", modifier = Modifier.padding(start = 8.dp), style = typo().titleMedium, color = MaterialTheme.colorScheme.onBackground)
+        }
         AnimatedVisibility(visible = selectionState.isActive) {
             SongSelectionTopAppBar(
                 state = selectionState,
@@ -1156,13 +1168,13 @@ fun SearchScreen(
                                     ) {
                                         Icon(
                                             imageVector = SimpIcons.ArrowBackIosNew,
-                                            contentDescription = "Back",
+                                            contentDescription = "Kembali",
                                         )
                                     }
                                 } else {
                                     Icon(
                                         imageVector = SimpIcons.Search,
-                                        contentDescription = "Search",
+                                        contentDescription = "Cari",
                                     )
                                 }
                             }
@@ -1180,7 +1192,7 @@ fun SearchScreen(
                             ) {
                                 Icon(
                                     imageVector = SimpIcons.Close,
-                                    contentDescription = "Clear search",
+                                    contentDescription = "Hapus pencarian",
                                 )
                             }
                         } else if (getPlatform() == Platform.Android || getPlatform() == Platform.iOS) {
@@ -1215,7 +1227,7 @@ fun SearchScreen(
                 // Filter chips ride along inside the blurred block instead of sitting in the
                 // results branch. That way searchBarHeight covers them too, results scroll
                 // underneath the whole thing, and the glass has something to blur.
-                AnimatedVisibility(visible = searchUIType == SearchUIType.SEARCH_RESULTS) {
+                AnimatedVisibility(visible = true) {
                     Row(
                         modifier =
                             Modifier
@@ -1223,7 +1235,7 @@ fun SearchScreen(
                                 .padding(top = 10.dp)
                                 .padding(horizontal = 12.dp),
                     ) {
-                        SearchType.entries.forEach { id ->
+                        SearchType.entries.filter { it !in setOf(SearchType.VIDEOS, SearchType.FEATURED_PLAYLISTS, SearchType.PODCASTS) }.forEach { id ->
                             val isSelected = id == searchScreenState.searchType
                             Spacer(modifier = Modifier.width(4.dp))
                             Chip(

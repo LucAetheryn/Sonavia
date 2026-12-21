@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+import com.maxrave.simpmusic.ui.screen.player.content.applemusic.AudioOutputSheetHost
 
 package com.maxrave.simpmusic.ui.screen.player
 
@@ -415,6 +416,9 @@ fun NowPlayingScreenContent(
     var showInfoBottomSheet by rememberSaveable {
         mutableStateOf(false)
     }
+    var showOutputSheet by rememberSaveable {
+        mutableStateOf(false)
+    }
 
     var showCommentsSheet by rememberSaveable {
         mutableStateOf(false)
@@ -708,6 +712,8 @@ fun NowPlayingScreenContent(
             onShowMoreSheet = { showSheet = true },
             onShowQueue = { showQueueBottomSheet = true },
             onShowInfo = { showInfoBottomSheet = true },
+            onShowAudioOutput = { showOutputSheet = true },
+            onShowSleepTimer = { showSheet = true },
             onShowAddToPlaylist = { showAddToPlaylistDirectly = true },
             onShowComments = {
                 commentDraft = ""
@@ -888,6 +894,13 @@ fun NowPlayingScreenContent(
                 navController.navigate(PlaylistDestination(playlistId = id))
                 onDismiss()
             },
+        )
+    }
+
+    if (showOutputSheet) {
+        AudioOutputSheetHost(
+            castState = state.castState,
+            onDismiss = { showOutputSheet = false },
         )
     }
 

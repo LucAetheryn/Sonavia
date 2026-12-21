@@ -1,4 +1,13 @@
 package com.maxrave.simpmusic.ui.screen.home
+import simpmusic.composeapp.generated.resources.audio_output
+import simpmusic.composeapp.generated.resources.audio_output_settings
+import simpmusic.composeapp.generated.resources.audio_output_choose_device
+import org.koin.compose.koinInject
+import com.maxrave.simpmusic.viewModel.SharedViewModel
+import com.maxrave.simpmusic.ui.screen.player.content.applemusic.AudioOutputSheetHost
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -79,7 +88,10 @@ fun MediaQualityScreen(
     innerPadding: PaddingValues,
     navController: NavController,
     viewModel: MediaQualityViewModel = koinViewModel(),
+    sharedViewModel: SharedViewModel = koinInject(),
 ) {
+    var showOutputSheet by rememberSaveable { mutableStateOf(false) }
+    val castState by sharedViewModel.castState.collectAsStateWithLifecycle()
     val audio by viewModel.audio.collectAsStateWithLifecycle()
     val audioMobile by viewModel.audioMobile.collectAsStateWithLifecycle()
     val audioDownload by viewModel.audioDownload.collectAsStateWithLifecycle()
@@ -88,7 +100,7 @@ fun MediaQualityScreen(
     val videoDownload by viewModel.videoDownload.collectAsStateWithLifecycle()
     val smallerArtwork by viewModel.smallerArtwork.collectAsStateWithLifecycle()
     val hasMobileData = getPlatform() != Platform.Desktop
-    val title = stringResource(Res.string.media_quality)
+    val title = stringResource(Res.string.audio_output_settings)
     val listState = rememberLazyListState()
     val hazeState = rememberHazeState()
     val showPinnedBar by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
@@ -125,6 +137,18 @@ fun MediaQualityScreen(
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     )
                 }
+            }
+            item(key = "audio_output") {
+                SettingGroup(title = stringResource(Res.string.audio_output)) {
+                    SettingItem(
+                        title = stringResource(Res.string.audio_output_choose_device),
+                        subtitle = "",
+                        onClick = { showOutputSheet = true },
+                    )
+                }
+            }
+            item(key = "equalizer") {
+                EqualizerSection()
             }
             item(key = "audio_wifi") {
                 SettingGroup(
@@ -192,7 +216,7 @@ fun MediaQualityScreen(
                 }
             }
             item(key = "end") {
-                EndOfPage()
+                EndOfPage(withoutCredit = true)
             }
         }
         VerticalScrollBar(
@@ -210,6 +234,12 @@ fun MediaQualityScreen(
                 onBack = { navController.navigateUp() },
                 title = title,
                 modifier = Modifier.hazeBlur(HazeInput.Sources(hazeState), barBlurStyle(barTint, 0.3f)),
+            )
+        }
+        if (showOutputSheet) {
+            AudioOutputSheetHost(
+                castState = castState,
+                onDismiss = { showOutputSheet = false },
             )
         }
     }

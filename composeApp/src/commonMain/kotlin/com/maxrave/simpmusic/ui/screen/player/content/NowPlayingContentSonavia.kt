@@ -1,4 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.player.content
+import com.maxrave.simpmusic.ui.icon.Speaker
+import com.maxrave.simpmusic.ui.icon.AvTimer
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -41,7 +43,6 @@ import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.maxrave.simpmusic.ui.component.PlayerControlLayout
-import com.maxrave.simpmusic.ui.icon.PlayArrow
 import com.maxrave.simpmusic.ui.icon.QueueMusic
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.icon.Lyrics
@@ -66,11 +67,6 @@ fun NowPlayingContentSonavia(
     val duration = state.timelineState.total.coerceAtLeast(0L)
     val position = state.timelineState.current.coerceIn(0L, duration.coerceAtLeast(0L))
     val progress = (state.sliderValue / 100f).coerceIn(0f, 1f)
-    var showSignalPath by remember { mutableStateOf(false) }
-    if (showSignalPath) {
-        SonaviaSignalPathDialog(qualityLabel = state.audioQualityLabel, onDismiss = { showSignalPath = false })
-    }
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -179,28 +175,26 @@ fun NowPlayingContentSonavia(
                 modifier = Modifier.weight(1f),
             )
             PlayerUtilityAction(
-                label = "Info",
-                icon = SimpIcons.PlayArrow,
-                onClick = actions.onShowInfo,
+                label = "Keluaran",
+                icon = SimpIcons.Speaker,
+                onClick = actions.onShowAudioOutput,
+                modifier = Modifier.weight(1f),
+            )
+            PlayerUtilityAction(
+                label = "Pewaktu",
+                icon = SimpIcons.AvTimer,
+                onClick = actions.onShowSleepTimer,
                 modifier = Modifier.weight(1f),
             )
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Surface(color = surface, shape = CircleShape, onClick = { showSignalPath = true }) {
-                Text(
-                    "JALUR SINYAL" + (state.audioQualityLabel?.let { " · $it" } ?: ""),
-                    color = muted,
-                    fontSize = 10.sp,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                )
-            }
-            Surface(color = surface, shape = CircleShape) {
-                Text("SUMBER AUDIO", color = muted, fontSize = 10.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp))
-            }
+        Surface(color = surface, shape = CircleShape) {
+            Text(
+                state.audioQualityLabel?.let { "Kualitas audio · $it" } ?: "Kualitas audio belum diketahui",
+                color = muted,
+                fontSize = 10.sp,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+            )
         }
     }
 }
@@ -224,7 +218,7 @@ private fun PlayerUtilityAction(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = label, modifier = Modifier.size(20.dp))
             Text(label, fontSize = 11.sp)
         }
     }

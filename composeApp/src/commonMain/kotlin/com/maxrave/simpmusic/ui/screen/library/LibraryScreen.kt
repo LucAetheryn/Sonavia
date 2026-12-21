@@ -1,4 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.library
+import com.maxrave.simpmusic.ui.icon.Settings
+import simpmusic.composeapp.generated.resources.sonavia_jalur
+import androidx.compose.foundation.Image
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -348,7 +351,7 @@ fun LibraryScreen(
                             )
                         }
                         item {
-                            EndOfPage()
+                            EndOfPage(withoutCredit = true)
                         }
                     }
                     VerticalScrollBar(
@@ -465,6 +468,13 @@ fun LibraryScreen(
                 topAppBarHeight = with(density) { coordinates.size.height.toDp() }
             },
     ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Image(painter = painterResource(Res.drawable.sonavia_jalur), contentDescription = "Logo Sonavia", modifier = Modifier.size(30.dp))
+            Text("Sonavia", modifier = Modifier.padding(start = 8.dp), style = typo().titleMedium, color = MaterialTheme.colorScheme.onBackground)
+        }
         TopAppBar(
             title = {
                 Text(
@@ -504,6 +514,9 @@ fun LibraryScreen(
             // The Library bar had no actions slot at all — added for the Listen Together entry,
             // which the design canvas puts on Home AND Library.
             actions = {
+                IconButton(onClick = { navController.navigate(SettingsDestination) }) {
+                    Icon(SimpIcons.Settings, contentDescription = "Setelan")
+                }
                 IconButton(onClick = { showAddSheet = true }) {
                     Icon(SimpIcons.Add, contentDescription = "Buat playlist")
                 }
