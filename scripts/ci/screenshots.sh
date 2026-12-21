@@ -15,7 +15,7 @@ shot() {
   timeout 30 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1
   echo "foto $1"
 }
-tap() { python3 scripts/ci/ui_tap.py "$@" || true; }
+tap() { python3 scripts/ci/ui_tap.py "$@"; }
 # dialog "tidak merespons" (ANR) dari peluncur emulator yang lambat: pilih Tunggu
 anr() { tap "Wait" "Tunggu"; }
 
