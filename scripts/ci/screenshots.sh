@@ -39,7 +39,8 @@ done
 shot 01-beranda
 
 tap "Cari" "Search" "Pencarian" || adb shell input tap 824 2231; sleep 2; shot 02-cari
-tap "Pustaka" "Library"; shot 03-pustaka
+adb shell input keyevent 4; sleep 3; anr
+tap "Pustaka" "Library" || adb shell input tap 577 2231; sleep 2; shot 03-pustaka
 tap "Setelan" "Pengaturan" "Settings"; shot 04-setelan
 tap "Profil";  shot 05-profil
 adb shell input keyevent 4; sleep 2
