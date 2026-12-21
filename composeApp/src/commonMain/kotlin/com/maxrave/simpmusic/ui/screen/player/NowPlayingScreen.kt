@@ -1,7 +1,8 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
-import com.maxrave.simpmusic.ui.screen.player.content.applemusic.AudioOutputSheetHost
 
 package com.maxrave.simpmusic.ui.screen.player
+
+import com.maxrave.simpmusic.ui.screen.player.content.applemusic.AudioOutputSheetHost
 
 import com.maxrave.simpmusic.ui.navigation.destination.list.PlaylistDestination
 import androidx.compose.animation.Animatable

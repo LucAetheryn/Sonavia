@@ -1,4 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.library
+
+import androidx.compose.ui.Alignment
 import com.maxrave.simpmusic.ui.icon.Settings
 import simpmusic.composeapp.generated.resources.sonavia_jalur
 import androidx.compose.foundation.Image

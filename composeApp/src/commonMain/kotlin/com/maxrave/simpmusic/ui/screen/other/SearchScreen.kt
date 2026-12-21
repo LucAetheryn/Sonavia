@@ -1,4 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.other
+
+import com.maxrave.simpmusic.ui.component.SimpMusicChartButton
 import simpmusic.composeapp.generated.resources.sonavia_jalur
 import androidx.compose.foundation.Image
 
