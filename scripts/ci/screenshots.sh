@@ -10,12 +10,16 @@ adb install -r -g "$APK" || { echo "pasang gagal"; exit 1; }
 
 shot() {
   sleep 3
+  anr; sleep 2
   timeout 30 adb exec-out screencap -p > "$OUT/$1.png"
   timeout 30 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1
   echo "foto $1"
 }
 tap() { python3 scripts/ci/ui_tap.py "$@" || true; }
+# dialog "tidak merespons" (ANR) dari peluncur emulator yang lambat: pilih Tunggu
+anr() { tap "Wait" "Tunggu"; }
 
+for k in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $k 0 >/dev/null 2>&1 || true; done
 adb shell cmd locale set-app-locales "$PKG" --locales id >/dev/null 2>&1 || true
 echo "--- resolusi aktivitas peluncur"
 adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$PKG" | tee "$OUT/resolve.txt"
@@ -26,7 +30,8 @@ sleep 25
 shot 00-awal
 
 # tutup dialog atau layar sambutan yang mungkin muncul
-for i in 1 2 3; do
+for i in 1 2 3 4; do
+  anr
   tap "Batal" "Cancel" "Lewati" "Skip" "Nanti" "Tolak" "Izinkan" "Allow" "OK" "Oke"
   sleep 3
 done
