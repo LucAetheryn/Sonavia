@@ -1,7 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.other
+import com.maxrave.simpmusic.ui.component.SonaviaJalurMark
 
 import com.maxrave.simpmusic.ui.component.SimpMusicChartButton
-import simpmusic.composeapp.generated.resources.sonavia_jalur
 import androidx.compose.foundation.Image
 
 import androidx.compose.animation.AnimatedContent
@@ -1064,11 +1064,7 @@ fun SearchScreen(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Image(
-                painter = painterResource(Res.drawable.sonavia_jalur),
-                contentDescription = "Logo Sonavia",
-                modifier = Modifier.size(30.dp),
-            )
+            SonaviaJalurMark(modifier = Modifier.size(30.dp))
             Text("Sonavia", modifier = Modifier.padding(start = 8.dp), style = typo().titleMedium, color = MaterialTheme.colorScheme.onBackground)
         }
         AnimatedVisibility(visible = selectionState.isActive) {
