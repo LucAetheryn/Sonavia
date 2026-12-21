@@ -259,7 +259,15 @@ fun App(
             // set its graph, and navigating then throws. Wait here, before any setIntent(null):
             // clearing the intent changes this effect's key and would cancel the wait.
             navController.currentBackStackEntryFlow.first()
-            if (data.scheme == "simpmusic" && data.host == "notification") {
+            if (data.scheme == "sonavia" && data.host == "preview") {
+                // Pratinjau data contoh untuk tangkapan layar CI: sonavia://preview/player
+                viewModel.setIntent(null)
+                navController.navigate(
+                    com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination(
+                        kind = data.pathSegments.firstOrNull() ?: "player",
+                    ),
+                )
+            } else if (data.scheme == "simpmusic" && data.host == "notification") {
                 viewModel.setIntent(null)
                 navController.navigate(
                     NotificationDestination,

@@ -23,6 +23,9 @@ import com.maxrave.simpmusic.getPlatform
 import com.maxrave.simpmusic.ui.navigation.destination.home.AnalyticsDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination
+import com.maxrave.simpmusic.ui.screen.other.SonaviaPreviewScreen
+import androidx.navigation.toRoute
 import com.maxrave.simpmusic.ui.screen.home.InfoSonaviaScreen
 import com.maxrave.simpmusic.ui.screen.home.ProfileScreen
 import com.maxrave.simpmusic.ui.navigation.destination.home.HomeDestination
@@ -119,6 +122,9 @@ fun AppNavigationGraph(
                 innerPadding = innerPadding,
                 navController = navController,
             )
+        }
+        screen<SonaviaPreviewDestination> { entry ->
+            SonaviaPreviewScreen(kind = entry.toRoute<SonaviaPreviewDestination>().kind)
         }
         screen<ProfileDestination> {
             ProfileScreen(
