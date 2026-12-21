@@ -2,7 +2,7 @@
 
 Sebelas mockup di `docs/design/screens/` adalah **desain target** (gambar rancangan, isi berupa data contoh seperti "Judul Lagu"). Ini bukan tangkapan layar aplikasi. Implementasi harus mengikuti tata letak, hierarki, dan token di `DESIGN.md`, tetapi data harus asli dan fitur yang belum ada tidak boleh ditampilkan seolah-olah ada.
 
-Navigasi bawah: **Beranda, Cari, Pustaka, Setelan** (empat tab). Profil dan Info Sonavia dibuka dari Setelan.
+Navigasi bawah: lihat bagian "Keputusan pemilik: navigasi bawah" di akhir berkas ini (bukan empat tab). Profil dan Info Sonavia dibuka dari Setelan.
 
 | # | Layar | Berkas | Unsur utama |
 |---|---|---|---|

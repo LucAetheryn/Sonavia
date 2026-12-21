@@ -32,7 +32,7 @@ shot 00-awal
 # tutup dialog atau layar sambutan yang mungkin muncul
 for i in 1 2 3 4; do
   anr
-  tap "Batal" "Cancel" "Lewati" "Skip" "Nanti" "Tolak" "Izinkan" "Allow" "OK" "Oke"
+  tap "Batalkan" "Batal" "Cancel" "Lewati" "Skip" "Nanti" "Tolak" "Izinkan" "Allow" "OK" "Oke"
   sleep 3
 done
 shot 01-beranda
