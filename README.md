@@ -104,7 +104,7 @@ Delapan kemampuan di atas merupakan arah desain dan pembeda yang ingin dikembang
 
 <div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/unduh-mobile.svg"><img src="assets/header/unduh-desktop.svg" width="100%" alt="Unduh dan coba Sonavia"></picture></div>
 
-Build uji (APK debug) tersedia di halaman **[Rilis](https://github.com/LucAetheryn/Sonavia/releases)**.
+Build uji tersedia di halaman **[Rilis](https://github.com/LucAetheryn/Sonavia/releases)**. Pasang **[rilis uji (lebih ringan dan mulus, R8)](https://github.com/LucAetheryn/Sonavia/releases/tag/rilis-uji-terbaru)** untuk pemakaian sehari-hari; **[APK debug](https://github.com/LucAetheryn/Sonavia/releases/tag/debug-terbaru)** hanya untuk pengembang karena lebih berat.
 
 | Berkas | Untuk |
 |---|---|
