@@ -1220,9 +1220,9 @@ fun QueueBottomSheet(
                                     onDismiss()
                                 }
                             }) {
-                                Icon(
-                                    imageVector = SimpIcons.KeyboardArrowDown,
-                                    contentDescription = "",
+                                SonaviaIcon(
+                                    SonaviaIcons.Chevron,
+                                    contentDescription = "Tutup antrean",
                                     tint = rememberSurfaceDarkColors().content,
                                 )
                             }
@@ -2657,11 +2657,12 @@ fun SleepTimerBottomSheet(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Image(
-                        imageVector = SimpIcons.AccessAlarm,
+                    SonaviaIcon(
+                        SonaviaIcons.Timer,
                         contentDescription = null,
-                        colorFilter = ColorFilter.tint(seed),
-                        modifier = Modifier.size(20.dp),
+                        tint = seed,
+                        accent = seed,
+                        size = 20.dp,
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(

@@ -455,10 +455,11 @@ fun FullscreenLyricsContent(
                         IconButton(
                             onClick = { showNowPlayingSheet = true },
                         ) {
-                            Icon(
-                                imageVector = SimpIcons.MoreVert,
-                                contentDescription = "",
+                            SonaviaIcon(
+                                SonaviaIcons.More,
+                                contentDescription = "Lainnya",
                                 tint = Color.White,
+                                accent = Color.White,
                             )
                         }
                     }
@@ -721,10 +722,10 @@ fun FullscreenLyricsContent(
                                                         showControlButtons = true
                                                     },
                                                 ) {
-                                                    Icon(
-                                                        imageVector = SimpIcons.QueueMusic,
+                                                    SonaviaIcon(
+                                                        SonaviaIcons.Queue,
                                                         tint = Color.White,
-                                                        contentDescription = "",
+                                                        contentDescription = "Antrean",
                                                     )
                                                 }
                                             }
@@ -1043,7 +1044,7 @@ private fun FullscreenLyricsDesktopChrome(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onDismiss) {
-                Icon(imageVector = SimpIcons.Close, contentDescription = "", tint = Color.White)
+                SonaviaIcon(SonaviaIcons.Close, contentDescription = "Tutup", tint = Color.White)
             }
             IconButton(onClick = { toggleMiniPlayer() }) {
                 Icon(
