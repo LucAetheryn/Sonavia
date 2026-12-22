@@ -102,6 +102,7 @@ import com.eygraber.uri.toKmpUri
 import com.maxrave.common.ITAG
 import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDestination
 import com.maxrave.simpmusic.ui.component.LocalSettingSectionPage
 import com.maxrave.simpmusic.ui.component.SettingHubCard
@@ -948,6 +949,11 @@ fun SettingScreen(
                         }
                     }
                     if (vis("akun")) SettingGroup(title = "Sonavia", initiallyExpanded = true) {
+                        SettingItem(
+                            title = "Akun Sonavia",
+                            subtitle = "Masuk atau buat akun, cadangkan dan pulihkan pustaka",
+                            onClick = { navController.navigate(AccountDestination) },
+                        )
                         SettingItem(
                             title = "Profil",
                             subtitle = "Akun, level pendengar, dan rangkaian harian",

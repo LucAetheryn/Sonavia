@@ -267,6 +267,7 @@ fun App(
                     "bersama" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherDestination)
                     "spotify" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.login.SpotifyLoginDestination)
                     "masuk" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.login.LoginDestination)
+                    "akun" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination)
                     else ->
                         navController.navigate(
                             com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination(kind = kind),

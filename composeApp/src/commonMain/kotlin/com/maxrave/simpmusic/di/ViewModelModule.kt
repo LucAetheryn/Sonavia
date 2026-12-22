@@ -4,6 +4,7 @@ import com.maxrave.simpmusic.viewModel.AlbumViewModel
 import com.maxrave.simpmusic.utils.VersionManager
 import com.maxrave.simpmusic.viewModel.AnalyticsViewModel
 import com.maxrave.simpmusic.viewModel.ProfileViewModel
+import com.maxrave.simpmusic.viewModel.AccountViewModel
 import com.maxrave.simpmusic.viewModel.BlockedContentViewModel
 import com.maxrave.simpmusic.viewModel.ListenTogetherSettingsViewModel
 import com.maxrave.simpmusic.viewModel.ListenTogetherViewModel
@@ -229,6 +230,9 @@ val viewModelModule =
                 get(),
                 get(),
             )
+        }
+        viewModel {
+            AccountViewModel(get(), get(), get(), get())
         }
         viewModel {
             ProfileViewModel(

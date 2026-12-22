@@ -11,6 +11,8 @@ import com.maxrave.simpmusic.ui.navigation.destination.home.MoodDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.NotificationDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.RadioBuilderDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
+import com.maxrave.simpmusic.ui.screen.home.AccountScreen
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDestination
 import androidx.navigation.toRoute
 import com.maxrave.simpmusic.ui.screen.home.ListenTogetherScreen
@@ -78,6 +80,12 @@ fun NavGraphBuilder.homeScreenGraph(
     }
     screen<SettingsDestination> {
         SettingScreen(
+            navController = navController,
+            innerPadding = innerPadding,
+        )
+    }
+    screen<AccountDestination> {
+        AccountScreen(
             navController = navController,
             innerPadding = innerPadding,
         )
