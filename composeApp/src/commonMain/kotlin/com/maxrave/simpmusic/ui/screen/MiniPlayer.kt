@@ -126,14 +126,8 @@ import com.maxrave.simpmusic.ui.component.ValueSlider
 import com.maxrave.simpmusic.ui.component.liquidGlass
 import com.maxrave.simpmusic.ui.component.rememberGlassLuminance
 import com.maxrave.simpmusic.ui.component.rememberHolderPainter
-import com.maxrave.simpmusic.ui.icon.Close
-import com.maxrave.simpmusic.ui.icon.Headphones
-import com.maxrave.simpmusic.ui.icon.OpenInFull
-import com.maxrave.simpmusic.ui.icon.PictureInPictureAlt
-import com.maxrave.simpmusic.ui.icon.QueueMusic
-import com.maxrave.simpmusic.ui.icon.SimpIcons
-import com.maxrave.simpmusic.ui.icon.VolumeOff
-import com.maxrave.simpmusic.ui.icon.VolumeUp
+import com.maxrave.simpmusic.ui.component.SonaviaIcon
+import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.simpmusic.ui.screen.player.content.toAudioQualityLabel
 import com.maxrave.simpmusic.ui.theme.ArtworkShape
 import com.maxrave.simpmusic.ui.theme.LocalIsDarkTheme
@@ -916,7 +910,7 @@ fun MiniPlayer(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(
-                                    imageVector = SimpIcons.Headphones,
+                                    imageVector = SonaviaIcons.Output,
                                     contentDescription = null,
                                     tint = textColor.copy(alpha = 0.45f),
                                     modifier = Modifier.size(13.dp),
@@ -992,9 +986,9 @@ fun MiniPlayer(
                         },
                     ) {
                         Icon(
-                            imageVector = SimpIcons.QueueMusic,
+                            imageVector = SonaviaIcons.Queue,
                             tint = textColor,
-                            contentDescription = "",
+                            contentDescription = "Antrean",
                         )
                     }
                     // Desktop mini player button (JVM only)
@@ -1054,9 +1048,9 @@ fun MiniPlayer(
                             Icon(
                                 imageVector =
                                     if (controllerState.volume > 0f) {
-                                        SimpIcons.VolumeUp
+                                        SonaviaIcons.Speaker
                                     } else {
-                                        SimpIcons.VolumeOff
+                                        SonaviaIcons.Speaker
                                     },
                                 tint = textColor,
                                 contentDescription = if (controllerState.volume > 0f) "Mute" else "Unmute",
@@ -1195,7 +1189,7 @@ fun MiniPlayer(
                         }
                     }
                     IconButton(onClick = { onClose() }) {
-                        Icon(SimpIcons.Close, "", tint = textColor)
+                        SonaviaIcon(SonaviaIcons.Close, contentDescription = "Tutup", tint = textColor)
                     }
                 }
             }
