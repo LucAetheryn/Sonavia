@@ -3,7 +3,6 @@ package com.maxrave.simpmusic.ui.navigation.graph
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.toRoute
 import com.maxrave.simpmusic.ui.navigation.destination.home.AppLogDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.CreditDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherDestination
@@ -12,6 +11,8 @@ import com.maxrave.simpmusic.ui.navigation.destination.home.MoodDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.NotificationDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.RadioBuilderDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDestination
+import androidx.navigation.toRoute
 import com.maxrave.simpmusic.ui.screen.home.ListenTogetherScreen
 import com.maxrave.simpmusic.ui.screen.home.ListenTogetherSettingsScreen
 import com.maxrave.simpmusic.ui.screen.home.MoodScreen
@@ -79,6 +80,13 @@ fun NavGraphBuilder.homeScreenGraph(
         SettingScreen(
             navController = navController,
             innerPadding = innerPadding,
+        )
+    }
+    screen<SettingsSectionDestination> { entry ->
+        SettingScreen(
+            navController = navController,
+            innerPadding = innerPadding,
+            section = entry.toRoute<SettingsSectionDestination>().section,
         )
     }
 }

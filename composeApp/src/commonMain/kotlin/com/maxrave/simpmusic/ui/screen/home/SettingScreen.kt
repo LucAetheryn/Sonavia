@@ -102,6 +102,11 @@ import com.eygraber.uri.toKmpUri
 import com.maxrave.common.ITAG
 import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDestination
+import com.maxrave.simpmusic.ui.component.LocalSettingSectionPage
+import com.maxrave.simpmusic.ui.component.SettingHubCard
+import com.maxrave.simpmusic.ui.component.SettingHubRow
+import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.common.LIMIT_CACHE_SIZE
 import com.maxrave.common.QUALITY
 import com.maxrave.common.SUPPORTED_LANGUAGE
@@ -624,6 +629,8 @@ import simpmusic.composeapp.generated.resources.media_quality_kbps
 fun SettingScreen(
     innerPadding: PaddingValues,
     navController: NavController,
+    // null = halaman utama (daftar bagian); selain itu isi satu bagian: akun, pemutaran, lirik, ...
+    section: String? = null,
     viewModel: SettingsViewModel = koinViewModel(),
     sharedViewModel: SharedViewModel = koinInject(),
     lyricsSourcesViewModel: LyricsSourcesViewModel = koinViewModel(),
@@ -850,6 +857,9 @@ fun SettingScreen(
     // against it through LocalSettingSearch, so nothing below has to know the search exists.
     var searchQuery by rememberSaveable { mutableStateOf("") }
     val searchText = remember(searchQuery) { searchKey(searchQuery.trim()) }
+    // Halaman utama hanya menampilkan daftar bagian; mengetik di pencarian membuka semua grup yang cocok.
+    val showHub = section == null && searchQuery.isBlank()
+    val vis: (String) -> Boolean = { key -> !showHub && (section == null || section == key) }
     // The toolbar is part of the list and scrolls away with it; a pinned, frosted copy takes over
     // once the Devices group has gone under it — Playlist's and Artist's way. The group's height
     // (top padding, header, card) is the scroll that carries it fully under the bar.
@@ -881,7 +891,7 @@ fun SettingScreen(
                     }
             },
     )
-    CompositionLocalProvider(LocalSettingSearch provides searchText) {
+    CompositionLocalProvider(LocalSettingSearch provides searchText, LocalSettingSectionPage provides (section != null)) {
         LazyColumn(
             state = settingListState,
             // Ruang ekstra agar item terakhir tidak tertutup bar navigasi melayang.
@@ -900,6 +910,7 @@ fun SettingScreen(
                     // where the pinned copy appears; the list's top padding already clears the status bar.
                     SettingTopBar(
                         onBack = { navController.navigateUp() },
+                        title = settingSectionTitle(section),
                         windowInsets = WindowInsets(0),
                         modifier =
                             Modifier.layout { measurable, constraints ->
@@ -918,7 +929,25 @@ fun SettingScreen(
                         shape = SettingGroupShape,
                         containerColor = settingGroupBackground(),
                     )
-                    SettingGroup(title = "Sonavia", initiallyExpanded = true) {
+                    if (showHub) {
+                        SettingHubCard {
+                            SettingHubRow(SonaviaIcons.Profile, "Akun dan profil", "Profil, level pendengar, sinkron perangkat") { navController.navigate(SettingsSectionDestination("akun")) }
+                            SettingHubRow(SonaviaIcons.Play, "Pemutaran", "Kualitas, audio, lewati bagian sponsor") { navController.navigate(SettingsSectionDestination("pemutaran")) }
+                            SettingHubRow(SonaviaIcons.Lyrics, "Lirik", "Sumber lirik dan terjemahan") { navController.navigate(SettingsSectionDestination("lirik")) }
+                        }
+                        SettingHubCard {
+                            SettingHubRow(SonaviaIcons.Home, "Tampilan", "Tema, warna, dan bentuk antarmuka") { navController.navigate(SettingsSectionDestination("tampilan")) }
+                            SettingHubRow(SonaviaIcons.Settings, "Umum", "Bahasa, wilayah, bantuan") { navController.navigate(SettingsSectionDestination("umum")) }
+                            SettingHubRow(SonaviaIcons.Download, "Data", "Penyimpanan, cadangan, riwayat") { navController.navigate(SettingsSectionDestination("data")) }
+                        }
+                        SettingHubCard {
+                            SettingHubRow(SonaviaIcons.Import, "Layanan terhubung", "Spotify, Discord, Last.fm, ListenBrainz") { navController.navigate(SettingsSectionDestination("sumber")) }
+                        }
+                        SettingHubCard {
+                            SettingHubRow(SonaviaIcons.Note, "Info Sonavia", "Pembuat, lisensi, dan kredit") { navController.navigate(InfoSonaviaDestination) }
+                        }
+                    }
+                    if (vis("akun")) SettingGroup(title = "Sonavia", initiallyExpanded = true) {
                         SettingItem(
                             title = "Profil",
                             subtitle = "Akun, level pendengar, dan rangkaian harian",
@@ -931,7 +960,7 @@ fun SettingScreen(
                         )
                     }
                     // First of all, so a user with a problem finds where to ask before anything else.
-                    SettingGroup(title = stringResource(Res.string.help_and_feedback)) {
+                    if (vis("umum")) SettingGroup(title = stringResource(Res.string.help_and_feedback)) {
                         SettingItem(
                             title = stringResource(Res.string.help_report_bug),
                             subtitle = stringResource(Res.string.help_report_bug_description),
@@ -940,7 +969,7 @@ fun SettingScreen(
                     }
                     // Above every section, and inside item 0 rather than an item of its own, for the
                     // glow reason above.
-                    SettingGroup(
+                    if (vis("akun")) SettingGroup(
                         title = stringResource(Res.string.login_sync_section),
                         modifier = Modifier.onSizeChanged { devicesGroupHeightPx = it.height },
                     ) {
@@ -985,7 +1014,7 @@ fun SettingScreen(
                             onClick = { showLibrarySyncDialog = true },
                         )
                     }
-                    SettingGroup(title = stringResource(Res.string.user_interface)) {
+                    if (vis("tampilan")) SettingGroup(title = stringResource(Res.string.user_interface)) {
                         val themeModeLabels =
                             listOf(
                                 DataStoreManager.THEME_MODE_SYSTEM to stringResource(Res.string.theme_mode_system),
@@ -1352,7 +1381,7 @@ fun SettingScreen(
                     }
                 }
             }
-            item(key = "content") {
+            if (vis("umum")) item(key = "content") {
                 SettingGroup(title = stringResource(Res.string.content)) {
                     SettingItem(
                         title = stringResource(Res.string.youtube_account),
@@ -1772,7 +1801,7 @@ fun SettingScreen(
             }
             if (getPlatform() == Platform.iOS) {
                 // iOS has no system equalizer to choose, so its Audio group carries only the two switches.
-                item(key = "audio") {
+                if (vis("pemutaran")) item(key = "audio") {
                     SettingGroup(title = stringResource(Res.string.audio)) {
                         SettingItem(
                             title = stringResource(Res.string.normalize_volume),
@@ -1788,7 +1817,7 @@ fun SettingScreen(
                 }
             }
             if (getPlatform() == Platform.Android) {
-                item(key = "audio") {
+                if (vis("pemutaran")) item(key = "audio") {
                     SettingGroup(title = stringResource(Res.string.audio)) {
                         SettingItem(
                             title = stringResource(Res.string.normalize_volume),
@@ -1848,7 +1877,7 @@ fun SettingScreen(
                     }
                 }
             }
-            item(key = "playback") {
+            if (vis("pemutaran")) item(key = "playback") {
                 SettingGroup(title = stringResource(Res.string.playback)) {
                     // Under Playback rather than Audio because that whole group sits inside an
                     // Android-only branch — "Open system equalizer" is an Android feature — and this
@@ -2115,7 +2144,7 @@ fun SettingScreen(
             // Deliberately not part of "storage" further down, which is Android-only: tracking and the
             // rows it leaves behind exist on Desktop just the same. The switch that produces the history
             // and the button that erases it belong together.
-            item(key = "listening_history") {
+            if (vis("data")) item(key = "listening_history") {
                 SettingGroup(title = stringResource(Res.string.listening_history)) {
                     SettingItem(
                         title = stringResource(Res.string.local_tracking_title),
@@ -2145,7 +2174,7 @@ fun SettingScreen(
                     )
                 }
             }
-            item(key = "lyrics") {
+            if (vis("lirik")) item(key = "lyrics") {
                 SettingGroup(title = stringResource(Res.string.lyrics)) {
                     SettingItem(
                         title = stringResource(Res.string.lyrics_sources),
@@ -2316,7 +2345,7 @@ fun SettingScreen(
                     )
                 }
             }
-            item(key = "AI") {
+            if (vis("lirik")) item(key = "AI") {
                 SettingGroup(title = stringResource(Res.string.ai)) {
                     SettingItem(
                         title = stringResource(Res.string.ai_provider),
@@ -2472,7 +2501,7 @@ fun SettingScreen(
                     )
                 }
             }
-            item(key = "spotify") {
+            if (vis("sumber")) item(key = "spotify") {
                 SettingGroup(title = stringResource(Res.string.spotify)) {
                     SettingItem(
                         // The title follows the state: a row that still reads "Log in" while logged in
@@ -2521,7 +2550,7 @@ fun SettingScreen(
                     )
                 }
             }
-            item(key = "discord") {
+            if (vis("sumber")) item(key = "discord") {
                 SettingGroup(title = stringResource(Res.string.discord_integration)) {
                     SettingItem(
                         title =
@@ -2557,7 +2586,7 @@ fun SettingScreen(
             // Hidden entirely when the build carries no Last.fm credentials — a FOSS build, or a full
             // build whose local.properties has no key.
             if (viewModel.lastfmAvailable) {
-                item(key = "lastfm") {
+                if (vis("sumber")) item(key = "lastfm") {
                     SettingGroup(title = stringResource(Res.string.lastfm_integration)) {
                         SettingItem(
                             title =
@@ -2592,7 +2621,7 @@ fun SettingScreen(
                 }
             }
             // ListenBrainz needs no app credentials, so unlike Last.fm it shows in every build.
-            item(key = "listenbrainz") {
+            if (vis("sumber")) item(key = "listenbrainz") {
                 SettingGroup(title = stringResource(Res.string.listenbrainz)) {
                     SettingItem(
                         title =
@@ -2643,7 +2672,7 @@ fun SettingScreen(
                     )
                 }
             }
-            item(key = "sponsor_block") {
+            if (vis("pemutaran")) item(key = "sponsor_block") {
                 SettingGroup(
                     title = stringResource(Res.string.sponsorBlock),
                     // The project's note sits under the card, where a grouped list keeps its explanations.
@@ -2719,7 +2748,7 @@ fun SettingScreen(
                 }
             }
             if (getPlatform() == Platform.Android || getPlatform() == Platform.iOS) {
-                item(key = "storage") {
+                if (vis("data")) item(key = "storage") {
                     SettingGroup(title = stringResource(Res.string.storage)) {
                         SettingItem(
                             title = stringResource(Res.string.player_cache),
@@ -3028,7 +3057,7 @@ fun SettingScreen(
                     }
                 }
             }
-            item(key = "backup") {
+            if (vis("data")) item(key = "backup") {
                 SettingGroup(
                     title = stringResource(Res.string.backup),
                     footer = {
@@ -3189,7 +3218,7 @@ fun SettingScreen(
                     )
                 }
             }
-            item(key = "about_us") {
+            if (vis("info")) item(key = "about_us") {
                 SettingGroup(title = stringResource(Res.string.about_us)) {
                     SettingItem(
                         title = stringResource(Res.string.version),
@@ -3262,7 +3291,7 @@ fun SettingScreen(
                     )
                 }
             }
-            item(key = "developer_option") {
+            if (vis("info")) item(key = "developer_option") {
                 SettingGroup(title = stringResource(Res.string.developer_option)) {
                     SettingItem(
                         title = stringResource(Res.string.app_log),
@@ -3273,7 +3302,7 @@ fun SettingScreen(
                     )
                 }
             }
-            item(key = "end") {
+            if (!showHub) item(key = "end") {
                 EndOfPage(withoutCredit = true)
             }
         }
@@ -4492,3 +4521,19 @@ private fun kbpsLabel(label: String?): String {
     return kbps?.let { stringResource(Res.string.media_quality_kbps, it.toString()) } ?: normalized
 }
 
+
+
+/** Judul halaman Setelan: daftar bagian, atau nama bagian yang dibuka. */
+@Composable
+private fun settingSectionTitle(section: String?): String =
+    when (section) {
+        "akun" -> "Akun dan profil"
+        "pemutaran" -> "Pemutaran"
+        "lirik" -> "Lirik"
+        "tampilan" -> "Tampilan"
+        "umum" -> "Umum"
+        "data" -> "Data"
+        "sumber" -> "Layanan terhubung"
+        "info" -> "Info"
+        else -> stringResource(Res.string.settings)
+    }

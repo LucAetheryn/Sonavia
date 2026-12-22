@@ -13,6 +13,7 @@ import com.maxrave.simpmusic.ui.icon.Sensors
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.navigation.destination.home.AnalyticsDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.HomeDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
 import com.maxrave.simpmusic.ui.navigation.destination.library.LibraryDestination
 import com.maxrave.simpmusic.ui.navigation.destination.library.MixForYouDestination
 import com.maxrave.simpmusic.ui.navigation.destination.search.SearchDestination
@@ -24,6 +25,7 @@ import simpmusic.composeapp.generated.resources.home
 import simpmusic.composeapp.generated.resources.library
 import simpmusic.composeapp.generated.resources.mix
 import simpmusic.composeapp.generated.resources.search
+import simpmusic.composeapp.generated.resources.sonavia_you
 import kotlin.reflect.KClass
 
 @Composable
@@ -71,6 +73,16 @@ sealed class BottomNavScreen(
         title = Res.string.library,
         icon = {
             SonaviaIcon(SonaviaIcons.Library, contentDescription = null)
+        },
+    )
+
+    // Sonavia: profil ("Kamu") ada di bar, bukan hanya lewat ikon gerigi.
+    data object Profile : BottomNavScreen(
+        ordinal = 5,
+        destination = ProfileDestination,
+        title = Res.string.sonavia_you,
+        icon = {
+            SonaviaIcon(SonaviaIcons.Profile, contentDescription = null)
         },
     )
 

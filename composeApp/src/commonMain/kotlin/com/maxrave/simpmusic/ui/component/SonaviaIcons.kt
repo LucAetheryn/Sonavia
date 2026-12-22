@@ -118,6 +118,15 @@ object SonaviaIcons {
             ),
         )
 
+    // Tambahan Sonavia di luar 25 ikon awal (profil): kepala + bahu, aksen pada titik kepala.
+    val Profile: SonaviaIconData =
+        SonaviaIconData(
+            listOf(
+            SonaviaIconLayer("M8.0 8.5a4 4 0 1 0 8.0 0a4 4 0 1 0 -8.0 0M4.5 20a7.5 7 0 0 1 15 0", accent = false, width = 1.75f),
+            SonaviaIconLayer("M12 8.5h.01", accent = true, width = 3f),
+            ),
+        )
+
     val Import: SonaviaIconData =
         SonaviaIconData(
             listOf(

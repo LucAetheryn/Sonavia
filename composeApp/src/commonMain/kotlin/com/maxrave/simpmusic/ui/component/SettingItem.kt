@@ -180,7 +180,8 @@ fun SettingGroup(
     val query = LocalSettingSearch.current
     // Grup bisa dilipat agar Setelan tidak sepanjang satu halaman; pencarian selalu membukanya.
     var expanded by androidx.compose.runtime.saveable.rememberSaveable(title) { androidx.compose.runtime.mutableStateOf(initiallyExpanded) }
-    val open = expanded || query.isNotEmpty()
+    // Di halaman satu bagian Setelan, semua grup sudah terbuka.
+    val open = expanded || query.isNotEmpty() || LocalSettingSectionPage.current
     // A group whose own name is searched shows whole, as if nothing were typed.
     val titleMatches = query.isNotEmpty() && searchKey(title).contains(query)
     val filtering = query.isNotEmpty() && !titleMatches
@@ -193,7 +194,7 @@ fun SettingGroup(
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
-                                    .clickable(enabled = query.isEmpty()) { expanded = !expanded }
+                                    .clickable(enabled = query.isEmpty() && !LocalSettingSectionPage.current) { expanded = !expanded }
                                     .padding(start = SettingRowPaddingHorizontal, end = SettingRowPaddingHorizontal, top = 6.dp, bottom = 10.dp),
                             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                         ) {
@@ -203,7 +204,7 @@ fun SettingGroup(
                                 style = typo().labelMedium.copy(fontWeight = FontWeight.Normal),
                                 modifier = Modifier.weight(1f),
                             )
-                            if (query.isEmpty()) {
+                            if (query.isEmpty() && !LocalSettingSectionPage.current) {
                                 SonaviaIcon(
                                     SonaviaIcons.Chevron,
                                     contentDescription = if (open) "Tutup grup" else "Buka grup",
