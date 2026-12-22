@@ -69,7 +69,11 @@ fun NowPlayingContentSonavia(
     val control = state.controllerState
     var showSignalPath by remember { mutableStateOf(false) }
     if (showSignalPath) {
-        SonaviaSignalPathDialog(qualityLabel = state.audioQualityLabel, onDismiss = { showSignalPath = false })
+        SonaviaSignalPathDialog(
+            qualityLabel = state.audioQualityLabel,
+            format = state.audioFormat,
+            onDismiss = { showSignalPath = false },
+        )
     }
     Column(
         modifier =

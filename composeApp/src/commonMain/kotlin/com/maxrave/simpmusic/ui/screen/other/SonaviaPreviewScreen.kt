@@ -86,6 +86,22 @@ private fun SonaviaPlayerPreview() {
             isExpanded = true,
             dismissIcon = SimpIcons.KeyboardArrowDown,
             audioQualityLabel = "128 kbps · 48 kHz",
+            audioFormat =
+                com.maxrave.domain.data.entities.NewFormatEntity(
+                    videoId = "contoh",
+                    itag = 251,
+                    mimeType = "audio/webm; codecs=\"opus\"",
+                    codecs = "opus",
+                    bitrate = 128_000,
+                    sampleRate = 48_000,
+                    contentLength = 3_400_000L,
+                    loudnessDb = -2.4f,
+                    lengthSeconds = 214,
+                    playbackTrackingVideostatsPlaybackUrl = null,
+                    playbackTrackingAtrUrl = null,
+                    playbackTrackingVideostatsWatchtimeUrl = null,
+                    cpn = null,
+                ),
         )
     val noop: () -> Unit = {}
     val actions =

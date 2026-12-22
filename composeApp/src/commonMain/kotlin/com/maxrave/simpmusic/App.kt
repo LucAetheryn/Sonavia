@@ -262,11 +262,16 @@ fun App(
             if (data.scheme == "sonavia" && data.host == "preview") {
                 // Pratinjau data contoh untuk tangkapan layar CI: sonavia://preview/player
                 viewModel.setIntent(null)
-                navController.navigate(
-                    com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination(
-                        kind = data.pathSegments.firstOrNull() ?: "player",
-                    ),
-                )
+                when (val kind = data.pathSegments.firstOrNull() ?: "player") {
+                    // Layar asli yang tidak butuh data: dibuka apa adanya agar bisa difoto.
+                    "bersama" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherDestination)
+                    "spotify" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.login.SpotifyLoginDestination)
+                    "masuk" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.login.LoginDestination)
+                    else ->
+                        navController.navigate(
+                            com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination(kind = kind),
+                        )
+                }
             } else if (data.scheme == "simpmusic" && data.host == "notification") {
                 viewModel.setIntent(null)
                 navController.navigate(

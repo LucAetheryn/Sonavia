@@ -48,10 +48,11 @@ tap "Info Sonavia"; shot 06-info
 adb shell input keyevent 4; sleep 2
 
 # pratinjau data contoh (tanpa internet): sonavia://preview/<kind>
-for kind in player; do
+for kind in player bersama spotify masuk; do
   timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/$kind" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
   sleep 6; anr
   shot "07-pratinjau-$kind"
+  adb shell input keyevent 4; sleep 2
 done
 
 adb logcat -d -s AndroidRuntime:E DEBUG:F libc:F > "$OUT/crash.log" 2>&1

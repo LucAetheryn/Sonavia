@@ -145,6 +145,8 @@ class NowPlayingContentState(
     val dismissIcon: ImageVector,
     /** "154 kbps · 48 kHz" for the stream now playing, or null while unknown — see [toAudioQualityLabel]. */
     val audioQualityLabel: String? = null,
+    /** Format yang diterima pemutar untuk lagu ini; sumber data Jalur Sinyal. */
+    val audioFormat: com.maxrave.domain.data.entities.NewFormatEntity? = null,
     /**
      * The user's lyrics delay, applied at read time. [currentLyricLineIndex] already has it baked in;
      * this is for anything that times WITHIN a line (the Apple Music lyric strip's word sweep).
