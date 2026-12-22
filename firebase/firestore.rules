@@ -2,18 +2,30 @@ rules_version = '2';
 
 // Aturan Firestore Sonavia (ditulis sendiri untuk Sonavia).
 // Setiap pengguna hanya boleh membaca dan menulis dokumen miliknya: users/{uid}.
+// Dokumen hanya boleh berisi dua field: backup (teks, < 900 KB) dan updatedAt (angka).
 // Tidak ada akses tanpa login, dan tidak ada akses ke dokumen pengguna lain.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null
-        && request.auth.uid == uid
-        && request.resource.data.keys().size() <= 20
-        // Batas ukuran agar dokumen tidak bisa dipakai sebagai tempat simpan massal.
-        && request.resource.size() < 900000;
-      allow delete: if request.auth != null && request.auth.uid == uid;
+
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
     }
+
+    function validBackupDoc() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['backup', 'updatedAt'])
+        && d.backup is string
+        && d.backup.size() < 900000
+        && d.updatedAt is int;
+    }
+
+    match /users/{uid} {
+      allow read: if signedInAs(uid);
+      allow create, update: if signedInAs(uid) && validBackupDoc();
+      allow delete: if signedInAs(uid);
+    }
+
+    // Selain itu semuanya tertutup.
     match /{document=**} {
       allow read, write: if false;
     }
