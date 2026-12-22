@@ -276,7 +276,9 @@ class MainActivity : AppCompatActivity() {
         }
         viewModel.getLocation()
 
-        if (!BuildConfig.DEBUG) viewModel.checkOfficialBuild(packageName, signingCertSha256())
+        // Sonavia: pemeriksaan "build resmi" bawaan SimpMusic dimatikan. Ia membandingkan tanda tangan
+        // APK dengan kunci SimpMusic di simpmusic.org, sehingga fork ini selalu dianggap "tidak resmi".
+        // (Sonavia punya kunci rilis sendiri.)
         setContent {
             App(viewModel)
         }
