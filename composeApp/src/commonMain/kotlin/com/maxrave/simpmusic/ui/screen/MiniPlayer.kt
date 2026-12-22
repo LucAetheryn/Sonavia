@@ -128,6 +128,7 @@ import com.maxrave.simpmusic.ui.component.rememberGlassLuminance
 import com.maxrave.simpmusic.ui.component.rememberHolderPainter
 import com.maxrave.simpmusic.ui.component.SonaviaIcon
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
+import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.screen.player.content.toAudioQualityLabel
 import com.maxrave.simpmusic.ui.theme.ArtworkShape
 import com.maxrave.simpmusic.ui.theme.LocalIsDarkTheme
@@ -909,11 +910,11 @@ fun MiniPlayer(
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Icon(
-                                    imageVector = SonaviaIcons.Output,
-                                    contentDescription = null,
+                                SonaviaIcon(
+                                    icon = SonaviaIcons.Output,
+                                    contentDescription = "Keluaran audio",
                                     tint = textColor.copy(alpha = 0.45f),
-                                    modifier = Modifier.size(13.dp),
+                                    size = 13.dp,
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
@@ -985,8 +986,8 @@ fun MiniPlayer(
                             showQueueBottomSheet = true
                         },
                     ) {
-                        Icon(
-                            imageVector = SonaviaIcons.Queue,
+                        SonaviaIcon(
+                            icon = SonaviaIcons.Queue,
                             tint = textColor,
                             contentDescription = "Antrean",
                         )
@@ -1045,15 +1046,10 @@ fun MiniPlayer(
                                 }
                             },
                         ) {
-                            Icon(
-                                imageVector =
-                                    if (controllerState.volume > 0f) {
-                                        SonaviaIcons.Speaker
-                                    } else {
-                                        SonaviaIcons.Speaker
-                                    },
+                            SonaviaIcon(
+                                icon = SonaviaIcons.Speaker,
                                 tint = textColor,
-                                contentDescription = if (controllerState.volume > 0f) "Mute" else "Unmute",
+                                contentDescription = if (controllerState.volume > 0f) "Bisukan" else "Aktifkan suara",
                             )
                         }
                         // Releasing the mouse above the popup — which is what happens when you drag
@@ -1173,16 +1169,11 @@ fun MiniPlayer(
                                             }
                                         }
                                     }
-                                    Icon(
-                                        imageVector =
-                                            if (controllerState.volume > 0f) {
-                                                SimpIcons.VolumeUp
-                                            } else {
-                                                SimpIcons.VolumeOff
-                                            },
+                                    SonaviaIcon(
+                                        icon = SonaviaIcons.Speaker,
                                         tint = textColor.copy(alpha = 0.7f),
                                         contentDescription = null,
-                                        modifier = Modifier.size(15.dp),
+                                        size = 15.dp,
                                     )
                                 }
                             }
