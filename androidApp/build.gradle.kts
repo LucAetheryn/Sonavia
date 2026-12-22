@@ -89,6 +89,11 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            // APK uji rilis (R8 aktif, lebih ringan dari debug): ditandatangani kunci debug agar bisa
+            // dipasang. BUKAN rilis publik; rilis sungguhan memakai kunci milik pemilik, di luar repo.
+            if (project.hasProperty("sonaviaUjiRilis")) {
+                signingConfig = signingConfigs.getByName("debug")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

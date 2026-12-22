@@ -918,7 +918,7 @@ fun SettingScreen(
                         shape = SettingGroupShape,
                         containerColor = settingGroupBackground(),
                     )
-                    SettingGroup(title = "Sonavia") {
+                    SettingGroup(title = "Sonavia", initiallyExpanded = true) {
                         SettingItem(
                             title = "Profil",
                             subtitle = "Akun, level pendengar, dan rangkaian harian",

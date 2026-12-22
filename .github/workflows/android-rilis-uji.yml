@@ -1,0 +1,59 @@
+name: Build APK rilis uji
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: sonavia-rilis
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  rilis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Terima lisensi Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Buat kunci debug sekali pakai
+        run: |
+          mkdir -p "$HOME/.android"
+          [ -f "$HOME/.android/debug.keystore" ] || keytool -genkeypair -v \
+            -keystore "$HOME/.android/debug.keystore" -alias androiddebugkey \
+            -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+      - name: Build rilis (R8)
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew :androidApp:assembleRelease -PsonaviaUjiRilis=true --stacktrace --no-daemon 2>&1 | tee build.log
+      - name: Unggah log build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-rilis
+          path: build.log
+      - name: Terbitkan pra-rilis
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mapfile -t APKS < <(find androidApp/build/outputs/apk/release -name "*.apk")
+          printf '%s\n' "${APKS[@]}"
+          TAG=rilis-uji-terbaru
+          gh release delete "$TAG" --cleanup-tag --yes -R "$GITHUB_REPOSITORY" || true
+          gh release create "$TAG" --prerelease --target "$GITHUB_SHA" \
+            --title "Sonavia rilis uji (lebih ringan)" \
+            --notes "Build rilis teroptimasi (R8) dari commit ${GITHUB_SHA::7}, ditandatangani kunci debug sekali pakai. Lebih ringan dan mulus dari APK debug, tetapi belum diuji di perangkat. Pasang arm64-v8a. Sonavia gratis; unduh hanya dari repositori ini." \
+            -R "$GITHUB_REPOSITORY" "${APKS[@]}"

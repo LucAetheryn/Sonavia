@@ -2,6 +2,7 @@ package com.maxrave.simpmusic.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.rotate
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -171,9 +172,13 @@ fun SettingGroup(
     title: String,
     modifier: Modifier = Modifier,
     footer: (@Composable () -> Unit)? = null,
+    initiallyExpanded: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val query = LocalSettingSearch.current
+    // Grup bisa dilipat agar Setelan tidak sepanjang satu halaman; pencarian selalu membukanya.
+    var expanded by androidx.compose.runtime.saveable.rememberSaveable(title) { androidx.compose.runtime.mutableStateOf(initiallyExpanded) }
+    val open = expanded || query.isNotEmpty()
     // A group whose own name is searched shows whole, as if nothing were typed.
     val titleMatches = query.isNotEmpty() && searchKey(title).contains(query)
     val filtering = query.isNotEmpty() && !titleMatches
@@ -182,15 +187,32 @@ fun SettingGroup(
             contents =
                 listOf(
                     {
-                        Text(
-                            text = title.toUpperCase(Locale.current),
-                            // The headers' size from before the groups; only the weight drops, so they step back.
-                            style = typo().labelMedium.copy(fontWeight = FontWeight.Normal),
-                            modifier = Modifier.padding(start = SettingRowPaddingHorizontal, end = SettingRowPaddingHorizontal, bottom = 8.dp),
-                        )
+                        androidx.compose.foundation.layout.Row(
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clickable(enabled = query.isEmpty()) { expanded = !expanded }
+                                    .padding(start = SettingRowPaddingHorizontal, end = SettingRowPaddingHorizontal, top = 6.dp, bottom = 10.dp),
+                            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = title.toUpperCase(Locale.current),
+                                // The headers' size from before the groups; only the weight drops, so they step back.
+                                style = typo().labelMedium.copy(fontWeight = FontWeight.Normal),
+                                modifier = Modifier.weight(1f),
+                            )
+                            if (query.isEmpty()) {
+                                SonaviaIcon(
+                                    SonaviaIcons.Chevron,
+                                    contentDescription = if (open) "Tutup grup" else "Buka grup",
+                                    size = 18.dp,
+                                    modifier = Modifier.rotate(if (open) 180f else 0f),
+                                )
+                            }
+                        }
                     },
                     {
-                        Column(
+                      if (open) Column(
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
@@ -206,7 +228,7 @@ fun SettingGroup(
                     },
                     {
                         // A note about the whole group says nothing about the few rows a search leaves.
-                        if (footer != null && !filtering) {
+                        if (footer != null && !filtering && open) {
                             Box(Modifier.padding(start = SettingRowPaddingHorizontal, end = SettingRowPaddingHorizontal, top = 8.dp)) {
                                 footer()
                             }
