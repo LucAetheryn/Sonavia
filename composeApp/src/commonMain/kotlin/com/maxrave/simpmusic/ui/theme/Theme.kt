@@ -142,6 +142,32 @@ private fun ColorScheme.withSonaviaDarkSurfaces(): ColorScheme =
     )
 
 /**
+ * Aksen merek Sonavia (Signal Orange) untuk tema bawaan: palet TonalSpot menurunkan seed menjadi salmon
+ * pastel, sedangkan identitasnya satu warna oranye. Dipakai hanya bila pengguna tidak memilih warna
+ * sendiri atau warna wallpaper.
+ */
+private fun ColorScheme.withSonaviaAccent(isDark: Boolean): ColorScheme =
+    if (isDark) {
+        copy(
+            primary = Color(0xFFFF6A45),
+            onPrimary = Color(0xFF1A0A05),
+            primaryContainer = Color(0xFF4A2418),
+            onPrimaryContainer = Color(0xFFFFC9B8),
+            surfaceTint = Color(0xFFFF6A45),
+            inversePrimary = Color(0xFFE4502A),
+        )
+    } else {
+        copy(
+            primary = Color(0xFFE4502A),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFFFDBD0),
+            onPrimaryContainer = Color(0xFF3A0B00),
+            surfaceTint = Color(0xFFE4502A),
+            inversePrimary = Color(0xFFFF6A45),
+        )
+    }
+
+/**
  * Neutral surfaces for the light theme, on a pure neutral-grey ramp (R=G=B, no seed tint);
  * primary/secondary/tertiary stay seed-derived. The page background is #FAFAFA (neutral tone 98,
  * the Material 3 stance) rather than pure white: a full-bleed #FFFFFF expanse glares on a large
@@ -213,11 +239,13 @@ fun AppTheme(
                 isAmoled = isAmoled,
                 style = PaletteStyle.TonalSpot,
                 modifyColorScheme = { cs ->
-                    if (isDark) {
-                        if (isAmoled) cs else cs.withSonaviaDarkSurfaces()
-                    } else {
-                        cs.withNeutralLightSurfaces()
-                    }
+                    val base =
+                        if (isDark) {
+                            if (isAmoled) cs else cs.withSonaviaDarkSurfaces()
+                        } else {
+                            cs.withNeutralLightSurfaces()
+                        }
+                    if (themeColorSource == DataStoreManager.THEME_COLOR_DEFAULT) base.withSonaviaAccent(isDark) else base
                 },
             )
     // Immersive screens stay dark even at light theme (see [ForceDarkContent]). Resolve their scheme

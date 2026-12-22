@@ -29,9 +29,34 @@ import com.maxrave.simpmusic.viewModel.NowPlayingScreenData
 fun SonaviaPreviewScreen(kind: String) {
     when (kind) {
         "player" -> SonaviaPlayerPreview()
+        "jalur" -> {
+            SonaviaPlayerPreview()
+            com.maxrave.simpmusic.ui.screen.player.content.SonaviaSignalPathDialog(
+                qualityLabel = "128 kbps · 48 kHz",
+                format = previewFormat(),
+                onDismiss = {},
+            )
+        }
         else -> SonaviaPlayerPreview()
     }
 }
+
+private fun previewFormat() =
+    com.maxrave.domain.data.entities.NewFormatEntity(
+        videoId = "contoh",
+        itag = 251,
+        mimeType = "audio/webm; codecs=\"opus\"",
+        codecs = "opus",
+        bitrate = 128_000,
+        sampleRate = 48_000,
+        contentLength = 3_400_000L,
+        loudnessDb = -2.4f,
+        lengthSeconds = 214,
+        playbackTrackingVideostatsPlaybackUrl = null,
+        playbackTrackingAtrUrl = null,
+        playbackTrackingVideostatsWatchtimeUrl = null,
+        cpn = null,
+    )
 
 @Composable
 private fun SonaviaPlayerPreview() {
@@ -86,22 +111,7 @@ private fun SonaviaPlayerPreview() {
             isExpanded = true,
             dismissIcon = SimpIcons.KeyboardArrowDown,
             audioQualityLabel = "128 kbps · 48 kHz",
-            audioFormat =
-                com.maxrave.domain.data.entities.NewFormatEntity(
-                    videoId = "contoh",
-                    itag = 251,
-                    mimeType = "audio/webm; codecs=\"opus\"",
-                    codecs = "opus",
-                    bitrate = 128_000,
-                    sampleRate = 48_000,
-                    contentLength = 3_400_000L,
-                    loudnessDb = -2.4f,
-                    lengthSeconds = 214,
-                    playbackTrackingVideostatsPlaybackUrl = null,
-                    playbackTrackingAtrUrl = null,
-                    playbackTrackingVideostatsWatchtimeUrl = null,
-                    cpn = null,
-                ),
+            audioFormat = previewFormat(),
         )
     val noop: () -> Unit = {}
     val actions =
