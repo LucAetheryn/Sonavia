@@ -356,6 +356,8 @@ fun ListenTogetherScreen(
                     RoomCodePoster(state, copyCode, shareCode, showQr)
                 }
                 WorkArea(state, displayName, codeInput, viewModel, { managing = it }, openSettings)
+                // Sonavia: ruang agar isi terbawah bisa digulir di atas bar navigasi melayang.
+                Spacer(Modifier.height(96.dp))
             }
             VerticalScrollBar(
                 scrollState = pageScroll,
