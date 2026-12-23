@@ -92,7 +92,20 @@ android {
             // APK uji rilis (R8 aktif, lebih ringan dari debug): ditandatangani kunci debug agar bisa
             // dipasang. BUKAN rilis publik; rilis sungguhan memakai kunci milik pemilik, di luar repo.
             if (project.hasProperty("sonaviaUjiRilis")) {
-                signingConfig = signingConfigs.getByName("debug")
+                // Kunci tetap milik pemilik, hanya dari variabel lingkungan CI (GitHub Secrets). Tidak ada
+                // kunci atau kata sandi di repositori. Tanpa itu, jatuh ke kunci debug sekali pakai.
+                val ownerKeystore = System.getenv("SONAVIA_KEYSTORE_FILE")
+                signingConfig =
+                    if (!ownerKeystore.isNullOrBlank() && file(ownerKeystore).exists()) {
+                        signingConfigs.create("sonaviaPemilik") {
+                            storeFile = file(ownerKeystore)
+                            storePassword = System.getenv("SONAVIA_KEYSTORE_PASSWORD")
+                            keyAlias = System.getenv("SONAVIA_KEY_ALIAS")
+                            keyPassword = System.getenv("SONAVIA_KEY_PASSWORD")
+                        }
+                    } else {
+                        signingConfigs.getByName("debug")
+                    }
             }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
