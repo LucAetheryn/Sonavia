@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.home
 
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.fadeIn
@@ -881,7 +882,7 @@ fun SettingScreen(
     // Tinted with the app's own primary rather than the song playing: this page is about the app.
     AmbientThemeGlow(
         // Netral biru-hitam Sonavia, bukan turunan seed oranye, agar sama dengan Profil dan Info.
-        tint = Color(0xFF223038),
+        tint = Color(0xFF2C261C),
         modifier =
             Modifier.graphicsLayer {
                 translationY =
@@ -2892,7 +2893,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.downloadCache * width).dp,
                                                     ).background(
-                                                        Color(0xFFFF6A45),
+                                                        Color(0xFFC9A96A),
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2903,7 +2904,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.playerCache * width).dp,
                                                     ).background(
-                                                        Color(0xFF8FA0AA),
+                                                        Color(0xFFA59C8A),
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2914,7 +2915,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.canvasCache * width).dp,
                                                     ).background(
-                                                        Color(0xFF55646E),
+                                                        Color(0xFF6B6455),
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2925,7 +2926,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.thumbCache * width).dp,
                                                     ).background(
-                                                        Color(0xFF223038),
+                                                        Color(0xFF2C261C),
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -3991,7 +3992,8 @@ internal fun SettingTopBar(
         title = {
             Text(
                 text = title,
-                style = typo().titleMedium,
+                // Sonavia: judul halaman bergaya serif agar terasa lebih elegan.
+                style = typo().titleMedium.copy(fontFamily = FontFamily.Serif),
             )
         },
         navigationIcon = {

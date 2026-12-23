@@ -1,9 +1,13 @@
 package com.maxrave.simpmusic.ui.screen.library
+import androidx.compose.ui.text.font.FontFamily
 import com.maxrave.simpmusic.ui.component.SonaviaIcon
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.simpmusic.ui.component.SonaviaJalurMark
 
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.rotate
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.clickable
 import com.maxrave.simpmusic.ui.icon.Settings
 import androidx.compose.foundation.Image
 
@@ -89,6 +93,7 @@ import com.maxrave.simpmusic.ui.component.LibraryItem
 import com.maxrave.simpmusic.ui.component.LibraryItemState
 import com.maxrave.simpmusic.ui.component.LibraryItemType
 import com.maxrave.simpmusic.ui.component.LibraryTilingBox
+import com.maxrave.simpmusic.ui.navigation.destination.home.SpotifyLibraryDestination
 import com.maxrave.simpmusic.ui.component.taste.ShareTasteSheet
 import com.maxrave.simpmusic.ui.component.taste.TasteCard
 import com.maxrave.simpmusic.ui.component.ListenTogetherIconButton
@@ -310,6 +315,31 @@ fun LibraryScreen(
                             )
                         }
 
+                        item(key = "spotify") {
+                            Row(
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 10.dp, vertical = 6.dp)
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                                        .clickable { navController.navigate(SpotifyLibraryDestination) }
+                                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                SonaviaIcon(SonaviaIcons.Import, contentDescription = null, size = 22.dp)
+                                Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                                    Text("Spotify", style = typo().titleSmall)
+                                    Text(
+                                        "Playlist dari akun Spotify Anda",
+                                        style = typo().bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                SonaviaIcon(SonaviaIcons.Chevron, contentDescription = null, size = 18.dp, modifier = Modifier.rotate(-90f))
+                            }
+                        }
+
                         // The reading is drawn from playback_event, so the card follows the same
                         // setting the Wrapped chip and the Analytics tab do.
                         if (localTrackingEnabled) {
@@ -490,7 +520,7 @@ fun LibraryScreen(
             title = {
                 Text(
                     text = stringResource(Res.string.library),
-                    style = typo().titleMedium,
+                    style = typo().titleMedium.copy(fontFamily = FontFamily.Serif),
                     color = MaterialTheme.colorScheme.onBackground,
                 )
             },

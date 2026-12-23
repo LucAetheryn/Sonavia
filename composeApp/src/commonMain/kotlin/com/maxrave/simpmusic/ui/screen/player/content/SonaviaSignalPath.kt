@@ -44,10 +44,10 @@ internal fun SonaviaSignalPathDialog(
     onDismiss: () -> Unit,
     format: NewFormatEntity? = null,
 ) {
-    val ink = Color(0xFFE8EEF1)
-    val muted = Color(0xFF8FA0AA)
-    val accent = Color(0xFFFF6A45)
-    val border = Color(0xFF223038)
+    val ink = Color(0xFFEFE8DA)
+    val muted = Color(0xFFA59C8A)
+    val accent = Color(0xFFC9A96A)
+    val border = Color(0xFF2C261C)
     val codec = format?.codecs?.takeIf { it.isNotBlank() }?.uppercase()
     val container =
         format
@@ -98,7 +98,7 @@ internal fun SonaviaSignalPathDialog(
         )
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF121C22),
+        containerColor = Color(0xFF14110D),
         title = {
             Column {
                 Text("Jalur sinyal", color = ink, fontWeight = FontWeight.Bold)
@@ -134,7 +134,7 @@ internal fun SonaviaSignalPathDialog(
                                     Text(label, color = muted, fontSize = 12.sp, modifier = Modifier.width(92.dp))
                                     Text(
                                         value ?: "belum terbaca",
-                                        color = if (value == null) Color(0xFF55646E) else ink,
+                                        color = if (value == null) Color(0xFF6B6455) else ink,
                                         fontFamily = FontFamily.Monospace,
                                         fontSize = 12.sp,
                                     )
@@ -145,7 +145,7 @@ internal fun SonaviaSignalPathDialog(
                 }
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = Color(0xFF0B1216),
+                    color = Color(0xFF0A0907),
                     border = BorderStroke(1.dp, border),
                 ) {
                     Text(

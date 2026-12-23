@@ -29,11 +29,11 @@ fun SonaviaJalurMark(modifier: Modifier = Modifier) {
             }
         drawPath(
             path = path,
-            color = Color(0xFFE8EEF1),
+            color = Color(0xFFEFE8DA),
             style = Stroke(width = 5.5f * scale, cap = StrokeCap.Round, join = StrokeJoin.Round),
         )
         drawCircle(
-            color = Color(0xFFFF6A45),
+            color = Color(0xFFC9A96A),
             radius = 4.5f * scale,
             center = Offset(47f * scaleX, 17f * scaleY),
         )

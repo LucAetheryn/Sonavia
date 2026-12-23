@@ -592,7 +592,7 @@ fun PlaylistScreen(
                                                                                     ) {
                                                                                         Icon(
                                                                                             painter = painterResource(Res.drawable.baseline_downloaded),
-                                                                                            tint = Color(0xFFFF6A45),
+                                                                                            tint = Color(0xFFC9A96A),
                                                                                             contentDescription = "",
                                                                                             modifier = Modifier.size(22.dp),
                                                                                         )
@@ -1358,10 +1358,10 @@ private fun SonaviaPlaylistHero(
                 onClick = onPlay,
                 modifier = Modifier
                     .weight(1f)
-                    .background(Color(0xFFFF6A45), RoundedCornerShape(50))
+                    .background(Color(0xFFC9A96A), RoundedCornerShape(50))
                     .padding(vertical = 4.dp),
             ) {
-                Text("Putar", color = Color(0xFF0B1216), style = typo().titleSmall)
+                Text("Putar", color = Color(0xFF0A0907), style = typo().titleSmall)
             }
             TextButton(
                 onClick = onShuffle,

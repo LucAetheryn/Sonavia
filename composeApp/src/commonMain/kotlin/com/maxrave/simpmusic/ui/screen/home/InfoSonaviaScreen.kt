@@ -35,12 +35,12 @@ import com.maxrave.simpmusic.ui.component.HelpLinks
 import com.maxrave.simpmusic.ui.navigation.destination.home.CreditDestination
 import com.maxrave.simpmusic.utils.VersionManager
 
-private val Bg = Color(0xFF0B1216)
-private val Card = Color(0xFF121C22)
-private val Border = Color(0xFF223038)
-private val Ink = Color(0xFFE8EEF1)
-private val Muted = Color(0xFF8FA0AA)
-private val Accent = Color(0xFFFF6A45)
+private val Bg = Color(0xFF0A0907)
+private val Card = Color(0xFF14110D)
+private val Border = Color(0xFF2C261C)
+private val Ink = Color(0xFFEFE8DA)
+private val Muted = Color(0xFFA59C8A)
+private val Accent = Color(0xFFC9A96A)
 
 /**
  * Info Sonavia: pembuat, pembaruan, lisensi, kredit upstream, dan peringatan unduh resmi.

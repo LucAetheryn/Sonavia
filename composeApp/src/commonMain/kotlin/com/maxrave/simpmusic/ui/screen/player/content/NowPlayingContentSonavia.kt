@@ -58,11 +58,11 @@ fun NowPlayingContentSonavia(
     state: NowPlayingContentState,
     actions: NowPlayingContentActions,
 ) {
-    val ink = Color(0xFFE8EEF1)
-    val muted = Color(0xFF8FA0AA)
-    val surface = Color(0xFF121C22)
-    val border = Color(0xFF223038)
-    val accent = Color(0xFFFF6A45)
+    val ink = Color(0xFFEFE8DA)
+    val muted = Color(0xFFA59C8A)
+    val surface = Color(0xFF14110D)
+    val border = Color(0xFF2C261C)
+    val accent = Color(0xFFC9A96A)
     val duration = state.timelineState.total.coerceAtLeast(0L)
     val position = state.timelineState.current.coerceIn(0L, duration.coerceAtLeast(0L))
     val progress = (state.sliderValue / 100f).coerceIn(0f, 1f)
@@ -79,7 +79,7 @@ fun NowPlayingContentSonavia(
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(Color(0xFF0B1216))
+                .background(Color(0xFF0A0907))
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .padding(horizontal = 20.dp, vertical = 12.dp),
@@ -216,8 +216,8 @@ fun NowPlayingContentSonavia(
                     SonaviaIcon(
                         if (control.isPlaying) SonaviaIcons.Pause else SonaviaIcons.Play,
                         contentDescription = if (control.isPlaying) "Jeda" else "Putar",
-                        tint = Color(0xFF0B1216),
-                        accent = Color(0xFF0B1216),
+                        tint = Color(0xFF0A0907),
+                        accent = Color(0xFF0A0907),
                         size = 32.dp,
                     )
                 }
@@ -267,16 +267,16 @@ private fun PlayerUtilityAction(
         modifier = modifier,
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
-        color = Color(0xFF121C22),
-        contentColor = Color(0xFFE8EEF1),
-        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF223038)),
+        color = Color(0xFF14110D),
+        contentColor = Color(0xFFEFE8DA),
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF2C261C)),
     ) {
         Column(
             modifier = Modifier.padding(vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            SonaviaIcon(icon, contentDescription = label, size = 20.dp, tint = Color(0xFFE8EEF1))
+            SonaviaIcon(icon, contentDescription = label, size = 20.dp, tint = Color(0xFFEFE8DA))
             Text(label, fontSize = 11.sp)
         }
     }

@@ -1102,7 +1102,7 @@ fun NowPlayingContentSpotify(
                                                                 state.castState.deviceName ?: "Cast",
                                                             ),
                                                         style = typo().bodySmall,
-                                                        color = Color(0xFFFF6A45),
+                                                        color = Color(0xFFC9A96A),
                                                         maxLines = 1,
                                                         overflow = TextOverflow.Ellipsis,
                                                     )
@@ -1788,8 +1788,8 @@ fun NowPlayingContentSpotify(
                                         color = Color.Transparent,
                                         shape = RoundedCornerShape(4.dp),
                                     ),
-                            color = Color(0xFFFF6A45),
-                            trackColor = Color(0xFF223038),
+                            color = Color(0xFFC9A96A),
+                            trackColor = Color(0xFF2C261C),
                             strokeCap = StrokeCap.Round,
                             drawStopIndicator = {},
                         )

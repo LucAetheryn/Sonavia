@@ -260,7 +260,7 @@ private fun OutputRow(
             }
         }
         AnimatedVisibility(visible = selected, enter = fadeIn() + scaleIn(), exit = fadeOut() + scaleOut()) {
-            Icon(imageVector = SimpIcons.Check, contentDescription = null, tint = Color(0xFFFF6A45), modifier = Modifier.size(24.dp))
+            Icon(imageVector = SimpIcons.Check, contentDescription = null, tint = Color(0xFFC9A96A), modifier = Modifier.size(24.dp))
         }
         trailing?.let {
             Icon(imageVector = it, contentDescription = null, tint = colors.subtitle, modifier = Modifier.size(18.dp))

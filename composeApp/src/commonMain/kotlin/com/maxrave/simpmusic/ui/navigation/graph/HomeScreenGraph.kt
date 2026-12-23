@@ -13,6 +13,8 @@ import com.maxrave.simpmusic.ui.navigation.destination.home.RadioBuilderDestinat
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
 import com.maxrave.simpmusic.ui.screen.home.AccountScreen
+import com.maxrave.simpmusic.ui.screen.home.SpotifyLibraryScreen
+import com.maxrave.simpmusic.ui.navigation.destination.home.SpotifyLibraryDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDestination
 import androidx.navigation.toRoute
 import com.maxrave.simpmusic.ui.screen.home.ListenTogetherScreen
@@ -80,6 +82,12 @@ fun NavGraphBuilder.homeScreenGraph(
     }
     screen<SettingsDestination> {
         SettingScreen(
+            navController = navController,
+            innerPadding = innerPadding,
+        )
+    }
+    screen<SpotifyLibraryDestination> {
+        SpotifyLibraryScreen(
             navController = navController,
             innerPadding = innerPadding,
         )

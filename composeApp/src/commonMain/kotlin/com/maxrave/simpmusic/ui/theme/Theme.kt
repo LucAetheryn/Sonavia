@@ -124,21 +124,21 @@ fun parseThemeColorHex(hex: String): Color? {
  */
 private fun ColorScheme.withSonaviaDarkSurfaces(): ColorScheme =
     copy(
-        background = Color(0xFF0B1216),
-        surface = Color(0xFF0B1216),
-        surfaceDim = Color(0xFF0B1216),
-        surfaceBright = Color(0xFF223038),
-        surfaceContainerLowest = Color(0xFF080E12),
-        surfaceContainerLow = Color(0xFF0F181D),
-        surfaceContainer = Color(0xFF121C22),
-        surfaceContainerHigh = Color(0xFF182830),
-        surfaceContainerHighest = Color(0xFF1E3039),
-        surfaceVariant = Color(0xFF182830),
-        onBackground = Color(0xFFE8EEF1),
-        onSurface = Color(0xFFE8EEF1),
-        onSurfaceVariant = Color(0xFF8FA0AA),
-        outline = Color(0xFF55646E),
-        outlineVariant = Color(0xFF223038),
+        background = Color(0xFF0A0907),
+        surface = Color(0xFF0A0907),
+        surfaceDim = Color(0xFF0A0907),
+        surfaceBright = Color(0xFF2C261C),
+        surfaceContainerLowest = Color(0xFF070605),
+        surfaceContainerLow = Color(0xFF100E0B),
+        surfaceContainer = Color(0xFF14110D),
+        surfaceContainerHigh = Color(0xFF1B1812),
+        surfaceContainerHighest = Color(0xFF221E16),
+        surfaceVariant = Color(0xFF1B1812),
+        onBackground = Color(0xFFEFE8DA),
+        onSurface = Color(0xFFEFE8DA),
+        onSurfaceVariant = Color(0xFFA59C8A),
+        outline = Color(0xFF6B6455),
+        outlineVariant = Color(0xFF2C261C),
     )
 
 /**
@@ -149,21 +149,21 @@ private fun ColorScheme.withSonaviaDarkSurfaces(): ColorScheme =
 private fun ColorScheme.withSonaviaAccent(isDark: Boolean): ColorScheme =
     if (isDark) {
         copy(
-            primary = Color(0xFFFF6A45),
-            onPrimary = Color(0xFF1A0A05),
-            primaryContainer = Color(0xFF4A2418),
-            onPrimaryContainer = Color(0xFFFFC9B8),
-            surfaceTint = Color(0xFFFF6A45),
-            inversePrimary = Color(0xFFE4502A),
+            primary = Color(0xFFC9A96A),
+            onPrimary = Color(0xFF1A1407),
+            primaryContainer = Color(0xFF3A2F1A),
+            onPrimaryContainer = Color(0xFFF1DDB0),
+            surfaceTint = Color(0xFFC9A96A),
+            inversePrimary = Color(0xFF9A7330),
         )
     } else {
         copy(
-            primary = Color(0xFFE4502A),
+            primary = Color(0xFF9A7330),
             onPrimary = Color(0xFFFFFFFF),
-            primaryContainer = Color(0xFFFFDBD0),
-            onPrimaryContainer = Color(0xFF3A0B00),
-            surfaceTint = Color(0xFFE4502A),
-            inversePrimary = Color(0xFFFF6A45),
+            primaryContainer = Color(0xFFF0E2C2),
+            onPrimaryContainer = Color(0xFF2A1D00),
+            surfaceTint = Color(0xFF9A7330),
+            inversePrimary = Color(0xFFC9A96A),
         )
     }
 
