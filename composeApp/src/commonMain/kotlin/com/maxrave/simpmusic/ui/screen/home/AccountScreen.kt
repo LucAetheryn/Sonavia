@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -102,7 +103,7 @@ fun AccountScreen(
                     onClick = { viewModel.signIn(email, password) },
                     enabled = !state.busy && email.isNotBlank() && password.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
-                ) { Text("Masuk") }
+                ) { Text("Masuk", color = LocalContentColor.current) }
                 OutlinedButton(
                     onClick = { viewModel.signUp(email, password) },
                     enabled = !state.busy && email.isNotBlank() && password.isNotEmpty(),
@@ -123,7 +124,7 @@ fun AccountScreen(
                     onClick = { viewModel.backup() },
                     enabled = !state.busy,
                     modifier = Modifier.fillMaxWidth(),
-                ) { Text("Cadangkan sekarang") }
+                ) { Text("Cadangkan sekarang", color = LocalContentColor.current) }
                 OutlinedButton(
                     onClick = { viewModel.restore() },
                     enabled = !state.busy,

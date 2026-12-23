@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -85,7 +86,7 @@ fun SpotifyLibraryScreen(
                 Button(
  colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary),
 onClick = { navController.navigate(SpotifyLoginDestination) }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Hubungkan Spotify")
+                    Text("Hubungkan Spotify", color = LocalContentColor.current)
                 }
             }
 
