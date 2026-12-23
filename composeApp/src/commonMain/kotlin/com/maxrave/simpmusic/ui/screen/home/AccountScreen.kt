@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -96,6 +97,8 @@ fun AccountScreen(
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Button(
+ colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary),
+
                     onClick = { viewModel.signIn(email, password) },
                     enabled = !state.busy && email.isNotBlank() && password.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
@@ -115,6 +118,8 @@ fun AccountScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Button(
+ colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary),
+
                     onClick = { viewModel.backup() },
                     enabled = !state.busy,
                     modifier = Modifier.fillMaxWidth(),

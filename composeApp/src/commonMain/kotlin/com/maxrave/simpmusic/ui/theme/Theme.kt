@@ -142,7 +142,7 @@ private fun ColorScheme.withSonaviaDarkSurfaces(): ColorScheme =
     )
 
 /**
- * Aksen merek Sonavia (Signal Orange) untuk tema bawaan: palet TonalSpot menurunkan seed menjadi salmon
+ * Aksen merek Sonavia (Champagne Gold) untuk tema bawaan: palet TonalSpot menurunkan seed menjadi salmon
  * pastel, sedangkan identitasnya satu warna oranye. Dipakai hanya bila pengguna tidak memilih warna
  * sendiri atau warna wallpaper.
  */
