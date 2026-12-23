@@ -25,6 +25,19 @@ Sonavia adalah pemutar musik pribadi yang sedang dikembangkan untuk Android, den
 
 <div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/fitur-mobile.svg"><img src="assets/header/fitur-desktop.svg" width="100%" alt="Fitur Sonavia"></picture></div>
 
+### Yang sudah ada di build uji
+
+Dibangun dan dicek lewat emulator CI; **belum diuji menyeluruh di banyak perangkat nyata**.
+
+| Bagian | Keadaan |
+|---|---|
+| Tema emas champagne di hitam pekat, judul bergaya serif, transisi layar pudar singkat | Terlihat di emulator |
+| Bar navigasi melayang: Beranda, Pustaka, Kamu, dan Cari terpisah | Terlihat di emulator |
+| Setelan sebagai daftar bagian (Akun, Pemutaran, Lirik, Tampilan, Umum, Data, Layanan terhubung) | Terlihat di emulator |
+| Pemutar Sedang Diputar dan **Jalur Sinyal** (format, codec, bitrate, sample rate sungguhan) | Terlihat di emulator |
+| Akun Sonavia (email + kata sandi, cadangan dan pulihkan pustaka) | Kode selesai; **belum diuji dengan server** |
+| Pustaka Spotify (daftar playlist dan impor ke pustaka) | **Eksperimen**: Spotify bisa menolak atau membatasi permintaan |
+
 ### Dari basis (SimpMusic)
 
 Fitur berikut merupakan kemampuan yang tercantum pada proyek basis. **Belum semuanya diverifikasi pada build Sonavia.**
@@ -113,7 +126,9 @@ Build uji tersedia di halaman **[Rilis](https://github.com/LucAetheryn/Sonavia/r
 | `x86_64` | Emulator dan perangkat Intel |
 | `universal` | Semua jenis prosesor, ukuran lebih besar |
 
-> Ini build debug pra-rilis, bukan versi stabil. Sonavia gratis: jangan membayar siapa pun untuk aplikasi ini, dan unduh hanya dari repositori resmi ini. Bug dapat dilaporkan di [Issues](https://github.com/LucAetheryn/Sonavia/issues).
+> Privasi: lihat [docs/PRIVASI.md](docs/PRIVASI.md) untuk daftar layanan pihak lain yang dihubungi aplikasi ini, termasuk server Dengarkan Bersama milik pihak ketiga. Daftar uji untuk penguji ada di [docs/UJI.md](docs/UJI.md).
+
+> Ini build pra-rilis uji (ditandatangani kunci sementara), bukan versi stabil. Sonavia gratis: jangan membayar siapa pun untuk aplikasi ini, dan unduh hanya dari repositori resmi ini. Bug dapat dilaporkan di [Issues](https://github.com/LucAetheryn/Sonavia/issues).
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
