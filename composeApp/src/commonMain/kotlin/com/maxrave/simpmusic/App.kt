@@ -268,6 +268,8 @@ fun App(
                     "spotify" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.login.SpotifyLoginDestination)
                     "masuk" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.login.LoginDestination)
                     "akun" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination)
+                    "pspotify" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.home.SpotifyLibraryDestination)
+                    "bagian" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDestination("pemutaran"))
                     else ->
                         navController.navigate(
                             com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination(kind = kind),
