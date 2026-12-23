@@ -62,11 +62,15 @@ fun SpotifyLibraryScreen(
             Text("Mengimpor \"$it\"", style = typo().titleSmall, modifier = Modifier.padding(top = 8.dp))
             Text(state.progress.orEmpty(), style = typo().bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        if (state.fromCache) {
+            Text("Daftar tersimpan", style = typo().bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            OutlinedButton(onClick = { viewModel.load() }, modifier = Modifier.padding(vertical = 4.dp)) { Text("Perbarui dari Spotify") }
+        }
         state.resultMessage?.let {
             Text(it, style = typo().bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 8.dp))
         }
         when {
-            state.loading -> Text("Memuat playlist…", style = typo().bodyMedium, modifier = Modifier.padding(top = 16.dp))
+            state.loading -> Text(state.progress ?: "Memuat playlist…", style = typo().bodyMedium, modifier = Modifier.padding(top = 16.dp))
 
             !state.connected -> {
                 Spacer(Modifier.height(16.dp))

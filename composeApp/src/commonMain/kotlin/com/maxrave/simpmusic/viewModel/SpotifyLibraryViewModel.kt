@@ -21,7 +21,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.coroutines.delay
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -32,6 +35,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 
+@Serializable
 data class SpotifyPlaylistItem(
     /** "liked" untuk lagu yang disukai; selain itu id playlist Spotify. */
     val id: String,
@@ -46,6 +50,8 @@ data class SpotifyLibraryState(
     val connected: Boolean = true,
     val playlists: List<SpotifyPlaylistItem> = emptyList(),
     val error: String? = null,
+    /** Daftar dari penyimpanan, bukan dari Spotify barusan. */
+    val fromCache: Boolean = false,
     /** Nama playlist yang sedang diimpor, atau null. */
     val importing: String? = null,
     val progress: String? = null,
@@ -76,6 +82,9 @@ class SpotifyLibraryViewModel(
     fun load() {
         _state.value = SpotifyLibraryState(loading = true)
         viewModelScope.launch {
+            // Tampilkan daftar terakhir dulu agar layar tidak kosong dan Spotify tidak dipanggil berulang.
+            val cached = readCache()
+            if (cached.isNotEmpty()) _state.value = SpotifyLibraryState(loading = false, playlists = cached, fromCache = true)
             val spdc = dataStoreManager.spdc.first()
             if (spdc.isBlank()) {
                 _state.value = SpotifyLibraryState(loading = false, connected = false)
@@ -114,11 +123,29 @@ class SpotifyLibraryViewModel(
                 }
                 items
             }.onSuccess {
+                writeCache(it)
                 _state.value = SpotifyLibraryState(loading = false, playlists = it)
             }.onFailure {
-                _state.value = SpotifyLibraryState(loading = false, error = it.message ?: "Gagal memuat playlist Spotify.")
+                val message = it.message ?: "Gagal memuat playlist Spotify."
+                _state.value =
+                    if (cached.isNotEmpty()) {
+                        SpotifyLibraryState(loading = false, playlists = cached, fromCache = true, resultMessage = "$message Menampilkan daftar tersimpan.")
+                    } else {
+                        SpotifyLibraryState(loading = false, error = message)
+                    }
             }
         }
+    }
+
+    private suspend fun readCache(): List<SpotifyPlaylistItem> =
+        runCatching {
+            dataStoreManager.getString(CACHE_KEY).first()?.takeIf { it.isNotBlank() }?.let {
+                json.decodeFromString(ListSerializer(SpotifyPlaylistItem.serializer()), it)
+            }
+        }.getOrNull().orEmpty()
+
+    private suspend fun writeCache(items: List<SpotifyPlaylistItem>) {
+        runCatching { dataStoreManager.putString(CACHE_KEY, json.encodeToString(ListSerializer(SpotifyPlaylistItem.serializer()), items)) }
     }
 
     fun importPlaylist(item: SpotifyPlaylistItem) {
@@ -204,18 +231,35 @@ class SpotifyLibraryViewModel(
     }
 
     private suspend fun getJson(url: String): JsonObject {
-        val response: HttpResponse = http.get(url) { header(HttpHeaders.Authorization, "Bearer $token") }
-        val text = response.bodyAsText()
-        if (!response.status.isSuccess()) {
+        var attempt = 0
+        while (true) {
+            val response: HttpResponse = http.get(url) { header(HttpHeaders.Authorization, "Bearer $token") }
+            val text = response.bodyAsText()
+            if (response.status.isSuccess()) return json.parseToJsonElement(text).jsonObject
+            if (response.status.value == 429) {
+                // Spotify memberi tahu berapa detik harus menunggu; hormati itu, jangan menekan terus.
+                val wait = response.headers["Retry-After"]?.trim()?.toIntOrNull() ?: 5
+                if (attempt < 2 && wait <= 20) {
+                    attempt++
+                    _state.value = _state.value.copy(progress = "Spotify meminta menunggu ${wait} detik…")
+                    delay(wait * 1000L + 500L)
+                    continue
+                }
+                throw IllegalStateException(
+                    "Spotify membatasi permintaan (429). Tunggu ${if (wait > 60) "${wait / 60} menit" else "$wait detik"} lalu coba lagi.",
+                )
+            }
             throw IllegalStateException(
                 when (response.status.value) {
                     401 -> "Sesi Spotify habis. Masuk ke Spotify lagi di Setelan."
                     403 -> "Spotify menolak akses daftar playlist (403). Endpoint ini mungkin dibatasi untuk token pemutar web."
-                    429 -> "Spotify membatasi permintaan (429). Coba lagi nanti."
                     else -> "Spotify menjawab ${response.status.value}."
                 },
             )
         }
-        return json.parseToJsonElement(text).jsonObject
+    }
+
+    private companion object {
+        const val CACHE_KEY = "SonaviaSpotifyPlaylists"
     }
 }
