@@ -190,7 +190,7 @@ fun NowPlayingContentSonavia(
                     SliderDefaults.colors(
                         thumbColor = accent,
                         activeTrackColor = accent,
-                        inactiveTrackColor = Color(0xFF34434B),
+                        inactiveTrackColor = Color(0xFF3A3326),
                     ),
             )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

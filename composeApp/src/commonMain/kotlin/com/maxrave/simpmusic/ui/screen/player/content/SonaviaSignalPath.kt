@@ -120,7 +120,7 @@ internal fun SonaviaSignalPathDialog(
                                     Modifier
                                         .size(10.dp)
                                         .clip(CircleShape)
-                                        .background(if (step.known) accent else Color(0xFF34434B)),
+                                        .background(if (step.known) accent else Color(0xFF3A3326)),
                             )
                             if (index < steps.lastIndex) {
                                 Box(modifier = Modifier.width(1.dp).height(if (step.rows.size > 1) 20.dp * step.rows.size else 34.dp).background(border))
