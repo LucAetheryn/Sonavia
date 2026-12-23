@@ -9,12 +9,12 @@ SVG siap pakai: `icons/` (25 ikon, grid 24px) dan `logo/` (5 konsep, viewBox 64)
 
 | Token | Gelap | Terang |
 |---|---|---|
-| Latar | `#0B1216` | `#EDF0F2` |
-| Permukaan | `#121C22` / `#182830` | `#FFFFFF` |
-| Garis | `#223038` | `#D3DADF` |
-| Teks | `#E8EEF1` | `#0F1A20` |
-| Teks sekunder | `#8FA0AA` | `#55646E` |
-| Aksen (satu-satunya) | `#FF6A45` | `#E4502A` |
+| Latar | `#0A0907` | `#EDF0F2` |
+| Permukaan | `#14110D` / `#1B1812` | `#FFFFFF` |
+| Garis | `#2C261C` | `#D3DADF` |
+| Teks | `#EFE8DA` | `#0F1A20` |
+| Teks sekunder | `#A59C8A` | `#6B6455` |
+| Aksen (satu-satunya) | `#C9A96A` | `#9A7330` |
 
 ## Tipografi
 - Tampilan: Bricolage Grotesque
@@ -22,7 +22,7 @@ SVG siap pakai: `icons/` (25 ikon, grid 24px) dan `logo/` (5 konsep, viewBox 64)
 - Teknis (bitrate, sample rate, jalur sinyal): JetBrains Mono
 
 ## Ikon
-Garis 24px, stroke 1.75, ujung bulat. Setiap ikon punya satu detail kecil berwarna aksen (grup `<g stroke="#FF6A45">`). Pada Android, ubah ke vector drawable dengan `currentColor`/tema Material.
+Garis 24px, stroke 1.75, ujung bulat. Setiap ikon punya satu detail kecil berwarna aksen (grup `<g stroke="#C9A96A">`). Pada Android, ubah ke vector drawable dengan `currentColor`/tema Material.
 
 ## Logo
 **Logo terpilih: Jalur** (huruf S sebagai satu garis jalan dengan titik aksen oranye). File: `logo/jalur.svg`. Papan identitas lengkap (varian gelap dan terang, lockup horizontal dan vertikal, ikon aplikasi, favicon): `brand-board.png`.

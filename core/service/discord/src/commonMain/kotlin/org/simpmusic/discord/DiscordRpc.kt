@@ -68,8 +68,8 @@ class DiscordRpc(
         val endTime = now + ((durationMillis - currentPlaybackTimeMillis) / playbackSpeed).toLong()
         val buttons =
             listOf(
-                "Listen on SimpMusic" to "https://simpmusic.org/app/watch?v=${song.videoId}",
-                "Visit SimpMusic" to "https://github.com/maxrave-dev/SimpMusic",
+                "Putar di YouTube Music" to "https://music.youtube.com/watch?v=${song.videoId}",
+                "Sonavia" to "https://github.com/LucAetheryn/Sonavia",
             )
         gateway.sendPresence(
             Presence(

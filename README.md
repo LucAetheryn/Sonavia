@@ -2,10 +2,10 @@
 
 <div align="center">
 
-![Android](https://img.shields.io/badge/Android-0B1216?logo=android&logoColor=FF6A45)
-![Kotlin](https://img.shields.io/badge/Kotlin-0B1216?logo=kotlin&logoColor=FF6A45)
-![GPL--3.0](https://img.shields.io/badge/License-GPL--3.0-0B1216?logo=gnu&logoColor=FF6A45)
-![Status](https://img.shields.io/badge/Status-Dalam%20pengembangan-0B1216?logo=git&logoColor=FF6A45)
+![Android](https://img.shields.io/badge/Android-0A0907?logo=android&logoColor=C9A96A)
+![Kotlin](https://img.shields.io/badge/Kotlin-0A0907?logo=kotlin&logoColor=C9A96A)
+![GPL--3.0](https://img.shields.io/badge/License-GPL--3.0-0A0907?logo=gnu&logoColor=C9A96A)
+![Status](https://img.shields.io/badge/Status-Dalam%20pengembangan-0A0907?logo=git&logoColor=C9A96A)
 
 </div>
 

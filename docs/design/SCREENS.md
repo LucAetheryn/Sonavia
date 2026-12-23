@@ -22,21 +22,21 @@ Navigasi bawah: lihat bagian "Keputusan pemilik: navigasi bawah" di akhir berkas
 1. **Data asli.** Jangan memasang teks contoh. Kartu kosong tampil hanya saat memang kosong.
 2. **Jangan menampilkan klaim yang tidak benar.** Chip "FLAC 24-bit / 96 kHz", label "Lokal", saklar Bit-perfect, dan "Kualitas unduhan FLAC" hanya boleh muncul atau aktif jika fiturnya sudah ada dan datanya terbaca (lihat `FEATURES.md`). Sampai itu, sembunyikan atau tandai "segera".
 3. **Equalizer.** Mockup menampilkan 11 slider dengan label "4k" dua kali. Itu salah gambar. Pakai jumlah pita yang sebenarnya dari mesin audio (10 pita: 31, 62, 125, 250, 500, 1k, 2k, 4k, 8k, 16k).
-4. **Warna aksen.** Aksen bawaan dan identitas merek adalah oranye `#FF6A45`. Pilihan warna lain di Setelan boleh ada sebagai kustomisasi, tetapi layar, ikon, dan gambar promosi tetap memakai oranye.
+4. **Warna aksen.** Aksen bawaan dan identitas merek adalah oranye `#C9A96A`. Pilihan warna lain di Setelan boleh ada sebagai kustomisasi, tetapi layar, ikon, dan gambar promosi tetap memakai oranye.
 5. **Logo pihak ketiga.** Ikon YouTube dan Spotify di mockup hanya penanda sumber. Pakai glyph netral atau teks, jangan tampilkan seolah Sonavia produk mereka, dan pertahankan pernyataan non-afiliasi.
 6. **Teks Indonesia.** Semua teks antarmuka berbahasa Indonesia seperti di mockup.
 7. **Profil dan Info Sonavia** sudah ada (`ProfileScreen`, `InfoSonaviaScreen`). Letakkan pintu masuknya di kartu "Akun & sinkron" pada Setelan.
 
 ## Keputusan pemilik: navigasi bawah (21 Des 2026)
 
-Navigasi bawah TETAP seperti semula (bar melayang gaya liquid-glass dengan Beranda / Pustaka / Cari), bukan bar empat tab. `AppBottomNavigationBar` empat tab dan perubahan `useFoldingBar` di `App.kt` harus dikembalikan. Yang boleh diubah hanya warna (Signal Orange), label berbahasa Indonesia, dan ikon dari set Sonavia. Setelan tetap dibuka dari ikon di header Beranda dan dari Pustaka, seperti upstream.
+Navigasi bawah TETAP seperti semula (bar melayang gaya liquid-glass dengan Beranda / Pustaka / Cari), bukan bar empat tab. `AppBottomNavigationBar` empat tab dan perubahan `useFoldingBar` di `App.kt` harus dikembalikan. Yang boleh diubah hanya warna (Emas Champagne), label berbahasa Indonesia, dan ikon dari set Sonavia. Setelan tetap dibuka dari ikon di header Beranda dan dari Pustaka, seperti upstream.
 
 ## Aturan wajib: ikon Sonavia (21 Des 2026)
 
 Semua ikon antarmuka memakai set di `docs/design/icons/` (25 ikon: home, search, library, play, pause, next, prev, shuffle, repeat, queue, lyrics, heart, download, together, eq, output, speaker, settings, import, more, close, chevron, check, timer, note). Jangan pakai `Icons.Rounded/Filled/Default` Material maupun `ui/icon/*` upstream untuk ikon yang ada di set ini.
 
 - Grid 24x24, garis 1,75 px, ujung dan sambungan bulat, tanpa isi (kecuali titik).
-- Warna garis utama mengikuti warna teks/tema (`LocalContentColor`). Bagian aksen kecil memakai warna aksen (#FF6A45 gelap, #E4502A terang); di atas tombol berlatar aksen, aksen memakai warna teks tombol.
+- Warna garis utama mengikuti warna teks/tema (`LocalContentColor`). Bagian aksen kecil memakai warna aksen (#C9A96A gelap, #9A7330 terang); di atas tombol berlatar aksen, aksen memakai warna teks tombol.
 - Implementasi: satu berkas `SonaviaIcons.kt` berisi `ImageVector` (path stroke) per ikon, dua lapis warna (utama dan aksen). Pakai lewat `Icon(imageVector = SonaviaIcons.Home, ...)`. Ukuran: 24 dp navigasi bawah, 28 dp kontrol pemutar, 20 dp daftar, terbaca di 16 dp.
 - Ikon di luar set (misalnya Spotify, YouTube) hanya sebagai penanda sumber, lihat aturan 5.
 - Urutan penggantian: navigasi bawah, header Beranda/Pustaka/Cari, kontrol pemutar mini dan penuh, Setelan, Playlist, Antrean, Lirik.

@@ -1627,7 +1627,8 @@ class Ytmusic {
                 .get(if (dev) REMOTE_CONFIG_DEV_URL else TIDAL_REMOTE_CONFIG_URL) {
                     accept(ContentType.Application.Json)
                 }.bodyAsText()
-        return normalJson.decodeFromString(RemoteConfig.serializer(), text)
+        // Sonavia: spanduk promo dalam berkas ini milik pembuat SimpMusic, jadi tidak pernah dipakai.
+        return normalJson.decodeFromString(RemoteConfig.serializer(), text).copy(promos = null)
     }
 
     companion object {

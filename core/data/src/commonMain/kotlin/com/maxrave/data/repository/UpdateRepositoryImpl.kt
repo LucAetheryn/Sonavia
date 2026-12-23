@@ -14,7 +14,15 @@ import kotlinx.coroutines.flow.flowOn
 internal class UpdateRepositoryImpl(
     private val youTube: YouTube,
 ) : UpdateRepository {
+    // Sonavia: pengecekan pembaruan bawaan menunjuk ke rilis SimpMusic, yang akan menawarkan
+    // aplikasi lain kepada pengguna Sonavia. Dimatikan sampai Sonavia punya saluran rilis tetap.
     override fun checkForGithubReleaseUpdate(): Flow<Resource<UpdateData>> =
+        flow<Resource<UpdateData>> {
+            emit(Resource.Error("Sonavia belum punya pembaruan otomatis. Cek halaman rilis di GitHub."))
+        }.flowOn(Dispatchers.IO)
+
+    @Suppress("unused")
+    private fun upstreamCheckForGithubReleaseUpdate(): Flow<Resource<UpdateData>> =
         flow {
             youTube
                 .checkForGithubReleaseUpdate()
@@ -34,6 +42,12 @@ internal class UpdateRepositoryImpl(
         }.flowOn(Dispatchers.IO)
 
     override fun checkForFdroidUpdate(): Flow<Resource<UpdateData>> =
+        flow<Resource<UpdateData>> {
+            emit(Resource.Error("Sonavia tidak tersedia di F-Droid."))
+        }.flowOn(Dispatchers.IO)
+
+    @Suppress("unused")
+    private fun upstreamCheckForFdroidUpdate(): Flow<Resource<UpdateData>> =
         flow {
             youTube
                 .checkForFdroidUpdate()
