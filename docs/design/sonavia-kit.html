@@ -6,18 +6,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: bilah atas lengket dengan empat tab bergaris bawah, isi satu kolom lebar 1080px.
-   Warna dan tipe sama dengan halaman konsep Sonavia: grafit kebiruan, aksen oranye sinyal. */
+   Warna dan tipe sama dengan halaman konsep Sonavia: hitam hangat pekat, aksen emas champagne. */
 :root{
   --bg:#edf0f2; --surface:#ffffff; --raise:#f5f7f8; --fg:#0f1a20; --muted:#55646e; --line:#d3dadf;
-  --accent:#e4502a; --accent-ink:#ffffff; --ok:#1d7a58; --warn:#9a5f0a; --bad:#b3372a; --ic-accent:var(--accent);
+  --accent:#9a7330; --accent-ink:#ffffff; --ok:#1d7a58; --warn:#9a5f0a; --bad:#b3372a; --ic-accent:var(--accent);
   --display:"Bricolage Grotesque",Georgia,sans-serif; --body:Inter,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0b1216; --surface:#121c22; --raise:#182830; --fg:#e8eef1; --muted:#8fa0aa; --line:#223038;
-  --accent:#ff6a45; --accent-ink:#1a0a05; --ok:#4fc79b; --warn:#e3a94a; --bad:#ff8a7a; color-scheme:dark}}
+  --bg:#0a0907; --surface:#14110d; --raise:#1b1812; --fg:#efe8da; --muted:#a59c8a; --line:#2c261c;
+  --accent:#c9a96a; --accent-ink:#1a1407; --ok:#4fc79b; --warn:#e3a94a; --bad:#ff8a7a; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0b1216; --surface:#121c22; --raise:#182830; --fg:#e8eef1; --muted:#8fa0aa; --line:#223038;
-  --accent:#ff6a45; --accent-ink:#1a0a05; --ok:#4fc79b; --warn:#e3a94a; --bad:#ff8a7a; color-scheme:dark}
+  --bg:#0a0907; --surface:#14110d; --raise:#1b1812; --fg:#efe8da; --muted:#a59c8a; --line:#2c261c;
+  --accent:#c9a96a; --accent-ink:#1a1407; --ok:#4fc79b; --warn:#e3a94a; --bad:#ff8a7a; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);padding-bottom:72px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
@@ -100,7 +100,7 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 12.5px/1.55 va
 .lg b{font:700 15px/1.2 var(--display)}
 .lg small{color:var(--muted);font-size:13px;line-height:1.4}
 .appic{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
-.ai{--ic-accent:#ff6a45;color:#e8eef1;background:#0b1216;display:grid;place-items:center}
+.ai{--ic-accent:#c9a96a;color:#efe8da;background:#0a0907;display:grid;place-items:center}
 .tabmock{display:flex;align-items:center;gap:8px;background:var(--raise);border:1px solid var(--line);border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;color:var(--muted)}
 
 /* dropdown */
@@ -186,11 +186,11 @@ input[type=range].rg{width:100%;accent-color:var(--accent);height:32px}
 .hue::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #111}
 .hex{width:110px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:0 10px;font:500 14px/1 var(--mono)}
 .mini{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:14px}
-.mini .art{width:44px;height:44px;border-radius:9px;background:linear-gradient(135deg,var(--c1,#ff6a45),#182830)}
+.mini .art{width:44px;height:44px;border-radius:9px;background:linear-gradient(135deg,var(--c1,#c9a96a),#1b1812)}
 .mini .meta{flex:1;min-width:0}
 .mini .bar{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}
-.mini .bar i{display:block;height:100%;width:38%;background:var(--c1,#ff6a45)}
-.mini .pb{width:40px;height:40px;border-radius:50%;background:var(--c1,#ff6a45);display:grid;place-items:center;color:#111;--ic-accent:#111}
+.mini .bar i{display:block;height:100%;width:38%;background:var(--c1,#c9a96a)}
+.mini .pb{width:40px;height:40px;border-radius:50%;background:var(--c1,#c9a96a);display:grid;place-items:center;color:#111;--ic-accent:#111}
 
 /* salin manual */
 #fb{position:fixed;z-index:70;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
@@ -214,7 +214,7 @@ input[type=range].rg{width:100%;accent-color:var(--accent);height:32px}
   <!-- ===== STITCH ===== -->
   <section class="pane" id="p-stitch" role="tabpanel" aria-labelledby="t-stitch">
     <h1>Prompt Stitch</h1>
-    <p class="lead">17 halaman Sonavia (11 layar utama dan 6 layar tambahan: Profil, Info Sonavia, Jalur Sinyal, Unduhan, Pewaktu Tidur, Masuk Akun). Pilih Mobile atau Desktop, lalu salin prompt per halaman. Setiap prompt berdiri sendiri dan sudah memuat gaya visual.</p>
+    <p class="lead">18 halaman Sonavia, disesuaikan dengan aplikasi yang sekarang (tema emas champagne di hitam hangat, tab Beranda / Pustaka / Kamu + tombol Cari, Setelan berbentuk hub, Akun Sonavia, Pustaka Spotify). Fokus awal: Mobile. Pilih Mobile atau Desktop, lalu salin prompt per halaman. Setiap prompt berdiri sendiri dan sudah memuat gaya visual.</p>
     <div class="stitch-top">
       <div class="seg" role="group" aria-label="Platform">
         <button type="button" data-pl="m" aria-pressed="true">Mobile 390×844</button>
@@ -223,7 +223,7 @@ input[type=range].rg{width:100%;accent-color:var(--accent);height:32px}
       <button type="button" class="btn ghost sm" id="copyStyle">Salin gaya saja</button>
     </div>
     <ul class="rules">
-      <li>Cara pakai: tekan Salin, tempel ke Stitch, lalu kirim hasil visualnya ke GPT atau Claude. Kerjakan satu per satu.</li>
+      <li>Cara pakai: pilih Mobile, tekan Salin, tempel ke Stitch, lalu kirim hasil visualnya ke GPT atau Claude. Kerjakan satu per satu.</li>
       <li>Aturan di semua prompt: tanpa foto stok, tanpa orang asli, tanpa nama artis atau lagu asli, tanpa angka statistik karangan.</li>
       <li>Setiap daftar punya keadaan kosong yang dirancang. Teks antarmuka berbahasa Indonesia, instruksi ke Stitch berbahasa Inggris supaya hasilnya lebih stabil.</li>
     </ul>
@@ -376,11 +376,11 @@ check:['<path d="m5 12.5 5 5 7.5-9.5"/>','<path d="M20.5 6h.01" stroke-width="3"
 timer:['<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5"/>','<path d="M9.5 3h5"/>','Pewaktu'],
 note:['<path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>','<path d="m9 9.5 10-2"/>','Lagu']
 };
-var AC='style="stroke:var(--ic-accent,#ff6a45)"';
+var AC='style="stroke:var(--ic-accent,#c9a96a)"';
 function icon(n,s){var i=IC[n];return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i[0]+'<g '+AC+'>'+i[1]+'</g></svg>'}
 
 /* logo (viewBox 64) */
-var FA='style="fill:var(--ic-accent,#ff6a45)"',SA='style="stroke:var(--ic-accent,#ff6a45)"';
+var FA='style="fill:var(--ic-accent,#c9a96a)"',SA='style="stroke:var(--ic-accent,#c9a96a)"';
 var LG=[
  {id:'jalur',n:'Jalur',d:'Huruf S sebagai satu garis jalan. Ujung atas diberi titik aksen.',
   s:'<path d="M46 17C40 10 22 12 22 24c0 12 20 4 20 16 0 12-18 14-24 7" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><circle cx="47" cy="17" r="4.5" '+FA+'/>'},
@@ -425,19 +425,19 @@ function logoSvg(i){return '<svg xmlns="http://www.w3.org/2000/svg" width="64" h
 $('#cpAll').addEventListener('click',function(e){copy(Object.keys(IC).map(function(n){return '<!-- '+n+' -->\n'+svgOf(n)}).join('\n\n'),e.currentTarget)});
 $('#cpIcons').addEventListener('click',function(e){
   var msg=['Kamu mengerjakan antarmuka aplikasi musik bernama Sonavia. Pakai set ikon di bawah untuk semua ikon navigasi, pemutar, dan menu. Jangan pakai emoji atau simbol teks sebagai ikon.',
-  '','Aturan set ikon:','- Grid 24 x 24, garis 1,75px, ujung dan sambungan bulat, tanpa isi (kecuali titik).','- Warna garis utama = currentColor, jadi mengikuti warna teks dan tema.','- Aksen kecil di tiap ikon memakai variabel CSS --ic-accent. Atur --ic-accent: var(--accent) di :root. Di atas tombol berlatar aksen, ganti --ic-accent ke warna teks tombol.','- Tampilkan ikon sebagai SVG inline, jangan sebagai gambar.','- Ukuran umum: 20px di sidebar, 24px di navigasi bawah, 28px di kontrol pemutar. Pastikan terbaca di 16px.','- Warna aksen aplikasi: terang #E4502A, gelap #FF6A45.','','Daftar ikon:',
+  '','Aturan set ikon:','- Grid 24 x 24, garis 1,75px, ujung dan sambungan bulat, tanpa isi (kecuali titik).','- Warna garis utama = currentColor, jadi mengikuti warna teks dan tema.','- Aksen kecil di tiap ikon memakai variabel CSS --ic-accent. Atur --ic-accent: var(--accent) di :root. Di atas tombol berlatar aksen, ganti --ic-accent ke warna teks tombol.','- Tampilkan ikon sebagai SVG inline, jangan sebagai gambar.','- Ukuran umum: 20px di sidebar, 24px di navigasi bawah, 28px di kontrol pemutar. Pastikan terbaca di 16px.','- Warna aksen aplikasi: terang #9A7330, gelap #C9A96A.','','Daftar ikon:',
   Object.keys(IC).map(function(n){return '['+n+'] '+IC[n][2]+'\n'+svgOf(n)}).join('\n\n')].join('\n');
   copy(msg,e.currentTarget)});
 $('#cpLogo').addEventListener('click',function(e){
   var l=LG[logoPick];
-  var msg=['Pasang logo Sonavia (konsep "'+l.n+'") di aplikasi musik Sonavia.','','Deskripsi: '+l.d,'','Penggunaan:','- Logo SVG inline, ukuran bawaan 64 x 64. Warna utama = currentColor, aksen = --ic-accent (fallback #FF6A45).','- Buat favicon 16px dan 32px, ikon PWA 192px dan 512px (latar #0B1216, logo putih #E8EEF1, aksen #FF6A45), dan versi bulat untuk ikon aplikasi.','- Di header: logo 24px di sebelah kata "Sonavia" dalam Bricolage Grotesque 800.','- Beri ruang kosong di sekeliling logo minimal seperempat lebarnya.','','Kode SVG:',logoSvg(logoPick)].join('\n');
+  var msg=['Pasang logo Sonavia (konsep "'+l.n+'") di aplikasi musik Sonavia.','','Deskripsi: '+l.d,'','Penggunaan:','- Logo SVG inline, ukuran bawaan 64 x 64. Warna utama = currentColor, aksen = --ic-accent (fallback #C9A96A).','- Buat favicon 16px dan 32px, ikon PWA 192px dan 512px (latar #0A0907, logo putih #EFE8DA, aksen #C9A96A), dan versi bulat untuk ikon aplikasi.','- Di header: logo 24px di sebelah kata "Sonavia" dalam Bricolage Grotesque 800.','- Beri ruang kosong di sekeliling logo minimal seperempat lebarnya.','','Kode SVG:',logoSvg(logoPick)].join('\n');
   copy(msg,e.currentTarget)});
 
 /* ================= stitch ================= */
-var STYLE='Dark music player app called Sonavia (personal use, Android and web). Background #0B1216, raised surfaces #121C22 and #182830 with 1px borders #223038, primary text #E8EEF1, secondary text #8FA0AA. One accent only: signal orange #FF6A45, used for the active tab, the play button, progress and focus. Headings in Bricolage Grotesque bold, body text in Inter, technical values such as time codes, bitrates and sample rates in JetBrains Mono. Cards have 14px corner radius, chips and the play button are fully round. Line icons only: 24px grid, 1.75px stroke, round caps, one small orange detail per icon. Album art is generated, never a photo: square tiles with soft two-tone gradients and a simple geometric mark. No stock photos, no real people, no real artist, album or song names (use placeholders such as "Judul Lagu" and "Nama Artis"). No invented statistics, play counts or percentages. Every list needs a designed empty state with one line of text and one action. All interface text in Indonesian.';
-var MSHELL='Persistent bottom area: a mini player bar (44px album tile, title, artist, play/pause) sitting above a bottom tab bar with four tabs: Beranda, Cari, Pustaka, Setelan. The active tab is white with an orange detail; others are muted. 16px side gutter, respect safe areas.';
+var STYLE='Luxury dark music player app called Sonavia (personal use, Android first). Warm near-black background #0A0907; raised surfaces #14110D, #1B1812 and #221E16 with 1px hairline borders #2C261C; primary text warm ivory #EFE8DA, secondary text #A59C8A, outline #6B6455. One accent only: champagne gold #C9A96A (pressed #9A7330, soft container #3A2F1A with text #F1DDB0), used for the active tab, the play button, progress, focus and small details. Text placed ON gold is always dark #1A1407, never grey or blue, and must have at least 7:1 contrast. Mood: quiet luxury, like a private listening lounge or a hi-fi brand: matte surfaces, generous spacing, thin lines, no glow, no neon, no gradients on UI chrome, no drop shadows heavier than a soft 8% black. Page titles ("Pustaka", "Setelan", "Spotify", "Akun Sonavia") in an elegant high-contrast serif (Newsreader or Playfair Display, semibold); section headings and body in Poppins; technical values such as time codes, bitrates and sample rates in JetBrains Mono. Cards have 16px corner radius, buttons, chips and the play button are fully round (pill). Primary button = solid gold with dark text; secondary = 1px gold-tinted outline; destructive = muted red text only. Line icons only: 24px grid, 1.75px stroke, round caps, one small gold detail per icon. Album art is generated, never a photo: square tiles with soft two-tone warm gradients (gold, bronze, ink) and a simple geometric mark. No stock photos, no real people, no real artist, album or song names (use placeholders such as "Judul Lagu" and "Nama Artis"). No invented statistics, play counts or percentages. Motion is calm: screens change with a quick fade (about 150 ms), no sliding, no bouncing; show this by keeping layouts static and clean. Every list needs a designed empty state with one line of text and one action. All interface text in Indonesian.';
+var MSHELL='Persistent bottom area: a mini player bar (44px album tile, title, artist, play/pause) floating above a bottom navigation. The navigation is a floating rounded pill (fully round, surface #14110D, 1px hairline border) holding three tabs: Beranda, Pustaka, Kamu (a person icon), each with an icon above a small label; plus a separate round search button (Cari) to the right of the pill. The active tab sits in a darker rounded highlight (#1B1812) with gold icon and gold label; inactive tabs are muted #A59C8A. 16px side gutter, respect safe areas and the gesture bar.';
 var MFULL='Full-screen view with no bottom tab bar and no mini player. A back or close button at the top left. 16px side gutter, respect safe areas.';
-var DSHELL='Left sidebar 240px: the Sonavia wordmark, navigation items Beranda, Cari, Pustaka, Impor, Dengarkan Bersama, Setelan, then a list of the user\'s playlists. A main content area that scrolls. A persistent player bar 88px high at the bottom: track info on the left, transport controls and a progress bar in the center, output device, volume and queue buttons on the right.';
+var DSHELL='Left sidebar 240px: the Sonavia wordmark, navigation items Beranda, Cari, Pustaka, Impor, Dengarkan Bersama, Kamu, Setelan, then a list of the user\'s playlists. A main content area that scrolls. A persistent player bar 88px high at the bottom: track info on the left, transport controls and a progress bar in the center, output device, volume and queue buttons on the right.';
 var P=[
 {id:'beranda',n:'Beranda',s:'Sapaan, lanjutkan mendengarkan, playlist, riwayat.',
  c:'A greeting "Selamat sore" in display type with a settings icon button. Section "Lanjutkan mendengarkan": six square album tiles with title and artist underneath. Section "Playlist kamu": playlist tiles with the name and a mono label such as "00 lagu". Section "Diputar baru-baru ini": five track rows (48px art, title, artist, duration in mono, more button).',
@@ -446,20 +446,20 @@ var P=[
  e:'Nothing played yet: a calm waveform drawn with thin lines, the text "Belum ada yang diputar", and two buttons "Impor dari Spotify" and "Cari lagu".'},
 {id:'cari',n:'Cari',s:'Kolom cari, filter, pencarian terakhir, hasil.',
  c:'A search field with a leading search icon and a clear button. Filter chips: Semua, Lagu, Album, Artis, Playlist. Section "Pencarian terakhir": rows with a clock-like icon and a remove button. Results list: track rows each with a small mono source tag, either "YT Music" or "Lokal".',
- m:'Search field pinned at the top, chips scroll horizontally, results as one list. Cari tab is active.',
+ m:'Search field pinned at the top, chips scroll horizontally, results as one list. The round Cari button is active.',
  d:'Search field centered at 640px max width. Results split in two columns: "Lagu" list on the left (60%), "Album" and "Artis" tiles on the right (40%).',
  e:'No results: the text "Tidak ada hasil untuk kata ini" with a tip "Coba kata kunci lain atau impor playlist" and a button "Impor playlist".'},
 {id:'pustaka',n:'Pustaka',s:'Playlist, album, artis, unduhan.',
- c:'Title "Pustaka". Tabs: Playlist, Album, Artis, Unduhan. A toolbar with a closed sort dropdown reading "Terbaru ditambahkan" and a grid/list toggle. Items as tiles with name and a mono count. In the Unduhan tab each row shows a download state icon (downloaded, downloading, waiting).',
+ c:'Title "Pustaka". Tabs: Playlist, Album, Artis, Unduhan. A toolbar with a closed sort dropdown reading "Terbaru ditambahkan" and a grid/list toggle. Below the tabs, one row "Spotify" with a small Spotify-style icon, the helper "Playlist dari akun Spotify kamu" and a chevron. Items as tiles with name and a mono count. In the Unduhan tab each row shows a download state icon (downloaded, downloading, waiting).',
  m:'Two-column tile grid, a "+" icon button in the header. Pustaka tab is active.',
  d:'Five to six column tile grid, toolbar above the grid. Sidebar item Pustaka is active.',
- e:'Library empty: "Pustaka masih kosong" with buttons "Buat playlist" and "Impor dari Spotify".'},
+ e:'Library empty: "Pustaka masih kosong" with buttons "Buat playlist" and "Impor dari Spotify". The "Spotify" row stays visible above the empty state.'},
 {id:'putar',n:'Sedang Diputar',s:'Pemutar penuh: sampul, progres, kontrol, kualitas.',
- c:'A large square generated album art, the title and artist, a heart button and a more button. A progress bar with mono times "01:24" and "03:48". A transport row: shuffle, previous, a large orange round play button, next, repeat. A secondary row of four icon buttons with labels: Lirik, Antrean, Keluaran, Pewaktu. Two small mono chips: source "YT Music" and quality "FLAC 24-bit / 96 kHz" (example values).',
+ c:'A large square generated album art, the title and artist, a heart button and a more button. A progress bar with mono times "01:24" and "03:48". A transport row: shuffle, previous, a large gold round play button, next, repeat. A secondary row of four icon buttons with labels: Lirik, Antrean, Keluaran, Pewaktu. Two small mono chips: source "YT Music" and quality "FLAC 24-bit / 96 kHz" (example values).',
  m:MFULL,d:'Hide the bottom player bar on this screen. Two columns: left has art, title and controls; right has a three-line lyrics preview and a "Berikutnya" list with three rows.',
  e:'No track playing: "Tidak ada lagu diputar" with a button "Pilih lagu".',full:true},
 {id:'lirik',n:'Lirik',s:'Lirik tersinkron layar penuh.',
- c:'Top bar with a 40px art, title, artist, and a switch labelled "Tersinkron". Synced lyrics as a vertical list: the current line large and white with an orange left marker, previous lines at 40% opacity, upcoming lines at 60%. Use placeholder lines such as "Baris lirik pertama", "Baris lirik kedua". A small play/pause button fixed at the bottom.',
+ c:'Top bar with a 40px art, title, artist, and a switch labelled "Tersinkron". Synced lyrics as a vertical list: the current line large and white with an gold left marker, previous lines at 40% opacity, upcoming lines at 60%. Use placeholder lines such as "Baris lirik pertama", "Baris lirik kedua". A small play/pause button fixed at the bottom.',
  m:MFULL,d:'Centered column 720px wide with larger type. Queue panel hidden. Player bar visible at the bottom.',
  e:'No lyrics: "Lirik belum tersedia untuk lagu ini" and a button "Cari lirik".',full:true},
 {id:'antrean',n:'Antrean',s:'Lagu berikutnya, urutkan, hapus.',
@@ -468,7 +468,7 @@ var P=[
  d:'A 360px right panel next to the main content, with the same list.',
  e:'Empty queue: "Antrean kosong" and a button "Tambah lagu".',full:true},
 {id:'detail',n:'Detail Playlist',s:'Header playlist, aksi, daftar lagu.',
- c:'A header with generated art, a mono label "PLAYLIST", the title, and a meta line "00 lagu · 00:00" as placeholders, plus source tags. Actions: a large orange "Putar" button, "Acak", and icon buttons for unduh, suka and more. A track list: index, title and artist, duration in mono, and a state icon for downloaded tracks.',
+ c:'A header with generated art, a mono label "PLAYLIST", the title, and a meta line "00 lagu · 00:00" as placeholders, plus source tags. Actions: a large gold "Putar" button, "Acak", and icon buttons for unduh, suka and more. A track list: index, title and artist, duration in mono, and a state icon for downloaded tracks.',
  m:'Header stacked and centered with 220px art. Rows are compact. No bottom tab change: Pustaka tab is active.',
  d:'Header in a row with 232px art on the left. The list is a table with header cells #, Judul, Durasi. Sidebar item Pustaka is active.',
  e:'Playlist with no tracks: "Playlist ini belum berisi lagu" and a button "Tambah lagu".'},
@@ -484,50 +484,55 @@ var P=[
  e:'No room yet: two cards. "Buat ruang" with a button, and "Gabung ruang" with a 6-character code field in mono and a "Gabung" button. Design this as a second frame.'},
 {id:'suara',n:'Suara & Keluaran',s:'Perangkat keluaran, bit-perfect, equalizer.',
  c:'Section "Keluaran": radio rows Speaker ponsel, Bluetooth, USB DAC, each with an icon and a status such as "Terhubung" or "Tidak terhubung". Under USB DAC a switch "Bit-perfect" with the helper "Lewati equalizer dan volume sistem". Section "Equalizer": a preset dropdown "Datar", a preamp slider, and ten vertical sliders labelled 31, 62, 125, 250, 500, 1k, 2k, 4k, 8k, 16k in mono, range plus and minus 12 dB. Switches: "ReplayGain", "Gapless". A slider "Crossfade" from 0 to 12 dtk.',
- m:'Sections stacked, ten equalizer sliders fit across the width. Setelan tab is active.',
+ m:'Sections stacked, ten equalizer sliders fit across the width. Kamu tab is active (Setelan opens from Kamu).',
  d:'Two columns: output and switches on the left, a large equalizer on the right. Sidebar item Setelan is active.',
  e:'No USB DAC connected: show the USB DAC row as "Tidak terhubung" with the Bit-perfect switch disabled.'},
-{id:'setelan',n:'Setelan',s:'Akun, pemutaran, unduhan, tampilan, tentang.',
- c:'Grouped list. "Akun & sinkron": Masuk, Sinkron pustaka. "Pemutaran": Kualitas streaming, Gapless, Crossfade. "Unduhan": Lokasi, Kualitas unduhan, a switch "Unduh hanya lewat Wi-Fi". "Tampilan": Tema as a segmented control Otomatis / Terang / Gelap, and an accent color swatch row. "Tentang": Versi in mono, "Lisensi dan kredit", "Kode sumber". Rows have a left icon, label, right value and chevron.',
- m:'Grouped lists at full width. Setelan tab is active.',
+{id:'setelan',n:'Setelan',s:'Pusat pengaturan: daftar bagian yang rapi.',
+ c:'Title "Setelan" in serif with a back chevron, then a search field "Cari setelan". Below, a hub: NOT one long scrolling list but short grouped cards of tappable rows, each row with a left line icon, a label, a one-line helper in muted text and a chevron. Group 1: "Akun Sonavia" (helper "Cadangkan suka dan playlist"). Group 2: "Pemutaran" (helper "Kualitas, crossfade, equalizer"), "Lirik", "Tampilan" (helper "Tema dan warna"). Group 3: "Umum", "Data dan penyimpanan", "Layanan terhubung" (helper "YouTube Music, Spotify, Last.fm"). Group 4: "Info Sonavia" (helper "Versi, pembuat, lisensi"). Tapping a row opens a section page with a serif title and its settings as expanded groups with switches, sliders and dropdowns. Also design one section page: "Pemutaran" with rows Kualitas streaming, Gapless, Crossfade slider 0 to 12 dtk, Equalizer, Normalisasi volume.',
+ m:'Hub with four grouped cards at full width, everything fits in about one and a half screens. Kamu tab is active.',
  d:'Two panes: a 220px category list on the left and the detail of "Pemutaran" on the right. Sidebar item Setelan is active.',
- e:'Not signed in: the "Akun & sinkron" group shows a single row "Belum masuk" with a button "Masuk".'},
-{id:'profil',n:'Profil',s:'Akun, level pendengar, rangkaian harian.',
- c:'Header with a large round avatar with a 2px signal orange ring, the account name (bold) and the line "Masuk dengan akun YouTube Music". Card "JALUR AKTIF" (mono caps label): "YouTube Music terhubung" and "Total 1.240 menit didengar". Card "LEVEL PENDENGAR": "Level 7", "86 menit lagi ke level berikutnya", a mono percentage "62%" in orange at the right and a thin orange progress bar. Card "RANGKAIAN HARIAN": "5 hari berturut-turut", "5/7 hari aktif minggu ini" and seven circles labelled S S R K J S M; filled orange circles with a check for active days, today outlined orange.',
- m:'Back chevron and title "Profil" on top, cards stacked at full width. No bottom nav selection (opened from Setelan).',
- d:'Two columns: avatar and identity on the left, the three cards on the right. Sidebar item Setelan is active.',
- e:'Not signed in: avatar shows the initial "S", name "Pendengar Sonavia" and the line "Belum masuk. Masuk lewat Pengaturan". No listening history: level 1, streak 0, all circles empty.'},
+ e:'Search with no match: "Tidak ada setelan yang cocok" and a button "Hapus pencarian".'},
+{id:'profil',n:'Kamu',s:'Tab Kamu: profil, akun Sonavia, jalan pintas.',
+ c:'Title "Kamu" in serif. Header with a large round avatar showing initials only, with a 2px gold ring, the owner name "Pendengar Sonavia" (bold) and a line "Akun Sonavia: belum masuk" or an email placeholder "nama@contoh.id" when signed in. Card "AKUN SONAVIA" (mono caps label): helper "Cadangkan suka dan playlist ke akunmu" and a gold pill button "Masuk atau buat akun". Card "JALUR AKTIF": "YouTube Music terhubung" and "Spotify belum terhubung" with a small gold dot for connected. Grouped shortcut rows with icons and chevrons: "Pustaka Spotify", "Dengarkan Bersama", "Setelan", "Info Sonavia". Optional card "LEVEL PENDENGAR" with a thin gold progress bar, only with placeholder text and no invented numbers.',
+ m:'Bottom nav with Kamu active, mini player above it. Cards stacked at full width, 16px gutter.',
+ d:'Two columns: avatar and identity on the left, the cards on the right. Sidebar item Kamu is active.',
+ e:'Not signed in: avatar shows the initial "S" and the gold button "Masuk atau buat akun". Signed in: the email, and buttons "Cadangkan sekarang" and "Pulihkan".'},
 {id:'info',n:'Info Sonavia',s:'Pembuat, pembaruan, lisensi, kredit.',
- c:'App card: rounded square logo with the letter S and one orange dot, "Sonavia", version in mono "Versi 1.0.0", tagline "Jalur suara milikmu sendiri.". Card "PEMBUAT": "Lucky Praditya", "@LucAetheryn · pembuat dan pemilik Sonavia" and two pill buttons "GitHub" and "Repositori". Grouped list: "Cari versi baru", "Laporkan masalah", "Lisensi sumber terbuka", each with a helper line and a chevron. Card "KREDIT UPSTREAM" about SimpMusic by maxrave-dev under GPL-3.0. Card "UNDUH RESMI" with an orange mono label: free app, never pay, download only from the official repository. Small footnote with the non-affiliation statement (YouTube, Google, Spotify, Tidal, Qobuz).',
+ c:'App card: rounded square logo with the letter S and one gold dot, "Sonavia", version in mono "Versi 1.0.0", tagline "Jalur suara milikmu sendiri.". Card "PEMBUAT": "Lucky Praditya", "@LucAetheryn · pembuat dan pemilik Sonavia" and two pill buttons "GitHub" and "Repositori". Grouped list: "Cari versi baru", "Laporkan masalah", "Lisensi sumber terbuka", each with a helper line and a chevron. Card "KREDIT UPSTREAM" about SimpMusic by maxrave-dev under GPL-3.0. Card "UNDUH RESMI" with an gold mono label: free app, never pay, download only from the official repository. Small footnote with the non-affiliation statement (YouTube, Google, Spotify, Tidal, Qobuz).',
  m:'Back chevron and title on top, cards stacked.',
  d:'Centered column 640px wide with the same cards.',
  e:'Offline: "Cari versi baru" still opens the releases page; no empty state needed.'},
 {id:'jalur',n:'Jalur Sinyal',s:'Penampil jalur suara lagu yang diputar.',
- c:'Bottom sheet titled "Jalur sinyal" opened from a pill under the player controls ("JALUR SINYAL · 154 kbps · 48 kHz"). Four numbered steps connected by a dashed vertical line, numbers in orange mono inside thin circles: 1 "Sumber" - "YouTube Music"; 2 "Format diterima" - codec, bitrate and sample rate in mono; 3 "Pemrosesan" - "Equalizer, crossfade, normalisasi" with each active stage as a small chip; 4 "Keluaran" - the active output device name and mode ("Speaker ponsel", "USB DAC · bit-perfect"). Steps whose data is unknown read "belum terbaca" in muted text and are never guessed. A footnote explains this is the first version.',
+ c:'Bottom sheet titled "Jalur sinyal" opened from a pill under the player controls ("JALUR SINYAL · 154 kbps · 48 kHz"). Four numbered steps connected by a dashed vertical line, numbers in gold mono inside thin circles: 1 "Sumber" - "YouTube Music"; 2 "Format diterima" - codec, bitrate and sample rate in mono; 3 "Pemrosesan" - "Equalizer, crossfade, normalisasi" with each active stage as a small chip; 4 "Keluaran" - the active output device name and mode ("Speaker ponsel", "USB DAC · bit-perfect"). Steps whose data is unknown read "belum terbaca" in muted text and are never guessed. A footnote explains this is the first version.',
  m:'Sheet covers about 60% of the screen over the dimmed player; drag handle on top.',
  d:'Right side panel 420px wide beside the player.',
  e:'Nothing playing: the sheet shows "Putar lagu untuk melihat jalur sinyalnya".'},
 {id:'unduhan',n:'Unduhan',s:'Tab Unduhan di Pustaka.',
- c:'The Pustaka screen with the tab "Unduhan" selected. Top summary line in mono: "12 lagu · 1,4 GB dari 4 GB". Rows with cover, title, artist, size in mono and a state at the right: a green check "Tersimpan", an orange circular progress for downloading, a muted clock for "Menunggu". A swipe or menu action "Hapus unduhan". A switch at the top "Unduh hanya lewat Wi-Fi".',
+ c:'The Pustaka screen with the tab "Unduhan" selected. Top summary line in mono: "12 lagu · 1,4 GB dari 4 GB". Rows with cover, title, artist, size in mono and a state at the right: a green check "Tersimpan", an gold circular progress for downloading, a muted clock for "Menunggu". A swipe or menu action "Hapus unduhan". A switch at the top "Unduh hanya lewat Wi-Fi".',
  m:'Bottom nav with Pustaka active, mini player above it.',
  d:'Table-like list with columns Judul, Artis, Ukuran, Status.',
  e:'No downloads: folder illustration, "Belum ada unduhan", helper "Unduh lagu agar bisa diputar tanpa internet", and a button "Cari lagu".'},
 {id:'pewaktu',n:'Pewaktu Tidur',s:'Hentikan musik otomatis.',
- c:'Bottom sheet "Pewaktu tidur" opened from the Pewaktu tile in the player. Option rows with radio buttons: "Matikan", "15 menit", "30 menit", "45 menit", "60 menit", "Setelah lagu ini selesai", and "Atur sendiri" with a number stepper in minutes. When active, a top banner in orange outline reads "Berhenti dalam 24:18" in mono with a button "Batalkan". Primary button "Mulai".',
+ c:'Bottom sheet "Pewaktu tidur" opened from the Pewaktu tile in the player. Option rows with radio buttons: "Matikan", "15 menit", "30 menit", "45 menit", "60 menit", "Setelah lagu ini selesai", and "Atur sendiri" with a number stepper in minutes. When active, a top banner in gold outline reads "Berhenti dalam 24:18" in mono with a button "Batalkan". Primary button "Mulai".',
  m:'Sheet over the dimmed player.',
  d:'Centered dialog 420px wide.',
  e:'Timer off: "Matikan" is selected and "Mulai" is disabled until another option is chosen.'},
-{id:'masuk',n:'Masuk Akun',s:'Masuk untuk sinkron dan rekomendasi.',
- c:'Back chevron, large title "Masuk", helper "Masuk dengan akun YouTube Music untuk menyinkronkan playlist dan rekomendasi." One primary orange button "Masuk dengan YouTube Music". Below, a muted note "Sonavia tidak menyimpan kata sandimu. Proses masuk berjalan lewat halaman resmi." and a text button "Lanjutkan tanpa masuk". At the bottom the non-affiliation footnote.',
- m:'Content vertically centered, button full width.',
+{id:'masuk',n:'Akun Sonavia',s:'Masuk atau buat akun untuk cadangan.',
+ c:'Back chevron, serif title "Akun Sonavia", subtitle "Masuk atau buat akun". Helper: "Akun dipakai untuk mencadangkan suka dan playlist. Tidak diperlukan untuk memutar musik." Two outlined fields: "Email" and "Kata sandi (min. 6 karakter)" with a show/hide eye icon. A primary gold pill button "Masuk" (disabled style until both fields are filled: muted surface with muted text) and a secondary outlined pill "Buat akun". Muted note "Kata sandimu diproses oleh layanan masuk, tidak disimpan di perangkat." Signed-in frame as a second frame: the email, a line "Terakhir dicadangkan: belum pernah", buttons "Cadangkan sekarang" (gold), "Pulihkan" (outlined) and a text button "Keluar". Show one inline error example "Email atau kata sandi salah." in muted red.',
+ m:'Content starts below the title, buttons full width, keyboard-safe. No bottom navigation.',
  d:'Centered card 480px wide on the dark background.',
- e:'Sign-in failed: an inline error card in muted red "Gagal masuk. Coba lagi." with a button "Coba lagi".'}
+ e:'Network failure: an inline error card in muted red "Tidak bisa tersambung. Periksa internetmu." with a button "Coba lagi".'},
+{id:'spotify',n:'Pustaka Spotify',s:'Playlist Spotify, hubungkan, impor.',
+ c:'Back chevron and serif title "Spotify". Not-connected frame: heading "Spotify belum terhubung", helper "Hubungkan akun Spotify untuk melihat playlist Anda di sini dan mengimpornya ke Sonavia." and a full-width gold pill button "Hubungkan Spotify" with dark text. Connected frame (second frame): a list of playlist rows (56px generated art, name, mono count "00 lagu", chevron) and a secondary outlined button "Perbarui dari Spotify". Tapping a row offers "Impor ke Sonavia". Show an import-progress line "Mencocokkan lagu…" and a result line "Selesai: 0 cocok, 0 perlu dicek" using placeholders only. Rate-limit state as a third frame: muted card "Spotify membatasi permintaan. Tunggu sebentar lalu coba lagi." with an outlined button "Coba lagi". Cached state shows a small mono label "Daftar tersimpan".',
+ m:'Single column, no bottom tab change: Pustaka tab is active, mini player above the nav.',
+ d:'List on the left, selected playlist detail on the right. Sidebar item Pustaka is active.',
+ e:'Connected but no playlists: "Tidak ada playlist di akun ini" and a button "Perbarui dari Spotify".'}
 ];
 var plat='m';
 function prompt(p,pl){
   return ['Design one screen: "'+p.n+'" for Sonavia, a personal music player. Platform: '+(pl==='m'?'mobile app, 390x844 portrait.':'desktop web app, 1440x900.'),'',
   'APP SHELL',pl==='m'?(p.full?MFULL:MSHELL):DSHELL,'','SCREEN CONTENT',p.c,'','LAYOUT NOTES',pl==='m'?p.m:p.d,'','EMPTY STATE',p.e,'','VISUAL STYLE',STYLE,'',
-  'Output exactly one screen. Do not add extra pages, onboarding or marketing sections.'].join('\n');
+  (pl==='m'?'REFINEMENT RULES\nThis refines an existing Android app, so keep its structure: bottom navigation Beranda, Pustaka, Kamu plus a round Cari button. Improve polish only: spacing rhythm, type hierarchy (serif page titles, Poppins body), hairline borders, restrained gold, readable contrast (dark text on gold, ivory on black), touch targets of at least 48px. Keep it light and smooth: flat matte surfaces, no blur-heavy glass, no long animations.\n':'')+'Output exactly one screen. Do not add extra pages, onboarding or marketing sections.'].join('\n');
 }
 function paintStitch(){
   $('#plist').innerHTML=P.map(function(p,i){
@@ -612,11 +617,11 @@ $('#cpDd').addEventListener('click',function(e){
   var x=DD.filter(function(d){return d.k===DDPICK})[0];
   var msg=['Ganti semua dropdown <select> di aplikasi Sonavia dengan komponen dropdown kustom. Desain yang dipilih: '+x.n+'.',
   '','Cara kerja (wajib):','- Jangan hapus <select> asli. Sembunyikan secara visual tapi tetap di DOM, sinkronkan nilainya dua arah, dan picu event "change" saat pilihan berubah, supaya ID, nilai, dan logika halaman tidak berubah.','- Satu komponen dipakai di semua halaman.','',
-  'Tampilan:','- Tombol: tinggi 46px, latar #182830, garis 1px #223038, sudut 12px, teks Inter 15px, panah ikon chevron di kanan yang berputar saat terbuka. Garis berubah jadi oranye #FF6A45 saat terbuka.','- Menu: latar #121C22, garis 1px #223038, sudut 14px, bayangan lembut, jarak 6px dari tombol, tinggi maksimal 264px dengan gulir.','- Baris pilihan: tinggi minimal 44px. Baris yang disorot memakai oranye 16% transparan. Pilihan aktif diberi ikon centang oranye di kanan.','- Warna terang: latar #FFFFFF dan #F5F7F8, garis #D3DADF, aksen #E4502A.','',
+  'Tampilan:','- Tombol: tinggi 46px, latar #1b1812, garis 1px #2c261c, sudut 12px, teks Inter 15px, panah ikon chevron di kanan yang berputar saat terbuka. Garis berubah jadi oranye #C9A96A saat terbuka.','- Menu: latar #14110D, garis 1px #2c261c, sudut 14px, bayangan lembut, jarak 6px dari tombol, tinggi maksimal 264px dengan gulir.','- Baris pilihan: tinggi minimal 44px. Baris yang disorot memakai oranye 16% transparan. Pilihan aktif diberi ikon centang oranye di kanan.','- Warna terang: latar #FFFFFF dan #F5F7F8, garis #D3DADF, aksen #9A7330.','',
   'Perilaku:','- Buka dengan klik, Enter, Spasi, atau panah bawah. Panah atas/bawah memindahkan sorotan, Home/End ke awal/akhir, Enter memilih, Esc menutup dan mengembalikan fokus ke tombol, klik di luar menutup, Tab menutup.','- ARIA: tombol aria-haspopup="listbox" dan aria-expanded; daftar role="listbox"; baris role="option" dengan aria-selected; aria-activedescendant untuk sorotan.','',
   'Rincian desain "'+x.n+'": '+x.d,
-  x.k==='B'?'- Setiap baris: ikon 22px, judul, dan keterangan satu baris berukuran 12,5px berwarna #8FA0AA.':'',
-  x.k==='C'?'- Kolom cari di atas daftar yang menyaring saat mengetik. Judul kelompok memakai JetBrains Mono 11px huruf kapital berwarna #8FA0AA. Jika kosong tampilkan "Tidak ada hasil".':'',
+  x.k==='B'?'- Setiap baris: ikon 22px, judul, dan keterangan satu baris berukuran 12,5px berwarna #A59C8A.':'',
+  x.k==='C'?'- Kolom cari di atas daftar yang menyaring saat mengetik. Judul kelompok memakai JetBrains Mono 11px huruf kapital berwarna #A59C8A. Jika kosong tampilkan "Tidak ada hasil".':'',
   x.k==='D'?'- Di lebar layar 640px ke bawah: menu menjadi lembar dari bawah selebar layar, sudut atas 20px, ada pegangan kecil di atas, latar belakang redup 50%, dan padding bawah mengikuti safe area. Di atas 640px tampil sebagai menu biasa.':'',
   '','Contoh isi untuk uji coba: '+JSON.stringify(x.cfg.items.map(function(i){return i.t}))].filter(function(l){return l!==''||true}).join('\n');
   copy(msg,e.currentTarget)});
@@ -625,7 +630,7 @@ $('#cpDd').addEventListener('click',function(e){
 var PICK={},CTL=[];
 function pad(n){return (n<10?'0':'')+n}
 function hex(h){h/=360;var s=.85,l=.6,a=s*Math.min(l,1-l);function f(n){var k=(n+h*12)%12,c=l-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(c*255).toString(16).padStart(2,'0')}return ('#'+f(0)+f(8)+f(4)).toUpperCase()}
-var ACC=['#FF6A45','#4FC79B','#5AB0FF','#9C8CFF','#F2B84B','#FF7AA8'];
+var ACC=['#C9A96A','#4FC79B','#5AB0FF','#9C8CFF','#F2B84B','#FF7AA8'];
 var st={hA:3,mA:0,hB:3,mB:0,sw:true,swB:1,num:6,numB:6,q:'hi',qB:'hi',colA:ACC[0],hue:14,files:[],filesB:[]};
 function fsz(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
 function fileList(arr,mode){
@@ -680,7 +685,7 @@ var SECT=[
    html:function(){return '<div class="row" style="justify-content:space-between"><span class="sval" id="nB" style="text-align:left"></span></div><input class="rg" id="rB" type="range" min="0" max="12" step="1" value="6" aria-label="Crossfade dalam detik"><div class="row" style="justify-content:space-between"><span class="readout">0</span><span class="readout">6</span><span class="readout">12 dtk</span></div>'},
    init:function(r){var s=$('#rB',r),o=$('#nB',r);function p(){st.numB=+s.value;o.textContent=s.value+' dtk'}s.addEventListener('input',p);p()}}},
  {k:'color',t:'Warna',d:'Warna aksen aplikasi. Pratinjau pemutar mini ikut berubah.',
-  A:{n:'A · Deretan warna',spec:'Enam lingkaran warna 40px (#FF6A45, #4FC79B, #5AB0FF, #9C8CFF, #F2B84B, #FF7AA8) berperan role="radio". Terpilih diberi cincin dan centang. Untuk warna bebas, pakai pilihan B.',
+  A:{n:'A · Deretan warna',spec:'Enam lingkaran warna 40px (#C9A96A, #4FC79B, #5AB0FF, #9C8CFF, #F2B84B, #FF7AA8) berperan role="radio". Terpilih diberi cincin dan centang. Untuk warna bebas, pakai pilihan B.',
    html:function(){return '<div class="sws" role="radiogroup" aria-label="Warna aksen">'+ACC.map(function(c,i){return '<button type="button" class="swc" role="radio" aria-checked="'+(i===0)+'" aria-label="Warna '+c+'" data-c="'+c+'" style="background:'+c+'">'+(i===0?icon('check',20):'')+'</button>'}).join('')+'</div><div class="mini" id="mA"><div class="art"></div><div class="meta"><b>Judul Lagu</b><div class="readout">Nama Artis</div><div class="bar"><i></i></div></div><div class="pb">'+icon('play',20)+'</div></div>'},
    init:function(r){var m=$('#mA',r);function p(){m.style.setProperty('--c1',st.colA);$$('.swc',r).forEach(function(b){var on=b.dataset.c===st.colA;b.setAttribute('aria-checked',String(on));b.innerHTML=on?icon('check',20):''})}
     r.addEventListener('click',function(e){var b=e.target.closest('.swc');if(b){st.colA=b.dataset.c;p()}});p()}},
@@ -702,7 +707,7 @@ function buildCtl(){
 $('#cpCtl').addEventListener('click',function(e){
   var msg=['Ganti kontrol formulir bawaan browser di aplikasi Sonavia dengan komponen kustom di bawah. Pilihan saya per bagian ada di daftar.','',
   'Cara kerja (wajib):','- Jangan hapus kontrol asli (input, checkbox, select). Sembunyikan secara visual tapi tetap di DOM, sinkronkan nilainya dua arah, dan picu event "input" atau "change" seperti biasa, supaya ID, nilai, event, dan logika halaman tidak berubah.','- Semua kontrol bisa dipakai dengan keyboard, punya fokus terlihat, dan target sentuh minimal 44px.','',
-  'Gaya: latar #0B1216, permukaan #121C22 dan #182830, garis #223038, teks #E8EEF1, teks sekunder #8FA0AA, aksen #FF6A45 (terang: #E4502A). Angka dan nilai teknis memakai JetBrains Mono, teks lain Inter.','',
+  'Gaya: latar #0A0907, permukaan #14110D dan #1b1812, garis #2c261c, teks #EFE8DA, teks sekunder #A59C8A, aksen #C9A96A (terang: #9A7330). Angka dan nilai teknis memakai JetBrains Mono, teks lain Inter.','',
   'Pilihan:'].concat(SECT.map(function(s){var o=PICK[s.k];return '\n['+s.t+'] '+s[o].n+'\n'+s[o].spec})).join('\n');
   copy(msg,e.currentTarget)});
 
