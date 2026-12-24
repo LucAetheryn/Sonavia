@@ -913,7 +913,7 @@ class SharedViewModel(
     }
 
     /**
-     * Finishes a Discord login from the `simpmusic://discord-auth` redirect (Full builds). Like the
+     * Finishes a Discord login from the `sonavia://discord-auth` redirect (Full builds). Like the
      * Last.fm callback, the login screen is already open and closes itself once a login is stored.
      */
     fun completeDiscordLogin(callbackUrl: String) {

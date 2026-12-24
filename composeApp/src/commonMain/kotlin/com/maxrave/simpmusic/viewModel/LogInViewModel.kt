@@ -31,17 +31,22 @@ class LogInViewModel(
 
     fun saveSpotifySpdc(cookie: String): Job =
         viewModelScope.launch {
-            cookie
-                .split("; ")
-                .filter { it.isNotEmpty() }
-                .associate {
-                    val (key, value) = it.split("=")
-                    key to value
-                }.let {
-                    if (it["sp_dc"].isNullOrEmpty()) Logger.w("Auth", "Spotify: sign-in finished without an sp_dc cookie")
-                    dataStoreManager.setSpdc(it["sp_dc"] ?: "")
-                    _spotifyStatus.value = true
-                }
+            val spdc =
+                cookie.split(";")
+                    .mapNotNull { part ->
+                        val separator = part.indexOf('=')
+                        if (separator <= 0) null else part.substring(0, separator).trim() to part.substring(separator + 1).trim()
+                    }
+                    .firstOrNull { it.first == "sp_dc" }
+                    ?.second
+                    .orEmpty()
+            if (spdc.isBlank()) {
+                Logger.w("Auth", "Spotify: sign-in finished without an sp_dc cookie")
+                _spotifyStatus.value = false
+                return@launch
+            }
+            dataStoreManager.setSpdc(spdc)
+            _spotifyStatus.value = true
         }
 
     fun setVisitorData(visitorData: String) {
