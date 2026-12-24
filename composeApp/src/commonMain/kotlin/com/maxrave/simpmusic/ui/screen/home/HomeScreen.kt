@@ -3,8 +3,6 @@ import com.maxrave.simpmusic.ui.component.SonaviaIcon
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.Image
-import org.jetbrains.compose.resources.painterResource
-import simpmusic.composeapp.generated.resources.Res
 import simpmusic.composeapp.generated.resources.sonavia_logo_transparent
 
 import com.maxrave.ktorext.getEngine
