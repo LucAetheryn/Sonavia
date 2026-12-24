@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,13 +39,6 @@ import coil3.compose.AsyncImage
 import com.maxrave.simpmusic.viewModel.ProfileViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
-private val Bg = Color(0xFF0A0907)
-private val Card = Color(0xFF14110D)
-private val Border = Color(0xFF2C261C)
-private val Ink = Color(0xFFEFE8DA)
-private val Muted = Color(0xFFA59C8A)
-private val Accent = Color(0xFFC9A96A)
-
 /**
  * Profil Sonavia. Nama dan foto mengikuti akun yang dipakai masuk; level dan rangkaian harian
  * dihitung lokal dari riwayat dengar. Tidak ada UID, leaderboard, atau paket berbayar.
@@ -58,6 +52,13 @@ fun ProfileScreen(
     val name by viewModel.accountName.collectAsStateWithLifecycle()
     val thumb by viewModel.accountThumbnail.collectAsStateWithLifecycle()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val colors = MaterialTheme.colorScheme
+    val Bg = colors.background
+    val Card = colors.surfaceContainerLow
+    val Border = colors.outlineVariant
+    val Ink = colors.onSurface
+    val Muted = colors.onSurfaceVariant
+    val Accent = colors.primary
     val signedIn = name != null
     val dayLabels = listOf("S", "S", "R", "K", "J", "S", "M")
 

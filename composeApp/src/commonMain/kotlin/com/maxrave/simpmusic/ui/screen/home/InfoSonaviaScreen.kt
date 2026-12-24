@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -35,13 +36,6 @@ import com.maxrave.simpmusic.ui.component.HelpLinks
 import com.maxrave.simpmusic.ui.navigation.destination.home.CreditDestination
 import com.maxrave.simpmusic.utils.VersionManager
 
-private val Bg = Color(0xFF0A0907)
-private val Card = Color(0xFF14110D)
-private val Border = Color(0xFF2C261C)
-private val Ink = Color(0xFFEFE8DA)
-private val Muted = Color(0xFFA59C8A)
-private val Accent = Color(0xFFC9A96A)
-
 /**
  * Info Sonavia: pembuat, pembaruan, lisensi, kredit upstream, dan peringatan unduh resmi.
  * Kredit SimpMusic dan pustaka pihak ketiga tetap ditampilkan (kewajiban GPL-3.0).
@@ -52,6 +46,13 @@ fun InfoSonaviaScreen(
     navController: NavController,
 ) {
     val uri = LocalUriHandler.current
+    val colors = MaterialTheme.colorScheme
+    val Bg = colors.background
+    val Card = colors.surfaceContainerLow
+    val Border = colors.outlineVariant
+    val Ink = colors.onSurface
+    val Muted = colors.onSurfaceVariant
+    val Accent = colors.primary
     Column(
         modifier =
             Modifier
