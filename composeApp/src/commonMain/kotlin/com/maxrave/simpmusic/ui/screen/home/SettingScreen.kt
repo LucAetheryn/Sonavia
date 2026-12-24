@@ -182,7 +182,6 @@ import com.maxrave.simpmusic.ui.navigation.destination.login.DiscordLoginDestina
 import com.maxrave.simpmusic.ui.navigation.destination.login.LastfmLoginDestination
 import com.maxrave.simpmusic.ui.navigation.destination.login.LoginDestination
 import com.maxrave.simpmusic.ui.navigation.destination.login.SpotifyLoginDestination
-import com.maxrave.simpmusic.ui.theme.md_theme_dark_primary
 import com.maxrave.simpmusic.ui.theme.parseThemeColorHex
 import com.maxrave.simpmusic.ui.theme.typo
 import com.maxrave.simpmusic.utils.VersionManager
@@ -2963,7 +2962,7 @@ fun SettingScreen(
                                         .size(12.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            md_theme_dark_primary,
+                                            MaterialTheme.colorScheme.primary,
                                         ),
                                 )
                                 Spacer(Modifier.width(8.dp))
@@ -3038,7 +3037,7 @@ fun SettingScreen(
                                         .size(12.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            Color.White,
+                                            MaterialTheme.colorScheme.onSurfaceVariant,
                                         ),
                                 )
                                 Spacer(Modifier.width(8.dp))
