@@ -1,9 +1,11 @@
 package com.maxrave.simpmusic.ui.screen.home
 import com.maxrave.simpmusic.ui.component.SonaviaIcon
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
-import com.maxrave.simpmusic.ui.component.SonaviaJalurMark
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.Image
+import org.jetbrains.compose.resources.painterResource
+import simpmusic.composeapp.generated.resources.Res
+import simpmusic.composeapp.generated.resources.sonavia_logo_transparent
 
 import com.maxrave.ktorext.getEngine
 import androidx.compose.animation.AnimatedContent
@@ -1647,7 +1649,12 @@ private fun SonaviaHomeGreeting(
             .padding(start = 18.dp, end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SonaviaJalurMark(modifier = Modifier.size(38.dp))
+        Image(
+            painter = painterResource(Res.drawable.sonavia_logo_transparent),
+            contentDescription = "Logo Sonavia",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(38.dp),
+        )
         Column(
             modifier = Modifier.weight(1f).padding(start = 10.dp),
             verticalArrangement = Arrangement.Center,

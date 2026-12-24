@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.home
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -26,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -35,6 +37,9 @@ import androidx.navigation.NavController
 import com.maxrave.simpmusic.ui.component.HelpLinks
 import com.maxrave.simpmusic.ui.navigation.destination.home.CreditDestination
 import com.maxrave.simpmusic.utils.VersionManager
+import org.jetbrains.compose.resources.painterResource
+import simpmusic.composeapp.generated.resources.Res
+import simpmusic.composeapp.generated.resources.sonavia_logo_transparent
 
 /**
  * Info Sonavia: pembuat, pembaruan, lisensi, kredit upstream, dan peringatan unduh resmi.
@@ -79,7 +84,12 @@ fun InfoSonaviaScreen(
                     modifier = Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(Bg).border(1.dp, Border, RoundedCornerShape(16.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("S", color = Ink, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+                    Image(
+                        painter = painterResource(Res.drawable.sonavia_logo_transparent),
+                        contentDescription = "Logo Sonavia",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(48.dp),
+                    )
                     Box(Modifier.align(Alignment.TopEnd).padding(9.dp).size(9.dp).clip(CircleShape).background(Accent))
                 }
                 Spacer(Modifier.width(14.dp))
