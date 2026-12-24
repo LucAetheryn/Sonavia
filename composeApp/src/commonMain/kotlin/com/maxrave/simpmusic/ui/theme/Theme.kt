@@ -119,8 +119,8 @@ fun parseThemeColorHex(hex: String): Color? {
 }
 
 /**
- * Sonavia dark neutrals (docs/design/DESIGN.md): blue-black ground instead of the seed-tinted brown
- * MaterialKolor derives. primary/secondary/tertiary stay seed-derived. Not used for AMOLED.
+ * Sonavia dark neutrals (docs/design/DESIGN.md): warm ink-black and champagne surfaces.
+ * primary/secondary/tertiary are overridden by the champagne accent for the default theme. Not used for AMOLED.
  */
 private fun ColorScheme.withSonaviaDarkSurfaces(): ColorScheme =
     copy(
@@ -163,31 +163,6 @@ private fun ColorScheme.withSonaviaAccent(isDark: Boolean): ColorScheme =
             onPrimaryContainer = Color(0xFF2A1D00),
             surfaceTint = Color(0xFF9A7330),
             inversePrimary = Color(0xFFC9A96A),
-        )
-    }
-
-/**
- * Signal Orange is the single default Sonavia accent. User-selected custom and wallpaper palettes
- * remain respected; this accent is applied only to the default theme source.
- */
-private fun ColorScheme.withSonaviaAccent(isDark: Boolean): ColorScheme =
-    if (isDark) {
-        copy(
-            primary = Color(0xFFFF6A45),
-            onPrimary = Color(0xFF1A0A05),
-            primaryContainer = Color(0xFF552517),
-            onPrimaryContainer = Color(0xFFFFE2DA),
-            surfaceTint = Color(0xFFFF6A45),
-            inversePrimary = Color(0xFFE4502A),
-        )
-    } else {
-        copy(
-            primary = Color(0xFFE4502A),
-            onPrimary = Color(0xFFFFFFFF),
-            primaryContainer = Color(0xFFFCE5DF),
-            onPrimaryContainer = Color(0xFF3B160C),
-            surfaceTint = Color(0xFFE4502A),
-            inversePrimary = Color(0xFFFF6A45),
         )
     }
 

@@ -27,7 +27,7 @@ Warna dinamis wallpaper dan aksen kustom tetap tersedia sebagai pilihan pengguna
 Set ikon resmi berada di `icons/` (25 ikon, grid 24px, garis 1,75 px, ujung membulat). Ikon antarmuka harus mengikuti warna teks/tema dan memakai emas champagne sebagai aksen kecil. Jangan memakai ikon upstream jika padanannya tersedia dalam set Sonavia.
 
 ## Logo
-Logo aplikasi resmi yang disetujui pada 24 Desember 2026 adalah ikon gelap rounded-square dengan simbol pita huruf S menyatu dengan not musik, gradasi emas champagne dan silver-white, gelombang audio di sisi kiri-kanan, cincin orbit halus, dan aksen lengkung cahaya di bagian bawah.
+Logo aplikasi resmi yang disetujui pada 24 Desember 2026 adalah ikon gelap rounded-square dengan simbol pita huruf S menyatu dengan not musik, gradasi Signal Orange dan silver-white, gelombang audio di sisi kiri-kanan, cincin orbit halus, dan aksen lengkung cahaya di bagian bawah.
 
 Varian yang disetujui: **Sonavia Liquid Glass**, **Sonavia Minimalist Light Glass**, **Sonavia Minimalist Dark Glass**, dan versi pixel. Logo tersebut adalah identitas launcher/app; jangan menggantinya dengan konsep lain tanpa instruksi pemilik.
 
