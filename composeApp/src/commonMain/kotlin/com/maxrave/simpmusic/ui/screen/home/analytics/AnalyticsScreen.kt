@@ -499,7 +499,7 @@ fun AnalyticsScreen(
                 },
                 onOpenActions = { showSelectionSheet = true },
                 modifier = Modifier.align(Alignment.TopCenter),
-                containerColor = Color.Black,
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
             )
         }
 
@@ -624,7 +624,7 @@ private fun DayRangePill(
             Icon(
                 imageVector = SimpIcons.KeyboardArrowDown,
                 contentDescription = null,
-                tint = Color.White,
+                tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(18.dp),
             )
         }
@@ -994,7 +994,7 @@ private fun StepArrow(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = if (enabled) Color.White else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
+            tint = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
             modifier = Modifier.size(16.dp),
         )
     }
