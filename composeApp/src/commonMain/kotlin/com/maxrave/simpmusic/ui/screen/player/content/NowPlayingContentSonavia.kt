@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
@@ -58,11 +59,13 @@ fun NowPlayingContentSonavia(
     state: NowPlayingContentState,
     actions: NowPlayingContentActions,
 ) {
-    val ink = Color(0xFFEFE8DA)
-    val muted = Color(0xFFA59C8A)
-    val surface = Color(0xFF14110D)
-    val border = Color(0xFF2C261C)
-    val accent = Color(0xFFC9A96A)
+    val colors = MaterialTheme.colorScheme
+    val ink = colors.onSurface
+    val muted = colors.onSurfaceVariant
+    val surface = colors.surfaceContainerLow
+    val border = colors.outlineVariant
+    val accent = colors.primary
+    val playPauseInk = colors.onPrimary
     val duration = state.timelineState.total.coerceAtLeast(0L)
     val position = state.timelineState.current.coerceIn(0L, duration.coerceAtLeast(0L))
     val progress = (state.sliderValue / 100f).coerceIn(0f, 1f)
@@ -79,7 +82,7 @@ fun NowPlayingContentSonavia(
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(Color(0xFF0A0907))
+                .background(colors.background)
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .padding(horizontal = 20.dp, vertical = 12.dp),
@@ -190,7 +193,7 @@ fun NowPlayingContentSonavia(
                     SliderDefaults.colors(
                         thumbColor = accent,
                         activeTrackColor = accent,
-                        inactiveTrackColor = Color(0xFF3A3326),
+                        inactiveTrackColor = colors.surfaceContainerHighest,
                     ),
             )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -216,8 +219,8 @@ fun NowPlayingContentSonavia(
                     SonaviaIcon(
                         if (control.isPlaying) SonaviaIcons.Pause else SonaviaIcons.Play,
                         contentDescription = if (control.isPlaying) "Jeda" else "Putar",
-                        tint = Color(0xFF0A0907),
-                        accent = Color(0xFF0A0907),
+                        tint = playPauseInk,
+                        accent = playPauseInk,
                         size = 32.dp,
                     )
                 }
@@ -267,16 +270,16 @@ private fun PlayerUtilityAction(
         modifier = modifier,
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
-        color = Color(0xFF14110D),
-        contentColor = Color(0xFFEFE8DA),
-        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF2C261C)),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(
             modifier = Modifier.padding(vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            SonaviaIcon(icon, contentDescription = label, size = 20.dp, tint = Color(0xFFEFE8DA))
+            SonaviaIcon(icon, contentDescription = label, size = 20.dp, tint = MaterialTheme.colorScheme.onSurface)
             Text(label, fontSize = 11.sp)
         }
     }

@@ -146,16 +146,14 @@ fun AppNavigationGraph(
             }
         }
         screen<FullscreenDestination> {
-            ForceDarkContent {
-                FullscreenPlayer(
-                    navController,
-                    hideNavBar = hideNavBar,
-                    showNavBar = {
-                        showNavBar.invoke(true)
-                        showNowPlayingSheet.invoke()
-                    },
-                )
-            }
+            FullscreenPlayer(
+                navController,
+                hideNavBar = hideNavBar,
+                showNavBar = {
+                    showNavBar.invoke(true)
+                    showNowPlayingSheet.invoke()
+                },
+            )
         }
         // Home screen graph
         homeScreenGraph(
