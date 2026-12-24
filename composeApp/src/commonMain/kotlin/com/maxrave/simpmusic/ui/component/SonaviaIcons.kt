@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.size
 /*
  * Set ikon Sonavia (docs/design/icons, 25 ikon). Dihasilkan dari SVG asli: grid 24x24, garis 1,75,
  * ujung dan sambungan bulat, tanpa isi. Garis utama mengikuti warna konten; aksen kecil memakai
- * warna aksen tema (#C9A96A gelap, #9A7330 terang) atau `accent` bila diberikan.
+ * warna aksen tema (Signal Orange) atau `accent` bila diberikan.
  */
 class SonaviaIconLayer(
     val path: String,
@@ -44,7 +44,7 @@ fun SonaviaIcon(
     accent: Color? = null,
 ) {
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val accentColor = accent ?: if (dark) Color(0xFFC9A96A) else Color(0xFF9A7330)
+    val accentColor = accent ?: MaterialTheme.colorScheme.primary
     val paths = remember(icon) { icon.layers.map { PathParser().parsePathString(it.path).toPath() } }
     val semanticsModifier =
         if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier

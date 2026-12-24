@@ -882,7 +882,7 @@ fun SettingScreen(
     // Tinted with the app's own primary rather than the song playing: this page is about the app.
     AmbientThemeGlow(
         // Netral biru-hitam Sonavia, bukan turunan seed oranye, agar sama dengan Profil dan Info.
-        tint = Color(0xFF2C261C),
+        tint = MaterialTheme.colorScheme.primary,
         modifier =
             Modifier.graphicsLayer {
                 translationY =
@@ -2882,7 +2882,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.otherApp * width).dp,
                                                     ).background(
-                                                        md_theme_dark_primary,
+                                                        MaterialTheme.colorScheme.primary,
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2893,7 +2893,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.downloadCache * width).dp,
                                                     ).background(
-                                                        Color(0xFFC9A96A),
+                                                        MaterialTheme.colorScheme.secondary,
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2904,7 +2904,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.playerCache * width).dp,
                                                     ).background(
-                                                        Color(0xFFA59C8A),
+                                                        MaterialTheme.colorScheme.tertiary,
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2915,7 +2915,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.canvasCache * width).dp,
                                                     ).background(
-                                                        Color(0xFF6B6455),
+                                                        MaterialTheme.colorScheme.error,
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2926,7 +2926,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.thumbCache * width).dp,
                                                     ).background(
-                                                        Color(0xFF2C261C),
+                                                        MaterialTheme.colorScheme.outline,
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2937,7 +2937,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.appDatabase * width).dp,
                                                     ).background(
-                                                        Color.White,
+                                                        MaterialTheme.colorScheme.onSurfaceVariant,
                                                     ),
                                         )
                                     }
@@ -2948,7 +2948,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.freeSpace * width).dp,
                                                     ).background(
-                                                        Color.DarkGray,
+                                                        MaterialTheme.colorScheme.surfaceContainerHighest,
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2978,7 +2978,7 @@ fun SettingScreen(
                                         .size(12.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            Color.Green,
+                                            MaterialTheme.colorScheme.secondary,
                                         ),
                                 )
                                 Spacer(Modifier.width(8.dp))
@@ -2993,7 +2993,7 @@ fun SettingScreen(
                                         .size(12.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            Color.Yellow,
+                                            MaterialTheme.colorScheme.tertiary,
                                         ),
                                 )
                                 Spacer(Modifier.width(8.dp))
@@ -3008,7 +3008,7 @@ fun SettingScreen(
                                         .size(12.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            Color.Cyan,
+                                            MaterialTheme.colorScheme.error,
                                         ),
                                 )
                                 Spacer(Modifier.width(8.dp))
@@ -3023,7 +3023,7 @@ fun SettingScreen(
                                         .size(12.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            Color.Magenta,
+                                            MaterialTheme.colorScheme.outline,
                                         ),
                                 )
                                 Spacer(Modifier.width(8.dp))
@@ -3053,7 +3053,7 @@ fun SettingScreen(
                                         .size(12.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            Color.LightGray,
+                                            MaterialTheme.colorScheme.surfaceContainerHighest,
                                         ),
                                 )
                                 Spacer(Modifier.width(8.dp))

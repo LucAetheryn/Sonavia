@@ -120,9 +120,9 @@ fun AppBottomNavigationBar(
                 },
                 label = { Text(label, style = typo().bodySmall) },
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Color(0xFFC9A96A),
+                    selectedIconColor = MaterialTheme.colorScheme.primary,
                     selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                    indicatorColor = Color(0xFFC9A96A).copy(alpha = 0.14f),
+                    indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
                     unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),

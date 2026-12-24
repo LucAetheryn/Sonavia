@@ -222,8 +222,7 @@ fun AppTheme(
         } else {
             seed
         }
-    // Light pins the neutrals to a neutral-grey ramp (the seed otherwise tints them warm/cream);
-    // dark keeps the generated neutrals as they are.
+    // Default light and dark themes both pin their neutral surfaces to Sonavia Kit tokens.
     val colorScheme =
         wallpaperScheme
             ?: rememberDynamicColorScheme(
