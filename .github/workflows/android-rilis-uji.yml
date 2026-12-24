@@ -25,25 +25,30 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Terima lisensi Android SDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-      - name: Buat kunci debug sekali pakai
-        run: |
-          mkdir -p "$HOME/.android"
-          [ -f "$HOME/.android/debug.keystore" ] || keytool -genkeypair -v \
-            -keystore "$HOME/.android/debug.keystore" -alias androiddebugkey \
-            -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US"
-      - name: Pasang kunci tetap pemilik (jika ada di GitHub Secrets)
+      - name: Periksa dan pasang kunci tetap pemilik
+        id: signing
         shell: bash
         env:
           KS_B64: ${{ secrets.SONAVIA_KEYSTORE_BASE64 }}
+          KS_PASSWORD: ${{ secrets.SONAVIA_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SONAVIA_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SONAVIA_KEY_PASSWORD }}
         run: |
-          if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/sonavia-pemilik.jks"
-            echo "SONAVIA_KEYSTORE_FILE=$RUNNER_TEMP/sonavia-pemilik.jks" >> "$GITHUB_ENV"
-            echo "Memakai kunci tetap pemilik."
-          else
-            echo "Secrets kunci belum diisi: memakai kunci debug sekali pakai."
+          set -euo pipefail
+          if [[ -z "$KS_B64" && -z "$KS_PASSWORD" && -z "$KEY_ALIAS" && -z "$KEY_PASSWORD" ]]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Kunci tetap belum dikonfigurasi. APK hanya akan dibuat untuk validasi dan TIDAK diterbitkan sebagai rilis yang dapat diperbarui."
+            exit 0
           fi
+          if [[ -z "$KS_B64" || -z "$KS_PASSWORD" || -z "$KEY_ALIAS" || -z "$KEY_PASSWORD" ]]; then
+            echo "::error::Empat GitHub Secrets penandatangan harus diisi seluruhnya."
+            exit 1
+          fi
+          printf '%s' "$KS_B64" | base64 --decode > "$RUNNER_TEMP/sonavia-pemilik.jks"
+          keytool -list -keystore "$RUNNER_TEMP/sonavia-pemilik.jks" -storepass "$KS_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          echo "SONAVIA_KEYSTORE_FILE=$RUNNER_TEMP/sonavia-pemilik.jks" >> "$GITHUB_ENV"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "Kunci tetap pemilik tervalidasi dan akan dipakai untuk menandatangani APK."
       - name: Build rilis (R8)
         shell: bash
         env:
@@ -59,8 +64,15 @@ jobs:
         with:
           name: build-log-rilis
           path: build.log
+      - name: Simpan APK validasi (belum untuk pembaruan)
+        if: success() && steps.signing.outputs.ready != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonavia-apk-validasi-tanpa-kunci-tetap
+          path: androidApp/build/outputs/apk/release/*.apk
+          retention-days: 7
       - name: Terbitkan pra-rilis
-        if: success()
+        if: success() && steps.signing.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -71,5 +83,5 @@ jobs:
           gh release delete "$TAG" --cleanup-tag --yes -R "$GITHUB_REPOSITORY" || true
           gh release create "$TAG" --prerelease --target "$GITHUB_SHA" \
             --title "Sonavia rilis uji (lebih ringan)" \
-            --notes "Build rilis teroptimasi (R8) dari commit ${GITHUB_SHA::7}, ditandatangani kunci debug sekali pakai kecuali pemilik sudah mengisi kunci tetap. Lebih ringan dan mulus dari APK debug, tetapi belum diuji di perangkat. Pasang arm64-v8a. Sonavia gratis; unduh hanya dari repositori ini." \
+            --notes "Build rilis teroptimasi (R8) dari commit ${GITHUB_SHA::7}, ditandatangani dengan kunci tetap pemilik. APK berikutnya dengan kunci yang sama dapat memperbarui instalasi tanpa uninstall selama package ID tetap dan versionCode meningkat. Belum dianggap lulus uji perangkat. Pasang arm64-v8a. Sonavia gratis; unduh hanya dari repositori ini." \
             -R "$GITHUB_REPOSITORY" "${APKS[@]}"
