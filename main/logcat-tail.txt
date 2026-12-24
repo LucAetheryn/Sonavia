@@ -1,424 +1,431 @@
 --------- beginning of main
-12-24 02:49:27.787  1631  2055 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
-12-24 02:49:27.787  1631  2055 W A       : Disposing empty manager. Did you forgot to subscribe observables?
-12-24 02:49:27.787  1631  2055 W A       : Disposing empty manager. Did you forgot to subscribe observables?
-12-24 02:49:27.787  1631  2055 W A       : Disposing empty manager. Did you forgot to subscribe observables?
-12-24 02:49:27.787  1631  2055 W A       : Disposing empty manager. Did you forgot to subscribe observables?
-12-24 02:49:27.787  1631  2055 W A       : Disposing empty manager. Did you forgot to subscribe observables?
-12-24 02:49:27.787  1631  2055 W A       : Disposing empty manager. Did you forgot to subscribe observables?
-12-24 02:49:27.787  1631  2055 I A       : onDisabled. Registered: false
-12-24 02:49:27.788  1631  2055 I A       : on opa visibility changed false
-12-24 02:49:27.788  1631  2055 I A       : on opa visibility changed false
-12-24 02:49:27.800  1631  2054 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
-12-24 02:49:27.800  1631  2054 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
-12-24 02:49:27.800  1631  2055 I NgaEntryPointEventSendr: setupConnection
-12-24 02:49:27.801  1631  2054 I A       : onActiveStateChangeEvent: IDLE => IDLE
-12-24 02:49:27.801  1631  2054 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
-12-24 02:49:27.804  1653  1653 I A       : Creating pss binder().
-12-24 02:49:27.809  1631  2055 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
-12-24 02:49:27.809  1631  2055 I NgaEntryPointEventSendr: onServiceConnected
-12-24 02:49:27.809  1653  3085 I A       : Calling beginBinderSession().
-12-24 02:49:27.809  1653  3085 I A       : beginBinderSession(): calling binder
-12-24 02:49:27.810  1631  2055 I NgaEntryPointEventSendr: State changed: Connecting => Ready
-12-24 02:49:27.811  1631  2054 I A       : Initialize
+12-24 03:13:12.273  7404  7404 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 03:13:12.273  7404  7404 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 03:13:12.277  7404  7404 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 03:13:12.277  7404  7404 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 03:13:12.278  7404  7404 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 03:13:12.279  7404  7404 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 03:13:12.290  7404  7404 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 03:13:12.290  7404  7404 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 03:13:12.290  7404  7404 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 03:13:12.291  7404  7404 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 03:13:12.293  7404  7404 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 03:13:12.293  7404  7404 I UiAutomation: Initialized for user 0 on display 0
+12-24 03:13:12.293  7404  7404 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 03:13:12.286  7404  7404 W main    : type=1400 audit(0.0:198): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
 --------- beginning of system
-12-24 02:49:27.813   522  2524 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
-12-24 02:49:27.813  1631  2055 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
-12-24 02:49:27.820  1631  2055 I A       : Successfully initialized all components
-12-24 02:49:27.824  1631  2055 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
-12-24 02:49:27.825  1653  2426 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
-12-24 02:49:27.825  1653  2468 I PBSessionCacheImpl: Deleted sessionId[7271768963129890] from persistence.
-12-24 02:49:27.826  1653  2426 W SearchServiceCore: Abort, client detached.
-12-24 02:49:27.830  1631  1631 V ClearcutMetricXmitter: Transmission is done.
-12-24 02:49:28.626   522   540 D AutofillManagerService: onBackKeyPressed()
-12-24 02:49:28.656  3795  3795 D MainActivity: Current destination: com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination/{kind}
-12-24 02:49:28.658  3795  3795 D LiquidGlassAppBottomNavigationBar: LiquidGlassAppBottomNavigationBar: current route: com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination/{kind}
-12-24 02:49:28.662  3795  4119 D EGL_emulation: app_time_stats: avg=5768.61ms min=51.70ms max=17197.71ms count=3
-12-24 02:49:28.693   522  2524 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10192; state: DISABLED
-12-24 02:49:28.693   522  2524 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10192; state: DISABLED
-12-24 02:49:28.710  3795  3810 I app.sonavia.dev: Compiler allocated 7788KB to compile void com.maxrave.simpmusic.ui.screen.player.content.NowPlayingContentSonaviaKt.NowPlayingContentSonavia(com.maxrave.simpmusic.ui.screen.player.content.NowPlayingContentState, com.maxrave.simpmusic.ui.screen.player.content.NowPlayingContentActions, androidx.compose.runtime.Composer, int)
-12-24 02:49:28.720   522  2524 D CoreBackPreview: Window{dcb8fa0 u0 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@86d2f2a, mPriority=-1, mIsAnimationCallback=false}
-12-24 02:49:28.721   522  2524 D CoreBackPreview: Window{dcb8fa0 u0 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f58111b, mPriority=0, mIsAnimationCallback=true}
-12-24 02:49:28.935  3795  3795 W SpotifyLibraryViewModel: ViewModel cleared
-12-24 02:49:28.945   522  2524 I ImeTracker: app.sonavia.dev:bc74dbac: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-24 02:49:28.945   522  2524 I ImeTracker: app.sonavia.dev:bc74dbac: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-24 02:49:28.949  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
-12-24 02:49:28.950  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
-12-24 02:49:28.953  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.sonavia.dev fieldId=0 fieldName=null extras=null}, false)
-12-24 02:49:28.953  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
-12-24 02:49:28.953  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
-12-24 02:49:30.651   522  2524 W ActivityTaskManager: callingPackage for (uid=2000, pid=7371) has no WPC
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10192; state: DISABLED
-12-24 02:49:30.652   522  2524 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10192; state: DISABLED
-12-24 02:49:30.653   522  2524 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10192; state: DISABLED
-12-24 02:49:30.653   522  2524 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10192; state: DISABLED
-12-24 02:49:30.655   522  2524 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10192; state: ENABLED
-12-24 02:49:30.658  3795  3795 D MainActivity: onNewIntent: Intent { act=android.intent.action.VIEW dat=sonavia://preview/... flg=0x10000000 cmp=app.sonavia.dev/com.maxrave.simpmusic.MainActivity }
-12-24 02:49:30.659   833  1377 D KeyguardService: setOccluded(false)
-12-24 02:49:30.660   833  1377 D KeyguardViewMediator: setOccluded(false)
-12-24 02:49:30.660   833   833 D KeyguardViewMediator: handleSetOccluded(false)
-12-24 02:49:30.660   522  2524 D CompatibilityChangeReporter: Compat change id reported: 194833441; UID 10192; state: ENABLED
-12-24 02:49:30.660   833   868 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{app.sonavia.dev/com.maxrave.simpmusic.MainActivity}
-12-24 02:49:30.661   522  2524 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=sonavia://preview/... flg=0x10000000 cmp=app.sonavia.dev/com.maxrave.simpmusic.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
-12-24 02:49:30.678  3795  3795 D MainActivity: onCreate: sonavia://preview/bagian
-12-24 02:49:30.707  3795  3795 D MainActivity: Current destination: com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDestination/{section}
-12-24 02:49:30.708  3795  3795 D LiquidGlassAppBottomNavigationBar: LiquidGlassAppBottomNavigationBar: current route: com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDestination/{section}
-12-24 02:49:30.715  3795  3795 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.SettingsViewModel'...
-12-24 02:49:30.715  3795  3795 D [Koin]  : | >> parameters DefinitionParameters[]
-12-24 02:49:30.715  3795  3795 D [Koin]  : | (+) '[Factory: 'com.maxrave.simpmusic.viewModel.SettingsViewModel']'
-12-24 02:49:30.715  3795  3795 D [Koin]  : |- 'com.maxrave.domain.manager.DataStoreManager'...
-12-24 02:49:30.715  3795  3795 D [Koin]  : |- 'com.maxrave.domain.manager.DataStoreManager' in 0.071 ms
-12-24 02:49:30.715  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.CommonRepository'...
-12-24 02:49:30.715  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.CommonRepository' in 0.07 ms
-12-24 02:49:30.716  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.SongRepository'...
-12-24 02:49:30.716  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.SongRepository' in 0.069 ms
-12-24 02:49:30.716  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.AccountRepository'...
-12-24 02:49:30.716  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.AccountRepository' in 0.066 ms
-12-24 02:49:30.716  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.CacheRepository'...
-12-24 02:49:30.716  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.CacheRepository' in 0.069 ms
-12-24 02:49:30.716  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.ArtistRepository'...
-12-24 02:49:30.716  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.ArtistRepository' in 0.067 ms
-12-24 02:49:30.716  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.LyricsRomanizerRepository'...
-12-24 02:49:30.717  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.LyricsRomanizerRepository' in 0.068 ms
-12-24 02:49:30.717  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.DiscordRepository'...
-12-24 02:49:30.717  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.DiscordRepository' in 0.06 ms
-12-24 02:49:30.717  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.LibrarySyncRepository'...
-12-24 02:49:30.717  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.LibrarySyncRepository' in 0.058 ms
-12-24 02:49:30.717  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.PlaybackPositionRepository'...
-12-24 02:49:30.717  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.PlaybackPositionRepository' in 0.064 ms
-12-24 02:49:30.717  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.EqualizerRepository'...
-12-24 02:49:30.717  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.EqualizerRepository' in 0.06 ms
-12-24 02:49:30.718  3795  3795 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler'...
-12-24 02:49:30.718  3795  3795 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler' in 0.064 ms
-12-24 02:49:30.718  3795  3795 D [Koin]  : |- 'android.content.Context'...
-12-24 02:49:30.718  3795  3795 D [Koin]  : |- 'android.content.Context' in 0.047 ms
-12-24 02:49:30.719  3795  3795 D [Koin]  : | << parameters
-12-24 02:49:30.719  3795  3795 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.SettingsViewModel' in 4.321 ms
-12-24 02:49:30.719  3795  3795 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.SharedViewModel'...
-12-24 02:49:30.719  3795  3795 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.SharedViewModel' in 0.044 ms
-12-24 02:49:30.720  3795  3795 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.LyricsSourcesViewModel'...
-12-24 02:49:30.720  3795  3795 D [Koin]  : | >> parameters DefinitionParameters[]
-12-24 02:49:30.720  3795  3795 D [Koin]  : | (+) '[Factory: 'com.maxrave.simpmusic.viewModel.LyricsSourcesViewModel']'
-12-24 02:49:30.720  3795  3795 D [Koin]  : |- 'com.maxrave.domain.manager.DataStoreManager'...
-12-24 02:49:30.720  3795  3795 D [Koin]  : |- 'com.maxrave.domain.manager.DataStoreManager' in 0.06 ms
-12-24 02:49:30.720  3795  3795 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler'...
-12-24 02:49:30.720  3795  4119 D EGL_emulation: app_time_stats: avg=686.17ms min=68.50ms max=1824.51ms count=3
-12-24 02:49:30.720  3795  3795 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler' in 0.064 ms
-12-24 02:49:30.729  3795  3795 D [Koin]  : | << parameters
-12-24 02:49:30.729  3795  3795 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.LyricsSourcesViewModel' in 9.415 ms
-12-24 02:49:30.729  3795  3795 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.BlockedContentViewModel'...
-12-24 02:49:30.729  3795  3795 D [Koin]  : | >> parameters DefinitionParameters[]
-12-24 02:49:30.729  3795  3795 D [Koin]  : | (+) '[Factory: 'com.maxrave.simpmusic.viewModel.BlockedContentViewModel']'
-12-24 02:49:30.730  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.BlockedContentRepository'...
-12-24 02:49:30.730  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.BlockedContentRepository' in 0.06 ms
-12-24 02:49:30.730  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.ArtistRepository'...
-12-24 02:49:30.730  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.ArtistRepository' in 0.048 ms
-12-24 02:49:30.730  3795  3795 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler'...
-12-24 02:49:30.730  3795  3795 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler' in 0.051 ms
-12-24 02:49:30.744  3795  3795 D [Koin]  : | << parameters
-12-24 02:49:30.744  3795  3795 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.BlockedContentViewModel' in 15.01 ms
-12-24 02:49:30.753  3795  3795 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.ImportViewModel'...
-12-24 02:49:30.753  3795  3795 D [Koin]  : | >> parameters DefinitionParameters[]
-12-24 02:49:30.753  3795  3795 D [Koin]  : | (+) '[Factory: 'com.maxrave.simpmusic.viewModel.ImportViewModel']'
-12-24 02:49:30.753  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.ImportRepository'...
-12-24 02:49:30.753  3795  3795 D [Koin]  : |- 'com.maxrave.domain.repository.ImportRepository' in 0.065 ms
-12-24 02:49:30.754  3795  3795 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler'...
-12-24 02:49:30.754  3795  3795 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler' in 0.13 ms
-12-24 02:49:30.757  3795  3795 D [Koin]  : | << parameters
-12-24 02:49:30.757  3795  3795 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.ImportViewModel' in 3.699 ms
-12-24 02:49:30.890  3795  3795 D getAllGoogleAccount: getAllGoogleAccount: Go to function
-12-24 02:49:30.892  3795  3795 D getAllGoogleAccount: getAllGoogleAccount: 0 saved account(s)
-12-24 02:49:30.896  3795  3795 W SettingsViewModel: getSponsorBlockCategories: []
-12-24 02:49:30.937  3795  3795 D [Koin]  : |- 'android.content.Context'...
-12-24 02:49:30.938  3795  3795 D [Koin]  : |- 'android.content.Context' in 0.081 ms
-12-24 02:49:30.986  3795  3795 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@182a540
-12-24 02:49:30.987   522   952 D CoreBackPreview: Window{dcb8fa0 u0 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass}: Setting back callback null
-12-24 02:49:30.993   522   952 W InputManager-JNI: Input channel object 'dcb8fa0 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass (client)' was disposed without first being removed with the input manager!
-12-24 02:49:31.023   522   542 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
-12-24 02:49:31.192   522  2524 I ImeTracker: app.sonavia.dev:74ff1209: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-24 02:49:31.193   522  2524 I ImeTracker: app.sonavia.dev:74ff1209: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-24 02:49:31.194  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
-12-24 02:49:31.196  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
-12-24 02:49:31.196  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.sonavia.dev fieldId=0 fieldName=null extras=null}, false)
-12-24 02:49:31.196  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
-12-24 02:49:31.198  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
-12-24 02:49:32.185   522  1111 D OomAdjuster: Not killing cached processes
-12-24 02:49:34.279  5593  7293 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
-12-24 02:49:34.892   335  7380 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
-12-24 02:49:34.894   335  7382 I resolv  : res_nmkquery: (QUERY, IN, A)
-12-24 02:49:34.894   335  7381 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
-12-24 02:49:34.894   335  7381 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x759abffa2190
-12-24 02:49:34.894   335  7381 I resolv  : doQuery: rcode=0, ancount=8, return value=269
-12-24 02:49:34.894   335  7382 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x759c3ffa3ab0
-12-24 02:49:34.894   335  7382 I resolv  : doQuery: rcode=0, ancount=8, return value=173
-12-24 02:49:36.745  7383  7383 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-24 02:49:36.748  7383  7383 I AndroidRuntime: Using default boot image
-12-24 02:49:36.748  7383  7383 I AndroidRuntime: Leaving lock profiling enabled
-12-24 02:49:36.750  7383  7383 I app_process: Core platform API reporting enabled, enforcing=false
-12-24 02:49:36.750  7383  7383 I app_process: Using CollectorTypeCC GC.
-12-24 02:49:36.802  7383  7383 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-24 02:49:36.809  7383  7383 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-24 02:49:36.809  7383  7383 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
-12-24 02:49:36.813  7383  7383 W app_process: Unexpected CPU variant for x86: x86_64.
-12-24 02:49:36.813  7383  7383 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-24 02:49:36.814  7383  7383 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-24 02:49:36.815  7383  7383 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
-12-24 02:49:36.828  7383  7383 W libc    : Access denied finding property "ro.product.name_for_attestation"
-12-24 02:49:36.828  7383  7383 W libc    : Access denied finding property "ro.product.brand_for_attestation"
-12-24 02:49:36.828  7383  7383 W libc    : Access denied finding property "ro.product.model_for_attestation"
-12-24 02:49:36.829  7383  7383 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-24 02:49:36.824  7383  7383 W main    : type=1400 audit(0.0:193): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-24 02:49:36.828  7383  7383 W main    : type=1400 audit(0.0:194): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-24 02:49:36.828  7383  7383 W main    : type=1400 audit(0.0:195): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-24 02:49:36.840  7383  7383 D UiAutomationConnection: Created on user UserHandle{0}
-12-24 02:49:36.840  7383  7383 I UiAutomation: Initialized for user 0 on display 0
-12-24 02:49:36.840  7383  7383 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-24 02:49:36.841   522  1111 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
-12-24 02:49:36.841   522  1111 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
-12-24 02:49:36.843   522  1111 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-24 02:49:36.844   522   522 D BatterySaverPolicy: accessibility changed to true, updating policy.
-12-24 02:49:36.845  1653  2338 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
-12-24 02:49:36.845  1653  2338 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
-12-24 02:49:36.846  1627  2370 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-24 02:49:36.847  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:36.847  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:36.847  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:36.847  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:36.847  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:36.847  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:36.847  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:36.847  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:36.847  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-24 02:49:36.847  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-24 02:49:36.849  1631  5946 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
-12-24 02:49:36.849  1631  5946 I A       : [Memory] eligibility: StashEligibility{4}
-12-24 02:49:36.849  1631  2054 I A       : Unsubscribed to apa or classic variant change.
-12-24 02:49:36.850  7383  7397 V UiAutomation: Init UiAutomation@dcbe357[id=50, displayId=0, flags=0]
-12-24 02:49:36.852   522  2524 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-24 02:49:36.852  1627  2370 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-24 02:49:36.853  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:36.853  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:36.853  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:36.853  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:36.853  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:36.853  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:36.853  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:36.853  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:36.854  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-24 02:49:36.855  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-24 02:49:36.860   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-24 02:49:36.860   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-24 02:49:37.421   522   539 I GnssLocationProvider: WakeLock acquired by handleDownloadPsdsData()
-12-24 02:49:37.421   522  7398 E GnssPsdsDownloader: No Long-Term PSDS servers were specified in the GnssConfiguration
-12-24 02:49:37.596   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-24 02:49:37.844   522   611 D ActivityManager: freezing 1653 com.google.android.googlequicksearchbox:search
-12-24 02:49:37.887  7383  7383 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@191a5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(519, 2085 - 645, 2211); boundsInWindow: Rect(519, 2085 - 645, 2211); packageName: app.sonavia.dev; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]; isTextSelectable: false
-12-24 02:49:37.887  7383  7383 W AccessibilityNodeInfoDumper: Fetch time: 28ms
-12-24 02:49:37.894   522  1111 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-24 02:49:37.894   522  1111 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
-12-24 02:49:37.895  7383  7383 D AndroidRuntime: Shutting down VM
-12-24 02:49:37.897   522   522 D BatterySaverPolicy: accessibility changed to false, updating policy.
-12-24 02:49:37.897  1627  2370 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-24 02:49:37.897  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:37.898  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:37.898  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:37.898  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:37.898  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:37.898  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:37.898  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:37.899  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:37.899  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-24 02:49:37.899  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-24 02:49:37.899   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-24 02:49:38.457   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-24 02:49:40.392  2667  2667 I DialerCallerIdFeedbackDeletionWorker: com.android.dialer.calleridfeedback.impl.database.retention.CallerIdFeedbackDeletionWorker.startWork:60 startWork
-12-24 02:49:40.392  2667  2667 I DialerCallerIdFeedbackEnabledFn: com.android.dialer.calleridfeedback.impl.CallerIdFeedbackEnabledFn.isEnabled:41 Caller ID feedback enabled [CONTEXT ratelimit_period="1 MINUTES [skipped: 1]" ]
-12-24 02:49:40.393  2667  2796 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=18ded2ba-0605-44ca-b340-1ddf70d7b691, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker } ]
-12-24 02:49:40.399  2667  2813 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase.deleteAllMatching:409 feedbackCreationTimestamp list empty
-12-24 02:49:40.400  2667  2813 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase$1.onSuccess:351 Deleted old caller IDs.
-12-24 02:49:40.525  2667  2667 I DialerXatuMetricsWorker: com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker.startWork:66 enter
-12-24 02:49:40.532  2667  2796 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=7f0380b5-3cd1-4d4b-a86f-46ea11909ed4, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker } ]
-12-24 02:49:41.461   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-24 02:49:41.808  7400  7400 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-24 02:49:41.811  7400  7400 I AndroidRuntime: Using default boot image
-12-24 02:49:41.811  7400  7400 I AndroidRuntime: Leaving lock profiling enabled
-12-24 02:49:41.813  7400  7400 I app_process: Core platform API reporting enabled, enforcing=false
-12-24 02:49:41.813  7400  7400 I app_process: Using CollectorTypeCC GC.
-12-24 02:49:41.864  7400  7400 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-24 02:49:41.871  7400  7400 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-24 02:49:41.871  7400  7400 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
-12-24 02:49:41.875  7400  7400 W app_process: Unexpected CPU variant for x86: x86_64.
-12-24 02:49:41.875  7400  7400 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-24 02:49:41.876  7400  7400 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-24 02:49:41.877  7400  7400 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
-12-24 02:49:41.887  7400  7400 W libc    : Access denied finding property "ro.product.name_for_attestation"
-12-24 02:49:41.887  7400  7400 W libc    : Access denied finding property "ro.product.brand_for_attestation"
-12-24 02:49:41.887  7400  7400 W libc    : Access denied finding property "ro.product.model_for_attestation"
-12-24 02:49:41.888  7400  7400 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-24 02:49:41.884  7400  7400 W main    : type=1400 audit(0.0:196): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-24 02:49:41.884  7400  7400 W main    : type=1400 audit(0.0:197): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-24 02:49:41.900  7400  7400 D UiAutomationConnection: Created on user UserHandle{0}
-12-24 02:49:41.901  7400  7400 I UiAutomation: Initialized for user 0 on display 0
-12-24 02:49:41.901  7400  7400 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-24 02:49:41.884  7400  7400 W main    : type=1400 audit(0.0:198): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-24 02:49:41.902   522   952 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
-12-24 02:49:41.902   522   952 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
-12-24 02:49:41.904   522   952 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-24 02:49:41.904  1627  2370 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-24 02:49:41.905  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:41.905  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:41.905  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:41.906   522   522 D BatterySaverPolicy: accessibility changed to true, updating policy.
-12-24 02:49:41.906  7400  7414 V UiAutomation: Init UiAutomation@af8e764[id=51, displayId=0, flags=0]
-12-24 02:49:41.909  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:41.909  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:41.909  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:41.909  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:41.909  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:41.909  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-24 02:49:41.909  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-24 02:49:41.911   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-24 02:49:41.918   522   822 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-24 02:49:41.918  1627  2935 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-24 02:49:41.924  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:41.925  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:41.925  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:41.925  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:41.925  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:41.925  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:41.925  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:41.925  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:41.925  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-24 02:49:41.925  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-24 02:49:41.927   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-24 02:49:42.964  7400  7400 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@191ad; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(519, 2085 - 645, 2211); boundsInWindow: Rect(519, 2085 - 645, 2211); packageName: app.sonavia.dev; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]; isTextSelectable: false
-12-24 02:49:42.965  7400  7400 W AccessibilityNodeInfoDumper: Fetch time: 42ms
-12-24 02:49:42.969  1627  2935 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-24 02:49:42.969   522   913 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-24 02:49:42.969   522   913 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
-12-24 02:49:42.969  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:42.969  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:42.969  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:42.969  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:42.969  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:42.969  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:42.969  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:42.969  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:42.970  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-24 02:49:42.970  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-24 02:49:42.971  7400  7400 D AndroidRuntime: Shutting down VM
-12-24 02:49:42.973   522   522 D BatterySaverPolicy: accessibility changed to false, updating policy.
-12-24 02:49:42.985   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-24 02:49:45.482   522   611 D ActivityManager: freezing 5584 com.google.android.gms
-12-24 02:49:45.880  7419  7419 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
-12-24 02:49:45.880  7419  7419 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-24 02:49:45.891   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-12-24 02:49:45.891  7419  7420 I Gralloc4: mapper 4.x is not supported
+12-24 03:13:12.295   521  1004 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 03:13:12.295   521  1004 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 03:13:12.296   521  1004 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:12.296   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 03:13:12.298   521  1004 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:12.298  1662  2954 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:12.298  7404  7418 V UiAutomation: Init UiAutomation@2da476c[id=49, displayId=0, flags=0]
+12-24 03:13:12.299  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:12.299  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:12.299  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:12.299  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:12.299  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:12.299  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:12.299  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:12.299  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:12.299  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:12.300  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:12.286  7404  7404 W main    : type=1400 audit(0.0:199): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 03:13:12.303   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:12.286  7404  7404 W main    : type=1400 audit(0.0:200): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 03:13:12.304  1662  2954 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:12.304  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:12.304  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:12.304  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:12.304  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:12.304  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:12.304  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:12.304  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:12.304  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:12.305  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:12.305  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:12.305   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:12.353   521  2316 D OomAdjuster: Not killing cached processes
+12-24 03:13:13.318  7404  7404 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15ad8; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(519, 2085 - 645, 2211); boundsInWindow: Rect(519, 2085 - 645, 2211); packageName: app.sonavia.dev; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]; isTextSelectable: false
+12-24 03:13:13.319  7404  7404 W AccessibilityNodeInfoDumper: Fetch time: 15ms
+12-24 03:13:13.320   521   919 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:13.321   521   919 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 03:13:13.321  1662  1722 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:13.322  7404  7404 D AndroidRuntime: Shutting down VM
+12-24 03:13:13.322  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:13.322  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:13.322  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:13.322  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:13.322  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:13.322  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:13.322  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:13.322  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:13.322  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:13.323  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:13.323   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:13.326   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 03:13:14.168   521   543 D AutofillManagerService: onBackKeyPressed()
+12-24 03:13:14.202  3658  3658 D MainActivity: Current destination: com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination/{kind}
+12-24 03:13:14.205  3658  3658 D LiquidGlassAppBottomNavigationBar: LiquidGlassAppBottomNavigationBar: current route: com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination/{kind}
+12-24 03:13:14.209  3658  4153 D EGL_emulation: app_time_stats: avg=5782.06ms min=71.04ms max=17201.71ms count=3
+12-24 03:13:14.267  3658  3684 I app.sonavia.dev: Compiler allocated 7788KB to compile void com.maxrave.simpmusic.ui.screen.player.content.NowPlayingContentSonaviaKt.NowPlayingContentSonavia(com.maxrave.simpmusic.ui.screen.player.content.NowPlayingContentState, com.maxrave.simpmusic.ui.screen.player.content.NowPlayingContentActions, androidx.compose.runtime.Composer, int)
+12-24 03:13:14.304   521  2316 D CoreBackPreview: Window{298e4b8 u0 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4b01b82, mPriority=-1, mIsAnimationCallback=false}
+12-24 03:13:14.305   521  2316 D CoreBackPreview: Window{298e4b8 u0 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fe98293, mPriority=0, mIsAnimationCallback=true}
+12-24 03:13:14.582  3658  3658 W SpotifyLibraryViewModel: ViewModel cleared
+12-24 03:13:14.600   521  2316 I ImeTracker: app.sonavia.dev:f3a03b1b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 03:13:14.600   521  2316 I ImeTracker: app.sonavia.dev:f3a03b1b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 03:13:14.603  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-24 03:13:14.604  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-24 03:13:14.604  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.sonavia.dev fieldId=0 fieldName=null extras=null}, false)
+12-24 03:13:14.604  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-24 03:13:14.605  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-24 03:13:16.195   521  2316 W ActivityTaskManager: callingPackage for (uid=2000, pid=7429) has no WPC
+12-24 03:13:16.197   521  2316 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=sonavia://preview/... flg=0x10000000 cmp=app.sonavia.dev/com.maxrave.simpmusic.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 03:13:16.199  3658  3658 D MainActivity: onNewIntent: Intent { act=android.intent.action.VIEW dat=sonavia://preview/... flg=0x10000000 cmp=app.sonavia.dev/com.maxrave.simpmusic.MainActivity }
+12-24 03:13:16.201   840  4956 D KeyguardService: setOccluded(false)
+12-24 03:13:16.201   840  4956 D KeyguardViewMediator: setOccluded(false)
+12-24 03:13:16.201   840   871 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{app.sonavia.dev/com.maxrave.simpmusic.MainActivity}
+12-24 03:13:16.201   840   840 D KeyguardViewMediator: handleSetOccluded(false)
+12-24 03:13:16.219  3658  3658 D MainActivity: onCreate: sonavia://preview/bagian
+12-24 03:13:16.256  3658  3658 D MainActivity: Current destination: com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDestination/{section}
+12-24 03:13:16.259  3658  3658 D LiquidGlassAppBottomNavigationBar: LiquidGlassAppBottomNavigationBar: current route: com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDestination/{section}
+12-24 03:13:16.271  3658  3658 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.SettingsViewModel'...
+12-24 03:13:16.271  3658  3658 D [Koin]  : | >> parameters DefinitionParameters[]
+12-24 03:13:16.271  3658  3658 D [Koin]  : | (+) '[Factory: 'com.maxrave.simpmusic.viewModel.SettingsViewModel']'
+12-24 03:13:16.271  3658  3658 D [Koin]  : |- 'com.maxrave.domain.manager.DataStoreManager'...
+12-24 03:13:16.272  3658  4153 D EGL_emulation: app_time_stats: avg=687.55ms min=112.28ms max=1756.34ms count=3
+12-24 03:13:16.272  3658  3658 D [Koin]  : |- 'com.maxrave.domain.manager.DataStoreManager' in 0.16 ms
+12-24 03:13:16.272  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.CommonRepository'...
+12-24 03:13:16.273  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.CommonRepository' in 0.147 ms
+12-24 03:13:16.273  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.SongRepository'...
+12-24 03:13:16.273  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.SongRepository' in 0.177 ms
+12-24 03:13:16.273  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.AccountRepository'...
+12-24 03:13:16.273  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.AccountRepository' in 0.157 ms
+12-24 03:13:16.273  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.CacheRepository'...
+12-24 03:13:16.274  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.CacheRepository' in 0.318 ms
+12-24 03:13:16.274  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.ArtistRepository'...
+12-24 03:13:16.274  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.ArtistRepository' in 0.166 ms
+12-24 03:13:16.274  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.LyricsRomanizerRepository'...
+12-24 03:13:16.275  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.LyricsRomanizerRepository' in 0.17 ms
+12-24 03:13:16.275  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.DiscordRepository'...
+12-24 03:13:16.275  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.DiscordRepository' in 0.149 ms
+12-24 03:13:16.275  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.LibrarySyncRepository'...
+12-24 03:13:16.275  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.LibrarySyncRepository' in 0.077 ms
+12-24 03:13:16.275  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.PlaybackPositionRepository'...
+12-24 03:13:16.276  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.PlaybackPositionRepository' in 0.074 ms
+12-24 03:13:16.276  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.EqualizerRepository'...
+12-24 03:13:16.276  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.EqualizerRepository' in 0.076 ms
+12-24 03:13:16.276  3658  3658 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler'...
+12-24 03:13:16.276  3658  3658 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler' in 0.085 ms
+12-24 03:13:16.277  3658  3658 D [Koin]  : |- 'android.content.Context'...
+12-24 03:13:16.277  3658  3658 D [Koin]  : |- 'android.content.Context' in 0.075 ms
+12-24 03:13:16.279  3658  3658 D [Koin]  : | << parameters
+12-24 03:13:16.279  3658  3658 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.SettingsViewModel' in 8.123 ms
+12-24 03:13:16.279  3658  3658 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.SharedViewModel'...
+12-24 03:13:16.279  3658  3658 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.SharedViewModel' in 0.1 ms
+12-24 03:13:16.280  3658  3658 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.LyricsSourcesViewModel'...
+12-24 03:13:16.280  3658  3658 D [Koin]  : | >> parameters DefinitionParameters[]
+12-24 03:13:16.280  3658  3658 D [Koin]  : | (+) '[Factory: 'com.maxrave.simpmusic.viewModel.LyricsSourcesViewModel']'
+12-24 03:13:16.280  3658  3658 D [Koin]  : |- 'com.maxrave.domain.manager.DataStoreManager'...
+12-24 03:13:16.280  3658  3658 D [Koin]  : |- 'com.maxrave.domain.manager.DataStoreManager' in 0.108 ms
+12-24 03:13:16.281  3658  3658 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler'...
+12-24 03:13:16.281  3658  3658 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler' in 0.107 ms
+12-24 03:13:16.283  3658  3658 D [Koin]  : | << parameters
+12-24 03:13:16.283  3658  3658 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.LyricsSourcesViewModel' in 3.261 ms
+12-24 03:13:16.283  3658  3658 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.BlockedContentViewModel'...
+12-24 03:13:16.284  3658  3658 D [Koin]  : | >> parameters DefinitionParameters[]
+12-24 03:13:16.284  3658  3658 D [Koin]  : | (+) '[Factory: 'com.maxrave.simpmusic.viewModel.BlockedContentViewModel']'
+12-24 03:13:16.284  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.BlockedContentRepository'...
+12-24 03:13:16.287  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.BlockedContentRepository' in 3.153 ms
+12-24 03:13:16.287  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.ArtistRepository'...
+12-24 03:13:16.287  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.ArtistRepository' in 0.098 ms
+12-24 03:13:16.287  3658  3658 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler'...
+12-24 03:13:16.288  3658  3658 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler' in 0.1 ms
+12-24 03:13:16.290  3658  3658 D [Koin]  : | << parameters
+12-24 03:13:16.290  3658  3658 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.BlockedContentViewModel' in 6.065 ms
+12-24 03:13:16.297  3658  3658 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.ImportViewModel'...
+12-24 03:13:16.297  3658  3658 D [Koin]  : | >> parameters DefinitionParameters[]
+12-24 03:13:16.297  3658  3658 D [Koin]  : | (+) '[Factory: 'com.maxrave.simpmusic.viewModel.ImportViewModel']'
+12-24 03:13:16.297  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.ImportRepository'...
+12-24 03:13:16.298  3658  3658 D [Koin]  : |- 'com.maxrave.domain.repository.ImportRepository' in 0.078 ms
+12-24 03:13:16.298  3658  3658 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler'...
+12-24 03:13:16.306  3658  3658 D [Koin]  : |- 'com.maxrave.domain.mediaservice.handler.MediaPlayerHandler' in 7.803 ms
+12-24 03:13:16.311  3658  3658 D [Koin]  : | << parameters
+12-24 03:13:16.311  3658  3658 D [Koin]  : |- 'com.maxrave.simpmusic.viewModel.ImportViewModel' in 13.769 ms
+12-24 03:13:16.511  3658  3658 D getAllGoogleAccount: getAllGoogleAccount: Go to function
+12-24 03:13:16.517  3658  3658 W SettingsViewModel: getSponsorBlockCategories: []
+12-24 03:13:16.545  3658  3658 D [Koin]  : |- 'android.content.Context'...
+12-24 03:13:16.546  3658  3658 D [Koin]  : |- 'android.content.Context' in 0.101 ms
+12-24 03:13:16.588  3658  3658 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@4703e17
+12-24 03:13:16.589   521   919 D CoreBackPreview: Window{298e4b8 u0 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass}: Setting back callback null
+12-24 03:13:16.597   521   919 W InputManager-JNI: Input channel object '298e4b8 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass (client)' was disposed without first being removed with the input manager!
+12-24 03:13:16.619   521   545 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-24 03:13:16.620  3658  3658 D getAllGoogleAccount: getAllGoogleAccount: 0 saved account(s)
+12-24 03:13:16.842   521   919 I ImeTracker: app.sonavia.dev:f1416fcc: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 03:13:16.843   521   919 I ImeTracker: app.sonavia.dev:f1416fcc: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 03:13:16.844  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-24 03:13:16.846  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-24 03:13:16.894  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.sonavia.dev fieldId=0 fieldName=null extras=null}, false)
+12-24 03:13:16.894  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-24 03:13:16.901  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-24 03:13:18.393  2563  2563 I DialerCallerIdFeedbackDeletionWorker: com.android.dialer.calleridfeedback.impl.database.retention.CallerIdFeedbackDeletionWorker.startWork:60 startWork
+12-24 03:13:18.393  2563  2563 I DialerCallerIdFeedbackEnabledFn: com.android.dialer.calleridfeedback.impl.CallerIdFeedbackEnabledFn.isEnabled:41 Caller ID feedback enabled [CONTEXT ratelimit_period="1 MINUTES [skipped: 1]" ]
+12-24 03:13:18.394  2563  2675 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=2d4e4f3a-9cf7-4f1d-bd53-465636451892, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker } ]
+12-24 03:13:18.403  2563  2744 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase.deleteAllMatching:409 feedbackCreationTimestamp list empty
+12-24 03:13:18.403  2563  2744 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase$1.onSuccess:351 Deleted old caller IDs.
+12-24 03:13:18.433   521   542 I GnssLocationProvider: WakeLock acquired by handleDownloadPsdsData()
+12-24 03:13:18.433   521  7438 E GnssPsdsDownloader: No Long-Term PSDS servers were specified in the GnssConfiguration
+12-24 03:13:19.622  2563  2563 W JobService: onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+12-24 03:13:19.623   840   840 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 03:13:19.631   840   909 D EGL_emulation: app_time_stats: avg=19594.50ms min=19594.50ms max=19594.50ms count=1
+12-24 03:13:19.903  2563  2563 I DialerXatuMetricsWorker: com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker.startWork:66 enter
+12-24 03:13:19.911  2563  2745 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ffdd6c71-2bdf-4815-837b-a0a15f247d41, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker } ]
+12-24 03:13:20.398   521  1920 D OomAdjuster: Not killing cached processes
+12-24 03:13:22.295  7440  7440 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 03:13:22.298  7440  7440 I AndroidRuntime: Using default boot image
+12-24 03:13:22.298  7440  7440 I AndroidRuntime: Leaving lock profiling enabled
+12-24 03:13:22.300  7440  7440 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 03:13:22.300  7440  7440 I app_process: Using CollectorTypeCC GC.
+12-24 03:13:22.349  7440  7440 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 03:13:22.356  7440  7440 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 03:13:22.357  7440  7440 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 03:13:22.361  7440  7440 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 03:13:22.361  7440  7440 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 03:13:22.362  7440  7440 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 03:13:22.363  7440  7440 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 03:13:22.374  7440  7440 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 03:13:22.375  7440  7440 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 03:13:22.375  7440  7440 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 03:13:22.377  7440  7440 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 03:13:22.374  7440  7440 W main    : type=1400 audit(0.0:201): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 03:13:22.380  7440  7440 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 03:13:22.380  7440  7440 I UiAutomation: Initialized for user 0 on display 0
+12-24 03:13:22.380  7440  7440 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 03:13:22.382   521  1920 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 03:13:22.382   521  1920 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 03:13:22.384   521  1920 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:22.385  1662  2954 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:22.374  7440  7440 W main    : type=1400 audit(0.0:202): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 03:13:22.374  7440  7440 W main    : type=1400 audit(0.0:203): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 03:13:22.386  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:22.386  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:22.386  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:22.386  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:22.386  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:22.386  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:22.386  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:22.386  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:22.388  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:22.388  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:22.391  7440  7454 V UiAutomation: Init UiAutomation@b8c0039[id=50, displayId=0, flags=0]
+12-24 03:13:22.393   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 03:13:22.396   521   919 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:22.396  1662  2954 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:22.405   521   615 D ActivityManager: freezing 5576 com.google.android.gms
+12-24 03:13:22.414  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:22.414  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:22.414  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:22.414  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:22.415  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:22.415  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:22.415  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:22.415  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:22.415  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:22.415  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:22.420   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:22.420   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:23.447  7440  7440 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15ae4; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(519, 2085 - 645, 2211); boundsInWindow: Rect(519, 2085 - 645, 2211); packageName: app.sonavia.dev; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]; isTextSelectable: false
+12-24 03:13:23.447  7440  7440 W AccessibilityNodeInfoDumper: Fetch time: 54ms
+12-24 03:13:23.448  1662  2954 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:23.448   521  1920 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:23.448   521  1920 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 03:13:23.449  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:23.449  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:23.449  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:23.449  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:23.449   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 03:13:23.449  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:23.449  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:23.449  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:23.449  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:23.449  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:23.449  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:23.450   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:23.452  7440  7440 D AndroidRuntime: Shutting down VM
 --------- beginning of kernel
-12-24 02:49:46.147     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
-12-24 02:49:46.125  7421  7421 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-24 02:49:46.128  7421  7421 I AndroidRuntime: Using default boot image
-12-24 02:49:46.128  7421  7421 I AndroidRuntime: Leaving lock profiling enabled
-12-24 02:49:46.130  7421  7421 I app_process: Core platform API reporting enabled, enforcing=false
-12-24 02:49:46.130  7421  7421 I app_process: Using CollectorTypeCC GC.
-12-24 02:49:46.182  7421  7421 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-24 02:49:46.189  7421  7421 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-24 02:49:46.189  7421  7421 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
-12-24 02:49:46.193  7421  7421 W app_process: Unexpected CPU variant for x86: x86_64.
-12-24 02:49:46.193  7421  7421 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-24 02:49:46.194  7421  7421 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-24 02:49:46.195  7421  7421 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
-12-24 02:49:46.204  7421  7421 W libc    : Access denied finding property "ro.product.name_for_attestation"
-12-24 02:49:46.205  7421  7421 W libc    : Access denied finding property "ro.product.brand_for_attestation"
-12-24 02:49:46.205  7421  7421 W libc    : Access denied finding property "ro.product.model_for_attestation"
-12-24 02:49:46.206  7421  7421 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-24 02:49:46.207  7421  7421 D UiAutomationConnection: Created on user UserHandle{0}
-12-24 02:49:46.207  7421  7421 I UiAutomation: Initialized for user 0 on display 0
-12-24 02:49:46.207  7421  7421 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-24 02:49:46.208   522  2899 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
-12-24 02:49:46.208   522  2899 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
-12-24 02:49:46.204  7421  7421 W main    : type=1400 audit(0.0:199): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-24 02:49:46.210   522  2899 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-24 02:49:46.212   522   522 D BatterySaverPolicy: accessibility changed to true, updating policy.
-12-24 02:49:46.213   522   536 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-24 02:49:46.213  1627  2370 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-24 02:49:46.214  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:46.214  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:46.214  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:46.214  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:46.214  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-24 02:49:46.215  1627  2370 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-24 02:49:46.215  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:46.215  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:46.215  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:46.215  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:46.215  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:46.215  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:46.215  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:46.215  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:46.216  7421  7435 V UiAutomation: Init UiAutomation@47dd56[id=52, displayId=0, flags=0]
-12-24 02:49:46.216  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:46.216  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:46.216  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:46.216  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:46.216  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-24 02:49:46.216  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-24 02:49:46.204  7421  7421 W main    : type=1400 audit(0.0:200): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-24 02:49:46.217  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-24 02:49:46.219   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-24 02:49:46.219   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-24 02:49:46.204  7421  7421 W main    : type=1400 audit(0.0:201): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-24 02:49:47.261  7421  7421 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@191bf; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(519, 2085 - 645, 2211); boundsInWindow: Rect(519, 2085 - 645, 2211); packageName: app.sonavia.dev; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]; isTextSelectable: false
-12-24 02:49:47.261  7421  7421 W AccessibilityNodeInfoDumper: Fetch time: 39ms
-12-24 02:49:47.265   522   913 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-24 02:49:47.265   522   913 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
-12-24 02:49:47.265  1627  2370 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-24 02:49:47.265   522   522 D BatterySaverPolicy: accessibility changed to false, updating policy.
-12-24 02:49:47.266  7421  7421 D AndroidRuntime: Shutting down VM
-12-24 02:49:47.266  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:47.266  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:47.266  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:47.266  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:47.266  1627  2024 I AiAiEcho: Predicting[0]: 
-12-24 02:49:47.266  1627  2024 I AiAiEcho: EchoTargets: 
-12-24 02:49:47.266  1627  2024 I AiAiEcho: Filtered by AiAi flag check: 
-12-24 02:49:47.266  1627  2024 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-24 02:49:47.266  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-24 02:49:47.266  1627  2024 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-24 02:49:47.267   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-24 02:49:47.595  2667  2667 W JobService: onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
-12-24 02:49:47.597   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-24 02:49:47.607   833   907 D EGL_emulation: app_time_stats: avg=47579.33ms min=47579.33ms max=47579.33ms count=1
-12-24 02:49:47.934   522   913 D OomAdjuster: Not killing cached processes
-12-24 02:49:48.109   522   540 D AutofillManagerService: onBackKeyPressed()
-12-24 02:49:48.145  3795  3795 D MainActivity: Current destination: com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination/{kind}
-12-24 02:49:48.147  3795  3795 D LiquidGlassAppBottomNavigationBar: LiquidGlassAppBottomNavigationBar: current route: com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination/{kind}
-12-24 02:49:48.188  3795  4119 D EGL_emulation: app_time_stats: avg=3492.85ms min=38.70ms max=16904.87ms count=5
-12-24 02:49:48.230   522   913 D CoreBackPreview: Window{8271d69 u0 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c6566ab, mPriority=-1, mIsAnimationCallback=false}
-12-24 02:49:48.230   522  1111 D CoreBackPreview: Window{8271d69 u0 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fb70108, mPriority=0, mIsAnimationCallback=true}
-12-24 02:49:48.547  3795  3795 W SettingsViewModel: ViewModel cleared
-12-24 02:49:48.550  3795  3795 W LyricsSourcesViewModel: ViewModel cleared
-12-24 02:49:48.554  3795  3795 W BlockedContentViewModel: ViewModel cleared
-12-24 02:49:48.555  3795  3795 W ImportViewModel: ViewModel cleared
-12-24 02:49:48.561   522   913 I ImeTracker: app.sonavia.dev:19312fcf: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-24 02:49:48.563   522   913 I ImeTracker: app.sonavia.dev:19312fcf: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-24 02:49:48.566  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
-12-24 02:49:48.567  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
-12-24 02:49:48.567  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.sonavia.dev fieldId=0 fieldName=null extras=null}, false)
-12-24 02:49:48.567  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
-12-24 02:49:48.567  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
-12-24 02:49:50.393     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7444 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-24 03:13:24.439     0     0 I binder  : undelivered transaction 686031, process died.
+12-24 03:13:26.535   337  7458 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10132 0}
+12-24 03:13:26.535   337  7459 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-24 03:13:26.535   337  7459 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x76b8d2eb5e10
+12-24 03:13:26.535   337  7459 I resolv  : doQuery: rcode=0, ancount=8, return value=269
+12-24 03:13:26.535   337  7460 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-24 03:13:26.535   337  7460 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x76bab2eb5170
+12-24 03:13:26.535   337  7460 I resolv  : doQuery: rcode=0, ancount=8, return value=173
+12-24 03:13:27.378  7461  7461 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 03:13:27.381  7461  7461 I AndroidRuntime: Using default boot image
+12-24 03:13:27.381  7461  7461 I AndroidRuntime: Leaving lock profiling enabled
+12-24 03:13:27.383  7461  7461 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 03:13:27.383  7461  7461 I app_process: Using CollectorTypeCC GC.
+12-24 03:13:27.430  7461  7461 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 03:13:27.437  7461  7461 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 03:13:27.437  7461  7461 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 03:13:27.442  7461  7461 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 03:13:27.442  7461  7461 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 03:13:27.443  7461  7461 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 03:13:27.443  7461  7461 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 03:13:27.453  7461  7461 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 03:13:27.454  7461  7461 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 03:13:27.454  7461  7461 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 03:13:27.455  7461  7461 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 03:13:27.450  7461  7461 W main    : type=1400 audit(0.0:204): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 03:13:27.459  7461  7461 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 03:13:27.459  7461  7461 I UiAutomation: Initialized for user 0 on display 0
+12-24 03:13:27.459  7461  7461 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 03:13:27.450  7461  7461 W main    : type=1400 audit(0.0:205): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 03:13:27.464   521  1920 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 03:13:27.464   521  1920 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 03:13:27.450  7461  7461 W main    : type=1400 audit(0.0:206): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 03:13:27.465   521  1920 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:27.466   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 03:13:27.466  7461  7474 V UiAutomation: Init UiAutomation@8b90446[id=51, displayId=0, flags=0]
+12-24 03:13:27.467  1662  1722 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:27.468  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:27.468  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:27.468  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:27.468  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:27.468  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:27.468  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:27.468  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:27.468  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:27.468  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:27.469  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:27.471   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:27.472   521  2311 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:27.472  1662  1722 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:27.472  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:27.472  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:27.472  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:27.472  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:27.472  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:27.472  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:27.472  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:27.473  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:27.473  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:27.473  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:27.473   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:28.525  7461  7461 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15aee; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(519, 2085 - 645, 2211); boundsInWindow: Rect(519, 2085 - 645, 2211); packageName: app.sonavia.dev; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]; isTextSelectable: false
+12-24 03:13:28.526  7461  7461 W AccessibilityNodeInfoDumper: Fetch time: 55ms
+12-24 03:13:28.527  1662  1722 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:28.527   521  1920 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:28.527   521  1920 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 03:13:28.528   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 03:13:28.528  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:28.528  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:28.528  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:28.531  7461  7461 D AndroidRuntime: Shutting down VM
+12-24 03:13:28.533  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:28.533  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:28.533  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:28.533  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:28.533  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:28.534  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:28.534   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:28.534  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:28.602   521  1920 D WifiNl80211Manager: Scan result ready event
+12-24 03:13:28.602   521  1920 D WifiNative: Scan result ready event
+12-24 03:13:29.251   521  1920 D OomAdjuster: Not killing cached processes
+12-24 03:13:29.622   840   840 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 03:13:31.444  7480  7480 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-24 03:13:31.444  7480  7480 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-24 03:13:31.623     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-24 03:13:31.458   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 03:13:31.458  7480  7481 I Gralloc4: mapper 4.x is not supported
+12-24 03:13:31.729  7482  7482 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 03:13:31.732  7482  7482 I AndroidRuntime: Using default boot image
+12-24 03:13:31.732  7482  7482 I AndroidRuntime: Leaving lock profiling enabled
+12-24 03:13:31.734  7482  7482 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 03:13:31.734  7482  7482 I app_process: Using CollectorTypeCC GC.
+12-24 03:13:31.782  7482  7482 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 03:13:31.790  7482  7482 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 03:13:31.790  7482  7482 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-24 03:13:31.794  7482  7482 W app_process: Unexpected CPU variant for x86: x86_64.
+12-24 03:13:31.794  7482  7482 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 03:13:31.795  7482  7482 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-24 03:13:31.796  7482  7482 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-24 03:13:31.807  7482  7482 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-24 03:13:31.807  7482  7482 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-24 03:13:31.807  7482  7482 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-24 03:13:31.808  7482  7482 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 03:13:31.806  7482  7482 W main    : type=1400 audit(0.0:207): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 03:13:31.806  7482  7482 W main    : type=1400 audit(0.0:208): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 03:13:31.806  7482  7482 W main    : type=1400 audit(0.0:209): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-24 03:13:31.819  7482  7482 D UiAutomationConnection: Created on user UserHandle{0}
+12-24 03:13:31.819  7482  7482 I UiAutomation: Initialized for user 0 on display 0
+12-24 03:13:31.819  7482  7482 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-24 03:13:31.820   521  2311 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-24 03:13:31.820   521  2311 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-24 03:13:31.821   521  2311 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:31.822   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-24 03:13:31.824  1662  2220 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:31.825  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:31.825  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:31.825  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:31.825  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:31.825  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:31.825  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:31.825  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:31.825  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:31.825  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:31.825  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:31.827   521  2188 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:31.827  1662  2220 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:31.827  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:31.827  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:31.827  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:31.827  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:31.827  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:31.828  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:31.828  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:31.828  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:31.828  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:31.829  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:31.829  7482  7496 V UiAutomation: Init UiAutomation@c2f48db[id=52, displayId=0, flags=0]
+12-24 03:13:31.832   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:31.833   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:32.883  7482  7482 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15afa; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(519, 2085 - 645, 2211); boundsInWindow: Rect(519, 2085 - 645, 2211); packageName: app.sonavia.dev; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]; isTextSelectable: false
+12-24 03:13:32.883  7482  7482 W AccessibilityNodeInfoDumper: Fetch time: 53ms
+12-24 03:13:32.889  1662  2220 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-24 03:13:32.889   521  2188 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 03:13:32.889   521  2188 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-24 03:13:32.890   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-24 03:13:32.891  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:32.891  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:32.891  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:32.891  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:32.892  1662  1946 I AiAiEcho: Predicting[0]: 
+12-24 03:13:32.892  1662  1946 I AiAiEcho: EchoTargets: 
+12-24 03:13:32.892  1662  1946 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 03:13:32.892  1662  1946 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-24 03:13:32.892  7482  7482 D AndroidRuntime: Shutting down VM
+12-24 03:13:32.894  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-24 03:13:32.894  1662  1946 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 03:13:32.896   840   840 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-24 03:13:33.738   521   543 D AutofillManagerService: onBackKeyPressed()
+12-24 03:13:33.791  3658  3658 D MainActivity: Current destination: com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination/{kind}
+12-24 03:13:33.794  3658  3658 D LiquidGlassAppBottomNavigationBar: LiquidGlassAppBottomNavigationBar: current route: com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination/{kind}
+12-24 03:13:33.836  3658  4153 D EGL_emulation: app_time_stats: avg=3507.65ms min=49.31ms max=16869.74ms count=5
+12-24 03:13:33.892   521  2311 D CoreBackPreview: Window{e1f3089 u0 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8afe0cb, mPriority=-1, mIsAnimationCallback=false}
+12-24 03:13:33.892   521  2311 D CoreBackPreview: Window{e1f3089 u0 app.sonavia.dev/com.maxrave.simpmusic.AppIconLiquidGlass}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@162c0a8, mPriority=0, mIsAnimationCallback=true}
+12-24 03:13:34.287  3658  3658 W SettingsViewModel: ViewModel cleared
+12-24 03:13:34.290  3658  3658 W LyricsSourcesViewModel: ViewModel cleared
+12-24 03:13:34.293  3658  3658 W BlockedContentViewModel: ViewModel cleared
+12-24 03:13:34.296  3658  3658 W ImportViewModel: ViewModel cleared
+12-24 03:13:34.304   521  2311 I ImeTracker: app.sonavia.dev:47e7ff9a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 03:13:34.304   521  2311 I ImeTracker: app.sonavia.dev:47e7ff9a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 03:13:34.305  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-24 03:13:34.306  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-24 03:13:34.306  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.sonavia.dev fieldId=0 fieldName=null extras=null}, false)
+12-24 03:13:34.306  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-24 03:13:34.307  1572  1572 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-24 03:13:35.940     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7505 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
