@@ -23,6 +23,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -157,7 +158,7 @@ fun SpotifyLibraryScreen(
                         contentColor = MaterialTheme.colorScheme.onPrimary,
                     ),
                 ) {
-                    Text("Hubungkan Spotify")
+                    Text("Hubungkan Spotify", color = LocalContentColor.current)
                 }
             }
 
@@ -256,7 +257,7 @@ fun SpotifyLibraryScreen(
                         selectedPlaylist = null
                     },
                     shape = RoundedCornerShape(12.dp),
-                ) { Text("Impor playlist") }
+                ) { Text("Impor playlist", color = LocalContentColor.current) }
             },
             dismissButton = {
                 TextButton(onClick = { selectedPlaylist = null }) { Text("Batal") }
