@@ -184,6 +184,9 @@ fun ProfileScreen(
 
 @Composable
 private fun ProfileCard(content: @Composable () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val Card = colors.surfaceContainerLow
+    val Border = colors.outlineVariant
     Column(
         modifier =
             Modifier
