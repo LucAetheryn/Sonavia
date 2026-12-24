@@ -27,6 +27,8 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - name: Build
         shell: bash
+        env:
+          DISCORD_CLIENT_ID: ${{ secrets.SONAVIA_DISCORD_CLIENT_ID }}
         run: |
           set -o pipefail
           ./gradlew :androidApp:assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log

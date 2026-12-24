@@ -133,10 +133,10 @@ class DiscordRpc(
 
     private companion object {
         const val TAG = "DiscordRpc"
-        const val APP_NAME = "SimpMusic"
+        const val APP_NAME = "Sonavia"
         const val TYPE_LISTENING = 2
         const val USER_AGENT = "Discord-Android/314013;RNA"
         const val APP_ICON =
-            "https://api.simpmusic.org/storage/v1/object/public/images/logo.png"
+            "https://raw.githubusercontent.com/LucAetheryn/Sonavia/main/androidApp/src/main/res/mipmap-xxxhdpi/ic_launcher.webp"
     }
 }

@@ -865,52 +865,20 @@ buildkonfig {
         buildConfigField(INT, "versionCode", "$versionCode")
 
         if (isFullBuild) {
-            try {
-                println("Full build detected, enabling Sentry DSN")
-                val properties = Properties()
-                properties.load(rootProject.file("local.properties").inputStream())
-                buildConfigField(
-                    STRING,
-                    "sentryDsn",
-                    properties.getProperty("SENTRY_DSN") ?: "",
-                )
-                buildConfigField(
-                    STRING,
-                    "sentryDsnIos",
-                    properties.getProperty("SENTRY_DSN_IOS") ?: "",
-                )
-                buildConfigField(
-                    STRING,
-                    "lastfmApiKey",
-                    properties.getProperty("LASTFM_API_KEY") ?: "",
-                )
-                buildConfigField(
-                    STRING,
-                    "lastfmSecret",
-                    properties.getProperty("LASTFM_SECRET") ?: "",
-                )
-                buildConfigField(
-                    STRING,
-                    "discordClientId",
-                    properties.getProperty("DISCORD_CLIENT_ID") ?: "",
-                )
-            } catch (e: Exception) {
-                println("Failed to load secrets from local.properties: ${e.message}")
-                buildConfigField(STRING, "sentryDsn", "")
-                buildConfigField(STRING, "sentryDsnIos", "")
-                buildConfigField(STRING, "lastfmApiKey", "")
-                buildConfigField(STRING, "lastfmSecret", "")
-                buildConfigField(STRING, "discordClientId", "")
+            println("Full build detected; loading optional integration credentials")
+            val properties = Properties()
+            val localProperties = rootProject.file("local.properties")
+            if (localProperties.isFile) {
+                localProperties.inputStream().use { properties.load(it) }
             }
-        } else {
-            buildConfigField(STRING, "sentryDsn", "")
-            buildConfigField(STRING, "sentryDsnIos", "")
-            // A FOSS build ships no Last.fm credentials, so `isLastfmAvailable()` stays false and
-            // the feature hides itself. The stub module is linked in this flavour anyway.
-            buildConfigField(STRING, "lastfmApiKey", "")
-            buildConfigField(STRING, "lastfmSecret", "")
-            // No Discord application either, so Rich Presence keeps going through kizzy.
-            buildConfigField(STRING, "discordClientId", "")
+            fun integrationValue(key: String): String =
+                properties.getProperty(key) ?: System.getenv(key).orEmpty()
+
+            buildConfigField(STRING, "sentryDsn", integrationValue("SENTRY_DSN"))
+            buildConfigField(STRING, "sentryDsnIos", integrationValue("SENTRY_DSN_IOS"))
+            buildConfigField(STRING, "lastfmApiKey", integrationValue("LASTFM_API_KEY"))
+            buildConfigField(STRING, "lastfmSecret", integrationValue("LASTFM_SECRET"))
+            buildConfigField(STRING, "discordClientId", integrationValue("DISCORD_CLIENT_ID"))
         }
     }
 }

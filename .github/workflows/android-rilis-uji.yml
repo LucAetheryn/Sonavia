@@ -68,6 +68,7 @@ jobs:
       - name: Build rilis (R8)
         shell: bash
         env:
+          DISCORD_CLIENT_ID: ${{ secrets.SONAVIA_DISCORD_CLIENT_ID }}
           SONAVIA_KEYSTORE_PASSWORD: ${{ secrets.SONAVIA_KEYSTORE_PASSWORD }}
           SONAVIA_KEY_ALIAS: ${{ secrets.SONAVIA_KEY_ALIAS }}
           SONAVIA_KEY_PASSWORD: ${{ secrets.SONAVIA_KEY_PASSWORD }}

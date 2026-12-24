@@ -127,11 +127,13 @@ class SpotifyLibraryViewModel(
                 _state.value = SpotifyLibraryState(loading = false, playlists = it)
             }.onFailure {
                 val message = it.message ?: "Gagal memuat playlist Spotify."
+                val sessionExpired = message.startsWith("Sesi Spotify habis")
+                if (sessionExpired) dataStoreManager.setSpdc("")
                 _state.value =
-                    if (cached.isNotEmpty()) {
-                        SpotifyLibraryState(loading = false, playlists = cached, fromCache = true, resultMessage = "$message Menampilkan daftar tersimpan.")
-                    } else {
-                        SpotifyLibraryState(loading = false, error = message)
+                    when {
+                        sessionExpired -> SpotifyLibraryState(loading = false, connected = false, error = message)
+                        cached.isNotEmpty() -> SpotifyLibraryState(loading = false, playlists = cached, fromCache = true, resultMessage = "$message Menampilkan daftar tersimpan.")
+                        else -> SpotifyLibraryState(loading = false, error = message)
                     }
             }
         }
