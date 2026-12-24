@@ -124,78 +124,72 @@ fun parseThemeColorHex(hex: String): Color? {
  */
 private fun ColorScheme.withSonaviaDarkSurfaces(): ColorScheme =
     copy(
-        background = Color(0xFF0A0907),
-        surface = Color(0xFF0A0907),
-        surfaceDim = Color(0xFF0A0907),
-        surfaceBright = Color(0xFF2C261C),
-        surfaceContainerLowest = Color(0xFF070605),
-        surfaceContainerLow = Color(0xFF100E0B),
-        surfaceContainer = Color(0xFF14110D),
-        surfaceContainerHigh = Color(0xFF1B1812),
-        surfaceContainerHighest = Color(0xFF221E16),
-        surfaceVariant = Color(0xFF1B1812),
-        onBackground = Color(0xFFEFE8DA),
-        onSurface = Color(0xFFEFE8DA),
-        onSurfaceVariant = Color(0xFFA59C8A),
-        outline = Color(0xFF6B6455),
-        outlineVariant = Color(0xFF2C261C),
+        background = Color(0xFF0B1216),
+        surface = Color(0xFF121C22),
+        surfaceDim = Color(0xFF0B1216),
+        surfaceBright = Color(0xFF223038),
+        surfaceContainerLowest = Color(0xFF0B1216),
+        surfaceContainerLow = Color(0xFF121C22),
+        surfaceContainer = Color(0xFF182830),
+        surfaceContainerHigh = Color(0xFF1D3039),
+        surfaceContainerHighest = Color(0xFF223038),
+        surfaceVariant = Color(0xFF182830),
+        onBackground = Color(0xFFE8EEF1),
+        onSurface = Color(0xFFE8EEF1),
+        onSurfaceVariant = Color(0xFF8FA0AA),
+        outline = Color(0xFF53636B),
+        outlineVariant = Color(0xFF223038),
     )
 
 /**
- * Aksen merek Sonavia (Champagne Gold) untuk tema bawaan: palet TonalSpot menurunkan seed menjadi salmon
- * pastel, sedangkan identitasnya satu warna oranye. Dipakai hanya bila pengguna tidak memilih warna
- * sendiri atau warna wallpaper.
+ * Signal Orange is the single default Sonavia accent. User-selected custom and wallpaper palettes
+ * remain respected; this accent is applied only to the default theme source.
  */
 private fun ColorScheme.withSonaviaAccent(isDark: Boolean): ColorScheme =
     if (isDark) {
         copy(
-            primary = Color(0xFFC9A96A),
-            onPrimary = Color(0xFF1A1407),
-            primaryContainer = Color(0xFF3A2F1A),
-            onPrimaryContainer = Color(0xFFF1DDB0),
-            surfaceTint = Color(0xFFC9A96A),
-            inversePrimary = Color(0xFF9A7330),
+            primary = Color(0xFFFF6A45),
+            onPrimary = Color(0xFF1A0A05),
+            primaryContainer = Color(0xFF552517),
+            onPrimaryContainer = Color(0xFFFFE2DA),
+            surfaceTint = Color(0xFFFF6A45),
+            inversePrimary = Color(0xFFE4502A),
         )
     } else {
         copy(
-            primary = Color(0xFF9A7330),
+            primary = Color(0xFFE4502A),
             onPrimary = Color(0xFFFFFFFF),
-            primaryContainer = Color(0xFFF0E2C2),
-            onPrimaryContainer = Color(0xFF2A1D00),
-            surfaceTint = Color(0xFF9A7330),
-            inversePrimary = Color(0xFFC9A96A),
+            primaryContainer = Color(0xFFFCE5DF),
+            onPrimaryContainer = Color(0xFF3B160C),
+            surfaceTint = Color(0xFFE4502A),
+            inversePrimary = Color(0xFFFF6A45),
         )
     }
 
 /**
- * Neutral surfaces for the light theme, on a pure neutral-grey ramp (R=G=B, no seed tint);
- * primary/secondary/tertiary stay seed-derived. The page background is #FAFAFA (neutral tone 98,
- * the Material 3 stance) rather than pure white: a full-bleed #FFFFFF expanse glares on a large
- * desktop window, and even Apple — who pins systemBackground to white — puts #F2F2F7 behind
- * list pages. Pure white is kept for surfaceBright/surfaceContainerLowest so cards and sheets
- * still have a brighter-than-page tier to lift onto. Dark keeps the generated neutrals (a tone-6
- * page), not AMOLED pure black.
+ * Sonavia Kit light surfaces: cool neutral-grey background, white cards, restrained borders,
+ * and dark ink. The default palette is stable across phone and desktop layouts.
  */
 private fun ColorScheme.withNeutralLightSurfaces(): ColorScheme =
     copy(
-        background = Color(0xFFFAFAFA),
-        onBackground = Color(0xFF1B1B1B),
-        surface = Color(0xFFFAFAFA),
-        onSurface = Color(0xFF1B1B1B),
-        surfaceVariant = Color(0xFFE2E2E2),
-        onSurfaceVariant = Color(0xFF474747),
+        background = Color(0xFFEDF0F2),
+        onBackground = Color(0xFF0F1A20),
+        surface = Color(0xFFFFFFFF),
+        onSurface = Color(0xFF0F1A20),
+        surfaceVariant = Color(0xFFEDF0F2),
+        onSurfaceVariant = Color(0xFF55646E),
         surfaceTint = primary,
         surfaceBright = Color(0xFFFFFFFF),
-        surfaceDim = Color(0xFFDADADA),
+        surfaceDim = Color(0xFFD3DADF),
         surfaceContainerLowest = Color(0xFFFFFFFF),
-        surfaceContainerLow = Color(0xFFF7F7F7),
-        surfaceContainer = Color(0xFFF1F1F1),
-        surfaceContainerHigh = Color(0xFFECECEC),
-        surfaceContainerHighest = Color(0xFFE6E6E6),
-        outline = Color(0xFF777777),
-        outlineVariant = Color(0xFFC7C7C7),
-        inverseSurface = Color(0xFF303030),
-        inverseOnSurface = Color(0xFFF1F1F1),
+        surfaceContainerLow = Color(0xFFFFFFFF),
+        surfaceContainer = Color(0xFFF5F7F8),
+        surfaceContainerHigh = Color(0xFFEDF0F2),
+        surfaceContainerHighest = Color(0xFFD3DADF),
+        outline = Color(0xFF83919A),
+        outlineVariant = Color(0xFFD3DADF),
+        inverseSurface = Color(0xFF182830),
+        inverseOnSurface = Color(0xFFE8EEF1),
     )
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
