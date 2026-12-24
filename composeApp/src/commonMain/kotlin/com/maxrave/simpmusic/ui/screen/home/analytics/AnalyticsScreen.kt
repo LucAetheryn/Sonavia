@@ -620,7 +620,7 @@ private fun DayRangePill(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(text = label, style = typo().labelSmall, color = Color.White, maxLines = 1)
+            Text(text = label, style = typo().labelSmall, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
             Icon(
                 imageVector = SimpIcons.KeyboardArrowDown,
                 contentDescription = null,
@@ -879,7 +879,7 @@ private fun LandscapeHeader(
                 Text(
                     text = stringResource(Res.string.top_song),
                     style = typo().titleLarge,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                 )
                 Spacer(Modifier.height(6.dp))
@@ -1020,7 +1020,7 @@ private fun HeadlineCount(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text("${stats.plays}", style = typo().titleLarge, color = Color.White, maxLines = 1)
+            Text("${stats.plays}", style = typo().titleLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
             Text(stringResource(Res.string.songs_played), style = typo().bodyMedium, maxLines = 1)
         }
         if (delta != null) {
@@ -1112,7 +1112,7 @@ private fun QuickFactsSection(
                                 verticalAlignment = Alignment.Bottom,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                Text(value, style = typo().labelMedium, color = Color.White, maxLines = 2)
+                                Text(value, style = typo().labelMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 2)
                                 if (delta != null) {
                                     Text(
                                         text = if (delta >= 0) "+$delta%" else "$delta%",
@@ -1259,7 +1259,7 @@ private fun ListeningCalendarSection(
                     selected?.let { day -> "${year.playsByDay[day] ?: 0} $plays · ${formatChartDay(day)}" }
                         ?: stringResource(Res.string.analytics_calendar_hint),
                 style = typo().bodySmall,
-                color = if (selected != null) Color.White else Color.Unspecified,
+                color = if (selected != null) MaterialTheme.colorScheme.onPrimary else Color.Unspecified,
                 maxLines = 1,
                 modifier = Modifier.weight(1f),
             )
@@ -1464,7 +1464,7 @@ private fun TopTracksSection(
                         Text(
                             text = "${pair.first.playCount} ${stringResource(Res.string.lower_plays)}",
                             style = typo().bodySmall,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
                         )
                         Text(

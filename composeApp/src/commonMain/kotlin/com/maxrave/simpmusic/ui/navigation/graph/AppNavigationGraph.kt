@@ -107,10 +107,7 @@ fun AppNavigationGraph(
                 onScrolling = onScrolling,
             )
         }
-        // Only reachable as a tab while local tracking is enabled.
-        // ForceDarkContent for the same reason as album/playlist/artist: the page background comes
-        // from the artwork via toImmersiveBackground(), which always lands dark, so the light
-        // theme's dark-on-light text and icons would be unreadable on it.
+        // Sonavia information page follows the selected app theme.
         screen<InfoSonaviaDestination> {
             InfoSonaviaScreen(
                 innerPadding = innerPadding,
@@ -127,12 +124,10 @@ fun AppNavigationGraph(
             )
         }
         screen<AnalyticsDestination> {
-            ForceDarkContent {
-                AnalyticsScreen(
-                    navController = navController,
-                    innerPadding = innerPadding,
-                )
-            }
+            AnalyticsScreen(
+                navController = navController,
+                innerPadding = innerPadding,
+            )
         }
         // Reached only from the Analytics screen's entry banner, so it inherits that screen's
         // gate on local tracking. ForceDarkContent for a different reason than Analytics: the reel
