@@ -124,22 +124,47 @@ fun parseThemeColorHex(hex: String): Color? {
  */
 private fun ColorScheme.withSonaviaDarkSurfaces(): ColorScheme =
     copy(
-        background = Color(0xFF0B1216),
-        surface = Color(0xFF121C22),
-        surfaceDim = Color(0xFF0B1216),
-        surfaceBright = Color(0xFF223038),
-        surfaceContainerLowest = Color(0xFF0B1216),
-        surfaceContainerLow = Color(0xFF121C22),
-        surfaceContainer = Color(0xFF182830),
-        surfaceContainerHigh = Color(0xFF1D3039),
-        surfaceContainerHighest = Color(0xFF223038),
-        surfaceVariant = Color(0xFF182830),
-        onBackground = Color(0xFFE8EEF1),
-        onSurface = Color(0xFFE8EEF1),
-        onSurfaceVariant = Color(0xFF8FA0AA),
-        outline = Color(0xFF53636B),
-        outlineVariant = Color(0xFF223038),
+        background = Color(0xFF0A0907),
+        surface = Color(0xFF100E0B),
+        surfaceDim = Color(0xFF070605),
+        surfaceBright = Color(0xFF221E16),
+        surfaceContainerLowest = Color(0xFF070605),
+        surfaceContainerLow = Color(0xFF14110D),
+        surfaceContainer = Color(0xFF1B1812),
+        surfaceContainerHigh = Color(0xFF221E16),
+        surfaceContainerHighest = Color(0xFF2C261C),
+        surfaceVariant = Color(0xFF1B1812),
+        onBackground = Color(0xFFEFE8DA),
+        onSurface = Color(0xFFEFE8DA),
+        onSurfaceVariant = Color(0xFFA59C8A),
+        outline = Color(0xFF6B6455),
+        outlineVariant = Color(0xFF2C261C),
     )
+
+/**
+ * Aksen emas champagne Sonavia untuk tema bawaan. Warna kustom dan wallpaper pilihan pengguna
+ * tetap dihormati; aksen ini hanya diterapkan saat sumber warna menggunakan THEME_COLOR_DEFAULT.
+ */
+private fun ColorScheme.withSonaviaAccent(isDark: Boolean): ColorScheme =
+    if (isDark) {
+        copy(
+            primary = Color(0xFFC9A96A),
+            onPrimary = Color(0xFF1A1407),
+            primaryContainer = Color(0xFF3A2F1A),
+            onPrimaryContainer = Color(0xFFF1DDB0),
+            surfaceTint = Color(0xFFC9A96A),
+            inversePrimary = Color(0xFF9A7330),
+        )
+    } else {
+        copy(
+            primary = Color(0xFF9A7330),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFF0E2C2),
+            onPrimaryContainer = Color(0xFF2A1D00),
+            surfaceTint = Color(0xFF9A7330),
+            inversePrimary = Color(0xFFC9A96A),
+        )
+    }
 
 /**
  * Signal Orange is the single default Sonavia accent. User-selected custom and wallpaper palettes
