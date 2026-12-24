@@ -49,7 +49,7 @@ Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak 
 | Fitur | Status |
 |---|---|
 | Pencarian, halaman artis dan album | Basis |
-| Impor playlist Spotify | Basis |
+| Impor playlist Spotify | Ada (kode; perlu uji akun nyata) |
 | Impor langsung playlist YouTube Music dan berkas M3U | Bangun |
 | Playlist pintar berbasis aturan | Bangun |
 | Statistik dan ringkasan tahunan | Bangun |
@@ -64,7 +64,7 @@ Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak 
 | Listen Together | Basis |
 | Jam Bersama (antrean bersama, suara, voting) | Pembeda |
 | Scrobble Last.fm dan ListenBrainz | Bangun |
-| Discord Rich Presence | Bangun |
+| Discord Rich Presence | Ada (kode; Full Build + Client ID; perlu uji akun nyata) |
 | Chromecast dan Cast (full build + Google Play services) | Ada (kode) |
 
 ## 6. Offline
@@ -77,7 +77,7 @@ Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak 
 ## 7. Perangkat dan sistem
 | Fitur | Status |
 |---|---|
-| Widget layar utama | Bangun |
+| Widget layar utama | Ada (kode; 3 widget Android) |
 | Android Auto | Bangun |
 | Quick settings tile | Bangun |
 | Wear OS | Opsional |
@@ -102,6 +102,8 @@ Pemeriksaan dilakukan pada kode di branch `main`, bukan hanya berdasarkan README
 - **Impor:** `ImportRepositoryImpl.kt` membaca ekspor JSON dan link-file JSON, lalu mencocokkan track ke YouTube Music. Tidak ditemukan parser M3U atau impor langsung playlist YouTube Music dari URL, sehingga keduanya tetap **Bangun**.
 - **Riwayat/Most Played:** `AnalyticsViewModel.kt` mengambil event pemutaran dan daftar top tracks/artists/albums dari repository analytics.
 - **Cast:** `cast/Cast.kt` dan `CastHandoffManager.kt` mengimplementasikan Cast; ketersediaannya bergantung pada full build dan Google Play services.
+- **Widget Android:** `TurntableWidget`, `PlaylistsWidget`, dan `ListeningInsightsWidget` sudah terdaftar sebagai tiga widget layar utama. Label dan deskripsinya mengikuti bahasa Indonesia; hasil aktual tetap perlu diperiksa pada launcher perangkat.
+- **Discord Rich Presence:** `RichPresenceClient` memilih jalur OAuth PKCE untuk Full build dan jalur token untuk FOSS. Full build memerlukan `SONAVIA_DISCORD_CLIENT_ID` serta Redirect URI `sonavia://discord-auth`; kode yang ada bukan bukti bahwa akun Discord sudah berhasil tersambung.
 - **Unduhan/cache:** `DownloadUtils.kt`, `MusicDownloadService.kt`, dan `PlaylistScreen.kt` memuat alur unduhan; `SettingScreen.kt` menyediakan batas cache melalui `LIMIT_CACHE_SIZE` (100 MB sampai 32 GB atau tanpa batas).
 - **Tema:** `Theme.kt` menyediakan mode gelap/terang/sistem dan sumber warna wallpaper; `NowPlayingScreen.kt` menghasilkan palet dari artwork untuk warna latar pemutar.
 

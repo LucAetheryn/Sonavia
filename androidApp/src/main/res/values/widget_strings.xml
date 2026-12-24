@@ -1,21 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Widget labels and descriptions live here, not in composeResources: the entries in res/xml
-  reference them as @string/… and only Android resources resolve there. Not on Crowdin as a
-  result — these are the few strings the picker reads before any Compose code runs. The Quick
-  Settings tile's label is the same case: the manifest names it, and the tile editor shows it.
--->
+<!-- Android widget picker labels are platform resources and are intentionally kept here. -->
 <resources>
-    <string name="widget_turntable_label">Turntable</string>
-    <string name="widget_turntable_description">Album art with play and skip</string>
-    <string name="widget_playlists_label">Playlists</string>
-    <string name="widget_playlists_description">Now playing with controls, over your recently added</string>
-    <string name="widget_insights_label">Listening insights</string>
-    <string name="widget_insights_description">Listening time, play count and your 30-day top songs and artists</string>
-    <string name="widget_insights_time">listening time</string>
-    <string name="widget_insights_plays">plays</string>
-    <string name="widget_insights_top_songs">Top songs · 30 days</string>
-    <string name="widget_insights_top_artists">Top artists · 30 days</string>
-    <string name="widget_recently_added">Recently added</string>
-    <string name="qs_tile_recognize_song">Recognize song</string>
+    <string name="widget_turntable_label">Sonavia Pemutar</string>
+    <string name="widget_turntable_description">Sampul album dengan tombol putar, sebelumnya, dan berikutnya</string>
+    <string name="widget_playlists_label">Sonavia Pustaka</string>
+    <string name="widget_playlists_description">Pemutar musik dan pintasan ke koleksi yang baru ditambahkan</string>
+    <string name="widget_insights_label">Sonavia Insight</string>
+    <string name="widget_insights_description">Waktu dengar, jumlah pemutaran, lagu dan artis teratas selama 30 hari</string>
+    <string name="widget_insights_time">waktu dengar</string>
+    <string name="widget_insights_plays">pemutaran</string>
+    <string name="widget_insights_top_songs">Lagu teratas · 30 hari</string>
+    <string name="widget_insights_top_artists">Artis teratas · 30 hari</string>
+    <string name="widget_recently_added">Baru ditambahkan</string>
+    <string name="qs_tile_recognize_song">Kenali lagu</string>
 </resources>
