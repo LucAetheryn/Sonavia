@@ -106,7 +106,7 @@ fun ProfileScreen(
             Column {
                 Text(name ?: "Pendengar Sonavia", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                 Text(
-                    if (signedIn) "Masuk dengan akun YouTube Music" else "Belum masuk. Masuk lewat Pengaturan",
+                    if (signedIn) "Masuk dengan akun Sonavia" else "Belum masuk. Masuk lewat Pengaturan",
                     color = Muted,
                     fontSize = 12.sp,
                 )
@@ -117,7 +117,7 @@ fun ProfileScreen(
             Text("JALUR AKTIF", color = Muted, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
             Spacer(Modifier.height(6.dp))
             Text(
-                if (signedIn) "YouTube Music terhubung" else "Mode tamu",
+                if (signedIn) "Akun Sonavia terhubung" else "Mode tamu",
                 color = Ink,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
