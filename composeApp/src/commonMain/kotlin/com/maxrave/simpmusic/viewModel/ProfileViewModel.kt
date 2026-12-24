@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.maxrave.domain.extension.now
 import com.maxrave.domain.manager.DataStoreManager
 import com.maxrave.domain.repository.AnalyticsRepository
+import com.maxrave.simpmusic.data.account.SonaviaSession
 import com.maxrave.simpmusic.viewModel.base.BaseViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,10 +35,17 @@ class ProfileViewModel(
     private val analyticsRepository: AnalyticsRepository,
     private val dataStoreManager: DataStoreManager,
 ) : BaseViewModel() {
+    // Profil mengikuti sesi akun Sonavia (email + kata sandi), bukan AccountName milik YouTube Music.
+    // Flow DataStore membuat status profil ikut berubah segera setelah login atau logout.
     val accountName: StateFlow<String?> =
         dataStoreManager
-            .getString("AccountName")
-            .map { name -> name?.takeIf { it.isNotBlank() } }
+            .getString(SESSION_KEY)
+            .map { encoded ->
+                encoded
+                    ?.takeIf { it.isNotBlank() }
+                    ?.let { runCatching { kotlinx.serialization.json.Json.decodeFromString<SonaviaSession>(it).email }.getOrNull() }
+                    ?.takeIf { it.isNotBlank() }
+            }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val accountThumbnail: StateFlow<String?> =
@@ -53,6 +61,10 @@ class ProfileViewModel(
     val uiState: StateFlow<ProfileUiState> =
         combine(totalSeconds, playsByDay) { seconds, plays -> buildState(seconds, plays) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProfileUiState())
+
+    private companion object {
+        const val SESSION_KEY = "SonaviaSession"
+    }
 
     init {
         viewModelScope.launch {
