@@ -879,6 +879,12 @@ buildkonfig {
             buildConfigField(STRING, "lastfmApiKey", integrationValue("LASTFM_API_KEY"))
             buildConfigField(STRING, "lastfmSecret", integrationValue("LASTFM_SECRET"))
             buildConfigField(STRING, "discordClientId", integrationValue("DISCORD_CLIENT_ID"))
+        } else {
+            buildConfigField(STRING, "sentryDsn", "")
+            buildConfigField(STRING, "sentryDsnIos", "")
+            buildConfigField(STRING, "lastfmApiKey", "")
+            buildConfigField(STRING, "lastfmSecret", "")
+            buildConfigField(STRING, "discordClientId", "")
         }
     }
 }
