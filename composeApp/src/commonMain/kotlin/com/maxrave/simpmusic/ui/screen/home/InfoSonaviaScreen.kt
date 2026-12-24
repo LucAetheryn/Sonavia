@@ -140,6 +140,9 @@ fun InfoSonaviaScreen(
 
 @Composable
 private fun InfoCard(content: @Composable () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val Card = colors.surfaceContainerLow
+    val Border = colors.outlineVariant
     Column(
         modifier =
             Modifier
@@ -153,6 +156,9 @@ private fun InfoCard(content: @Composable () -> Unit) {
 
 @Composable
 private fun InfoGroup(content: @Composable () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val Card = colors.surfaceContainerLow
+    val Border = colors.outlineVariant
     Column(
         modifier =
             Modifier
@@ -168,7 +174,10 @@ private fun InfoRow(
     title: String,
     subtitle: String,
     onClick: () -> Unit,
-) {
+ ) {
+    val colors = MaterialTheme.colorScheme
+    val Ink = colors.onSurface
+    val Muted = colors.onSurfaceVariant
     Row(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 18.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -185,7 +194,11 @@ private fun InfoRow(
 private fun Pill(
     label: String,
     onClick: () -> Unit,
-) {
+ ) {
+    val colors = MaterialTheme.colorScheme
+    val Ink = colors.onSurface
+    val Bg = colors.background
+    val Border = colors.outlineVariant
     Text(
         label,
         color = Ink,
