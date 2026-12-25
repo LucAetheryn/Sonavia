@@ -38,6 +38,7 @@ import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.defaultWeight
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
@@ -203,14 +204,28 @@ class TurntableWidget :
                                 fontWeight = FontWeight.Bold,
                             ),
                         )
-                        Text(
-                            text = screenDataState.artistName.ifBlank { "Sonavia" },
-                            maxLines = 1,
-                            style = TextStyle(
-                                color = ColorProvider(Color(0xFFA59C8A)),
-                                fontSize = 12.sp,
-                            ),
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = screenDataState.artistName.ifBlank { "Sonavia" },
+                                maxLines = 1,
+                                style = TextStyle(
+                                    color = ColorProvider(Color(0xFFA59C8A)),
+                                    fontSize = 12.sp,
+                                ),
+                                modifier = GlanceModifier.defaultWeight(),
+                            )
+                            Image(
+                                provider = ImageProvider(R.drawable.rounded_favorite_24),
+                                contentDescription = "Sukai lagu",
+                                colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                                modifier = GlanceModifier.size(26.dp).padding(4.dp)
+                                    .clickable(rippleOverride = R.drawable.no_ripple) {
+                                        sharedViewModel.onUIEvent(UIEvent.ToggleLike)
+                                    },
+                            )
+                        }
                         Spacer(GlanceModifier.width(2.dp))
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
