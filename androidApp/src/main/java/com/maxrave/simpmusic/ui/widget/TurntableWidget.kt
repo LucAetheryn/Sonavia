@@ -38,7 +38,6 @@ import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.weight
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
@@ -192,7 +191,7 @@ class TurntableWidget :
                     }
                     Spacer(GlanceModifier.width(12.dp))
                     Column(
-                        modifier = GlanceModifier.weight(1f),
+                        modifier = GlanceModifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
