@@ -33,6 +33,7 @@ import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
+import androidx.glance.layout.Column
 import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
@@ -40,6 +41,14 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
+import androidx.glance.layout.fillMaxWidth
+import androidx.glance.text.Text
+import androidx.glance.text.TextStyle
+import androidx.glance.text.FontWeight
+import androidx.glance.unit.ColorProvider
+import androidx.compose.ui.unit.sp
+import androidx.glance.unit.ColorProvider
+import androidx.glance.unit.ColorProvider
 import androidx.glance.unit.ColorProvider
 import coil3.SingletonImageLoader
 import coil3.request.CachePolicy
@@ -154,107 +163,92 @@ class TurntableWidget :
                     artwork = loaded
                 }
 
-                Box(
-                    modifier =
-                        GlanceModifier
-                            .fillMaxSize()
-                            .background(ColorProvider(bgColor))
-                            .padding(8.dp)
-                            .clickable(actionStartActivity<MainActivity>(), rippleOverride = R.drawable.no_ripple),
-                    contentAlignment = Alignment.BottomCenter,
+                Row(
+                    modifier = GlanceModifier
+                        .fillMaxSize()
+                        .background(ColorProvider(Color(0xFF100E0B)))
+                        .padding(12.dp)
+                        .clickable(actionStartActivity<MainActivity>(), rippleOverride = R.drawable.no_ripple),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    artwork?.let {
-                        Image(
-                            provider = ImageProvider(it),
-                            contentDescription = screenDataState.nowPlayingTitle,
+                    Box(
+                        modifier = GlanceModifier
+                            .size(76.dp)
+                            .background(ImageProvider(R.drawable.widget_preview_art))
+                            .cornerRadius(12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        artwork?.let {
+                            Image(
+                                provider = ImageProvider(it),
+                                contentDescription = screenDataState.nowPlayingTitle,
+                                contentScale = ContentScale.Crop,
+                                modifier = GlanceModifier.fillMaxSize().cornerRadius(12.dp),
+                            )
+                        } ?: Image(
+                            provider = ImageProvider(R.drawable.holder),
+                            contentDescription = "Sonavia",
                             contentScale = ContentScale.Crop,
-                            modifier =
-                                GlanceModifier
-                                    .fillMaxSize()
-                                    // The launcher rounds the widget itself by this system dimen,
-                                    // so the artwork uses the same one instead of a number picked
-                                    // by eye — the two curves then match on every launcher, which
-                                    // a fixed dp cannot do since each one rounds differently.
-                                    .cornerRadius(android.R.dimen.system_app_widget_background_radius),
+                            modifier = GlanceModifier.fillMaxSize().cornerRadius(12.dp),
                         )
                     }
-                    // The pill is a drawable background rather than a shape drawn into the
-                    // bitmap. A drawable keeps its alpha through RemoteViews, and because it
-                    // lives in the layout it stretches with the row — the painted version was
-                    // tied to the artwork's scale and tore away from the buttons on resize.
-                    // The gap has to come from an outer Box, not from padding on the Row: in
-                    // Glance a background lands on the View's background, and a View's background
-                    // is painted underneath its padding — so padding on the same element only
-                    // stretches the pill instead of moving it.
-                    // The launcher lays this row out in the SYSTEM's direction, not the app's language,
-                    // and Glance cannot pin it left-to-right, so a right-to-left system gets the order
-                    // reversed here instead: ⏮ stays left of ⏭, the way the player shows them.
-                    val systemRtl = Resources.getSystem().configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
-                    val previous: @Composable () -> Unit = {
-                        Image(
-                            provider = ImageProvider(R.drawable.rounded_fast_rewind_24),
-                            contentDescription = "Previous",
-                            colorFilter = ColorFilter.tint(ColorProvider(Color.White)),
-                            modifier =
-                                GlanceModifier
-                                    .size(34.dp)
-                                    .padding(5.dp)
+                    Spacer(GlanceModifier.width(12.dp))
+                    Column(
+                        modifier = GlanceModifier.defaultWeight(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = screenDataState.nowPlayingTitle.ifBlank { "Tidak ada lagu diputar" },
+                            maxLines = 1,
+                            style = TextStyle(
+                                color = ColorProvider(Color(0xFFEFE8DA)),
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        )
+                        Text(
+                            text = screenDataState.artistName.ifBlank { "Sonavia" },
+                            maxLines = 1,
+                            style = TextStyle(
+                                color = ColorProvider(Color(0xFFA59C8A)),
+                                fontSize = 12.sp,
+                            ),
+                        )
+                        Spacer(GlanceModifier.width(2.dp))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Image(
+                                provider = ImageProvider(R.drawable.rounded_fast_rewind_24),
+                                contentDescription = "Sebelumnya",
+                                colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                                modifier = GlanceModifier.size(28.dp).padding(3.dp)
                                     .clickable(rippleOverride = R.drawable.no_ripple) {
                                         sharedViewModel.onUIEvent(UIEvent.Previous)
                                     },
-                        )
-                    }
-                    val next: @Composable () -> Unit = {
-                        Image(
-                            provider = ImageProvider(R.drawable.rounded_fast_forward_24),
-                            contentDescription = "Next",
-                            colorFilter = ColorFilter.tint(ColorProvider(Color.White)),
-                            modifier =
-                                GlanceModifier
-                                    .size(34.dp)
-                                    .padding(5.dp)
+                            )
+                            Image(
+                                provider = if (controllerState.isPlaying) {
+                                    ImageProvider(R.drawable.rounded_pause_24)
+                                } else {
+                                    ImageProvider(R.drawable.rounded_play_arrow_24)
+                                },
+                                contentDescription = if (controllerState.isPlaying) "Jeda" else "Putar",
+                                colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                                modifier = GlanceModifier.size(34.dp).padding(4.dp)
+                                    .clickable(rippleOverride = R.drawable.no_ripple) {
+                                        sharedViewModel.onUIEvent(UIEvent.PlayPause)
+                                    },
+                            )
+                            Image(
+                                provider = ImageProvider(R.drawable.rounded_fast_forward_24),
+                                contentDescription = "Berikutnya",
+                                colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                                modifier = GlanceModifier.size(28.dp).padding(3.dp)
                                     .clickable(rippleOverride = R.drawable.no_ripple) {
                                         sharedViewModel.onUIEvent(UIEvent.Next)
                                     },
-                        )
-                    }
-                    Box(modifier = GlanceModifier.padding(bottom = 16.dp)) {
-                        Row(
-                            modifier =
-                                GlanceModifier
-                                    .background(ImageProvider(R.drawable.widget_control_pill))
-                                    .padding(horizontal = 10.dp, vertical = 6.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            if (systemRtl) next() else previous()
-                            Spacer(GlanceModifier.width(8.dp))
-                            Box(
-                                modifier =
-                                    GlanceModifier
-                                        .size(42.dp)
-                                        .background(ImageProvider(R.drawable.widget_play_disc)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Image(
-                                    provider =
-                                        if (controllerState.isPlaying) {
-                                            ImageProvider(R.drawable.rounded_pause_24)
-                                        } else {
-                                            ImageProvider(R.drawable.rounded_play_arrow_24)
-                                        },
-                                    contentDescription = if (controllerState.isPlaying) "Pause" else "Play",
-                                    colorFilter = ColorFilter.tint(ColorProvider(Color.White)),
-                                    modifier =
-                                        GlanceModifier
-                                            .size(24.dp)
-                                            .clickable(rippleOverride = R.drawable.no_ripple) {
-                                                sharedViewModel.onUIEvent(UIEvent.PlayPause)
-                                            },
-                                )
-                            }
-                            Spacer(GlanceModifier.width(8.dp))
-                            if (systemRtl) previous() else next()
+                            )
                         }
                     }
                 }
