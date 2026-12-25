@@ -218,7 +218,16 @@ fun typo(
                     textDirection = textDirection,
                     textAlign = textAlign,
                 ),
-            // ...
+            // Buttons and chips read labelLarge. It carries no color on purpose: the label takes the
+            // content color of whatever it sits on (dark ink on gold, for one), and only the font is ours.
+            labelLarge =
+                TextStyle(
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    fontFamily = fontFamily,
+                    textDirection = textDirection,
+                    textAlign = textAlign,
+                ),
         )
     return typo.scaled(LocalTextScale.current)
 }

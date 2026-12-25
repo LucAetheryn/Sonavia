@@ -1,8 +1,9 @@
 package com.maxrave.simpmusic.ui.screen.library
+import simpmusic.composeapp.generated.resources.sonavia_logo_transparent
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
 import com.maxrave.simpmusic.ui.component.SonaviaIcon
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
-import com.maxrave.simpmusic.ui.component.SonaviaJalurMark
 
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.rotate
@@ -512,7 +513,12 @@ fun LibraryScreen(
                     .padding(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SonaviaJalurMark(modifier = Modifier.size(30.dp))
+            Image(
+                painter = painterResource(Res.drawable.sonavia_logo_transparent),
+                contentDescription = "Logo Sonavia",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(30.dp),
+            )
             Text("Sonavia", modifier = Modifier.padding(start = 8.dp), style = typo().titleMedium, color = MaterialTheme.colorScheme.onBackground)
         }
         TopAppBar(
