@@ -1,11 +1,9 @@
 package com.maxrave.simpmusic
 
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
-import androidx.compose.animation.slideInHorizontally
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -622,8 +620,8 @@ fun App(
                 if (!isTablet) {
                     AnimatedVisibility(
                         isNavBarVisible,
-                        enter = fadeIn() + slideInHorizontally(),
-                        exit = fadeOut(),
+                        enter = fadeIn(tween(100)),
+                        exit = fadeOut(tween(80)),
                     ) {
                         // On phones both materials go through the folding bar, which draws the mini player
                         // itself. Desktop has no folding bar, glass or not: it keeps the always-open flat bar
@@ -632,8 +630,8 @@ fun App(
                         Column {
                             AnimatedVisibility(
                                 isShowMiniPlayer && !useFoldingBar,
-                                enter = fadeIn() + slideInHorizontally(),
-                                exit = fadeOut(),
+                                enter = fadeIn(tween(100)),
+                                exit = fadeOut(tween(80)),
                             ) {
                                 MiniPlayer(
                                     Modifier
@@ -703,8 +701,8 @@ fun App(
                             androidx.compose.animation.AnimatedVisibility(
                                 visible = isShowMiniPlayer && !isInFullscreen,
                                 modifier = modifier,
-                                enter = fadeIn() + slideInHorizontally(),
-                                exit = fadeOut(),
+                                enter = fadeIn(tween(100)),
+                                exit = fadeOut(tween(80)),
                             ) {
                                 MiniPlayer(
                                     if (getPlatform() == Platform.Android || getPlatform() == Platform.iOS) {
@@ -869,8 +867,8 @@ fun App(
                         if (isTablet && isTabletLandscape && !isInFullscreen) {
                             AnimatedVisibility(
                                 isShowNowPlaylistScreen,
-                                enter = expandHorizontally() + fadeIn(),
-                                exit = fadeOut() + shrinkHorizontally(),
+                                enter = fadeIn(tween(100)),
+                                exit = fadeOut(tween(80)),
                             ) {
                                 Row(
                                     Modifier

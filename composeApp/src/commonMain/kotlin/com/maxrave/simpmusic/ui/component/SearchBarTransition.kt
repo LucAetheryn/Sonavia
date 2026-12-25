@@ -2,12 +2,9 @@ package com.maxrave.simpmusic.ui.component
 
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 
 /**
  * How the search bar enters and leaves, shared by every screen that has one.
@@ -20,10 +17,8 @@ import androidx.compose.animation.slideOutVertically
  * moving, so it settles into place instead of arriving and then finishing its fade.
  */
 val SearchBarEnter: EnterTransition =
-    fadeIn(tween(durationMillis = 180, easing = FastOutSlowInEasing)) +
-        slideInVertically(tween(durationMillis = 260, easing = FastOutSlowInEasing)) { -it }
+    fadeIn(tween(durationMillis = 100))
 
 /** Leaving is quicker than arriving: a control being dismissed should not hold the eye. */
 val SearchBarExit: ExitTransition =
-    fadeOut(tween(durationMillis = 140, easing = FastOutSlowInEasing)) +
-        slideOutVertically(tween(durationMillis = 200, easing = FastOutSlowInEasing)) { -it }
+    fadeOut(tween(durationMillis = 80))

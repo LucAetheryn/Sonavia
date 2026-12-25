@@ -13,12 +13,8 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.MarqueeAnimationMode
@@ -444,21 +440,17 @@ fun MiniPlayer(
                                         // If the target number is larger, it slides up and fades in
                                         // while the initial (smaller) number slides up and fades out.
                                         (
-                                            slideInHorizontally { width ->
-                                                width
-                                            } + fadeIn()
+                                            fadeIn(tween(100))
                                         ).togetherWith(
-                                            slideOutHorizontally { width -> +width } + fadeOut(),
+                                            fadeOut(tween(80)),
                                         )
                                     } else {
                                         // If the target number is smaller, it slides down and fades in
                                         // while the initial number slides down and fades out.
                                         (
-                                            slideInHorizontally { width ->
-                                                +width
-                                            } + fadeIn()
+                                            fadeIn(tween(100))
                                         ).togetherWith(
-                                            slideOutHorizontally { width -> width } + fadeOut(),
+                                            fadeOut(tween(80)),
                                         )
                                     }.using(
                                         // Disable clipping since the faded slide-in/out should

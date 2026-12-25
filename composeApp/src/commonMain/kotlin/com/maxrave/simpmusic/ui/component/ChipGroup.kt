@@ -1,11 +1,10 @@
 package com.maxrave.simpmusic.ui.component
 
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Row
@@ -148,8 +147,8 @@ fun ExpandableChip(
             )
             androidx.compose.animation.AnimatedVisibility(
                 visible = expanded,
-                enter = expandHorizontally() + fadeIn(),
-                exit = fadeOut() + shrinkHorizontally(),
+                enter = fadeIn(tween(100)),
+                exit = fadeOut(tween(80)),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     options.forEachIndexed { index, option ->
@@ -167,8 +166,8 @@ fun ExpandableChip(
             }
             androidx.compose.animation.AnimatedVisibility(
                 visible = folded,
-                enter = expandHorizontally() + fadeIn(),
-                exit = fadeOut() + shrinkHorizontally(),
+                enter = fadeIn(tween(100)),
+                exit = fadeOut(tween(80)),
             ) {
                 ChipBody(
                     text = pickedLabel,

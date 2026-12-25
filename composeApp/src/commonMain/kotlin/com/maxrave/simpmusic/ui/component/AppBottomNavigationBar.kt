@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
@@ -156,7 +157,7 @@ internal fun FlatTabBar(
     val indicatorOffset by animateDpAsState(
         tabWidth * (dragPosition ?: selectedPosition.coerceAtLeast(0).toFloat()),
         // Under the finger while dragging; on release it springs to the tab it was let go on.
-        animationSpec = if (dragPosition != null) snap() else spring(visibilityThreshold = Dp.VisibilityThreshold),
+        animationSpec = if (dragPosition != null) snap() else tween(120),
         label = "flatBarIndicator",
     )
     // The tab under the indicator lights up as it is dragged across.

@@ -1,10 +1,9 @@
 package com.maxrave.simpmusic.ui.component
 
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -115,8 +114,8 @@ fun ShareSavedLyricsDialog(
                             vertical = 12.dp,
                         ),
                     visible = !useAnonymous,
-                    enter = fadeIn() + slideInHorizontally(),
-                    exit = fadeOut() + slideOutHorizontally(),
+                    enter = fadeIn(tween(100)),
+                    exit = fadeOut(tween(80)),
                 ) {
                     Column {
                         CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
