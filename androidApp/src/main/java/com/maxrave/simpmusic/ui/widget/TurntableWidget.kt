@@ -38,7 +38,7 @@ import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.defaultWeight
+import androidx.glance.layout.weight
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
@@ -192,7 +192,7 @@ class TurntableWidget :
                     }
                     Spacer(GlanceModifier.width(12.dp))
                     Column(
-                        modifier = GlanceModifier.defaultWeight(),
+                        modifier = GlanceModifier.weight(1f),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
@@ -217,7 +217,7 @@ class TurntableWidget :
                                 modifier = GlanceModifier.defaultWeight(),
                             )
                             Image(
-                                provider = ImageProvider(R.drawable.rounded_favorite_24),
+                                provider = ImageProvider(R.drawable.baseline_favorite_border_24),
                                 contentDescription = "Sukai lagu",
                                 colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
                                 modifier = GlanceModifier.size(26.dp).padding(4.dp)
