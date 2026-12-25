@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -86,7 +87,7 @@ fun OfflineErrorState(
             Icon(
                 imageVector = SimpIcons.CloudOff,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.85f),
+                tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(80.dp),
             )
             Spacer(modifier = Modifier.height(20.dp))
@@ -109,13 +110,13 @@ fun OfflineErrorState(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(50),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.onBackground,
-                    contentColor = MaterialTheme.colorScheme.background,
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                 ),
             ) {
                 Text(
                     text = stringResource(if (offlineOnly) Res.string.listen_to_downloaded else Res.string.retry),
-                    color = MaterialTheme.colorScheme.background,
+                    color = LocalContentColor.current,
                 )
             }
             Spacer(modifier = Modifier.height(4.dp))
