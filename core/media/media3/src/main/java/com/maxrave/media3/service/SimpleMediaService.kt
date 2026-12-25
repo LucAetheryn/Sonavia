@@ -83,7 +83,7 @@ internal class SimpleMediaService :
                 MEDIA_NOTIFICATION.NOTIFICATION_CHANNEL_ID,
                 R.string.notification_channel_name,
             ).apply {
-                setSmallIcon(R.drawable.mono)
+                setSmallIcon(R.drawable.sonavia_notification)
             },
         )
 
