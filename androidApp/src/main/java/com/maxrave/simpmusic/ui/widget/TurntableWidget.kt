@@ -167,7 +167,7 @@ class TurntableWidget :
                     Row(
                         modifier = GlanceModifier
                             .fillMaxSize()
-                            .background(ColorProvider(Color(0xFF100E0B)))
+                            .background(ImageProvider(R.drawable.widget_turntable_frame))
                             .padding(horizontal = 8.dp, vertical = 6.dp)
                             .clickable(actionStartActivity<MainActivity>(), rippleOverride = R.drawable.no_ripple),
                         verticalAlignment = Alignment.CenterVertically,

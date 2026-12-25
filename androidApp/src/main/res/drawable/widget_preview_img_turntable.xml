@@ -1,25 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  previewImage for launchers below API 31, which do not read previewLayout. All three widgets
-  used to point at preview_widget.png — the artwork of the Now Playing widget that has since been
-  deleted — so on those launchers every entry in the picker showed the same wrong image.
--->
+<!-- Fallback preview for launchers that use previewImage instead of previewLayout. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#1C1B1F" />
-            <corners android:radius="18dp" />
-            <size android:width="150dp" android:height="150dp" />
+            <solid android:color="#FF100E0B" />
+            <corners android:radius="16dp" />
+            <stroke android:width="1dp" android:color="#554C5B65" />
+            <size android:width="280dp" android:height="72dp" />
         </shape>
     </item>
     <item
-        android:width="60dp"
-        android:height="12dp"
-        android:bottom="18dp"
-        android:gravity="center_horizontal|bottom">
+        android:width="48dp"
+        android:height="48dp"
+        android:left="8dp"
+        android:gravity="center_vertical|left">
         <shape android:shape="rectangle">
-            <solid android:color="#472E2E2E" />
-            <corners android:radius="999dp" />
+            <solid android:color="#33323A" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item
+        android:width="82dp"
+        android:height="5dp"
+        android:left="66dp"
+        android:top="25dp"
+        android:gravity="top|left">
+        <shape android:shape="rectangle">
+            <solid android:color="#B3E8EEF1" />
+            <corners android:radius="3dp" />
+        </shape>
+    </item>
+    <item
+        android:width="58dp"
+        android:height="4dp"
+        android:left="66dp"
+        android:top="37dp"
+        android:gravity="top|left">
+        <shape android:shape="rectangle">
+            <solid android:color="#668FA0AA" />
+            <corners android:radius="3dp" />
+        </shape>
+    </item>
+    <item
+        android:width="78dp"
+        android:height="26dp"
+        android:right="8dp"
+        android:gravity="center_vertical|right">
+        <shape android:shape="rectangle">
+            <solid android:color="#33283038" />
+            <corners android:radius="13dp" />
         </shape>
     </item>
 </layer-list>
