@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -18,6 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -25,33 +25,29 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maxrave.domain.data.entities.NewFormatEntity
+import com.maxrave.domain.data.player.AudioOutput
+import com.maxrave.domain.data.player.AudioOutputKind
 import kotlin.math.roundToInt
 
 /**
- * Jalur Sinyal: menjelaskan jalur suara lagu yang sedang diputar, dari sumber sampai keluaran.
- * Hanya angka yang benar-benar diterima pemutar yang ditampilkan. Yang belum terbaca (misalnya
- * mode keluaran perangkat) ditandai begitu dan tidak ditebak.
+ * Jalur Sinyal reports stream metadata and the output route confirmed by the active backend.
+ * Missing platform data is shown as unknown; it is never inferred from the device model.
  */
 @Composable
 internal fun SonaviaSignalPathDialog(
     qualityLabel: String?,
     onDismiss: () -> Unit,
     format: NewFormatEntity? = null,
+    audioOutputs: List<AudioOutput> = emptyList(),
+    activeAudioOutput: AudioOutput? = null,
 ) {
-    val ink = Color(0xFFEFE8DA)
-    val muted = Color(0xFFA59C8A)
-    val accent = Color(0xFFC9A96A)
-    val border = Color(0xFF2C261C)
+    val colors = MaterialTheme.colorScheme
     val codec = format?.codecs?.takeIf { it.isNotBlank() }?.uppercase()
     val container =
-        format
-            ?.mimeType
+        format?.mimeType
             ?.substringBefore(';')
             ?.substringAfter('/')
             ?.takeIf { it.isNotBlank() }
@@ -63,9 +59,24 @@ internal fun SonaviaSignalPathDialog(
             false -> "Terkompresi (lossy)"
             null -> "belum terbaca"
         }
+    val confirmedOutput = activeAudioOutput ?: audioOutputs.firstOrNull { it.isActive }
+    val outputKind =
+        when (confirmedOutput?.kind) {
+            AudioOutputKind.DEVICE_SPEAKER -> "Speaker perangkat"
+            AudioOutputKind.WIRED -> "Kabel"
+            AudioOutputKind.BLUETOOTH -> "Bluetooth"
+            AudioOutputKind.USB -> "USB / DAC"
+            AudioOutputKind.HDMI -> "HDMI"
+            AudioOutputKind.OTHER -> "Perangkat audio lain"
+            null -> null
+        }
     val steps =
         listOf(
-            SignalStep("Sumber", listOf("YouTube Music" to null), true),
+            SignalStep(
+                "Sumber",
+                listOf("Stream" to if (format != null) "format diterima pemutar" else null),
+                format != null,
+            ),
             SignalStep(
                 "Format diterima",
                 listOf(
@@ -73,39 +84,34 @@ internal fun SonaviaSignalPathDialog(
                     "Codec" to codec,
                     "Bitrate" to format?.bitrate?.takeIf { it > 0 }?.let { "${(it / 1000.0).roundToInt()} kbps" },
                     "Sample rate" to format?.sampleRate?.takeIf { it > 0 }?.let { it.toKhz() },
-                    "Jenis" to classification,
-                ),
-                format != null,
-            ),
-            SignalStep(
-                "Normalisasi",
-                listOf(
-                    "Loudness lagu" to format?.loudnessDb?.let { "${(it * 10).roundToInt() / 10.0} dB" },
-                    "Ukuran berkas" to format?.contentLength?.takeIf { it > 0 }?.let { "${(it / 10_485.76).roundToInt() / 100.0} MB" },
+                    "Jenis" to if (lossless == null) null else classification,
                 ),
                 format != null,
             ),
             SignalStep(
                 "Pemrosesan",
-                listOf("Efek" to "mengikuti pengaturan equalizer, crossfade, dan normalisasi"),
+                listOf("Rantai audio" to "diproses oleh backend pemutar; status efek mengikuti setelan"),
                 true,
             ),
             SignalStep(
-                "Keluaran",
-                listOf("Perangkat" to "perangkat audio aktif di sistem", "Mode" to null),
-                false,
+                "Keluaran aktif",
+                listOf(
+                    "Perangkat" to confirmedOutput?.name?.takeIf { it.isNotBlank() },
+                    "Jenis" to outputKind,
+                ),
+                confirmedOutput != null,
             ),
         )
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF14110D),
+        containerColor = colors.surface,
         title = {
             Column {
-                Text("Jalur sinyal", color = ink, fontWeight = FontWeight.Bold)
+                Text("Jalur sinyal", color = colors.onSurface)
                 Text(
-                    qualityLabel ?: "kualitas belum terbaca",
-                    color = muted,
-                    fontFamily = FontFamily.Monospace,
+                    qualityLabel ?: "Kualitas stream belum terbaca",
+                    color = colors.onSurfaceVariant,
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
                     fontSize = 12.sp,
                 )
             }
@@ -114,28 +120,47 @@ internal fun SonaviaSignalPathDialog(
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 steps.forEachIndexed { index, step ->
                     Row(modifier = Modifier.fillMaxWidth()) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(24.dp)) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.width(24.dp),
+                        ) {
                             Box(
                                 modifier =
                                     Modifier
                                         .size(10.dp)
                                         .clip(CircleShape)
-                                        .background(if (step.known) accent else Color(0xFF3A3326)),
+                                        .background(if (step.known) colors.primary else colors.outlineVariant),
                             )
                             if (index < steps.lastIndex) {
-                                Box(modifier = Modifier.width(1.dp).height(if (step.rows.size > 1) 20.dp * step.rows.size else 34.dp).background(border))
+                                Box(
+                                    modifier =
+                                        Modifier
+                                            .width(1.dp)
+                                            .height(if (step.rows.size > 1) 20.dp * step.rows.size else 34.dp)
+                                            .background(colors.outlineVariant),
+                                )
                             }
                         }
                         Column(modifier = Modifier.padding(bottom = 14.dp)) {
-                            Text("${index + 1}  ${step.name}", color = ink, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                            Text(
+                                "${index + 1}  ${step.name}",
+                                color = colors.onSurface,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                                fontSize = 14.sp,
+                            )
                             Spacer(Modifier.height(4.dp))
                             step.rows.forEach { (label, value) ->
                                 Row {
-                                    Text(label, color = muted, fontSize = 12.sp, modifier = Modifier.width(92.dp))
                                     Text(
-                                        value ?: "belum terbaca",
-                                        color = if (value == null) Color(0xFF6B6455) else ink,
-                                        fontFamily = FontFamily.Monospace,
+                                        label,
+                                        color = colors.onSurfaceVariant,
+                                        fontSize = 12.sp,
+                                        modifier = Modifier.width(92.dp),
+                                    )
+                                    Text(
+                                        value ?: "belum dilaporkan",
+                                        color = if (value == null) colors.onSurfaceVariant else colors.onSurface,
+                                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
                                         fontSize = 12.sp,
                                     )
                                 }
@@ -145,12 +170,12 @@ internal fun SonaviaSignalPathDialog(
                 }
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = Color(0xFF0A0907),
-                    border = BorderStroke(1.dp, border),
+                    color = colors.surfaceContainerLow,
+                    border = BorderStroke(1.dp, colors.outlineVariant),
                 ) {
                     Text(
-                        "Mode bit-perfect dan USB DAC belum tersedia, jadi keluaran selalu lewat mixer sistem.",
-                        color = muted,
+                        "Mode bit-perfect belum dikonfirmasi oleh backend pada sesi ini. Informasi yang tidak tersedia tidak akan diasumsikan.",
+                        color = colors.onSurfaceVariant,
                         fontSize = 11.sp,
                         modifier = Modifier.padding(10.dp).fillMaxWidth(),
                     )
@@ -158,7 +183,9 @@ internal fun SonaviaSignalPathDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Tutup", color = accent) }
+            TextButton(onClick = onDismiss) {
+                Text("Tutup", color = colors.primary)
+            }
         },
     )
 }

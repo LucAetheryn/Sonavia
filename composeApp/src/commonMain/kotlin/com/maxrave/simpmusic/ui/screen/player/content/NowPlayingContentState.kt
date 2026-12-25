@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.maxrave.domain.data.entities.NewFormatEntity
 import com.maxrave.domain.data.model.browse.album.Track
 import com.maxrave.domain.data.model.streams.TimeLine
+import com.maxrave.domain.data.player.AudioOutput
 import com.maxrave.domain.data.player.GenericCastState
 import com.maxrave.domain.mediaservice.handler.ControlState
 import com.maxrave.simpmusic.extension.GradientOffset
@@ -147,6 +148,9 @@ class NowPlayingContentState(
     val audioQualityLabel: String? = null,
     /** Format yang diterima pemutar untuk lagu ini; sumber data Jalur Sinyal. */
     val audioFormat: com.maxrave.domain.data.entities.NewFormatEntity? = null,
+    /** Audio route reported by the current platform backend; empty/null means unknown, never inferred. */
+    val audioOutputs: List<AudioOutput> = emptyList(),
+    val activeAudioOutput: AudioOutput? = null,
     /**
      * The user's lyrics delay, applied at read time. [currentLyricLineIndex] already has it baked in;
      * this is for anything that times WITHIN a line (the Apple Music lyric strip's word sweep).

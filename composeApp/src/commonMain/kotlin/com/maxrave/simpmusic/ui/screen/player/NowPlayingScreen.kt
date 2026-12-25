@@ -201,6 +201,9 @@ fun NowPlayingScreenContent(
     val castState by sharedViewModel.castState.collectAsStateWithLifecycle()
     // Apple Music style's quality line under the progress bar — see NowPlayingContentState.toAudioQualityLabel.
     val formatState by sharedViewModel.format.collectAsStateWithLifecycle(initialValue = null)
+    // Output state comes from the active playback backend; platforms that cannot report routes stay explicitly unknown.
+    val audioOutputs by mediaPlayerHandler.player.audioOutputs.collectAsStateWithLifecycle()
+    val activeAudioOutput by mediaPlayerHandler.player.activeOutput.collectAsStateWithLifecycle()
 
     val shouldShowVideo by sharedViewModel.getVideo.collectAsStateWithLifecycle()
     val translatedVoteState by sharedViewModel.translatedVoteState.collectAsStateWithLifecycle()
@@ -667,6 +670,8 @@ fun NowPlayingScreenContent(
             dismissIcon = dismissIcon,
             audioQualityLabel = formatState.toAudioQualityLabel(),
             audioFormat = formatState,
+            audioOutputs = audioOutputs,
+            activeAudioOutput = activeAudioOutput,
             lyricsOffsetMs = lyricsOffsetMs.toLong(),
             videoAspectRatio = rememberVideoAspectRatio(MAIN_PLAYER) ?: 16f / 9,
             videoId = commentsVideoId,

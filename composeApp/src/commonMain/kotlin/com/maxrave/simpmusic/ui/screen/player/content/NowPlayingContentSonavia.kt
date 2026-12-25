@@ -75,6 +75,8 @@ fun NowPlayingContentSonavia(
         SonaviaSignalPathDialog(
             qualityLabel = state.audioQualityLabel,
             format = state.audioFormat,
+            audioOutputs = state.audioOutputs,
+            activeAudioOutput = state.activeAudioOutput,
             onDismiss = { showSignalPath = false },
         )
     }
