@@ -66,6 +66,11 @@ Fitur berikut merupakan kemampuan yang tercantum pada proyek basis. **Belum semu
 
 <div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/pratinjau-mobile.svg"><img src="assets/header/pratinjau-desktop.svg" width="100%" alt="Pratinjau tampilan Sonavia"></picture></div>
 
+<div align="center"><img src="assets/readme/galeri.svg" width="100%" alt="Galeri desain target layar Sonavia: Beranda, Cari, Pustaka, Sedang Diputar, Lirik, Antrean, Detail Playlist, Impor Spotify, Dengarkan Bersama, Suara dan Keluaran, Setelan. Bergeser ke samping otomatis."></div>
+
+<details>
+<summary>Lihat semua layar tanpa animasi</summary>
+
 <div align="center">
 
 <img src="docs/design/screens/01-beranda.jpg" width="23%" alt="Desain layar Beranda"> <img src="docs/design/screens/02-cari.jpg" width="23%" alt="Desain layar Cari"> <img src="docs/design/screens/03-pustaka.jpg" width="23%" alt="Desain layar Pustaka"> <img src="docs/design/screens/04-sedang-diputar.jpg" width="23%" alt="Desain layar Sedang Diputar">
@@ -84,7 +89,9 @@ Fitur berikut merupakan kemampuan yang tercantum pada proyek basis. **Belum semu
 
 </div>
 
-> Gambar di atas adalah **desain target** (mockup rancangan), bukan tangkapan layar aplikasi. Isinya data contoh, dan sebagian elemen (misalnya label FLAC atau Bit-perfect) menunjukkan fitur yang masih direncanakan. Tampilan asli terus disesuaikan dengan desain ini. Detail per layar: [`docs/design/SCREENS.md`](docs/design/SCREENS.md).
+</details>
+
+> Gambar di atas adalah **desain target** (mockup rancangan), bukan tangkapan layar aplikasi, dan masih memakai palet jingga awal; aplikasi kini memakai emas champagne. Galeri bergeser sendiri (di GitHub berjalan terus; jika SVG dibuka langsung, berhenti saat kursor di atasnya). Isinya data contoh, dan sebagian elemen (misalnya label FLAC atau Bit-perfect) menunjukkan fitur yang masih direncanakan. Tampilan asli terus disesuaikan dengan desain ini. Detail per layar: [`docs/design/SCREENS.md`](docs/design/SCREENS.md).
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
