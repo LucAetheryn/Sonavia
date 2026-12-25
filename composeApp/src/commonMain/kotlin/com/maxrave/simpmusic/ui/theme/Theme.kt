@@ -167,29 +167,29 @@ private fun ColorScheme.withSonaviaAccent(isDark: Boolean): ColorScheme =
     }
 
 /**
- * Sonavia Kit light surfaces: cool neutral-grey background, white cards, restrained borders,
- * and dark ink. The default palette is stable across phone and desktop layouts.
+ * Sonavia light surfaces: warm champagne ivory. Cards (surfaceContainer*) are always a visible step
+ * darker than the page background so they never merge with it, and ink is warm near-black.
  */
 private fun ColorScheme.withNeutralLightSurfaces(): ColorScheme =
     copy(
-        background = Color(0xFFEDF0F2),
-        onBackground = Color(0xFF0F1A20),
-        surface = Color(0xFFFFFFFF),
-        onSurface = Color(0xFF0F1A20),
-        surfaceVariant = Color(0xFFEDF0F2),
-        onSurfaceVariant = Color(0xFF55646E),
+        background = Color(0xFFFAF7F0),
+        onBackground = Color(0xFF1A1407),
+        surface = Color(0xFFFFFDF8),
+        onSurface = Color(0xFF1A1407),
+        surfaceVariant = Color(0xFFEDE5D2),
+        onSurfaceVariant = Color(0xFF6B5F48),
         surfaceTint = primary,
         surfaceBright = Color(0xFFFFFFFF),
-        surfaceDim = Color(0xFFD3DADF),
+        surfaceDim = Color(0xFFE4DAC4),
         surfaceContainerLowest = Color(0xFFFFFFFF),
-        surfaceContainerLow = Color(0xFFFFFFFF),
-        surfaceContainer = Color(0xFFF5F7F8),
-        surfaceContainerHigh = Color(0xFFEDF0F2),
-        surfaceContainerHighest = Color(0xFFD3DADF),
-        outline = Color(0xFF83919A),
-        outlineVariant = Color(0xFFD3DADF),
-        inverseSurface = Color(0xFF182830),
-        inverseOnSurface = Color(0xFFE8EEF1),
+        surfaceContainerLow = Color(0xFFF7F2E7),
+        surfaceContainer = Color(0xFFF2ECDD),
+        surfaceContainerHigh = Color(0xFFEDE5D2),
+        surfaceContainerHighest = Color(0xFFE4DAC4),
+        outline = Color(0xFF8A7E65),
+        outlineVariant = Color(0xFFE4DAC4),
+        inverseSurface = Color(0xFF1B1812),
+        inverseOnSurface = Color(0xFFEFE8DA),
     )
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)

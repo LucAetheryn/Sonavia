@@ -247,8 +247,18 @@ class SpotifyLibraryViewModel(
                     delay(wait * 1000L + 500L)
                     continue
                 }
+                val lama =
+                    when {
+                        wait >= 3600 -> "sekitar ${(wait + 1800) / 3600} jam"
+                        wait > 60 -> "${wait / 60} menit"
+                        else -> "$wait detik"
+                    }
                 throw IllegalStateException(
-                    "Spotify membatasi permintaan (429). Tunggu ${if (wait > 60) "${wait / 60} menit" else "$wait detik"} lalu coba lagi.",
+                    if (wait >= 600) {
+                        "Spotify memblokir sementara permintaan dari akun atau jaringan ini (429). Coba lagi dalam $lama. Sementara itu, kamu bisa mengimpor lewat file."
+                    } else {
+                        "Spotify membatasi permintaan (429). Tunggu $lama lalu coba lagi."
+                    },
                 )
             }
             throw IllegalStateException(
