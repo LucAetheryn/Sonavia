@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.dp
 import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
+import androidx.glance.LocalSize
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
 import androidx.glance.Image
@@ -160,106 +161,191 @@ class TurntableWidget :
                     artwork = loaded
                 }
 
-                Row(
-                    modifier = GlanceModifier
-                        .fillMaxSize()
-                        .background(ColorProvider(Color(0xFF100E0B)))
-                        .padding(12.dp)
-                        .clickable(actionStartActivity<MainActivity>(), rippleOverride = R.drawable.no_ripple),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
+                val widgetSize = LocalSize.current
+                if (widgetSize.width > widgetSize.height * 1.7f) {
+                    // 4 x 1: one slim row with artwork, track information and all controls.
+                    Row(
+                        modifier = GlanceModifier
+                            .fillMaxSize()
+                            .background(ColorProvider(Color(0xFF100E0B)))
+                            .padding(horizontal = 8.dp, vertical = 6.dp)
+                            .clickable(actionStartActivity<MainActivity>(), rippleOverride = R.drawable.no_ripple),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            modifier = GlanceModifier
+                                .size(44.dp)
+                                .background(ImageProvider(R.drawable.widget_preview_art))
+                                .cornerRadius(8.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            artwork?.let {
+                                Image(
+                                    provider = ImageProvider(it),
+                                    contentDescription = screenDataState.nowPlayingTitle,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = GlanceModifier.fillMaxSize().cornerRadius(8.dp),
+                                )
+                            } ?: Image(
+                                provider = ImageProvider(R.drawable.holder),
+                                contentDescription = "Sonavia",
+                                contentScale = ContentScale.Crop,
+                                modifier = GlanceModifier.fillMaxSize().cornerRadius(8.dp),
+                            )
+                        }
+                        Spacer(GlanceModifier.width(8.dp))
+                        Column(
+                            modifier = GlanceModifier.defaultWeight(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = screenDataState.nowPlayingTitle.ifBlank { "Tidak ada lagu diputar" },
+                                maxLines = 1,
+                                style = TextStyle(
+                                    color = ColorProvider(Color(0xFFEFE8DA)),
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            )
+                            Text(
+                                text = screenDataState.artistName.ifBlank { "Sonavia" },
+                                maxLines = 1,
+                                style = TextStyle(
+                                    color = ColorProvider(Color(0xFFA59C8A)),
+                                    fontSize = 10.sp,
+                                ),
+                            )
+                        }
+                        Image(
+                            provider = ImageProvider(R.drawable.baseline_favorite_border_24),
+                            contentDescription = "Sukai lagu",
+                            colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                            modifier = GlanceModifier.size(24.dp).padding(3.dp)
+                                .clickable(rippleOverride = R.drawable.no_ripple) {
+                                    sharedViewModel.onUIEvent(UIEvent.ToggleLike)
+                                },
+                        )
+                        Image(
+                            provider = ImageProvider(R.drawable.rounded_fast_rewind_24),
+                            contentDescription = "Sebelumnya",
+                            colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                            modifier = GlanceModifier.size(26.dp).padding(3.dp)
+                                .clickable(rippleOverride = R.drawable.no_ripple) {
+                                    sharedViewModel.onUIEvent(UIEvent.Previous)
+                                },
+                        )
+                        Image(
+                            provider = if (controllerState.isPlaying) {
+                                ImageProvider(R.drawable.rounded_pause_24)
+                            } else {
+                                ImageProvider(R.drawable.rounded_play_arrow_24)
+                            },
+                            contentDescription = if (controllerState.isPlaying) "Jeda" else "Putar",
+                            colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                            modifier = GlanceModifier.size(30.dp).padding(3.dp)
+                                .clickable(rippleOverride = R.drawable.no_ripple) {
+                                    sharedViewModel.onUIEvent(UIEvent.PlayPause)
+                                },
+                        )
+                        Image(
+                            provider = ImageProvider(R.drawable.rounded_fast_forward_24),
+                            contentDescription = "Berikutnya",
+                            colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                            modifier = GlanceModifier.size(26.dp).padding(3.dp)
+                                .clickable(rippleOverride = R.drawable.no_ripple) {
+                                    sharedViewModel.onUIEvent(UIEvent.Next)
+                                },
+                        )
+                    }
+                } else {
+                    // 2 x 2: album art becomes the tile; controls sit on a compact lower strip.
                     Box(
                         modifier = GlanceModifier
-                            .size(76.dp)
-                            .background(ImageProvider(R.drawable.widget_preview_art))
-                            .cornerRadius(12.dp),
-                        contentAlignment = Alignment.Center,
+                            .fillMaxSize()
+                            .background(ColorProvider(Color(0xFF100E0B)))
+                            .clickable(actionStartActivity<MainActivity>(), rippleOverride = R.drawable.no_ripple),
+                        contentAlignment = Alignment.BottomCenter,
                     ) {
                         artwork?.let {
                             Image(
                                 provider = ImageProvider(it),
                                 contentDescription = screenDataState.nowPlayingTitle,
                                 contentScale = ContentScale.Crop,
-                                modifier = GlanceModifier.fillMaxSize().cornerRadius(12.dp),
+                                modifier = GlanceModifier.fillMaxSize(),
                             )
                         } ?: Image(
                             provider = ImageProvider(R.drawable.holder),
                             contentDescription = "Sonavia",
                             contentScale = ContentScale.Crop,
-                            modifier = GlanceModifier.fillMaxSize().cornerRadius(12.dp),
+                            modifier = GlanceModifier.fillMaxSize(),
                         )
-                    }
-                    Spacer(GlanceModifier.width(12.dp))
-                    Column(
-                        modifier = GlanceModifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = screenDataState.nowPlayingTitle.ifBlank { "Tidak ada lagu diputar" },
-                            maxLines = 1,
-                            style = TextStyle(
-                                color = ColorProvider(Color(0xFFEFE8DA)),
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                        )
-                        Row(
+                        Column(
+                            modifier = GlanceModifier
+                                .fillMaxWidth()
+                                .background(ColorProvider(Color(0xD9100E0B)))
+                                .padding(horizontal = 7.dp, vertical = 6.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
+                            Text(
+                                text = screenDataState.nowPlayingTitle.ifBlank { "Tidak ada lagu diputar" },
+                                maxLines = 1,
+                                style = TextStyle(
+                                    color = ColorProvider(Color(0xFFEFE8DA)),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            )
                             Text(
                                 text = screenDataState.artistName.ifBlank { "Sonavia" },
                                 maxLines = 1,
                                 style = TextStyle(
                                     color = ColorProvider(Color(0xFFA59C8A)),
-                                    fontSize = 12.sp,
+                                    fontSize = 9.sp,
                                 ),
-                                modifier = GlanceModifier.defaultWeight(),
                             )
-                            Image(
-                                provider = ImageProvider(R.drawable.baseline_favorite_border_24),
-                                contentDescription = "Sukai lagu",
-                                colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
-                                modifier = GlanceModifier.size(26.dp).padding(4.dp)
-                                    .clickable(rippleOverride = R.drawable.no_ripple) {
-                                        sharedViewModel.onUIEvent(UIEvent.ToggleLike)
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Image(
+                                    provider = ImageProvider(R.drawable.baseline_favorite_border_24),
+                                    contentDescription = "Sukai lagu",
+                                    colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                                    modifier = GlanceModifier.size(24.dp).padding(3.dp)
+                                        .clickable(rippleOverride = R.drawable.no_ripple) {
+                                            sharedViewModel.onUIEvent(UIEvent.ToggleLike)
+                                        },
+                                )
+                                Image(
+                                    provider = ImageProvider(R.drawable.rounded_fast_rewind_24),
+                                    contentDescription = "Sebelumnya",
+                                    colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                                    modifier = GlanceModifier.size(26.dp).padding(3.dp)
+                                        .clickable(rippleOverride = R.drawable.no_ripple) {
+                                            sharedViewModel.onUIEvent(UIEvent.Previous)
+                                        },
+                                )
+                                Image(
+                                    provider = if (controllerState.isPlaying) {
+                                        ImageProvider(R.drawable.rounded_pause_24)
+                                    } else {
+                                        ImageProvider(R.drawable.rounded_play_arrow_24)
                                     },
-                            )
-                        }
-                        Spacer(GlanceModifier.width(2.dp))
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Image(
-                                provider = ImageProvider(R.drawable.rounded_fast_rewind_24),
-                                contentDescription = "Sebelumnya",
-                                colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
-                                modifier = GlanceModifier.size(28.dp).padding(3.dp)
-                                    .clickable(rippleOverride = R.drawable.no_ripple) {
-                                        sharedViewModel.onUIEvent(UIEvent.Previous)
-                                    },
-                            )
-                            Image(
-                                provider = if (controllerState.isPlaying) {
-                                    ImageProvider(R.drawable.rounded_pause_24)
-                                } else {
-                                    ImageProvider(R.drawable.rounded_play_arrow_24)
-                                },
-                                contentDescription = if (controllerState.isPlaying) "Jeda" else "Putar",
-                                colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
-                                modifier = GlanceModifier.size(34.dp).padding(4.dp)
-                                    .clickable(rippleOverride = R.drawable.no_ripple) {
-                                        sharedViewModel.onUIEvent(UIEvent.PlayPause)
-                                    },
-                            )
-                            Image(
-                                provider = ImageProvider(R.drawable.rounded_fast_forward_24),
-                                contentDescription = "Berikutnya",
-                                colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
-                                modifier = GlanceModifier.size(28.dp).padding(3.dp)
-                                    .clickable(rippleOverride = R.drawable.no_ripple) {
-                                        sharedViewModel.onUIEvent(UIEvent.Next)
-                                    },
-                            )
+                                    contentDescription = if (controllerState.isPlaying) "Jeda" else "Putar",
+                                    colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                                    modifier = GlanceModifier.size(30.dp).padding(3.dp)
+                                        .clickable(rippleOverride = R.drawable.no_ripple) {
+                                            sharedViewModel.onUIEvent(UIEvent.PlayPause)
+                                        },
+                                )
+                                Image(
+                                    provider = ImageProvider(R.drawable.rounded_fast_forward_24),
+                                    contentDescription = "Berikutnya",
+                                    colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFC9A96A))),
+                                    modifier = GlanceModifier.size(26.dp).padding(3.dp)
+                                        .clickable(rippleOverride = R.drawable.no_ripple) {
+                                            sharedViewModel.onUIEvent(UIEvent.Next)
+                                        },
+                                )
+                            }
                         }
                     }
                 }
