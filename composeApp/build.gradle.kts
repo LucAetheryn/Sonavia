@@ -884,7 +884,9 @@ buildkonfig {
             buildConfigField(STRING, "sentryDsnIos", "")
             buildConfigField(STRING, "lastfmApiKey", "")
             buildConfigField(STRING, "lastfmSecret", "")
-            buildConfigField(STRING, "discordClientId", "")
+            // Discord OAuth is enabled for the Sonavia Android release through its own app id.
+            // Keep other optional integrations gated, but do not discard this CI-provided public id.
+            buildConfigField(STRING, "discordClientId", System.getenv("DISCORD_CLIENT_ID").orEmpty())
         }
     }
 }
