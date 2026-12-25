@@ -13,7 +13,7 @@ interface DiscordRepository {
     val loggedIn: Flow<Boolean>
 
     /** The Discord page to open for an OAuth login, or null when this build has no OAuth. */
-    fun startLogin(): String?
+    suspend fun startLogin(): String?
 
     /**
      * Finishes the OAuth login from the link Discord redirected to, whether it arrived through the

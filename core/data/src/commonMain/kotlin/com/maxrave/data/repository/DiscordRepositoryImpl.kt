@@ -61,13 +61,20 @@ internal class DiscordRepositoryImpl(
             dataStoreManager.discordToken.map { it.isNotBlank() }
         }
 
-    override fun startLogin(): String? {
+    override suspend fun startLogin(): String? {
         if (!isOAuth) return null
-        return DiscordOAuth.newLogin().also { pendingLogin = it }.authorizeUrl
+        val request = DiscordOAuth.newLogin()
+        // Save before opening the external browser: Android may kill this process in the meantime.
+        dataStoreManager.putString(PENDING_LOGIN_KEY, DiscordOAuth.serializeLoginRequest(request))
+        pendingLogin = request
+        return request.authorizeUrl
     }
 
     override suspend fun completeLogin(callbackUrl: String): Boolean {
-        val request = pendingLogin
+        val request =
+            pendingLogin ?: DiscordOAuth.restoreLoginRequest(
+                dataStoreManager.getString(PENDING_LOGIN_KEY).first(),
+            )
         if (request == null) {
             Logger.w("Auth", "Discord: callback without a login in progress")
             return false
@@ -75,6 +82,7 @@ internal class DiscordRepositoryImpl(
         return try {
             saveTokens(DiscordOAuth.completeLogin(callbackUrl, request))
             pendingLogin = null
+            dataStoreManager.putString(PENDING_LOGIN_KEY, "")
             Logger.i("Auth", "Discord: logged in through OAuth")
             true
         } catch (e: CancellationException) {
@@ -117,6 +125,7 @@ internal class DiscordRepositoryImpl(
 
     override suspend fun logout() {
         pendingLogin = null
+        dataStoreManager.putString(PENDING_LOGIN_KEY, "")
         if (isOAuth) {
             dataStoreManager.setDiscordSession(null)
         } else {
@@ -137,6 +146,7 @@ internal class DiscordRepositoryImpl(
     }
 
     private companion object {
+        const val PENDING_LOGIN_KEY = "discord_oauth_pending_login"
         val REFRESH_MARGIN = 10.minutes
     }
 }

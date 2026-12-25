@@ -175,13 +175,15 @@ class LogInViewModel(
 
     /** Sends the user to Discord's authorization page (Full builds). */
     fun startDiscordLogin() {
-        val url = discordRepository.startLogin()
-        _discordLoginState.value =
-            if (url != null) {
-                DiscordLoginState.AwaitingApproval(authorizeUrl = url)
-            } else {
-                DiscordLoginState.Failed
-            }
+        viewModelScope.launch {
+            val url = discordRepository.startLogin()
+            _discordLoginState.value =
+                if (url != null) {
+                    DiscordLoginState.AwaitingApproval(authorizeUrl = url)
+                } else {
+                    DiscordLoginState.Failed
+                }
+        }
     }
 
     /** Finishes the login from the link the user pasted, for when the redirect never reaches the app. */

@@ -60,9 +60,21 @@ object DiscordOAuth {
         }
     }
 
-    fun newLogin(): DiscordLoginRequest {
-        val verifier = randomToken()
-        val state = randomToken()
+    fun newLogin(): DiscordLoginRequest = createLoginRequest(state = randomToken(), verifier = randomToken())
+
+    /** Persist only the short-lived PKCE state and verifier, never an access or refresh token. */
+    fun serializeLoginRequest(request: DiscordLoginRequest): String =
+        "${request.state}\n${request.codeVerifier}"
+
+    /** Restore an in-flight login after Android recreates the app. */
+    fun restoreLoginRequest(serialized: String?): DiscordLoginRequest? {
+        if (serialized.isNullOrBlank()) return null
+        val parts = serialized.split('\n', limit = 2)
+        if (parts.size != 2 || parts.any { it.isBlank() }) return null
+        return createLoginRequest(state = parts[0], verifier = parts[1])
+    }
+
+    private fun createLoginRequest(state: String, verifier: String): DiscordLoginRequest {
         val url =
             URLBuilder(AUTHORIZE_URL)
                 .apply {

@@ -16,6 +16,23 @@ class DiscordOAuthTest {
     }
 
     @Test
+    fun pendingLoginCanBeRestoredAfterProcessRecreation() {
+        configDiscord("1234")
+        val original = DiscordOAuth.newLogin()
+        val restored = DiscordOAuth.restoreLoginRequest(DiscordOAuth.serializeLoginRequest(original))
+
+        assertEquals(original.state, restored?.state)
+        assertEquals(original.codeVerifier, restored?.codeVerifier)
+        assertEquals(original.authorizeUrl, restored?.authorizeUrl)
+    }
+
+    @Test
+    fun malformedPendingLoginIsRejected() {
+        assertEquals(null, DiscordOAuth.restoreLoginRequest(null))
+        assertEquals(null, DiscordOAuth.restoreLoginRequest("not-a-valid-request"))
+    }
+
+    @Test
     fun authorizeUrlCarriesTheChallengeOfItsOwnVerifier() {
         configDiscord("1234")
         val login = DiscordOAuth.newLogin()
