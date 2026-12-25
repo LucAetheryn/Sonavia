@@ -937,7 +937,7 @@ fun SettingScreen(
                             SettingHubRow(SonaviaIcons.Lyrics, "Lirik", "Sumber lirik dan terjemahan") { navController.navigate(SettingsSectionDestination("lirik")) }
                         }
                         SettingHubCard {
-                            SettingHubRow(SonaviaIcons.Home, "Tampilan", "Tema, warna, dan bentuk antarmuka") { navController.navigate(SettingsSectionDestination("tampilan")) }
+                            SettingHubRow(SonaviaIcons.Palette, "Tampilan", "Tema, warna, dan bentuk antarmuka") { navController.navigate(SettingsSectionDestination("tampilan")) }
                             SettingHubRow(SonaviaIcons.Settings, "Umum", "Bahasa, wilayah, bantuan") { navController.navigate(SettingsSectionDestination("umum")) }
                             SettingHubRow(SonaviaIcons.Download, "Data", "Penyimpanan, cadangan, riwayat") { navController.navigate(SettingsSectionDestination("data")) }
                         }

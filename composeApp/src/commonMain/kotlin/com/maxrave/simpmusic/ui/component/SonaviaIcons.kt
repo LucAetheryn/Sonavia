@@ -43,7 +43,6 @@ fun SonaviaIcon(
     tint: Color = LocalContentColor.current,
     accent: Color? = null,
 ) {
-    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val accentColor = accent ?: MaterialTheme.colorScheme.primary
     val paths = remember(icon) { icon.layers.map { PathParser().parsePathString(it.path).toPath() } }
     val semanticsModifier =
@@ -73,8 +72,7 @@ object SonaviaIcons {
     val Chevron: SonaviaIconData =
         SonaviaIconData(
             listOf(
-            SonaviaIconLayer("m6 9.5 6 6 6-6", accent = false, width = 1.75f),
-            SonaviaIconLayer("M10 19.5h4", accent = true, width = 1.75f),
+                SonaviaIconLayer("m6 9.5 6 6 6-6", accent = false, width = 1.75f),
             ),
         )
 
@@ -186,8 +184,7 @@ object SonaviaIcons {
     val Pause: SonaviaIconData =
         SonaviaIconData(
             listOf(
-            SonaviaIconLayer("M7.2 5.0h1.6a1.2 1.2 0 0 1 1.2 1.2v11.6a1.2 1.2 0 0 1 -1.2 1.2h-1.6a1.2 1.2 0 0 1 -1.2 -1.2v-11.6a1.2 1.2 0 0 1 1.2 -1.2zM15.2 5.0h1.6a1.2 1.2 0 0 1 1.2 1.2v11.6a1.2 1.2 0 0 1 -1.2 1.2h-1.6a1.2 1.2 0 0 1 -1.2 -1.2v-11.6a1.2 1.2 0 0 1 1.2 -1.2z", accent = false, width = 1.75f),
-            SonaviaIconLayer("M12 12h.01", accent = true, width = 3f),
+                SonaviaIconLayer("M7.2 5.0h1.6a1.2 1.2 0 0 1 1.2 1.2v11.6a1.2 1.2 0 0 1 -1.2 1.2h-1.6a1.2 1.2 0 0 1 -1.2 -1.2v-11.6a1.2 1.2 0 0 1 1.2 -1.2zM15.2 5.0h1.6a1.2 1.2 0 0 1 1.2 1.2v11.6a1.2 1.2 0 0 1 -1.2 1.2h-1.6a1.2 1.2 0 0 1 -1.2 -1.2v-11.6a1.2 1.2 0 0 1 1.2 -1.2z", accent = false, width = 1.75f),
             ),
         )
 
@@ -226,8 +223,16 @@ object SonaviaIcons {
     val Search: SonaviaIconData =
         SonaviaIconData(
             listOf(
-            SonaviaIconLayer("M4.0 10.5a6.5 6.5 0 1 0 13.0 0a6.5 6.5 0 1 0 -13.0 0m15.5 15.5 4.5 4.5", accent = false, width = 1.75f),
+            SonaviaIconLayer("M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14M16 16l4.5 4.5", accent = false, width = 1.75f),
             SonaviaIconLayer("M8 9.8a2.8 2.8 0 0 1 2.2-2", accent = true, width = 1.75f),
+            ),
+        )
+
+    val Palette: SonaviaIconData =
+        SonaviaIconData(
+            listOf(
+                SonaviaIconLayer("M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8 1.2 1.2 0 0 1 .9-2H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z", accent = false, width = 1.75f),
+                SonaviaIconLayer("M7.5 10h.01M10 6.5h.01M15 6.5h.01M17 10h.01", accent = true, width = 3f),
             ),
         )
 
