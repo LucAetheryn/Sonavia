@@ -64,34 +64,24 @@ Fitur berikut merupakan kemampuan yang tercantum pada proyek basis. **Belum semu
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
-<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/pratinjau-mobile.svg"><img src="assets/header/pratinjau-desktop.svg" width="100%" alt="Pratinjau tampilan Sonavia"></picture></div>
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/pratinjau-mobile.svg"><img src="assets/header/pratinjau-desktop.svg" width="100%" alt="Tampilan Sonavia"></picture></div>
 
-<div align="center"><img src="assets/readme/galeri.svg" width="100%" alt="Galeri desain target layar Sonavia: Beranda, Cari, Pustaka, Sedang Diputar, Lirik, Antrean, Detail Playlist, Impor Spotify, Dengarkan Bersama, Suara dan Keluaran, Setelan. Bergeser ke samping otomatis."></div>
+<div align="center"><img src="assets/readme/galeri.svg" width="100%" alt="Galeri tangkapan layar Sonavia: Kamu, Pustaka, Setelan, Pemutaran, Akun Sonavia, Dengarkan Bersama, Jalur sinyal, Pustaka Spotify. Bergeser ke samping otomatis."></div>
 
 <details>
 <summary>Lihat semua layar tanpa animasi</summary>
 
 <div align="center">
 
-<img src="docs/design/screens/01-beranda.jpg" width="23%" alt="Desain layar Beranda"> <img src="docs/design/screens/02-cari.jpg" width="23%" alt="Desain layar Cari"> <img src="docs/design/screens/03-pustaka.jpg" width="23%" alt="Desain layar Pustaka"> <img src="docs/design/screens/04-sedang-diputar.jpg" width="23%" alt="Desain layar Sedang Diputar">
+<img src="docs/screens-ci/kamu.jpg" width="23%" alt="Layar Kamu"> <img src="docs/screens-ci/pustaka.jpg" width="23%" alt="Layar Pustaka"> <img src="docs/screens-ci/setelan.jpg" width="23%" alt="Layar Setelan"> <img src="docs/screens-ci/pemutaran.jpg" width="23%" alt="Layar Pemutaran">
 
-<sub><b>Beranda</b> · <b>Cari</b> · <b>Pustaka</b> · <b>Sedang Diputar</b></sub>
-
-
-<img src="docs/design/screens/05-lirik.jpg" width="23%" alt="Desain layar Lirik"> <img src="docs/design/screens/06-antrean.jpg" width="23%" alt="Desain layar Antrean"> <img src="docs/design/screens/07-detail-playlist.jpg" width="23%" alt="Desain layar Detail Playlist"> <img src="docs/design/screens/08-impor-spotify.jpg" width="23%" alt="Desain layar Impor Spotify">
-
-<sub><b>Lirik</b> · <b>Antrean</b> · <b>Detail Playlist</b> · <b>Impor Spotify</b></sub>
-
-
-<img src="docs/design/screens/09-dengarkan-bersama.jpg" width="23%" alt="Desain layar Dengarkan Bersama"> <img src="docs/design/screens/10-suara-keluaran.jpg" width="23%" alt="Desain layar Suara & Keluaran"> <img src="docs/design/screens/11-setelan.jpg" width="23%" alt="Desain layar Setelan">
-
-<sub><b>Dengarkan Bersama</b> · <b>Suara &amp; Keluaran</b> · <b>Setelan</b></sub>
+<img src="docs/screens-ci/akun.jpg" width="23%" alt="Layar Akun Sonavia"> <img src="docs/screens-ci/bersama.jpg" width="23%" alt="Layar Dengarkan Bersama"> <img src="docs/screens-ci/jalur.jpg" width="23%" alt="Layar Jalur sinyal"> <img src="docs/screens-ci/spotify.jpg" width="23%" alt="Layar Pustaka Spotify">
 
 </div>
 
 </details>
 
-> Gambar di atas adalah **desain target** (mockup rancangan), bukan tangkapan layar aplikasi, dan masih memakai palet jingga awal; aplikasi kini memakai emas champagne. Galeri bergeser sendiri (di GitHub berjalan terus; jika SVG dibuka langsung, berhenti saat kursor di atasnya). Isinya data contoh, dan sebagian elemen (misalnya label FLAC atau Bit-perfect) menunjukkan fitur yang masih direncanakan. Tampilan asli terus disesuaikan dengan desain ini. Detail per layar: [`docs/design/SCREENS.md`](docs/design/SCREENS.md).
+> Gambar di atas adalah **tangkapan layar asli** build uji terbaru, diambil otomatis di emulator CI: datanya kosong dan tanpa jaringan, jadi layar seperti Pustaka tampak sepi. Tampilan terus disempurnakan; Beranda, Cari, dan layar lain akan difoto ulang setelah penyempurnaannya selesai. Rancangan target awal (mockup) ada di [`docs/design/SCREENS.md`](docs/design/SCREENS.md).
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
