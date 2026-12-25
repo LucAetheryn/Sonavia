@@ -290,9 +290,9 @@ fun App(
                 // of it. The token is handed straight to the shared view model, and the screen
                 // closes itself when it sees a session key appear.
                 token?.let { viewModel.completeLastfmLogin(it) }
-            } else if (data.scheme == "sonavia" && data.host == "discord-auth") {
+            } else if (data.scheme == "discord-1585970539988779040" && data.path == "/authorize/callback") {
                 // Discord sends the user back here after they approve Sonavia (Full builds):
-                // sonavia://discord-auth?code=…&state=…. No navigation, as with Last.fm: the login
+                // discord-1585970539988779040:/authorize/callback?code=…&state=…. No navigation, as with Last.fm: the login
                 // screen is already open and closes itself once the login is stored.
                 Logger.d("MainActivity", "Discord callback, code present: ${!data.getQueryParameter("code").isNullOrEmpty()}")
                 viewModel.setIntent(null)

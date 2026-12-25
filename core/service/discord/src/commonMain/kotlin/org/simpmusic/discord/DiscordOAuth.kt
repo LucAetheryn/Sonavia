@@ -43,7 +43,7 @@ class DiscordAuthException(
  * The scopes are the Social SDK's presence set, which is what the gateway accepts a Bearer token for.
  */
 object DiscordOAuth {
-    const val REDIRECT_URI = "sonavia://discord-auth"
+    const val REDIRECT_URI = "discord-1585970539988779040:/authorize/callback"
 
     private const val SCOPES = "openid sdk.social_layer_presence"
     private const val AUTHORIZE_URL = "https://discord.com/oauth2/authorize"
@@ -90,7 +90,7 @@ object DiscordOAuth {
     }
 
     /**
-     * Finishes [request] from Discord's redirect, `simpmusic://discord-auth?code=…&state=…`, or the
+     * Finishes [request] from Discord's redirect, `discord-1585970539988779040:/authorize/callback?code=…&state=…`, or the
      * same link pasted by hand. The state must match the one this attempt sent.
      */
     suspend fun completeLogin(

@@ -41,7 +41,8 @@ class DiscordOAuthTest {
         assertTrue("client_id=1234" in login.authorizeUrl)
         assertTrue("code_challenge=${DiscordOAuth.codeChallenge(login.codeVerifier)}" in login.authorizeUrl)
         assertTrue("state=${login.state}" in login.authorizeUrl)
-        assertTrue("sonavia" in login.authorizeUrl && "discord-auth" in login.authorizeUrl)
+        assertTrue("redirect_uri=discord-1585970539988779040" in login.authorizeUrl)
+        assertTrue("authorize%2Fcallback" in login.authorizeUrl || "authorize/callback" in login.authorizeUrl)
         assertEquals(43, login.codeVerifier.length)
         assertNotEquals(login.codeVerifier, DiscordOAuth.newLogin().codeVerifier)
     }

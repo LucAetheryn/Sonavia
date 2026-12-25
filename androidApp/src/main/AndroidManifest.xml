@@ -171,7 +171,19 @@
                 <data android:pathPrefix="/app/" />
             </intent-filter>
 
-            <!-- Sonavia deep link filter (custom scheme) -->
+            <!-- Discord Social SDK mobile OAuth callback: discord-APP_ID:/authorize/callback -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="discord-1585970539988779040"
+                    android:path="/authorize/callback" />
+            </intent-filter>
+
+            <!-- Sonavia app links and preview links. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
