@@ -47,9 +47,6 @@ import androidx.glance.text.TextStyle
 import androidx.glance.text.FontWeight
 import androidx.glance.unit.ColorProvider
 import androidx.compose.ui.unit.sp
-import androidx.glance.unit.ColorProvider
-import androidx.glance.unit.ColorProvider
-import androidx.glance.unit.ColorProvider
 import coil3.SingletonImageLoader
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
