@@ -7,4 +7,4 @@ class TurntableCoverWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = TurntableCoverWidget()
 }
 
-private class TurntableCoverWidget : TurntableWidget()
+class TurntableCoverWidget : TurntableWidget()
