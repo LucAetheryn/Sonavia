@@ -73,6 +73,7 @@ class WrappedViewModel(
         return WrappedUiState.Ready(
             WrappedYear(
                 year = year,
+                isYearToDate = year == now().date.year,
                 daysInYear = LocalDate(year, 12, 31).dayOfYear,
                 stats = stats,
                 previousStats = previousStats,

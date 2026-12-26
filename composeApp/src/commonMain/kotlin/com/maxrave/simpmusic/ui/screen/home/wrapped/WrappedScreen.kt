@@ -390,6 +390,7 @@ private fun WrappedReel(
 
         WrappedHeader(
             year = wrapped.year,
+            isYearToDate = wrapped.isYearToDate,
             cardCount = cards.size,
             currentCard = page,
             progress = { progress },
@@ -466,6 +467,7 @@ private fun WrappedCardSlot(
 @Composable
 private fun WrappedHeader(
     year: Int,
+    isYearToDate: Boolean,
     cardCount: Int,
     currentCard: Int,
     progress: () -> Float,
@@ -523,7 +525,10 @@ private fun WrappedHeader(
             // once already; one definition cannot. `wrapped_year` is rendered nowhere but Wrapped,
             // which is the condition for uppercasing a translated string in code at all.
             WrappedEyebrow(
-                text = stringResource(Res.string.wrapped_year, year.toString()),
+                text = stringResource(
+                    if (isYearToDate) Res.string.wrapped_year_to_date else Res.string.wrapped_year,
+                    year.toString(),
+                ),
                 modifier = Modifier.weight(1f),
             )
             LiquidGlassIconButton(
@@ -629,7 +634,11 @@ private fun rememberWrappedShare(
     val saveFailedMessage = stringResource(Res.string.share_lyrics_save_failed)
     val shareFailedMessage = stringResource(Res.string.share_lyrics_share_failed)
     val permissionDeniedMessage = stringResource(Res.string.share_lyrics_permission_denied)
-    val chooserTitle = stringResource(Res.string.wrapped_year, wrapped.year.toString())
+    val chooserTitle =
+        stringResource(
+            if (wrapped.isYearToDate) Res.string.wrapped_year_to_date else Res.string.wrapped_year,
+            wrapped.year.toString(),
+        )
 
     // Random suffix for the same reason the lyric card carries one: saving two cards from the same
     // reel must not silently overwrite the first.

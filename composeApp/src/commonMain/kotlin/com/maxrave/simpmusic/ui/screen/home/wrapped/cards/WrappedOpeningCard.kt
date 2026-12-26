@@ -34,6 +34,7 @@ import simpmusic.composeapp.generated.resources.Res
 import simpmusic.composeapp.generated.resources.wrapped_opening_days
 import simpmusic.composeapp.generated.resources.wrapped_opening_lead
 import simpmusic.composeapp.generated.resources.wrapped_opening_title
+import simpmusic.composeapp.generated.resources.wrapped_opening_title_ytd
 import simpmusic.composeapp.generated.resources.wrapped_opening_tracks
 import kotlin.math.ceil
 
@@ -83,7 +84,11 @@ fun WrappedOpeningCard(
                     .padding(start = WrappedTokens.ScreenPadding, bottom = OPENING_BASELINE),
             verticalArrangement = Arrangement.Bottom,
         ) {
-            WrappedEyebrow(stringResource(Res.string.wrapped_opening_title))
+            WrappedEyebrow(
+                stringResource(
+                    if (wrapped.isYearToDate) Res.string.wrapped_opening_title_ytd else Res.string.wrapped_opening_title,
+                ),
+            )
             Spacer(Modifier.height(10.dp))
             YearFigure(wrapped.year)
             Spacer(Modifier.height(16.dp))

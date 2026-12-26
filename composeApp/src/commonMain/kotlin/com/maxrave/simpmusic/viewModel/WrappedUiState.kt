@@ -46,6 +46,8 @@ sealed interface WrappedUiState {
  */
 data class WrappedYear(
     val year: Int,
+    /** True while this calendar year is still in progress; never label a partial year as complete. */
+    val isYearToDate: Boolean,
     /** 365, or 366 — the denominator card 01 prints, never hardcoded. */
     val daysInYear: Int,
     val stats: AnalyticsPeriodStats,
