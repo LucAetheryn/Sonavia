@@ -164,7 +164,7 @@ internal fun ShareReceiptSheet(
     var kind by remember { mutableStateOf(ReceiptKind.TRACKS) }
     var paperTheme by remember { mutableStateOf(ReceiptPaperTheme.WHITE) }
     var lineLimit by remember { mutableStateOf(10) }
-    var period by remember(uiState.dayRange, uiState.customRange, uiState.periodStart, uiState.periodEnd) { mutableStateOf(when { uiState.customRange?.lengthInDays == 7 -> "7d"; uiState.customRange?.lengthInDays == 28 -> "4w"; uiState.customRange?.lengthInDays?.let { it in 180..184 } == true -> "6m"; uiState.customRange?.start?.year == 2000 -> "all"; uiState.customRange?.let { it.start.month.number == 1 && it.start.day == 1 && it.end.year == it.start.year } == true -> "ytd"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.THIS_YEAR -> "ytd"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.LAST_7_DAYS -> "7d"; else -> "" }) }
+    var period by remember(uiState.dayRange, uiState.customRange, uiState.periodStart, uiState.periodEnd) { mutableStateOf(when { uiState.customRange?.lengthInDays == 7 -> "7d"; uiState.customRange?.lengthInDays == 28 -> "4w"; uiState.customRange?.lengthInDays?.let { it in 180..184 } == true -> "6m"; uiState.customRange?.start?.year == 2000 -> "all"; uiState.customRange?.let { it.start.month == kotlinx.datetime.Month.JANUARY && it.start.day == 1 && it.end.year == it.start.year } == true -> "ytd"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.THIS_YEAR -> "ytd"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.LAST_7_DAYS -> "7d"; else -> "" }) }
     val receipt = listeningReceipt(uiState, accountName, kind, lineLimit)
     ShareImageSheet(
         title = stringResource(Res.string.receipt_share_title),
@@ -385,7 +385,7 @@ private fun ListeningReceiptPaper(receipt: ListeningReceipt, paperTheme: Receipt
         ReceiptPaperTheme.DARK -> if (isLightSurface) colors.inverseSurface else colors.surface
     }
     val ink = when (paperTheme) {
-        ReceiptPaperTheme.DARK -> colors.tertiary
+        ReceiptPaperTheme.DARK -> if (isLightSurface) colors.inversePrimary else colors.tertiary
         else -> colors.onSurface
     }
     val scan = imageResource(Res.drawable.receipt_paper)
