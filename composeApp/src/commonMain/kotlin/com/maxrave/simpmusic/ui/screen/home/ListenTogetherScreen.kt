@@ -320,8 +320,7 @@ fun ListenTogetherScreen(
                         .fillMaxSize()
                         .verticalScroll(pageScroll)
                         .padding(innerPadding)
-                        .padding(horizontal = 24.dp, vertical = 14.dp)
-
+                        .padding(horizontal = 24.dp, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
                 Spacer(Modifier.height(BACK_BUTTON_STRIP))
