@@ -155,7 +155,7 @@ fun MediaQualityScreen(
                             subtitle = "Gunakan kualitas audio dan video terendah saat memakai data seluler, serta kurangi ukuran artwork. Wi-Fi dan kualitas unduhan tidak berubah.",
                             smallSubtitle = true,
                             selected = audioMobile == QUALITY.items.first().toString() &&
-                                videoMobile == VIDEO_QUALITY.items.first().toString() && smallerArtwork,
+                                videoMobile == VIDEO_QUALITY.items.last().toString() && smallerArtwork,
                             onClick = viewModel::applyDataSaverPreset,
                         )
                     }
