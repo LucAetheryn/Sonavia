@@ -171,7 +171,83 @@ open class TurntableWidget :
                 }
 
                 val widgetSize = LocalSize.current
-                if (widgetSize.width > widgetSize.height * 1.7f) {
+                if (widgetSize.width > widgetSize.height * 1.7f && widgetSize.width < 200.dp) {
+                    // 2 x 1: compact transport controls sized for the launcher's minimum width.
+                    Row(
+                        modifier = GlanceModifier
+                            .fillMaxSize()
+                            .background(ImageProvider(R.drawable.widget_turntable_frame))
+                            .padding(horizontal = 6.dp, vertical = 4.dp)
+                            .clickable(actionStartActivity<MainActivity>(), rippleOverride = R.drawable.no_ripple),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            modifier = GlanceModifier.size(30.dp)
+                                .background(ImageProvider(R.drawable.widget_preview_art))
+                                .cornerRadius(6.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            artwork?.let {
+                                Image(
+                                    provider = ImageProvider(it),
+                                    contentDescription = screenDataState.nowPlayingTitle,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = GlanceModifier.fillMaxSize().cornerRadius(6.dp),
+                                )
+                            } ?: Image(
+                                provider = ImageProvider(R.drawable.holder),
+                                contentDescription = "Sonavia",
+                                contentScale = ContentScale.Crop,
+                                modifier = GlanceModifier.fillMaxSize().cornerRadius(6.dp),
+                            )
+                        }
+                        Spacer(GlanceModifier.width(4.dp))
+                        Column(
+                            modifier = GlanceModifier.defaultWeight(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = screenDataState.nowPlayingTitle.ifBlank { "Tidak ada lagu" },
+                                maxLines = 1,
+                                style = TextStyle(
+                                    color = ColorProvider(Color(0xFFE8EEF1)),
+                                    fontSize = 9.sp,
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            )
+                            Text(
+                                text = screenDataState.artistName.ifBlank { "Sonavia" },
+                                maxLines = 1,
+                                style = TextStyle(
+                                    color = ColorProvider(Color(0xFF8FA0AA)),
+                                    fontSize = 8.sp,
+                                ),
+                            )
+                        }
+                        Image(
+                            provider = if (controllerState.isPlaying) {
+                                ImageProvider(R.drawable.rounded_pause_24)
+                            } else {
+                                ImageProvider(R.drawable.rounded_play_arrow_24)
+                            },
+                            contentDescription = if (controllerState.isPlaying) "Jeda" else "Putar",
+                            colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFFF6A45))),
+                            modifier = GlanceModifier.size(26.dp).padding(2.dp)
+                                .clickable(rippleOverride = R.drawable.no_ripple) {
+                                    sharedViewModel.onUIEvent(UIEvent.PlayPause)
+                                },
+                        )
+                        Image(
+                            provider = ImageProvider(R.drawable.rounded_fast_forward_24),
+                            contentDescription = "Berikutnya",
+                            colorFilter = ColorFilter.tint(ColorProvider(Color(0xFFFF6A45))),
+                            modifier = GlanceModifier.size(24.dp).padding(2.dp)
+                                .clickable(rippleOverride = R.drawable.no_ripple) {
+                                    sharedViewModel.onUIEvent(UIEvent.Next)
+                                },
+                        )
+                    }
+                } else if (widgetSize.width > widgetSize.height * 1.7f) {
                     // 4 x 1: one slim row with artwork, track information and all controls.
                     Column(
                         modifier = GlanceModifier
