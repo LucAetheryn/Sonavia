@@ -17,9 +17,9 @@ Auvalys, Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfoniu
 | Skip silence | Ada (kode) |
 | Sleep timer (menit, jumlah lagu, atau akhir antrean) | Ada (kode) |
 | Antrean tersimpan, urut ulang, putar berikutnya | Ada (kode) |
-| Endless listening (antrean terus bertambah) | Bangun |
-| Kecepatan dan pitch | Bangun |
-| Auto-pause saat telepon atau volume nol | Bangun |
+| Endless listening (antrean terus bertambah) | Ada (kode; perlu uji antrean panjang) |
+| Kecepatan dan pitch | Ada (kode; perlu uji rentang dan persistensi) |
+| Auto-pause saat telepon atau volume nol | Ada sebagian (mute/volume nol; interupsi telepon belum diverifikasi) |
 | Kualitas audio: Low/Medium/High (Opus/AAC), Wi-Fi/data seluler/unduhan | Ada (kode) |
 | Pemutar file lokal (MP3, FLAC, dll.) | Bangun |
 | Radio internet | Bangun |
@@ -29,11 +29,11 @@ Auvalys, Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfoniu
 |---|---|
 | Equalizer 10 band + AutoEq | Basis |
 | Equalizer parametrik penuh, preset per perangkat keluaran | Bangun |
-| ReplayGain dan normalisasi | Bangun |
-| USB DAC bit-perfect hingga 24-bit/192 kHz | Bangun (Fase 1) |
+| ReplayGain dan normalisasi | Ada sebagian (normalisasi; ReplayGain terukur belum ditemukan) |
+| USB DAC bit-perfect hingga 24-bit/192 kHz | Ada sebagian (deteksi/routing USB dan format AudioTrack; bit-perfect dan format sink belum terbukti) |
 | Sumber lossless (akun milik pengguna) | Bangun (Fase 2) |
 | Crossfeed, bass, virtual surround | Bangun |
-| Penampil jalur sinyal (dari file sampai perangkat) | Pembeda |
+| Penampil jalur sinyal (dari file sampai perangkat) | Ada (kode; metadata stream, route, dan format input AudioTrack; sink DAC tetap unknown) |
 
 ## 3. Lirik
 | Fitur | Status |
@@ -41,7 +41,7 @@ Auvalys, Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfoniu
 | Lirik tersinkron per baris | Basis |
 | Lirik per kata (word-by-word) | Bangun |
 | Beberapa penyedia lirik (LRCLIB, LRC Red, KuGou, NetEase, Better Lyrics, Spotify) | Ada (kode) |
-| Terjemahan dan romanisasi | Bangun |
+| Terjemahan dan romanisasi | Ada (kode; perlu uji penyedia/locale dan layanan AI) |
 | Lirik offline, editor lirik | Bangun |
 | Kartu lirik untuk dibagikan sebagai gambar | Bangun |
 
@@ -52,12 +52,12 @@ Auvalys, Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfoniu
 | Impor playlist Spotify | Ada (kode; perlu uji akun nyata) |
 | Impor langsung playlist YouTube Music dan berkas M3U | Bangun |
 | Playlist pintar berbasis aturan | Bangun |
-| Statistik harian/mingguan/bulanan dan ringkasan tahunan Sonavia Wrapped | Bangun |
-| Wrapped: top tracks/artists/albums, genre, listening calendar, discovery, personality cards | Bangun |
-| Wrapped: shareable story cards, year playlist, all-time recap, year-over-year | Bangun |
-| Streak mendengarkan dan milestone | Bangun |
+| Statistik harian/mingguan/bulanan dan ringkasan tahunan Sonavia Wrapped | Ada sebagian (YTD dan kartu dasar; All-Time/periode lengkap belum) |
+| Wrapped: top tracks/artists/albums, genre, dan personality cards | Ada sebagian (kartu dasar); kalender/discovery perlu implementasi atau verifikasi |
+| Wrapped: shareable story cards, year playlist, all-time recap, year-over-year | Ada sebagian (poster gambar dapat disimpan/dibagikan); playlist, All-Time, YoY belum |
+| Streak mendengarkan dan milestone | Bangun (tracking audible time belum akurat) |
 | Riwayat dengar, Most Played | Ada (kode) |
-| Pengenal lagu | Bangun |
+| Pengenal lagu | Ada (kode; perlu uji izin mikrofon dan layanan) |
 | Editor tag | Bangun |
 | Pustaka waktu (Library Time Machine) | Pembeda |
 
@@ -66,8 +66,8 @@ Auvalys, Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfoniu
 |---|---|
 | Listen Together | Basis |
 | Jam Bersama (antrean bersama, suara, voting) | Pembeda |
-| Scrobble Last.fm dan ListenBrainz | Bangun |
-| Discord Rich Presence | Ada (kode; Full Build + Client ID; perlu uji akun nyata) |
+| Scrobble Last.fm dan ListenBrainz | Ada (kode; perlu API credentials/akun nyata) |
+| Discord Rich Presence dan OAuth Account Linking | Ada (kode OAuth PKCE + RPC; perlu uji akun nyata) |
 | Chromecast dan Cast (full build + Google Play services) | Ada (kode) |
 
 ## 6. Offline
@@ -75,18 +75,18 @@ Auvalys, Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfoniu
 |---|---|
 | Unduh lagu dan playlist | Ada (kode) |
 | Cache lagu dengan batas ukuran | Ada (kode) |
-| Cadangan dan pulihkan data | Bangun |
+| Cadangan dan pulihkan data | Ada sebagian (backup otomatis ZIP; alur restore belum ditemukan) |
 
 ## 7. Perangkat dan sistem
 | Fitur | Status |
 |---|---|
-| Widget Now Playing: horizontal 4:1 dengan progress yang bergerak dan kontrol | Ada (kode; perlu koreksi/validasi) |
+| Widget Now Playing: horizontal 4:1 dengan progress yang bergerak dan kontrol | Ada (kode; perlu uji launcher/performa) |
 | Widget Now Playing: square 2:2 dengan artwork besar dan frame | Ada (layout adaptif di kode; perlu provider/preview tersendiri dan uji launcher) |
 | Widget Playlists dan Listening Insights | Ada (kode; perlu preview aktual dan uji launcher) |
-| Widget tambahan: Lyrics, Favorites, Recently Played, Quick Controls, Listening Stats | Bangun |
-| Preview khusus untuk setiap widget dan ukuran (legacy preview + Android 12+ preview layout + Android 15 generated preview bila relevan) | Bangun |
-| Android Auto | Bangun |
-| Quick settings tile | Bangun |
+| Widget tambahan: Lyrics, Favorites, Recently Played, Quick Controls, Listening Stats | Bangun (provider tambahan belum dibuat) |
+| Preview khusus untuk setiap widget dan ukuran (legacy preview + Android 12+ preview layout + Android 15 generated preview bila relevan) | Ada sebagian (Turntable Wide, Cover, Compact, Playlists, Insights) |
+| Android Auto | Ada (kode; perlu head unit nyata) |
+| Quick settings tile | Ada (kode; tile pengenalan lagu, bukan kontrol pemutar) |
 | Wear OS | Opsional |
 
 ## 8. Tampilan
@@ -95,14 +95,14 @@ Auvalys, Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfoniu
 | Tema gelap/terang, warna dinamis sistem/wallpaper dan aksen sampul pemutar | Ada (kode) |
 | Wajah Sonavia (UI baru sesuai Sonavia Kit) | Bangun (Fase 0.5) |
 | Beberapa desain pemutar | Bangun |
-| Sampul album bergerak / Music Canvas | Bangun |
+| Sampul album bergerak / Music Canvas | Ada (kode Spotify Canvas dan artwork bergerak AM; perlu uji ketersediaan sumber) |
 | Tema widget, frame tipis, sudut membulat, dan opsi transparansi | Bangun |
 
-## Catatan pemeriksaan source (20 Desember 2026; baseline sebelum gelombang pekerjaan baru)
+## Catatan pemeriksaan source (26 Desember 2026; audit backlog terbaru)
 
 Pemeriksaan dilakukan pada kode di branch `main`, bukan hanya berdasarkan README atau klaim upstream:
 
-- **Pemutaran:** `CrossfadeExoPlayerAdapter.kt` menyiapkan track berikutnya melalui precache dan memakai `SilenceSkippingAudioProcessor`/properti `skipSilenceEnabled`. Ini menunjukkan jalur implementasi transisi dan skip silence; hasil gapless tetap perlu diuji di perangkat.
+- **Pemutaran:** `CrossfadeExoPlayerAdapter.kt` menyiapkan track berikutnya melalui precache dan memakai `SilenceSkippingAudioProcessor`; `MediaServiceHandlerImpl.kt` juga mengisi antrean tanpa akhir, mengatur `playbackSpeed` dan `pitch`, serta menghubungkan `PauseWhenMuted`. Gapless, mute dan panggilan telepon tetap perlu diuji di perangkat.
 - **Sleep timer:** `core/data/.../SleepTimer.kt` mendukung durasi menit, hitungan lagu, dan akhir antrean, dengan fade sebelum pause. `MediaServiceHandlerImpl.kt` menghubungkannya ke player.
 - **Antrean:** `QueueEntity.kt`, `DataStoreManagerImpl.kt`, dan `MediaServiceHandlerImpl.kt` memuat penyimpanan/pemulihan antrean; `ExoPlayerAdapter.kt` menyediakan insert dan pemindahan item.
 - **Kualitas audio:** `Config.kt` menyediakan Low, Medium, High Opus, dan High AAC; `MediaQualityViewModel.kt` menyimpan pilihan streaming Wi-Fi, data seluler, dan unduhan.
@@ -110,8 +110,8 @@ Pemeriksaan dilakukan pada kode di branch `main`, bukan hanya berdasarkan README
 - **Impor:** `ImportRepositoryImpl.kt` membaca ekspor JSON dan link-file JSON, lalu mencocokkan track ke YouTube Music. Tidak ditemukan parser M3U atau impor langsung playlist YouTube Music dari URL, sehingga keduanya tetap **Bangun**.
 - **Riwayat/Most Played:** `AnalyticsViewModel.kt` mengambil event pemutaran dan daftar top tracks/artists/albums dari repository analytics.
 - **Cast:** `cast/Cast.kt` dan `CastHandoffManager.kt` mengimplementasikan Cast; ketersediaannya bergantung pada full build dan Google Play services.
-- **Widget Android:** `TurntableWidget`, `PlaylistsWidget`, dan `ListeningInsightsWidget` sudah terdaftar sebagai tiga widget layar utama. Label dan deskripsinya mengikuti bahasa Indonesia; hasil aktual tetap perlu diperiksa pada launcher perangkat.
-- **Discord Rich Presence:** `RichPresenceClient` memilih jalur OAuth PKCE untuk Full build dan jalur token untuk FOSS. Full build memerlukan `SONAVIA_DISCORD_CLIENT_ID` serta Redirect URI `sonavia://discord-auth`; kode yang ada bukan bukti bahwa akun Discord sudah berhasil tersambung.
+- **Widget Android:** `TurntableWidget`, `TurntableCompactWidgetReceiver`, `TurntableCoverWidgetReceiver`, `PlaylistsWidgetReceiver`, dan `ListeningInsightsWidgetReceiver` terdaftar. Provider compact 2x1 ditambahkan pada commit `b4125cc`; build Debug #179 berhasil. Launcher Vivo dan interaksi cold-start belum diuji.
+- **Discord:** OAuth PKCE, refresh token, callback `discord-1585970539988779040:/authorize/callback`, dan RPC sudah ada. Ikon activity diarahkan ke logo resmi Sonavia. Discord Social SDK native belum terintegrasi; perlu SDK resmi dan evaluasi kelayakan/ketentuan integrasi aplikasi native.
 - **Unduhan/cache:** `DownloadUtils.kt`, `MusicDownloadService.kt`, dan `PlaylistScreen.kt` memuat alur unduhan; `SettingScreen.kt` menyediakan batas cache melalui `LIMIT_CACHE_SIZE` (100 MB sampai 32 GB atau tanpa batas).
 - **Tema:** `Theme.kt` menyediakan mode gelap/terang/sistem dan sumber warna wallpaper; `NowPlayingScreen.kt` menghasilkan palet dari artwork untuk warna latar pemutar.
 
@@ -124,14 +124,14 @@ Pemeriksaan dilakukan pada kode di branch `main`, bukan hanya berdasarkan README
 | Music Canvas: artwork motion ringan dan visualizer opsional | Bangun |
 | Song recognition dari mikrofon dengan persetujuan eksplisit | Ada (kode; perlu uji layanan/privasi) |
 | Dynamic Island / floating now-playing (Android: overlay hanya jika diaktifkan dan izin sesuai) | Bangun |
-| Tempo, pitch, playback speed, sleep alarm | Bangun |
+| Tempo, pitch, playback speed, sleep alarm | Ada sebagian (pitch, speed, sleep timer; tempo terpisah belum) |
 | Radio/stream URL dan podcast sebagai sumber opsional | Bangun |
 | Smart playlists berbasis aturan dan mood | Bangun |
 | Playlist import M3U/CSV/JSON dan layanan lain sesuai API/ToS | Bangun |
-| Sonavia Connect: sinkronisasi LAN/QR dan desktop companion | Ada (kode sebagian; perlu audit keamanan dan uji) |
-| Backup/restore terenkripsi, export/import library | Bangun |
-| Android Auto, Quick Settings Tile, lock-screen surfaces | Bangun |
-| Listen Together, voting queue, scrobbling | Sebagian ada; perlu audit per integrasi |
+| Sonavia Connect: sinkronisasi LAN/QR dan desktop companion | Ada sebagian (Login Sync + Library Sync; perlu uji antarperangkat dan audit keamanan) |
+| Backup/restore terenkripsi, export/import library | Ada sebagian (auto-backup ZIP; restore terenkripsi dan export library belum) |
+| Android Auto, Quick Settings Tile, lock-screen surfaces | Ada sebagian (Android Auto + Recognition Tile + MediaSession; perlu uji perangkat) |
+| Listen Together, voting queue, scrobbling | Ada sebagian (kode Listen Together dan scrobbler; perlu uji sesi/akun nyata) |
 
 ## Dokumen spesifikasi pendukung
 - [Sonavia Wrapped](SONAVIA-WRAPPED.md): event model lokal, aturan hitung, privasi, story cards, dan acceptance criteria.
@@ -141,13 +141,15 @@ Pemeriksaan dilakukan pada kode di branch `main`, bukan hanya berdasarkan README
 Signal Path Inspector · Quality Ladder · Device Profiles · Jam Bersama · Harmonic Mix · Time Notes · Library Time Machine · Privacy Ledger (rincian di README).
 
 ## Urutan kerja (diperbarui)
-A. Stabilitas dan identitas: ikon notifikasi/monochrome, ikon Discord/art assets, widget 4:1 + 2:2, seluruh preview, progress akurat, dan uji launcher.
-B. Widget ecosystem: Lyrics, Favorites, Recently Played, Quick Controls; optimasi update, bitmap, dan ukuran.
-C. Sonavia Wrapped foundation: event schema, deduplikasi, durasi nyata, agregasi lokal, retention/privasi, year playlist, share cards, all-time recap. Data hanya sejak tracking aktif; tidak mengarang sejarah.
-D. Core player: local files, queue, smart playlists, speed/pitch, lyrics enhancements, tag editor.
-E. Sound Lab: Signal Path Inspector, output route/device profiles, parametric EQ, ReplayGain, USB DAC; klaim bit-perfect hanya setelah verifikasi perangkat.
-F. Integrations: Discord Social SDK/RPC sesuai dukungan resmi, scrobbling, Android Auto, backup, Sonavia Connect.
-G. Quality: performa, startup, battery, memory, accessibility, localization, crash/ANR, compatibility matrix.
+A. Widget ecosystem: variasi, ukuran, preview, dan interaksi launcher.
+B. Sonavia Wrapped: tracking akurat, statistik All-Time/periode, streak/kalender, privasi, story cards.
+C. Sound Lab: Signal Path Inspector, route USB DAC, format yang benar-benar terbaca; bit-perfect hanya setelah bukti.
+D. Pemutar dan pustaka: koleksi, antrean, playlist, metadata, lirik, sumber lossless resmi.
+E. Discord: ikon, Account Linking, dan Social SDK hanya jika paket/ketentuan resmi memungkinkan.
+F. Layanan Android: Last.fm, ListenBrainz, Android Auto, Quick Settings, Sonavia Connect, Listen Together, Music Canvas.
+G. Stabilitas: integrasi, performa, baterai, memori, crash/ANR, kompatibilitas, dan rilis.
+
+Wajah Sonavia 11 layar Prompt Stitch, mini player, dan bottom navigation tidak termasuk lingkup sesi ini sesuai instruksi terbaru.
 
 Setiap fitur diberi status Direncanakan / Dikerjakan / Ada (kode) / Build lolos / Terverifikasi perangkat / Terhambat. Jangan menaikkan status hanya karena UI atau kode sudah ada.
 

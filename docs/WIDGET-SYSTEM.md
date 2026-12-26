@@ -1,11 +1,12 @@
 # Sonavia Android Widget System
 
-Status: **Roadmap / implementation audit required**  
+Status: **Parsial** — provider Turntable Wide, Cover, Compact, Playlists, dan Listening Insights ada di source; ukuran lain serta uji launcher masih tertunda.  
 Reference research: Android App Widgets documentation, Auvalys, Musicolet, Oto Music, Spotify and Apple Music. References are used for feature patterns only; Sonavia must use its own brand and artwork.
 
 ## Existing widget providers
 
-- Turntable — now playing, adaptive layout currently includes a wide 4:1 row and square artwork/control composition.
+- Turntable — now playing, adaptive layout includes wide 4:1 and square 2x2 compositions.
+- Turntable Compact — dedicated 2x1 picker provider with compact title/artist and play/pause/next controls (added 26 Dec 2026; build verification pending on the full latest tree).
 - Playlists — now-playing header plus recent playlist/album artwork.
 - Listening Insights — listening statistics.
 
@@ -51,6 +52,7 @@ Each provider must define a truthful static preview layout, not reuse another wi
 
 - All widget providers appear in the system widget picker with correct Sonavia names and descriptions.
 - 2x2 Turntable is selectable as a distinct useful size and retains its artwork-led layout.
+- 2x1 Turntable Compact appears as a separate provider and its controls work from a cold start.
 - Wide Turntable shows a real progress snapshot and updates when track/position state changes without excessive refresh.
 - Each widget has its own correct preview on supported Android versions.
 - Resize behavior is tested on at least two launcher implementations, including the user's Vivo launcher when available.

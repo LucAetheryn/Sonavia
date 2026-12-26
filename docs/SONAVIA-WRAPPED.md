@@ -1,8 +1,17 @@
 # Sonavia Wrapped — Product & Data Specification
 
-Status: **Specification / not implemented yet**  
+Status: **Parsial** — YTD, kartu cerita dasar, poster share-image, event analytics, dan kontrol tracking lokal ada; model event dan statistik belum memenuhi seluruh acceptance criteria.  
 Owner: Sonavia  
 Product principle: local-first, private, explainable listening history.
+
+
+## Audit implementasi source (26 Desember 2026)
+
+- `WrappedViewModel` dan `WrappedScreen` sudah membentuk reel YTD dengan kartu opening, minutes, top tracks/artists/albums, clock, biggest day, type, decades, dan poster.
+- `WrappedShareCard` serta capture/save/share helper sudah menyediakan poster gambar yang bisa disimpan dan dibagikan.
+- Event analytics dan `PlaybackEventEntity` sudah ada; `SettingScreen` menyediakan toggle tracking lokal dan tindakan clear listening history.
+- Kesenjangan penting: pencatatan lokal saat transisi menggunakan posisi playhead dan ambang persentase, bukan durasi audible akumulatif. Seek/pause/buffering dan proses mati dapat membuat data tidak akurat; belum ada session ID/idempotensi sesuai spesifikasi ini.
+- All-Time, private session, pengecualian track/playlist, export history, streak/kalender yang andal, dan year-over-year belum selesai. Data historis sebelum tracking aktif tidak boleh dibuat ulang.
 
 ## Product goal
 
