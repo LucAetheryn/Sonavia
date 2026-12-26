@@ -102,6 +102,9 @@ import coil3.request.crossfade
 import com.eygraber.uri.toKmpUri
 import com.maxrave.common.ITAG
 import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.AnalyticsDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.WrappedDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDestination
@@ -932,9 +935,13 @@ fun SettingScreen(
                     )
                     if (showHub) {
                         SettingHubCard {
-                            SettingHubRow(SonaviaIcons.Profile, "Akun dan profil", "Profil, level pendengar, sinkron perangkat") { navController.navigate(SettingsSectionDestination("akun")) }
-                            SettingHubRow(SonaviaIcons.Play, "Pemutaran", "Kualitas, audio, lewati bagian sponsor") { navController.navigate(SettingsSectionDestination("pemutaran")) }
+                            SettingHubRow(SonaviaIcons.Profile, "Sonavia Connect", "Akun, profil, sinkron login dan pustaka antarperangkat") { navController.navigate(SettingsSectionDestination("akun")) }
+                            SettingHubRow(SonaviaIcons.Play, "Sound Lab", "Equalizer, efek audio, kualitas dan keluaran") { navController.navigate(SettingsSectionDestination("pemutaran")) }
                             SettingHubRow(SonaviaIcons.Lyrics, "Lirik", "Sumber lirik dan terjemahan") { navController.navigate(SettingsSectionDestination("lirik")) }
+                        }
+                        SettingHubCard {
+                            SettingHubRow(SonaviaIcons.Note, "Wrapped & statistik", "Ringkasan mendengarkan dan cerita tahunan") { navController.navigate(AnalyticsDestination) }
+                            SettingHubRow(SonaviaIcons.Profile, "Listen Together", "Dengarkan musik bersama dan kelola sesi") { navController.navigate(ListenTogetherDestination) }
                         }
                         SettingHubCard {
                             SettingHubRow(SonaviaIcons.Palette, "Tampilan", "Tema, warna, dan bentuk antarmuka") { navController.navigate(SettingsSectionDestination("tampilan")) }
