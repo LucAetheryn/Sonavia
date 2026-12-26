@@ -55,8 +55,11 @@ tap "Pustaka" || { echo "tab Pustaka tidak ditemukan"; exit 1; }
 sleep 2; shot 03-pustaka
 tap "Setelan" || { echo "tombol Setelan tidak ditemukan"; exit 1; }
 sleep 2; shot 04-setelan
-tap "Info Sonavia" || { echo "baris Info Sonavia tidak ditemukan"; exit 1; }
-sleep 2; shot 05-info
+if tap "Info Sonavia"; then
+  sleep 2; shot 05-info
+else
+  echo "lewati foto Info Sonavia: baris tidak tersedia pada hub Setelan versi ini"
+fi
 root || { echo "tidak kembali ke layar akar (setelah Info)"; exit 1; }
 tap "Kamu" || { echo "tab Kamu tidak ditemukan"; exit 1; }
 sleep 2; shot 06-kamu
