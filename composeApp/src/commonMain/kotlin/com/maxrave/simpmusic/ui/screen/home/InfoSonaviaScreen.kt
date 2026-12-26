@@ -28,6 +28,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -127,17 +130,23 @@ private fun InfoSonaviaContent(
         }
 
         InfoGroup {
-            InfoRow("Cari versi baru", "Dapatkan pembaruan terbaru Sonavia") { uri.openUri(HelpLinks.GITHUB_RELEASES) }
-            InfoRow("Laporkan masalah", "Bantu kami memperbaiki Sonavia") { uri.openUri(HelpLinks.GITHUB_ISSUES) }
-            InfoRow("Lisensi sumber terbuka", "Lihat lisensi dan informasi pihak ketiga", onCredits)
-            InfoRow("Widget", "Pratinjau dan cara menambahkan widget", onWidget)
+            InfoRow("Cari versi baru", "Dapatkan pembaruan terbaru Sonavia", "↻") { uri.openUri(HelpLinks.GITHUB_RELEASES) }
+            InfoRow("Laporkan masalah", "Bantu kami memperbaiki Sonavia", "!") { uri.openUri(HelpLinks.GITHUB_ISSUES) }
+            InfoRow("Lisensi sumber terbuka", "Lihat lisensi dan informasi pihak ketiga", "▤", onCredits)
+            InfoRow("Widget", "Pratinjau dan cara menambahkan widget", "▦", onWidget)
         }
 
         InfoCard {
             Text("K R E D I T  U P S T R E A M", color = colors.primary, fontFamily = FontFamily.Monospace, fontSize = 10.sp)
             Spacer(Modifier.height(8.dp))
             Text(
-                "Sonavia dibangun di atas proyek sumber terbuka SimpMusic oleh maxrave-dev di bawah GPL-3.0. Hak cipta upstream tetap milik penulis aslinya.",
+                buildAnnotatedString {
+                    append("Sonavia dibangun di atas proyek sumber terbuka ")
+                    withStyle(SpanStyle(color = colors.primary, fontWeight = FontWeight.SemiBold)) { append("SimpMusic") }
+                    append(" oleh ")
+                    withStyle(SpanStyle(color = colors.primary, fontWeight = FontWeight.SemiBold)) { append("maxrave-dev") }
+                    append(" di bawah GPL-3.0. Hak cipta upstream tetap milik penulis aslinya.")
+                },
                 color = colors.onSurface,
                 fontSize = 13.sp,
             )
@@ -187,7 +196,7 @@ private fun InfoGroup(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun InfoRow(title: String, subtitle: String, onClick: () -> Unit) {
+private fun InfoRow(title: String, subtitle: String, icon: String, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 13.dp),
@@ -197,7 +206,7 @@ private fun InfoRow(title: String, subtitle: String, onClick: () -> Unit) {
             Modifier.size(34.dp).clip(RoundedCornerShape(11.dp))
                 .background(colors.primary.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center,
-        ) { Text("›", color = colors.primary, fontSize = 21.sp) }
+        ) { Text(icon, color = colors.primary, fontSize = 15.sp) }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 16.sp)
