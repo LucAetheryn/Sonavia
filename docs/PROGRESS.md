@@ -2,7 +2,7 @@
 
 Tanggal audit: 26 Desember 2026  
 Repository: `LucAetheryn/Sonavia` · branch `main`  
-Baseline rilis: `2.9.3` · versionCode `70`  
+Versi kerja: `2.9.5` · versionCode `72`  
 Target package: `app.sonavia`
 
 ## Ruang lingkup
@@ -241,3 +241,34 @@ Ruang lingkup lanjutan dalam satu rangkaian pengerjaan: audit penemuan fitur/nav
 - `applicationId=app.sonavia`, signing key, database pengguna dan workflow publikasi tidak diubah.
 - Tidak ada rilis yang dipublikasikan.
 - Semua perubahan di atas adalah implementasi kode, bukan bukti uji perangkat fisik.
+
+## Sesi 27 Desember 2026 — Listening Receipt & branding
+
+HEAD kode tervalidasi: `fc58180221305bae129047a2e842ad272444dabb` (berasal dari HEAD paralel `f8a5a88`; package tetap `app.sonavia`). Tidak ada perubahan pada 11 layar Prompt Stitch, mini player, bottom navigation, widget, Discord Activity, atau ikon notifikasi.
+
+| Item | Status | Bukti / sisa |
+|---|---|---|
+| A. Merek pada struk/kartu/share | PARSIAL | Listening Receipt tetap bertajuk SONAVIA; footer barcode bertuliskan Sonavia; prefix ekspor `Sonavia_receipt`. Teks upstream pada resource default, `values-id`, dan `values-in` dibersihkan. Label tautan komunitas Reddit dibuat generik karena belum ada tujuan komunitas Sonavia resmi. Sweep seluruh locale non-Indonesia belum selesai; nama key resource lama masih ada tetapi nilainya sudah Sonavia. |
+| B. Jenis struk | BUILD MENUNGGU | Selector Lagu/Artis/Album. Lagu memakai `SUM(listenedSecond)` dari query playback; Artis dan Album memakai playCount yang memang tersedia. Tidak membuat durasi artis/album palsu. |
+| C. Periode & panjang | BUILD MENUNGGU | Pilihan 7 hari, 4 minggu, 6 bulan, Tahun ini, Semua waktu; 5/10/20 baris. Semua waktu memakai batas bawah 1 Jan 2000 karena query analytics yang tersedia tidak menyediakan timestamp event tertua. |
+| D. Tampilan | BUILD MENUNGGU | Putih (tekstur), Ivory hangat, Gelap (warna tinta dari MaterialTheme); nama item max 2 baris + ellipsis; kolom total diberi lebar tetap; konten struk tumbuh sesuai jumlah baris. |
+| E. Unit test | PARSIAL | `ListeningReceiptTest.kt` ditambahkan untuk format waktu, nama/feat, rentang tanggal, agregasi play count/listened seconds, dan batas 2 baris. Task unit test belum dijalankan; workflow existing hanya assemble APK dan screenshot. Jalankan `:composeApp:jvmTest` sebelum menandai TERUJI. |
+| F. Foto CI | BUILD MENUNGGU | Route preview data contoh offline untuk 9 kombinasi jenis × tema ditambahkan. Skrip screenshot mengambil sembilan foto tersebut; langkah Info Sonavia dilewati bila baris tidak ditemukan. Foto belum diperiksa karena workflow debug masih menunggu. |
+
+### Workflow yang harus dipantau
+
+- Debug #225: `52012522617` — https://github.com/LucAetheryn/Sonavia/actions/runs/52012522617
+- Rilis uji #130: `52012522552` — https://github.com/LucAetheryn/Sonavia/actions/runs/52012522552
+- Keduanya berjalan untuk commit kode `fc58180`. Rilis tidak dipublikasikan; artifact hanya diunggah jika build berhasil dan keystore tetap tervalidasi.
+- Jangan berikan APK sebelum build rilis uji selesai. Setelah berhasil, periksa SHA-256 sertifikat APK terhadap sertifikat rilis 2.9.4, verifikasi versionCode 72, lalu bagikan APK ARM64. Instalasi update di perangkat fisik belum diuji.
+
+### Checklist perangkat setelah APK tersedia
+
+1. Pasang APK 2.9.5 langsung di atas 2.9.4 tanpa uninstall; pastikan package ID dan sertifikat sama.
+2. Buka Analytics/Wrapped, buka struk, coba Lagu/Artis/Album; uji semua periode dan panjang 5/10/20.
+3. Uji tema Putih/Ivory/Gelap pada tema aplikasi terang dan gelap.
+4. Pastikan data sedikit menampilkan hanya baris tercatat lalu pesan pengisi; data nol menampilkan “Belum cukup data”.
+5. Bagikan gambar ke WhatsApp/Telegram/Drive; pastikan gambar tidak terpotong, kolom total utuh, judul SONAVIA dan teks Sonavia di bawah barcode, serta nama file `Sonavia_receipt`.
+6. Pastikan widget 2x2/4x1/2x1, Favorit, Wrapped YTD, Discord Activity, mini player, navigasi, dan animasi tetap berfungsi.
+
+Asumsi: periode Semua waktu memakai 1 Jan 2000 sebagai batas query praktis; jumlah putar artis/album adalah agregasi yang tersedia, bukan estimasi durasi. Preview CI menggunakan fixture statis dan tidak pernah menjadi data pengguna.
