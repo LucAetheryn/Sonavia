@@ -65,6 +65,16 @@ tap "Kamu" || { echo "tab Kamu tidak ditemukan"; exit 1; }
 sleep 2; shot 06-kamu
 
 # pratinjau data contoh (tanpa internet): sonavia://preview/<kind>
+for kind in tracks artists albums; do
+  for theme in white ivory dark; do
+    preview="receipt-$kind-$theme"
+    timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/$preview" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
+    sleep 5; anr
+    shot "$preview"
+    adb shell input keyevent 4; sleep 2
+  done
+done
+
 for kind in player jalur bersama spotify masuk akun pspotify bagian; do
   timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/$kind" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
   sleep 6; anr

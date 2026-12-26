@@ -227,6 +227,56 @@ internal fun ReceiptEntryCard(
 }
 
 @Composable
+
+@Composable
+internal fun SonaviaReceiptPreview(kindName: String, themeName: String) {
+    val kind = when (kindName) {
+        "artists" -> ReceiptKind.ARTISTS
+        "albums" -> ReceiptKind.ALBUMS
+        else -> ReceiptKind.TRACKS
+    }
+    val theme = when (themeName) {
+        "ivory" -> ReceiptPaperTheme.IVORY
+        "dark" -> ReceiptPaperTheme.DARK
+        else -> ReceiptPaperTheme.WHITE
+    }
+    val rows = when (kind) {
+        ReceiptKind.TRACKS -> listOf(
+            ReceiptLine("8", 8, "Midnight City - M83", "5:42:18", 20_538L),
+            ReceiptLine("6", 6, "A Walk - Tycho", "3:14:09", 11_649L),
+            ReceiptLine("4", 4, "Intro - The xx", "1:06:32", 3_992L),
+        )
+        ReceiptKind.ARTISTS -> listOf(
+            ReceiptLine("1", 18, "M83", "18", 0L),
+            ReceiptLine("2", 12, "Tycho", "12", 0L),
+            ReceiptLine("3", 9, "The xx", "9", 0L),
+        )
+        ReceiptKind.ALBUMS -> listOf(
+            ReceiptLine("1", 8, "Hurry Up, We're Dreaming - M83", "8", 0L),
+            ReceiptLine("2", 6, "Awake - Tycho", "6", 0L),
+            ReceiptLine("3", 4, "xx - The xx", "4", 0L),
+        )
+    }
+    val receipt = ListeningReceipt(
+        period = "7 HARI TERAKHIR",
+        orderNumber = 42L,
+        name = "SONAVIA LISTENER",
+        printedOn = now().date,
+        lines = rows,
+        amountHeader = if (kind == ReceiptKind.TRACKS) "DUR." else "PLAYS",
+        totalLabel = if (kind == ReceiptKind.TRACKS) "TOTAL TIME" else "TOTAL PLAYS",
+        totalValue = if (kind == ReceiptKind.TRACKS) receiptTotal(rows.sumOf { it.totalSeconds }) else rows.sumOf { it.plays }.toString(),
+        lineLimit = 5,
+        seed = 0x534F4E41,
+    )
+    Column(
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).background(MaterialTheme.colorScheme.background).padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        ListeningReceiptPaper(receipt = receipt, paperTheme = theme)
+    }
+}
+
 private fun listeningReceipt(uiState: AnalyticsUiState, accountName: String?, kind: ReceiptKind = ReceiptKind.TRACKS, lineLimit: Int = 10): ListeningReceipt {
     val allLines = when (kind) {
         ReceiptKind.TRACKS -> uiState.topTracks.data.orEmpty().map { (played, song) ->

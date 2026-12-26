@@ -28,6 +28,15 @@ import com.maxrave.simpmusic.viewModel.NowPlayingScreenData
 @Composable
 fun SonaviaPreviewScreen(kind: String) {
     when (kind) {
+        "receipt-tracks-white" -> com.maxrave.simpmusic.ui.screen.home.analytics.SonaviaReceiptPreview("tracks", "white")
+        "receipt-tracks-ivory" -> com.maxrave.simpmusic.ui.screen.home.analytics.SonaviaReceiptPreview("tracks", "ivory")
+        "receipt-tracks-dark" -> com.maxrave.simpmusic.ui.screen.home.analytics.SonaviaReceiptPreview("tracks", "dark")
+        "receipt-artists-white" -> com.maxrave.simpmusic.ui.screen.home.analytics.SonaviaReceiptPreview("artists", "white")
+        "receipt-artists-ivory" -> com.maxrave.simpmusic.ui.screen.home.analytics.SonaviaReceiptPreview("artists", "ivory")
+        "receipt-artists-dark" -> com.maxrave.simpmusic.ui.screen.home.analytics.SonaviaReceiptPreview("artists", "dark")
+        "receipt-albums-white" -> com.maxrave.simpmusic.ui.screen.home.analytics.SonaviaReceiptPreview("albums", "white")
+        "receipt-albums-ivory" -> com.maxrave.simpmusic.ui.screen.home.analytics.SonaviaReceiptPreview("albums", "ivory")
+        "receipt-albums-dark" -> com.maxrave.simpmusic.ui.screen.home.analytics.SonaviaReceiptPreview("albums", "dark")
         "player" -> SonaviaPlayerPreview()
         "jalur" -> {
             SonaviaPlayerPreview()
