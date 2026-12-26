@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -129,7 +130,7 @@ fun NowPlayingContentSonavia(
                 SonaviaArtwork(state.screenData.thumbnailURL, artworkSize, colors.surfaceContainerLow, colors.outlineVariant)
                 Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SonaviaTrackDetails(state, actions)
-                    SonaviaProgress(state, actions, showSignalPath)
+                    SonaviaProgress(state, actions) { showSignalPath = true }
                 }
                 SonaviaTransportControls(state, actions)
                 SonaviaPlayerUtilities(actions)
@@ -140,7 +141,7 @@ fun NowPlayingContentSonavia(
 
 @Composable
 private fun SonaviaPlayerHeader(
-    playlistName: String,
+    playlistName: String?,
     onDismiss: () -> Unit,
     onMore: () -> Unit,
 ) {
@@ -157,7 +158,7 @@ private fun SonaviaPlayerHeader(
                 letterSpacing = 1.6.sp,
             )
             Text(
-                playlistName.ifBlank { "Sonavia" },
+                playlistName?.takeIf { it.isNotBlank() } ?: "Sonavia",
                 color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -173,7 +174,7 @@ private fun SonaviaPlayerHeader(
 
 @Composable
 private fun SonaviaArtwork(
-    thumbnailUrl: String,
+    thumbnailUrl: String?,
     size: androidx.compose.ui.unit.Dp,
     surface: Color,
     border: Color,
