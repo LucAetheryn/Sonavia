@@ -20,7 +20,6 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
-import androidx.glance.layout.defaultWeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
@@ -77,7 +76,7 @@ class FavoritesWidget : GlanceAppWidget(), KoinComponent {
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text("♪", style = TextStyle(color = ColorProvider(Color(0xFFFF6A45)), fontSize = 16.sp))
-                                Column(modifier = GlanceModifier.defaultWeight().padding(start = 8.dp)) {
+                                Column(modifier = GlanceModifier.fillMaxWidth().padding(start = 8.dp)) {
                                     Text(song.title, maxLines = 1, style = TextStyle(color = ColorProvider(Color(0xFFE8EEF1)), fontSize = 11.sp, fontWeight = FontWeight.Medium))
                                     Text(song.artistName?.joinToString().orEmpty().ifBlank { "Artis tidak diketahui" }, maxLines = 1, style = TextStyle(color = ColorProvider(Color(0xFF8FA0AA)), fontSize = 9.sp))
                                 }
