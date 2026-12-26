@@ -38,14 +38,19 @@ for i in 1 2 3 4; do
 done
 shot 01-beranda
 
-tap "Cari" "Search" "Pencarian" || adb shell input tap 824 2231; sleep 2; shot 02-cari
+# Tombol Cari adalah ikon mandiri di kanan bilah navigasi (tidak punya label teks).
+# Koordinat berasal dari bounds klik emulator Pixel 6 pada resolusi 1080x2400.
+adb shell input tap 950 2230; sleep 3; shot 02-cari
 adb shell input keyevent 4; sleep 3; anr
-tap "Pustaka" "Library" || adb shell input tap 577 2231; sleep 2; shot 03-pustaka
-tap "Setelan" "Pengaturan" "Settings"; shot 04-setelan
-tap "Profil";  shot 05-profil
-adb shell input keyevent 4; sleep 2
-tap "Info Sonavia"; shot 06-info
-adb shell input keyevent 4; sleep 2
+tap "Pustaka" || { echo "tab Pustaka tidak ditemukan"; exit 1; }
+sleep 2; shot 03-pustaka
+tap "Setelan" || { echo "tombol Setelan tidak ditemukan"; exit 1; }
+sleep 2; shot 04-setelan
+tap "Info Sonavia" || { echo "baris Info Sonavia tidak ditemukan"; exit 1; }
+sleep 2; shot 05-info
+adb shell input keyevent 4; sleep 2; anr
+tap "Kamu" || { echo "tab Kamu tidak ditemukan"; exit 1; }
+sleep 2; shot 06-kamu
 
 # pratinjau data contoh (tanpa internet): sonavia://preview/<kind>
 for kind in player jalur bersama spotify masuk akun pspotify bagian; do

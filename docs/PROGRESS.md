@@ -84,3 +84,9 @@ Sesi ini mengikuti backlog A–G dari instruksi 26 Desember. Redesain 11 layar P
 - Perbaikan kode terarah pada commit audit ini: ikon Cari dibuat satu jalur tersambung tanpa detail aksen terpisah; judul tab Profil diganti menjadi “Kamu” serif dan tombol kembali dihapus karena tab adalah root.
 - Belum diklaim selesai: fondasi tombol/font/PlaceholderArt, layar lain, tema preview, akurasi Wrapped, file lokal/tag editor/playlist pintar, Social SDK, layanan perangkat, inspeksi foto, serta fingerprint sertifikat.
 - Asumsi: gunakan GitHub Git Data API untuk commit langsung ke main karena workspace lokal tidak memiliki checkout; gunakan identitas akun GitHub yang HEAD saat ini sudah buktikan cocok dengan Lucky Praditya. Tidak mengubah versionCode sampai ada rilis baru yang tervalidasi.
+
+### Bukti foto CI baseline eabc031
+
+- Artefak `screenshots` run Debug #187 diperiksa. `02-cari.png` berisi Profil/Kamu; `05-profil.png` berisi Setelan; `06-info.png` berisi Pustaka. Ini membuktikan navigasi skrip salah, bukan sekadar nama file.
+- `scripts/ci/screenshots.sh` diperbaiki agar mengetuk ikon Cari pada koordinat tombol yang benar, memakai label `Pustaka`/`Kamu`, dan mengambil Info Sonavia dari Setelan. Skrip sekarang gagal eksplisit bila elemen berlabel tidak ditemukan, agar tidak menyimpan layar yang salah dengan nama yang meyakinkan.
+- Tema terang/gelap dan pemeriksaan foto per layar belum ditambahkan; menunggu implementasi parameter tema preview yang aman tanpa mengubah preferensi pengguna.
