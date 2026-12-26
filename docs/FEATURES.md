@@ -6,7 +6,7 @@ Status: **Basis** = diwarisi dari SimpMusic · **Ada (kode)** = implementasi dit
 Prinsip: kita meniru *fungsi* yang umum, bukan tampilan atau kode aplikasi lain. Kode yang diadaptasi harus berlisensi kompatibel dan dikreditkan.
 
 ## Referensi (hanya dibaca dari halaman publik, bukan disalin)
-Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak ada sumber publik untuk Auvalys; fitur Auvalys hanya dari daftar yang Anda tulis sendiri.
+Auvalys, Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium, Musicolet, Oto Music, BlackPlayer, AIMP, USB Audio Player PRO, Spotify, Apple Music, YouTube Music, foobar2000, VLC, dan ListenBrainz. Daftar ini adalah peta riset awal; setiap fitur harus diverifikasi ke dokumentasi/sumber publik sebelum implementasi. Kita mengambil pola fungsi, bukan menyalin UI, kode, merek, atau aset.
 
 ## 1. Pemutaran
 | Fitur | Status |
@@ -52,7 +52,10 @@ Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak 
 | Impor playlist Spotify | Ada (kode; perlu uji akun nyata) |
 | Impor langsung playlist YouTube Music dan berkas M3U | Bangun |
 | Playlist pintar berbasis aturan | Bangun |
-| Statistik dan ringkasan tahunan | Bangun |
+| Statistik harian/mingguan/bulanan dan ringkasan tahunan Sonavia Wrapped | Bangun |
+| Wrapped: top tracks/artists/albums, genre, listening calendar, discovery, personality cards | Bangun |
+| Wrapped: shareable story cards, year playlist, all-time recap, year-over-year | Bangun |
+| Streak mendengarkan dan milestone | Bangun |
 | Riwayat dengar, Most Played | Ada (kode) |
 | Pengenal lagu | Bangun |
 | Editor tag | Bangun |
@@ -77,7 +80,11 @@ Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak 
 ## 7. Perangkat dan sistem
 | Fitur | Status |
 |---|---|
-| Widget layar utama | Ada (kode; 3 widget Android) |
+| Widget Now Playing: horizontal 4:1 dengan progress yang bergerak dan kontrol | Ada (kode; perlu koreksi/validasi) |
+| Widget Now Playing: square 2:2 dengan artwork besar dan frame | Ada (layout adaptif di kode; perlu provider/preview tersendiri dan uji launcher) |
+| Widget Playlists dan Listening Insights | Ada (kode; perlu preview aktual dan uji launcher) |
+| Widget tambahan: Lyrics, Favorites, Recently Played, Quick Controls, Listening Stats | Bangun |
+| Preview khusus untuk setiap widget dan ukuran (legacy preview + Android 12+ preview layout + Android 15 generated preview bila relevan) | Bangun |
 | Android Auto | Bangun |
 | Quick settings tile | Bangun |
 | Wear OS | Opsional |
@@ -88,9 +95,10 @@ Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfonium. Tidak 
 | Tema gelap/terang, warna dinamis sistem/wallpaper dan aksen sampul pemutar | Ada (kode) |
 | Wajah Sonavia (UI baru sesuai Sonavia Kit) | Bangun (Fase 0.5) |
 | Beberapa desain pemutar | Bangun |
-| Sampul album bergerak | Bangun |
+| Sampul album bergerak / Music Canvas | Bangun |
+| Tema widget, frame tipis, sudut membulat, dan opsi transparansi | Bangun |
 
-## Catatan pemeriksaan source (20 Desember 2026)
+## Catatan pemeriksaan source (20 Desember 2026; baseline sebelum gelombang pekerjaan baru)
 
 Pemeriksaan dilakukan pada kode di branch `main`, bukan hanya berdasarkan README atau klaim upstream:
 
@@ -109,10 +117,34 @@ Pemeriksaan dilakukan pada kode di branch `main`, bukan hanya berdasarkan README
 
 **Batas audit:** status Ada (kode) hanya berarti jalur implementasi terlihat di source. Build Android, perilaku runtime, kualitas transisi gapless, Cast pada perangkat nyata, dan semua skenario unduhan belum diverifikasi dalam audit ini.
 
-## 9. Pembeda Sonavia
+## 9. Ekosistem fitur tambahan (hasil riset kompetitor)
+| Fitur | Status |
+|---|---|
+| Lirik per kata, terjemahan, romanisasi, chord, dan lyric cards | Bangun |
+| Music Canvas: artwork motion ringan dan visualizer opsional | Bangun |
+| Song recognition dari mikrofon dengan persetujuan eksplisit | Ada (kode; perlu uji layanan/privasi) |
+| Dynamic Island / floating now-playing (Android: overlay hanya jika diaktifkan dan izin sesuai) | Bangun |
+| Tempo, pitch, playback speed, sleep alarm | Bangun |
+| Radio/stream URL dan podcast sebagai sumber opsional | Bangun |
+| Smart playlists berbasis aturan dan mood | Bangun |
+| Playlist import M3U/CSV/JSON dan layanan lain sesuai API/ToS | Bangun |
+| Sonavia Connect: sinkronisasi LAN/QR dan desktop companion | Ada (kode sebagian; perlu audit keamanan dan uji) |
+| Backup/restore terenkripsi, export/import library | Bangun |
+| Android Auto, Quick Settings Tile, lock-screen surfaces | Bangun |
+| Listen Together, voting queue, scrobbling | Sebagian ada; perlu audit per integrasi |
+
+## 10. Pembeda Sonavia
 Signal Path Inspector · Quality Ladder · Device Profiles · Jam Bersama · Harmonic Mix · Time Notes · Library Time Machine · Privacy Ledger (rincian di README).
 
-## Urutan kerja
-0 basis dan merek → 0.5 Wajah Sonavia → 1 Signal Path Inspector + USB DAC → 2 lossless → 3 lirik per kata, EQ parametrik, ReplayGain, kecepatan/pitch → 4 file lokal, playlist pintar, statistik, scrobble → 5 Jam Bersama, Harmonic Mix, Time Notes, Time Machine, Privacy Ledger → 6 Android Auto, widget, cadangan.
+## Urutan kerja (diperbarui)
+A. Stabilitas dan identitas: ikon notifikasi/monochrome, ikon Discord/art assets, widget 4:1 + 2:2, seluruh preview, progress akurat, dan uji launcher.
+B. Widget ecosystem: Lyrics, Favorites, Recently Played, Quick Controls; optimasi update, bitmap, dan ukuran.
+C. Sonavia Wrapped foundation: event schema, deduplikasi, durasi nyata, agregasi lokal, retention/privasi, year playlist, share cards, all-time recap. Data hanya sejak tracking aktif; tidak mengarang sejarah.
+D. Core player: local files, queue, smart playlists, speed/pitch, lyrics enhancements, tag editor.
+E. Sound Lab: Signal Path Inspector, output route/device profiles, parametric EQ, ReplayGain, USB DAC; klaim bit-perfect hanya setelah verifikasi perangkat.
+F. Integrations: Discord Social SDK/RPC sesuai dukungan resmi, scrobbling, Android Auto, backup, Sonavia Connect.
+G. Quality: performa, startup, battery, memory, accessibility, localization, crash/ANR, compatibility matrix.
+
+Setiap fitur diberi status Direncanakan / Dikerjakan / Ada (kode) / Build lolos / Terverifikasi perangkat / Terhambat. Jangan menaikkan status hanya karena UI atau kode sudah ada.
 
 Setiap fase dianggap selesai hanya jika build lolos dan fiturnya diuji di perangkat.
