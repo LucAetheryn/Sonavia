@@ -2,6 +2,12 @@ name: Build APK rilis uji
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publikasikan APK rilis sebagai pra-rilis GitHub (perlu persetujuan eksplisit)"
+        required: false
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -88,8 +94,15 @@ jobs:
           name: sonavia-apk-validasi-tanpa-kunci-tetap
           path: androidApp/build/outputs/apk/release/*.apk
           retention-days: 7
+      - name: Unggah APK rilis bertanda tangan sebagai artefak
+        if: success() && steps.signing.outputs.ready == 'true' && inputs.publish != true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonavia-release-apk
+          path: androidApp/build/outputs/apk/release/*.apk
+          retention-days: 30
       - name: Terbitkan pra-rilis
-        if: success() && steps.signing.outputs.ready == 'true'
+        if: success() && steps.signing.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.publish == true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

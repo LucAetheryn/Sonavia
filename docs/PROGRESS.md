@@ -67,7 +67,10 @@ Sesi ini mengikuti backlog A–G dari instruksi 26 Desember. Redesain 11 layar P
 
 ## Catatan CI
 
+- Workflow Debug dan Release kini mengunggah APK sebagai artefak secara default. Publikasi pra-rilis hanya berjalan bila workflow_dispatch dijalankan dengan input `publish=true`; push ke `main` tidak lagi memublikasikan otomatis.
+- Pra-rilis `rilis-uji-terbaru` versi 2.9.3 / code 70 sempat dibuat oleh workflow lama sebelum guard publikasi ini diterapkan. Tidak dihapus.
+
 - Debug build commit `b4125cc`: workflow #179 sukses, APK artifact diunggah. Ini memvalidasi kode widget pada commit tersebut, bukan uji launcher.
-- Release build commit `b4125cc`: workflow #84 memvalidasi keystore pemilik, build R8 masih perlu status akhir.
-- Commit `fd6ec8c` adalah perubahan kode terakhir sebelum version bump; workflow terbaru perlu dipastikan selesai setelah antrean CI berjalan.
+- Release build commit `b4125cc`: workflow #84 berhasil (R8) dan pemeriksaan keystore pemilik berhasil; versi yang dibangun masih 2.9.3 / code 70.
+- Commit `fd6ec8c` memperbarui nama client ListenBrainz. Version bump dan dokumentasi ada di `d212b3b`; koreksi audit backup/restore ada di `08e32f4`. Workflow final masih menunggu antrean CI.
 - Jangan menyebut APK siap update-in-place sampai certificate fingerprint dibandingkan dan instalasi update diuji di perangkat.
