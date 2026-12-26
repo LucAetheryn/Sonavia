@@ -1384,15 +1384,15 @@ private fun NameField(
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                stringResource(Res.string.lt_display_name),
-                style = typo().bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                "Nama tampilan",
+                style = typo().titleSmall.copy(fontFamily = FontFamily.Serif),
+                color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
             )
             Text(
-                stringResource(Res.string.lt_required),
-                style = typo().bodySmall,
-                color = if (isMissing) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                "Wajib",
+                style = typo().labelSmall,
+                color = if (isMissing) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
             )
         }
         BasicTextField(
@@ -1407,7 +1407,8 @@ private fun NameField(
                     .height(54.dp)
                     .focusRequester(focusRequester)
                     .clip(ROW_SHAPE)
-                    .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.08f))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .border(1.dp, if (isMissing) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.outlineVariant, ROW_SHAPE)
                     .then(
                         if (isMissing) {
                             Modifier
@@ -1418,7 +1419,16 @@ private fun NameField(
                         },
                     ),
             decorationBox = { inner ->
-                Box(Modifier.fillMaxSize().padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) { inner() }
+                Box(Modifier.fillMaxSize().padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
+                    if (value.isEmpty()) {
+                        Text(
+                            "Nama yang dilihat semua orang di ruang",
+                            style = typo().bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    inner()
+                }
             },
         )
         if (isMissing) {
