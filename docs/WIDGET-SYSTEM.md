@@ -1,0 +1,58 @@
+# Sonavia Android Widget System
+
+Status: **Roadmap / implementation audit required**  
+Reference research: Android App Widgets documentation, Auvalys, Musicolet, Oto Music, Spotify and Apple Music. References are used for feature patterns only; Sonavia must use its own brand and artwork.
+
+## Existing widget providers
+
+- Turntable — now playing, adaptive layout currently includes a wide 4:1 row and square artwork/control composition.
+- Playlists — now-playing header plus recent playlist/album artwork.
+- Listening Insights — listening statistics.
+
+Existing code is not proof that every launcher exposes every useful size or that preview metadata works on all Android versions. Test on actual launchers and Android versions.
+
+## Target catalog
+
+| Widget | Minimum useful size | Primary content |
+|---|---:|---|
+| Turntable Wide | 4x1 | Artwork, title, artist, previous/play/next, favorite, progress |
+| Turntable Cover | 2x2 | Large cover, title/artist overlay, favorite and transport controls |
+| Turntable Compact | 2x1 | Compact title/artist and play/pause/next |
+| Playlist Shelf | 4x2 | Current track and recent playlists/albums |
+| Playlist Grid | 2x2 | Favorite playlists as cover tiles |
+| Listening Insights | 2x2 / 4x2 | Weekly minutes, top track, streak (only with enough data) |
+| Lyrics | 4x2 | Current synced line and next line; no network fetch in widget update |
+| Favorites | 2x2 / 4x2 | Favorite tracks with quick play |
+| Recently Played | 4x2 | Recent tracks and artwork |
+| Quick Controls | 2x1 / 4x1 | Shuffle, repeat, previous, play/pause, next |
+| Listening Calendar | 4x2 | Month heatmap from local statistics |
+
+## Design rules
+
+- Preserve the existing 2x2 Turntable cover composition; do not replace it with a generic player tile.
+- Use rounded outer corners and a subtle 1dp stroke. Keep the stroke inside the widget bounds and never cover artwork or touch targets.
+- The wide progress indicator must represent real playback position and duration. It must not be a fake looping animation.
+- Prefer event-driven widget updates. Do not refresh every second solely to animate a progress line; profile launcher cost and use a bounded cadence only if the platform and battery impact justify it.
+- Artwork decode sizes must be capped for widget dimensions and use shared image cache keys.
+- Provide content descriptions and sufficiently large touch targets.
+- Widget actions must remain functional from a cold app start where applicable.
+
+## Preview requirements
+
+Each provider must define a truthful static preview layout, not reuse another widget's preview:
+- `android:previewLayout` for Android versions that use layout previews.
+- `android:previewImage` only where needed for legacy launcher behavior.
+- Android 12+ `previewLayout` / `previewImage` behavior verified against current AppWidget docs.
+- Android 15 generated previews only when implemented through the documented API and supported by the app.
+- Provide meaningful preview artwork and labels; do not display live/private user listening data in a static preview.
+- Preview must match supported widget sizes and not imply controls or data unavailable in that size.
+
+## Acceptance checklist
+
+- All widget providers appear in the system widget picker with correct Sonavia names and descriptions.
+- 2x2 Turntable is selectable as a distinct useful size and retains its artwork-led layout.
+- Wide Turntable shows a real progress snapshot and updates when track/position state changes without excessive refresh.
+- Each widget has its own correct preview on supported Android versions.
+- Resize behavior is tested on at least two launcher implementations, including the user's Vivo launcher when available.
+- Cold-start actions, playback state, artwork loading, and empty-library states are tested.
+- Memory, battery, and update frequency are profiled before adding more widget providers.
