@@ -53,6 +53,9 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import com.maxrave.simpmusic.expect.ui.DesktopMiniPlayerClearance
 import com.maxrave.simpmusic.expect.ui.VerticalScrollBar
 import com.maxrave.simpmusic.extension.LeftToRight
@@ -402,6 +405,7 @@ fun AnalyticsScreen(
 
             if (isPortrait) {
                 item { QuickFactsSection(uiState, CONTENT_INSET, 2) }
+                item { DailyStreakSection(uiState, CONTENT_INSET) }
                 if (hasListeningYear) {
                     item { ListeningCalendarSection(uiState, CONTENT_INSET) }
                     item { MilestonesSection(uiState, CONTENT_INSET) }
@@ -429,7 +433,8 @@ fun AnalyticsScreen(
             } else {
                 // Full width, above the split: it is a reading about the whole period, and a
                 // strip across the top says that in a way a block inside one column cannot.
-                item { QuickFactsSection(uiState, LANDSCAPE_GUTTER + CONTENT_INSET, 4) }
+                item { QuickFactsSection(uiState, LANDSCAPE_GUTTER + CONTENT_INSET, 2) }
+                item { DailyStreakSection(uiState, LANDSCAPE_GUTTER + CONTENT_INSET) }
                 if (hasListeningYear) {
                     item { ListeningCalendarSection(uiState, LANDSCAPE_GUTTER + CONTENT_INSET) }
                     item { MilestonesSection(uiState, LANDSCAPE_GUTTER + CONTENT_INSET) }
@@ -1053,80 +1058,100 @@ private fun QuickFactsSection(
     gutter: Dp,
     columns: Int,
 ) {
-    val stats = uiState.stats.data ?: return
-    if (stats.isEmpty) return
-    val prev = uiState.previousStats
-    // Both of these are counts of PLAYS, which the label alone does not say: "Average per day: 22"
-    // and "Most active day: 101 · 10 Mar" read as bare magnitudes. The same word already labels the
-    // bars in DateRangeSection, so the unit is spelled the same way in both places.
-    val plays = stringResource(Res.string.lower_plays)
-    val facts =
-        listOf(
-            Triple(
-                stringResource(Res.string.total_listened_time),
-                formatListeningTime(stats.listenedSeconds),
-                percentDelta(stats.listenedSeconds, prev?.listenedSeconds),
-            ),
-            Triple(
-                stringResource(Res.string.analytics_avg_per_day),
-                "${stats.playsPerActiveDay} $plays",
-                percentDelta(stats.playsPerActiveDay.toLong(), prev?.playsPerActiveDay?.toLong()),
-            ),
-            Triple(
-                stringResource(Res.string.analytics_busiest_day),
-                stats.busiestDay?.let { "${stats.busiestDayPlays} $plays · ${formatChartDayShort(it)}" } ?: "—",
-                percentDelta(stats.busiestDayPlays.toLong(), prev?.busiestDayPlays?.toLong()),
-            ),
-            Triple(
-                stringResource(Res.string.artists),
-                "${stats.distinctArtists}",
-                percentDelta(stats.distinctArtists.toLong(), prev?.distinctArtists?.toLong()),
-            ),
-            // Sessions: a break over 30 minutes starts a new one; see listeningSessions.
-            Triple(
-                stringResource(Res.string.analytics_sessions),
-                "${stats.sessions}",
-                percentDelta(stats.sessions.toLong(), prev?.sessions?.toLong()),
-            ),
-            Triple(
-                stringResource(Res.string.analytics_longest_session),
-                stats.longestSessionDay?.let { "${formatListeningTime(stats.longestSessionSeconds)} · ${formatChartDayShort(it)}" } ?: "—",
-                null,
-            ),
-        )
+    val stats = uiState.stats.data
+    val start = uiState.periodStart
+    val end = uiState.periodEnd
+    val days = if (start != null && end != null) start.daysUntil(end) + 1 else uiState.dayRange.lengthInDays
+    val hasData = stats != null && !stats.isEmpty
+    val average = if (hasData) averagePlaysPerCalendarDay(stats.plays, start, end, days).toInt().toString() else "---"
+    val facts = listOf(
+        Triple("Total putar", if (hasData) stats.plays.toString() else "---", "↻"),
+        Triple("Waktu dengar", if (hasData) formatListeningTime(stats.listenedSeconds) else "---", "◷"),
+        Triple("Rata-rata per hari", average, "▦"),
+        Triple(
+            "Hari tersibuk",
+            if (hasData) stats.busiestDay?.let { "${formatChartDayShort(it)} · ${stats.busiestDayPlays}" } ?: "---" else "---",
+            "✦",
+        ),
+    )
     Column {
-        SectionHeader(stringResource(Res.string.analytics_quick_facts), gutter)
-        Spacer(Modifier.height(16.dp))
+        SectionHeader("FAKTA CEPAT", gutter)
+        Spacer(Modifier.height(12.dp))
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = gutter),
-            verticalArrangement = Arrangement.spacedBy(22.dp),
+            Modifier.fillMaxWidth().padding(horizontal = gutter),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            facts.chunked(columns).forEach { rowFacts ->
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    rowFacts.forEach { (label, value, delta) ->
+            facts.chunked(2).forEach { rowFacts ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    rowFacts.forEach { (label, value, glyph) ->
                         Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                            Modifier.weight(1f).clip(RoundedCornerShape(18.dp))
+                                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(18.dp))
+                                .padding(13.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Text(label, style = typo().bodySmall, maxLines = 2)
-                            Row(
-                                verticalAlignment = Alignment.Bottom,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                Text(value, style = typo().labelMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 2)
-                                if (delta != null) {
-                                    Text(
-                                        text = if (delta >= 0) "+$delta%" else "$delta%",
-                                        style = typo().bodySmall,
-                                        color = seed,
-                                        maxLines = 1,
-                                    )
-                                }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    value,
+                                    style = typo().titleLarge.copy(fontFamily = FontFamily.Serif, fontSize = 23.sp),
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                )
+                                Spacer(Modifier.weight(1f))
+                                Box(
+                                    Modifier.size(30.dp).clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.13f)),
+                                    contentAlignment = Alignment.Center,
+                                ) { Text(glyph, color = MaterialTheme.colorScheme.primary, fontSize = 15.sp) }
                             }
+                            Text(label, style = typo().bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                         }
                     }
-                    // Keeps a short final row aligned with the one above it.
-                    repeat(columns - rowFacts.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+        if (!hasData) {
+            Text(
+                "Belum cukup data",
+                style = typo().bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = gutter, vertical = 8.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DailyStreakSection(uiState: AnalyticsUiState, gutter: Dp) {
+    val today = remember { now().date }
+    val playsByDay = uiState.listeningYear.data?.playsByDay.orEmpty()
+    val streak = currentListeningStreak(playsByDay, today)
+    Column {
+        SectionHeader("RANGKAIAN HARIAN", gutter, trailing = "$streak hari")
+        if (playsByDay.isEmpty()) {
+            Text(
+                "Belum cukup data",
+                style = typo().bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = gutter, vertical = 8.dp),
+            )
+        } else {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = gutter),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                (13 downTo 0).forEach { offset ->
+                    val day = today.minus(DatePeriod(days = offset))
+                    val active = (playsByDay[day] ?: 0) > 0
+                    Box(
+                        Modifier.weight(1f).height(12.dp).clip(CircleShape)
+                            .background(
+                                if (active) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f),
+                            ),
+                    )
                 }
             }
         }
