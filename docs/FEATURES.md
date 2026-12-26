@@ -75,13 +75,13 @@ Auvalys, Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfoniu
 |---|---|
 | Unduh lagu dan playlist | Ada (kode) |
 | Cache lagu dengan batas ukuran | Ada (kode) |
-| Cadangan dan pulihkan data | Ada sebagian (backup otomatis ZIP; alur restore belum ditemukan) |
+| Cadangan dan pulihkan data | Ada (kode backup/restore manual + auto-backup ZIP; enkripsi dan pemulihan perlu diuji) |
 
 ## 7. Perangkat dan sistem
 | Fitur | Status |
 |---|---|
 | Widget Now Playing: horizontal 4:1 dengan progress yang bergerak dan kontrol | Ada (kode; perlu uji launcher/performa) |
-| Widget Now Playing: square 2:2 dengan artwork besar dan frame | Ada (layout adaptif di kode; perlu provider/preview tersendiri dan uji launcher) |
+| Widget Now Playing: square 2:2 dengan artwork besar dan frame | Ada (provider dan preview tersendiri; perlu uji launcher) |
 | Widget Playlists dan Listening Insights | Ada (kode; perlu preview aktual dan uji launcher) |
 | Widget tambahan: Lyrics, Favorites, Recently Played, Quick Controls, Listening Stats | Bangun (provider tambahan belum dibuat) |
 | Preview khusus untuk setiap widget dan ukuran (legacy preview + Android 12+ preview layout + Android 15 generated preview bila relevan) | Ada sebagian (Turntable Wide, Cover, Compact, Playlists, Insights) |
