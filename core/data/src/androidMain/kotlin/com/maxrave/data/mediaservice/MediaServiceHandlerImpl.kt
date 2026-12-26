@@ -1763,7 +1763,8 @@ internal class MediaServiceHandlerImpl(
             songRepository.getRelatedData(videoId).collect { response ->
                 when (response) {
                     is Resource.Success -> {
-                        loadMoreCatalog(response.data?.first?.toCollection(arrayListOf()) ?: arrayListOf())
+                        val related = response.data?.first.orEmpty()
+                        loadMoreCatalog(rankRelatedTracks(related).toCollection(arrayListOf()))
                         _queueData.update {
                             it.copy(
                                 data =
@@ -1884,6 +1885,20 @@ internal class MediaServiceHandlerImpl(
             }
             reorderShuffledQueue(player.getCurrentMediaTimeLine())
         }
+    }
+
+    /**
+     * Reorders YouTube's related catalogue using only this device's real listening history.
+     * The network result remains the cold-start fallback; no synthetic preference profile is created.
+     */
+    private suspend fun rankRelatedTracks(candidates: List<Track>): List<Track> {
+        if (candidates.size < 2) return candidates
+        val events = analyticsRepository.getPlaybackEventsByOffset(0, 250).first()
+        if (events.isEmpty()) return candidates
+        val ids = (events.map { it.videoId } + candidates.map { it.videoId }).distinct()
+        val songs = songRepository.getSongsByListVideoId(ids).first()
+        val likedIds = songRepository.getLikedSongs().first().map { it.videoId }.toSet()
+        return LocalRecommendationRanker.rank(candidates, events, songs, likedIds)
     }
 
     override suspend fun loadMoreCatalog(

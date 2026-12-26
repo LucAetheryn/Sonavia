@@ -196,3 +196,10 @@ Ruang lingkup lanjutan dalam satu rangkaian pengerjaan: audit penemuan fitur/nav
 - Menambahkan receiver, metadata provider 2x2 yang dapat diubah ukuran, preview picker, dan label Indonesia.
 - Tidak mengubah provider widget Cover 2x2 maupun Pemutar 4x1.
 - Build: MENUNGGU CI. Uji launcher, cold start, dan resize: BELUM DIUJI.
+
+
+## Rekomendasi radio lokal — 26 Desember 2026
+- Menambahkan ranker yang mengurutkan kandidat related berdasarkan rasio waktu dengar, quick skip, afinitas artis/genre dari metadata lagu lokal, dan sedikit bonus favorit; kandidat yang telah diputar berulang dibatasi skornya, serta maksimal dua kandidat berurutan per artis.
+- Diintegrasikan pada pemuatan katalog radio. Untuk pengguna baru/tidak ada history, urutan katalog asli dipertahankan.
+- Menambahkan fixture tests untuk cold start, afinitas artis/genre dari sesi dengar panjang, dan penalti quick-skip dengan bonus favorit.
+- Belum ada aksi UI "kurangi yang seperti ini" atau reset taste yang persisten; belum mengklaim rekomendasi lengkap. Build: MENUNGGU CI.
