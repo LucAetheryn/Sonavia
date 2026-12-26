@@ -229,8 +229,6 @@ internal fun ReceiptEntryCard(
 }
 
 @Composable
-
-@Composable
 internal fun SonaviaReceiptPreview(kindName: String, themeName: String) {
     val kind = when (kindName) {
         "artists" -> ReceiptKind.ARTISTS
@@ -244,19 +242,19 @@ internal fun SonaviaReceiptPreview(kindName: String, themeName: String) {
     }
     val rows = when (kind) {
         ReceiptKind.TRACKS -> listOf(
-            ReceiptLine("8", 8, "Midnight City - M83", "5:42:18", 20_538L),
-            ReceiptLine("6", 6, "A Walk - Tycho", "3:14:09", 11_649L),
-            ReceiptLine("4", 4, "Intro - The xx", "1:06:32", 3_992L),
+            ReceiptLine("8", 8, "Lagu Senja - Artis A", "5:42:18", 20_538L),
+            ReceiptLine("6", 6, "Langit Pagi - Artis B", "3:14:09", 11_649L),
+            ReceiptLine("4", 4, "Ruang Sunyi - Artis C", "1:06:32", 3_992L),
         )
         ReceiptKind.ARTISTS -> listOf(
-            ReceiptLine("1", 18, "M83", "18", 0L),
-            ReceiptLine("2", 12, "Tycho", "12", 0L),
-            ReceiptLine("3", 9, "The xx", "9", 0L),
+            ReceiptLine("1", 18, "Artis A", "18", 0L),
+            ReceiptLine("2", 12, "Artis B", "12", 0L),
+            ReceiptLine("3", 9, "Artis C", "9", 0L),
         )
         ReceiptKind.ALBUMS -> listOf(
-            ReceiptLine("1", 8, "Hurry Up, We're Dreaming - M83", "8", 0L),
-            ReceiptLine("2", 6, "Awake - Tycho", "6", 0L),
-            ReceiptLine("3", 4, "xx - The xx", "4", 0L),
+            ReceiptLine("1", 8, "Album Pertama - Artis A", "8", 0L),
+            ReceiptLine("2", 6, "Album Kedua - Artis B", "6", 0L),
+            ReceiptLine("3", 4, "Album Ketiga - Artis C", "4", 0L),
         )
     }
     val receipt = ListeningReceipt(
@@ -279,6 +277,7 @@ internal fun SonaviaReceiptPreview(kindName: String, themeName: String) {
     }
 }
 
+@Composable
 private fun listeningReceipt(uiState: AnalyticsUiState, accountName: String?, kind: ReceiptKind = ReceiptKind.TRACKS, lineLimit: Int = 10): ListeningReceipt {
     val allLines = when (kind) {
         ReceiptKind.TRACKS -> uiState.topTracks.data.orEmpty().map { (played, song) ->
