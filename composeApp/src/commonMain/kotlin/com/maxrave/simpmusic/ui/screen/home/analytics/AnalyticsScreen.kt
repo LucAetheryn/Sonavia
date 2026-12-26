@@ -1063,17 +1063,18 @@ private fun QuickFactsSection(
     val start = uiState.periodStart
     val end = uiState.periodEnd
     val days = if (start != null && end != null) start.daysUntil(end) + 1 else uiState.dayRange.lengthInDays
-    val hasData = stats != null && !stats.isEmpty
-    val average = if (hasData) averagePlaysPerCalendarDay(stats.plays, start, end, days).toInt().toString() else "---"
+    val usableStats = stats?.takeUnless { it.isEmpty }
+    val average = usableStats?.let {
+        averagePlaysPerCalendarDay(it.plays, start, end, days).toInt().toString()
+    } ?: "---"
+    val busiest = usableStats?.busiestDay?.let {
+        "${formatChartDayShort(it)} · ${usableStats.busiestDayPlays}"
+    } ?: "---"
     val facts = listOf(
-        Triple("Total putar", if (hasData) stats.plays.toString() else "---", "↻"),
-        Triple("Waktu dengar", if (hasData) formatListeningTime(stats.listenedSeconds) else "---", "◷"),
+        Triple("Total putar", usableStats?.plays?.toString() ?: "---", "↻"),
+        Triple("Waktu dengar", usableStats?.let { formatListeningTime(it.listenedSeconds) } ?: "---", "◷"),
         Triple("Rata-rata per hari", average, "▦"),
-        Triple(
-            "Hari tersibuk",
-            if (hasData) stats.busiestDay?.let { "${formatChartDayShort(it)} · ${stats.busiestDayPlays}" } ?: "---" else "---",
-            "✦",
-        ),
+        Triple("Hari tersibuk", busiest, "✦"),
     )
     Column {
         SectionHeader("FAKTA CEPAT", gutter)
@@ -1112,7 +1113,7 @@ private fun QuickFactsSection(
                 }
             }
         }
-        if (!hasData) {
+        if (usableStats == null) {
             Text(
                 "Belum cukup data",
                 style = typo().bodySmall,
