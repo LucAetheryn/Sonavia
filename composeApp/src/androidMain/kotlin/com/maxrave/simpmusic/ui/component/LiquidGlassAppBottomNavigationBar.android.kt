@@ -116,15 +116,17 @@ actual fun LiquidGlassAppBottomNavigationBar(
             BottomNavScreen.Profile,
             BottomNavScreen.Search,
         )
-    // Tabs shown in the sliding bar (Apple Music style); Search lives in its own FAB.
+    // Sonavia Kit shell: three persistent destinations in the capsule; Search is its own FAB.
+    // Mix and Analytics remain reachable from their own entry points, not the primary navigation.
     val barTabs =
-        listOfNotNull(
+        listOf(
             BottomNavScreen.Home,
-            BottomNavScreen.MixForYou.takeIf { showMixForYouTab },
-            BottomNavScreen.Analytics.takeIf { showAnalyticsTab },
             BottomNavScreen.Library,
             BottomNavScreen.Profile,
         )
+    val visibleSelectedIndex =
+        selectedIndex.takeIf { index -> barTabs.any { it.ordinal == index } }
+            ?: BottomNavScreen.Home.ordinal
     var selectedIndex by rememberSaveable {
         mutableIntStateOf(
             when (startDestination) {
@@ -207,7 +209,10 @@ actual fun LiquidGlassAppBottomNavigationBar(
 
     // The folded bar is one circle holding the selected tab; tapping it opens the bar again.
     val collapsedCircle: @Composable () -> Unit = {
-        val selectedScreen = bottomNavScreens.find { it.ordinal == selectedIndex } ?: BottomNavScreen.Home
+        val selectedScreen =
+            bottomNavScreens.find { it.ordinal == selectedIndex }
+                ?.takeIf { screen -> screen == BottomNavScreen.Search || barTabs.contains(screen) }
+                ?: BottomNavScreen.Home
         Box(
             modifier = Modifier.fillMaxSize().clickable(enabled = !isExpanded) { isExpanded = true },
             contentAlignment = Alignment.Center,
@@ -265,7 +270,7 @@ actual fun LiquidGlassAppBottomNavigationBar(
                     if (liquidGlass) {
                         LiquidGlassTabBar(
                             tabs = barTabs,
-                            selectedTab = barTabs.indexOfFirst { it.ordinal == selectedIndex },
+                            selectedTab = barTabs.indexOfFirst { it.ordinal == visibleSelectedIndex }.coerceAtLeast(0),
                             backdrop = backdrop,
                             layer = layer,
                             luminance = luminance,
@@ -294,7 +299,7 @@ actual fun LiquidGlassAppBottomNavigationBar(
                     } else {
                         FlatTabBar(
                             tabs = barTabs,
-                            selectedIndex = selectedIndex,
+                            selectedIndex = visibleSelectedIndex,
                             availableWidth = capsuleBudget,
                             onTabSelected = { screen -> selectTab(screen.ordinal) },
                             collapsedContent = collapsedCircle,
