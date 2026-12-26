@@ -21,6 +21,7 @@ Auvalys, Auralis, Metrolist, Namida, Gramophone, PixelPlayer, Poweramp, Symfoniu
 | Kecepatan dan pitch | Ada (kode; perlu uji rentang dan persistensi) |
 | Auto-pause saat telepon atau volume nol | Ada sebagian (mute/volume nol; interupsi telepon belum diverifikasi) |
 | Kualitas audio: Low/Medium/High (Opus/AAC), Wi-Fi/data seluler/unduhan | Ada (kode) |
+| Preset Hemat Data sekali sentuh: kualitas audio/video seluler terendah + artwork lebih kecil, tanpa mengubah Wi-Fi/unduhan | Implementasi awal (perlu build dan uji perangkat) |
 | Pemutar file lokal (MP3, FLAC, dll.) | Bangun |
 | Radio internet | Bangun |
 
@@ -105,7 +106,7 @@ Pemeriksaan dilakukan pada kode di branch `main`, bukan hanya berdasarkan README
 - **Pemutaran:** `CrossfadeExoPlayerAdapter.kt` menyiapkan track berikutnya melalui precache dan memakai `SilenceSkippingAudioProcessor`; `MediaServiceHandlerImpl.kt` juga mengisi antrean tanpa akhir, mengatur `playbackSpeed` dan `pitch`, serta menghubungkan `PauseWhenMuted`. Gapless, mute dan panggilan telepon tetap perlu diuji di perangkat.
 - **Sleep timer:** `core/data/.../SleepTimer.kt` mendukung durasi menit, hitungan lagu, dan akhir antrean, dengan fade sebelum pause. `MediaServiceHandlerImpl.kt` menghubungkannya ke player.
 - **Antrean:** `QueueEntity.kt`, `DataStoreManagerImpl.kt`, dan `MediaServiceHandlerImpl.kt` memuat penyimpanan/pemulihan antrean; `ExoPlayerAdapter.kt` menyediakan insert dan pemindahan item.
-- **Kualitas audio:** `Config.kt` menyediakan Low, Medium, High Opus, dan High AAC; `MediaQualityViewModel.kt` menyimpan pilihan streaming Wi-Fi, data seluler, dan unduhan.
+- **Kualitas audio:** `Config.kt` menyediakan Low, Medium, High Opus, dan High AAC; `MediaQualityViewModel.kt` menyimpan pilihan streaming Wi-Fi, data seluler, dan unduhan. Preset Hemat Data menerapkan kualitas seluler terendah dan artwork lebih kecil tanpa mengubah Wi-Fi/unduhan.
 - **Lirik:** `LyricsSourceSearch.kt` memiliki pencarian LRCLIB, LRC Red, KuGou, dan NetEase; UI sumber juga memuat Better Lyrics dan Spotify.
 - **Impor:** `ImportRepositoryImpl.kt` membaca ekspor JSON dan link-file JSON, lalu mencocokkan track ke YouTube Music. Tidak ditemukan parser M3U atau impor langsung playlist YouTube Music dari URL, sehingga keduanya tetap **Bangun**.
 - **Riwayat/Most Played:** `AnalyticsViewModel.kt` mengambil event pemutaran dan daftar top tracks/artists/albums dari repository analytics.

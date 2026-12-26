@@ -125,3 +125,23 @@ Sesi ini mengikuti backlog A–G dari instruksi 26 Desember. Redesain 11 layar P
 - Artefak: Debug APK `sonavia-debug-apk` (run #196, artifact ID 17906746341); Release APK `sonavia-release-apk` (run #101, artifact ID 17906871207). Artefak rilis diunduh sementara untuk verifikasi sertifikat; tidak mengganti rilis publik.
 - Hal yang diperlukan: Last.fm API key/shared secret dalam secret store CI (jangan kirim melalui chat); ListenBrainz token untuk akun uji; akses Discord Developer Portal dan paket resmi Social SDK bila tersedia; USB DAC + OTG; head unit Android Auto; perangkat kedua untuk Connect/Listen Together; akun Spotify bila Canvas memerlukannya; perangkat dengan Sonavia 2.9.3 terpasang untuk uji update langsung.
 - Asumsi: tidak menambah tabel database tanpa schema dan migration tests; tidak membuat UI fitur parsial pada file layar yang sedang dikerjakan paralel; tidak mengarang history, status sink DAC, atau keberhasilan akun/perangkat.
+
+
+## Permintaan pemilik — penyatuan pengalaman dan Hemat Data (26 Desember 2026)
+
+Ruang lingkup lanjutan dalam satu rangkaian pengerjaan: audit penemuan fitur/navigasi; penyempurnaan lirik (gesture swipe dan akses tampilan); perbaikan video musik (frame, tap, fullscreen/PiP); konsistensi aset merek Sonavia; mempertahankan logo merek asli Spotify, Discord, dan YouTube Music pada area atribusi/integrasi; preset penghematan data; widget ecosystem; Wrapped; Sound Lab; player dan library; integrasi serta stabilitas.
+
+### Implementasi awal pada sesi ini
+
+- Menambahkan tindakan **Mode hemat data** pada halaman kualitas media Android: menerapkan pilihan audio seluler terendah, video seluler terendah, dan artwork lebih kecil. Pengaturan Wi-Fi dan kualitas unduhan tidak disentuh.
+- Status: source diperbarui; build/compile dan uji perangkat belum diverifikasi. Ini preset manual, belum otomatis mendeteksi jaringan, belum membatasi unduhan seluler, dan belum menonaktifkan pemuatan video otomatis.
+- Logo Spotify, Discord, dan YouTube Music harus tetap berupa aset merek resmi masing-masing pada konteks integrasi/atribusi. Logo Sonavia hanya untuk identitas aplikasi; small notification icon tetap harus mengikuti aturan monochrome Android.
+- Tidak ada version bump atau publikasi APK dalam perubahan ini. Package ID, signing key, dan alur rilis tidak diubah.
+
+### Acceptance criteria tambahan
+
+- Hemat Data dapat diterapkan dengan satu tindakan dan tidak mengubah kualitas Wi-Fi maupun unduhan.
+- Logo Spotify, Discord, dan YouTube Music tidak diganti dengan logo Sonavia pada komponen yang merepresentasikan layanan tersebut.
+- Small icon notifikasi tetap berupa siluet monochrome yang sah; logo penuh/transparan digunakan pada konteks yang mendukung artwork.
+- Lirik dapat dipindahkan antar-tampilan dengan gesture yang tidak bertabrakan dengan scroll/sinkronisasi.
+- Video menampilkan frame nyata, memiliki kontrol tap/fullscreen, dan tidak menyamarkan kegagalan render sebagai playback sukses.

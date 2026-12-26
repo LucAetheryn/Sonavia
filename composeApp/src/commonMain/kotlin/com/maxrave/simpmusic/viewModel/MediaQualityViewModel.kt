@@ -86,4 +86,11 @@ class MediaQualityViewModel(
     fun setSmallerArtwork(enabled: Boolean) {
         viewModelScope.launch { dataStoreManager.putString(NetworkPrefs.SMALLER_ARTWORK_MOBILE, if (enabled) TRUE else FALSE) }
     }
+
+    /** Apply a conservative mobile-data preset without changing Wi-Fi or download quality. */
+    fun applyDataSaverPreset() {
+        setAudioMobile(QUALITY.items.first().toString())
+        setVideoMobile(VIDEO_QUALITY.items.first().toString())
+        setSmallerArtwork(true)
+    }
 }
