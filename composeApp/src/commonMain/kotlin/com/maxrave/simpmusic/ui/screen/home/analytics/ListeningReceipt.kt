@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -162,7 +164,7 @@ internal fun ShareReceiptSheet(
     var kind by remember { mutableStateOf(ReceiptKind.TRACKS) }
     var paperTheme by remember { mutableStateOf(ReceiptPaperTheme.WHITE) }
     var lineLimit by remember { mutableStateOf(10) }
-    var period by remember(uiState.dayRange, uiState.customRange, uiState.periodStart, uiState.periodEnd) { mutableStateOf(when { uiState.customRange?.lengthInDays == 28 -> "4w"; uiState.customRange?.lengthInDays in 180..184 -> "6m"; uiState.customRange?.start?.year == 2000 -> "all"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.THIS_YEAR -> "ytd"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.LAST_7_DAYS -> "7d"; else -> "" }) }
+    var period by remember(uiState.dayRange, uiState.customRange, uiState.periodStart, uiState.periodEnd) { mutableStateOf(when { uiState.customRange?.lengthInDays == 28 -> "4w"; uiState.customRange?.lengthInDays?.let { it in 180..184 } == true -> "6m"; uiState.customRange?.start?.year == 2000 -> "all"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.THIS_YEAR -> "ytd"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.LAST_7_DAYS -> "7d"; else -> "" }) }
     val receipt = listeningReceipt(uiState, accountName, kind, lineLimit)
     ShareImageSheet(
         title = stringResource(Res.string.receipt_share_title),
