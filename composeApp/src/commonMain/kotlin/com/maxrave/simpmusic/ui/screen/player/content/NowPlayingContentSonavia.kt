@@ -109,7 +109,7 @@ fun NowPlayingContentSonavia(
                 ) {
                     SonaviaPlayerHeader(state.screenData.playlistName, actions.onDismiss, actions.onShowMoreSheet)
                     SonaviaTrackDetails(state, actions)
-                    SonaviaProgress(state, actions, showSignalPath)
+                    SonaviaProgress(state, actions) { showSignalPath = true }
                     SonaviaTransportControls(state, actions)
                     SonaviaPlayerUtilities(actions)
                 }
@@ -238,14 +238,14 @@ private fun SonaviaTrackDetails(
 private fun SonaviaProgress(
     state: NowPlayingContentState,
     actions: NowPlayingContentActions,
-    onOpenSignalPath: Boolean,
+    onOpenSignalPath: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     val duration = state.timelineState.total.coerceAtLeast(0L)
     val position = state.timelineState.current.coerceIn(0L, duration)
     val progress = (state.sliderValue / 100f).coerceIn(0f, 1f)
     Surface(
-        modifier = Modifier.clickable { actions.onShowInfo() },
+        modifier = Modifier.clickable(onClick = onOpenSignalPath),
         color = colors.surfaceContainerLow,
         shape = CircleShape,
         border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant),
