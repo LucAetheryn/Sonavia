@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
@@ -29,6 +30,7 @@ import com.maxrave.simpmusic.ui.screen.home.InfoSonaviaScreen
 import com.maxrave.simpmusic.ui.screen.home.ProfileScreen
 import com.maxrave.simpmusic.ui.navigation.destination.home.HomeDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.WrappedDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.WidgetDestination
 import com.maxrave.simpmusic.ui.theme.ForceDarkContent
 import com.maxrave.simpmusic.ui.navigation.destination.library.LibraryDestination
 import com.maxrave.simpmusic.ui.navigation.destination.library.MixForYouDestination
@@ -36,6 +38,7 @@ import com.maxrave.simpmusic.ui.navigation.destination.player.FullscreenDestinat
 import com.maxrave.simpmusic.ui.navigation.destination.search.SearchDestination
 import com.maxrave.simpmusic.ui.screen.home.HomeScreen
 import com.maxrave.simpmusic.ui.screen.home.analytics.AnalyticsScreen
+import com.maxrave.simpmusic.ui.screen.home.WidgetGalleryScreen
 import com.maxrave.simpmusic.ui.screen.home.wrapped.WrappedScreen
 import com.maxrave.simpmusic.ui.screen.library.LibraryScreen
 import com.maxrave.simpmusic.ui.screen.library.MixForYouScreen
@@ -142,6 +145,13 @@ fun AppNavigationGraph(
                     showNavBar = { showNavBar(false) },
                 )
             }
+        }
+        screen<WidgetDestination> {
+            androidx.compose.runtime.LaunchedEffect(Unit) { hideNavBar() }
+            DisposableEffect(Unit) {
+                onDispose { showNavBar(false) }
+            }
+            WidgetGalleryScreen(navController)
         }
         screen<FullscreenDestination> {
             FullscreenPlayer(
