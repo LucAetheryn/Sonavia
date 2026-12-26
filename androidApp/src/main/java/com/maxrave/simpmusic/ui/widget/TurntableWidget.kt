@@ -80,7 +80,7 @@ import org.koin.core.qualifier.named
  * background would come out opaque, and it scales with the layout — painting into the bitmap
  * tied it to the artwork's own scale, so resizing the widget pulled it away from the buttons.
  */
-class TurntableWidget :
+open class TurntableWidget :
     GlanceAppWidget(),
     KoinComponent {
     // Exact, not the default Single: with Single the composition is laid out against the
