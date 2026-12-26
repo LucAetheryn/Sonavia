@@ -62,14 +62,28 @@ class SonaviaProfileViewModel(
             session = encoded?.takeIf(String::isNotBlank)
                 ?.let { runCatching { json.decodeFromString<SonaviaSession>(it) }.getOrNull() }
             _state.value = _state.value.copy(email = session?.email, loading = false)
-            if (session != null) loadOrCreateProfile()
         }
     }
 
-    fun refresh() {
+    /** Dipanggil ketika halaman Profil dibuka; pembuatan otomatis hanya terjadi di sini. */
+    fun openProfile() {
         if (session == null) return
         viewModelScope.launch { loadOrCreateProfile() }
     }
+
+    /** Kartu akun hanya membaca profil yang sudah ada dan tidak membuatnya diam-diam. */
+    fun loadExistingProfile() {
+        if (session == null) return
+        viewModelScope.launch {
+            runCatching {
+                val current = freshSession() ?: return@launch
+                val found = client.getProfile(current)
+                _state.value = _state.value.copy(profile = found, loading = false)
+            }.onFailure(::showError)
+        }
+    }
+
+    fun refresh() = openProfile()
 
     private suspend fun loadOrCreateProfile() {
         val current = freshSession() ?: return
