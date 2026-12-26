@@ -72,15 +72,13 @@ fun ProfileScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                "‹",
-                color = Ink,
-                fontSize = 30.sp,
-                modifier = Modifier.clickable { navController.navigateUp() }.padding(end = 14.dp),
-            )
-            Text("Profil", color = Ink, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
-        }
+        Text(
+            "Kamu",
+            color = Ink,
+            fontSize = 30.sp,
+            fontFamily = FontFamily.Serif,
+            fontWeight = FontWeight.Normal,
+        )
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(

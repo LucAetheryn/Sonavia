@@ -223,8 +223,7 @@ object SonaviaIcons {
     val Search: SonaviaIconData =
         SonaviaIconData(
             listOf(
-            SonaviaIconLayer("M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14M16 16l4.5 4.5", accent = false, width = 1.75f),
-            SonaviaIconLayer("M8 9.8a2.8 2.8 0 0 1 2.2-2", accent = true, width = 1.75f),
+            SonaviaIconLayer("M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14M15.45 15.45 20.5 20.5", accent = false, width = 1.75f),
             ),
         )
 

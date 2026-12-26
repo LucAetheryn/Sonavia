@@ -74,3 +74,13 @@ Sesi ini mengikuti backlog A–G dari instruksi 26 Desember. Redesain 11 layar P
 - Release build commit `b4125cc`: workflow #84 berhasil (R8) dan pemeriksaan keystore pemilik berhasil; versi yang dibangun masih 2.9.3 / code 70.
 - Commit `fd6ec8c` memperbarui nama client ListenBrainz. Version bump dan dokumentasi ada di `d212b3b`; koreksi audit backup/restore ada di `08e32f4`. Workflow final masih menunggu antrean CI.
 - Jangan menyebut APK siap update-in-place sampai certificate fingerprint dibandingkan dan instalasi update diuji di perangkat.
+
+## Audit lanjutan 26 Desember 2026 — backlog A–G
+
+- HEAD main diverifikasi: eabc031d354310cbf9cebb89f7daaa316341f1d6; author dan committer tercatat Lucky Praditya dengan email noreply yang diminta. Baseline versi dari pemilik: 2.9.4 / versionCode 71.
+- CI pada HEAD: Debug #187 success, Release uji #92 success. Keduanya membangun commit eabc031; ini bukan bukti uji perangkat.
+- Dokumen desain PERINTAH-GPT.md dibaca. Commit a59dd9e, 3769394, 85b40a6, 6cf7523 harus dipertahankan; tidak diubah pada audit ini.
+- Checklist kerja: [ ] A desain tersisa; [ ] B foto CI dua tema + inspeksi satu per satu; [ ] C Wrapped; [ ] D pemutar/pustaka; [ ] E Discord; [ ] F layanan Android; [ ] G stabilitas, fingerprint, dan uji update-in-place.
+- Perbaikan kode terarah pada commit audit ini: ikon Cari dibuat satu jalur tersambung tanpa detail aksen terpisah; judul tab Profil diganti menjadi “Kamu” serif dan tombol kembali dihapus karena tab adalah root.
+- Belum diklaim selesai: fondasi tombol/font/PlaceholderArt, layar lain, tema preview, akurasi Wrapped, file lokal/tag editor/playlist pintar, Social SDK, layanan perangkat, inspeksi foto, serta fingerprint sertifikat.
+- Asumsi: gunakan GitHub Git Data API untuk commit langsung ke main karena workspace lokal tidak memiliki checkout; gunakan identitas akun GitHub yang HEAD saat ini sudah buktikan cocok dengan Lucky Praditya. Tidak mengubah versionCode sampai ada rilis baru yang tervalidasi.
