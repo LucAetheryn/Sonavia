@@ -155,3 +155,30 @@ Ruang lingkup lanjutan dalam satu rangkaian pengerjaan: audit penemuan fitur/nav
 - Validasi lokal Gradle tidak tersedia pada sesi berbasis GitHub API; perubahan dikirim untuk validasi CI. Status build: MENUNGGU CI. Uji frame aktual tetap BELUM DIUJI pada perangkat fisik.
 - Debug #200 (run `51940238519`) tidak membuat job karena antrean concurrency group `sonavia-build` masih ditempati Debug #199 (run `51940200477`, masih `in_progress`). Tool GitHub yang tersedia pada sesi ini tidak menyediakan endpoint cancel-run atau rerun-full-run, sehingga run #200 tidak dapat dibatalkan/dijalankan ulang melalui konektor. Tidak mengubah workflow dan tidak memaksa pembatalan.
 - Package ID `app.sonavia`, versionCode 71, signing key, dan publikasi rilis tidak disentuh.
+
+
+## Backlog terpadu — sesi 26 Desember 2026 (checkpoint)
+
+### Acuan dan pemeriksaan
+- HEAD `main` diverifikasi: `40019df043626c7d532f76e44cb4dd4dab727f1f`.
+- `docs/FEATURES.md`, `docs/WIDGET-SYSTEM.md`, dan `docs/SONAVIA-WRAPPED.md` dibaca. Status di dokumen dibandingkan dengan source; source tetap acuan.
+- Perbaikan video pada `40019df`: Debug #201 dan Release uji #106 kini keduanya **success**. Ini bukti build CI, bukan bukti frame video tampil di perangkat. Uji Vivo tetap BELUM DIUJI.
+- Tidak ada perubahan kode baru pada checkpoint ini. Upaya menambahkan widget Favorit belum diterapkan karena batas pemanggilan tool sesi tercapai sebelum operasi tulis; jangan menganggap widget tersebut sudah ada.
+
+### Checklist tersisa (jangan mengulang yang sudah ada)
+- [ ] A Widget: source saat ini sudah punya Turntable Wide/4x1, Cover/2x2, Compact/2x1, Playlists, Listening Insights. Responsif menggunakan Glance `SizeMode.Exact`; preview layout terpisah tersedia untuk provider tersebut. Sisa: widget Favorites, Lyrics, Recently Played, Quick Controls/Calendar bila data mendukung; uji picker, resize, cold start, dan dua launcher. Jangan mengubah widget 2x2 atau 4x1 yang sudah berjalan.
+- [ ] B Wrapped: YTD/story reel dan share poster sudah ada; audible playback accumulator sudah ada. Sisa: checkpoint periodik yang aman terhadap force-stop, session ID/idempotensi bila belum terbukti, private session, track/playlist exclusion, ekspor, All-Time/periode lengkap, streak/kalender yang akurat, dan fixture tests rekonsiliasi.
+- [ ] C Sound Lab: AudioOutputRouter/Signal Path sudah membaca route Android, AudioTrack format, sample rate, encoding/bit depth/channel count. Sisa: tes formatter/route, USB DAC fisik, sink format bila API mengeksposnya, dan fondasi bit-perfect yang tidak membuat klaim tanpa bukti.
+- [ ] D Player/library: queue persistence, local playlists, lyrics, metadata, download, dan katalog online ada. Sisa: pemutaran file lokal SAF/MediaStore, rename/move reconciliation, editor tag, M3U/CSV, playlist aturan pengguna, sumber lossless resmi dengan akun milik pengguna.
+- [ ] D2 Rekomendasi: radio saat ini memakai related catalog YouTube; skip disliked sudah ada melalui DislikedSongs. Sisa: scoring lokal nyata dari audible time, skip cepat, replay, favorite, artist/genre; repeat cap; tindakan reduce-similar yang persisten; reset taste; simulasi riwayat dan angka before/after.
+- [ ] E Discord: OAuth PKCE/account session dan Rich Presence ada. Native Social SDK belum terintegrasi/terverifikasi. Sisa: audit ikon, paket/ketentuan resmi, Account Linking E2E dan sync dengan akun nyata.
+- [ ] F Android/services: Last.fm, ListenBrainz, Android Auto, recognition Quick Settings tile, Sonavia Connect, Listen Together, dan Music Canvas punya implementasi sebagian. Sisa: kredensial API/akun nyata, playback-control Quick Settings bila diminta, dua perangkat/head unit/Spotify test dan E2E.
+- [ ] G Stabilitas/rilis: CI debug/R8 rilis uji dan fingerprint APK sebelumnya cocok dengan acuan. Sisa: profiling baterai/memori/performa, crash/ANR/soak/compatibility, instalasi update-in-place pada perangkat lama, build APK final dengan versionCode > 71 dan verifikasi sertifikat sebelum minta izin publikasi.
+
+### Asumsi dan batasan
+- Tidak menambah schema database tanpa migration generator dan tes migrasi terhadap schema lama; data pengguna harus tetap utuh.
+- Tidak mengarang data statistik, status DAC sink, API result, atau akun yang belum diuji.
+- Social SDK hanya boleh ditambahkan setelah paket dan ketentuan distribusi resminya diverifikasi.
+- Tidak mengubah `applicationId=app.sonavia`, signing key, workflow publikasi, atau menerbitkan release tanpa persetujuan.
+- VersionCode 71 adalah versi terpasang/teruji terakhir; APK update final berikutnya harus memakai versionCode lebih tinggi dan signing certificate yang sama.
+- Tool GitHub write/build workflow pada sesi ini mencapai batas panggilan sebelum commit kode tambahan. Lanjutkan dari checklist ini, bukan dengan mengklaim item A–G selesai.
