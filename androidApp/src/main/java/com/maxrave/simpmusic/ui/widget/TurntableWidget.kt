@@ -284,7 +284,7 @@ open class TurntableWidget :
                             if (progress > 0f) {
                                 Box(
                                     modifier = GlanceModifier
-                                        .fillMaxWidth(progress)
+                                        .width((widgetSize.width - 16.dp) * progress)
                                         .height(3.dp)
                                         .background(ColorProvider(Color(0xFFFF6A45))),
                                 ) {}
