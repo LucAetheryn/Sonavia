@@ -202,10 +202,6 @@ fun MiniPlayer(
         remember {
             mutableStateOf<SongEntity?>(null)
         }
-    val (liked, setLiked) =
-        remember {
-            mutableStateOf(false)
-        }
     val (isPlaying, setIsPlaying) =
         remember {
             mutableStateOf(false)
@@ -246,7 +242,6 @@ fun MiniPlayer(
         val job2 =
             launch {
                 sharedViewModel.controllerState.collectLatest { state ->
-                    setLiked(state.isLiked)
                     setIsPlaying(state.isPlaying)
                     setIsCrossfading(state.isCrossfading)
                 }
@@ -514,23 +509,6 @@ fun MiniPlayer(
                     // Flat: 40dp in the 56dp pill leaves an even 8dp ring.
                     val controlSize = if (isFlat) 40.dp else 48.dp
                     val playColor = if (isFlat) MaterialTheme.colorScheme.onPrimary else textColor
-                    Spacer(modifier = Modifier.width(if (isFlat) 8.dp else 15.dp))
-                    // background(shape), not clip: the heart's like-burst draws outside its bounds.
-                    Box(
-                        modifier =
-                            if (isFlat) {
-                                Modifier
-                                    .size(controlSize)
-                                    .background(MaterialTheme.colorScheme.surfaceContainerHighest, CircleShape)
-                            } else {
-                                Modifier
-                            },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        HeartCheckBox(checked = liked, size = 30, tint = textColor) {
-                            sharedViewModel.onUIEvent(UIEvent.ToggleLike)
-                        }
-                    }
                     Spacer(modifier = Modifier.width(if (isFlat) 8.dp else 15.dp))
                     Box(
                         modifier =
