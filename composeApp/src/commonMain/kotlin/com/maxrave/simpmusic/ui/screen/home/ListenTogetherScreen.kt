@@ -119,7 +119,6 @@ import com.maxrave.simpmusic.utils.RoomFormProblem
 import com.maxrave.simpmusic.utils.listenTogetherLink
 import com.maxrave.simpmusic.viewModel.ListenTogetherViewModel
 import com.maxrave.simpmusic.viewModel.ListenTogetherSettingsViewModel
-import org.simpmusic.listentogether.ListenTogetherClient
 import com.maxrave.simpmusic.viewModel.SharedViewModel
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.getString
@@ -220,7 +219,7 @@ fun ListenTogetherScreen(
     val settingsViewModel: ListenTogetherSettingsViewModel = koinViewModel()
     val configuredServerUrl by settingsViewModel.serverUrl.collectAsStateWithLifecycle()
     val serverLabel = remember(configuredServerUrl) {
-        configuredServerUrl.ifBlank { ListenTogetherClient.DEFAULT_SERVER_URL }
+        configuredServerUrl.ifBlank { "wss://metroserverx.meowery.eu/ws" }
             .substringAfter("://").substringBefore("/").ifBlank { "Server Sonavia" }
     }
     val displayName by viewModel.displayName.collectAsStateWithLifecycle()
@@ -539,7 +538,7 @@ private fun BoxScope.BackButton(onBack: () -> Unit) {
  */
 @Composable
 fun ListenTogetherPreview() {
-    val server = ListenTogetherClient.DEFAULT_SERVER_URL.substringAfter("://").substringBefore("/")
+    val server = "metroserverx.meowery.eu"
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState())

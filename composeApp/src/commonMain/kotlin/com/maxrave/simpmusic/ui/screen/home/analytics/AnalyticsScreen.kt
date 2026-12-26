@@ -2,8 +2,12 @@ package com.maxrave.simpmusic.ui.screen.home.analytics
 
 import kotlinx.datetime.plus
 import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.minus
 import com.maxrave.simpmusic.viewModel.inclusiveDays
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -154,7 +158,6 @@ import simpmusic.composeapp.generated.resources.analytics_custom
 import simpmusic.composeapp.generated.resources.analytics_top_genres
 import simpmusic.composeapp.generated.resources.analytics_longest_session
 import simpmusic.composeapp.generated.resources.analytics_sessions
-import androidx.compose.ui.text.style.TextAlign
 import simpmusic.composeapp.generated.resources.artists
 import simpmusic.composeapp.generated.resources.date_range
 import simpmusic.composeapp.generated.resources.last_30_days
