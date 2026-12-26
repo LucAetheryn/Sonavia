@@ -166,7 +166,7 @@ internal class AudioOutputRouter(
     ): AudioOutput {
         val kind = kindOf(device.type) ?: AudioOutputKind.OTHER
         val name = nameOf(device)
-        val encoding = track?.let { runCatching { it.audioFormat }.getOrNull() }
+        val encoding = track?.let { runCatching { it.format.encoding }.getOrNull() }
         val (encodingLabel, bitDepth) =
             when {
                 encoding == AudioFormat.ENCODING_PCM_8BIT -> "PCM 8-bit" to 8
