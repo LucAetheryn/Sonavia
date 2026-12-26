@@ -120,7 +120,12 @@ fun AppNavigationGraph(
             )
         }
         screen<SonaviaPreviewDestination> { entry ->
-            SonaviaPreviewScreen(kind = entry.toRoute<SonaviaPreviewDestination>().kind)
+            val previewKind = entry.toRoute<SonaviaPreviewDestination>().kind
+            if (previewKind.startsWith("profile") || previewKind.startsWith("public-profile") || previewKind.startsWith("account-hub")) {
+                androidx.compose.runtime.LaunchedEffect(Unit) { hideNavBar() }
+                DisposableEffect(Unit) { onDispose { showNavBar(false) } }
+            }
+            SonaviaPreviewScreen(kind = previewKind)
         }
         screen<ProfileDestination> {
             ProfileScreen(

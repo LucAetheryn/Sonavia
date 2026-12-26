@@ -77,7 +77,7 @@ done
 
 # Pratinjau offline untuk layar baru dan Wrapped, pada kedua tema.
 for theme in dark light; do
-  for kind in info widget analytics bersama; do
+  for kind in info widget analytics bersama profile profile-avatar profile-username profile-delete public-profile-on public-profile-off account-hub-in account-hub-out; do
     adb shell am force-stop "$PKG"
     timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/$kind?theme=$theme" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
     sleep 8; anr
