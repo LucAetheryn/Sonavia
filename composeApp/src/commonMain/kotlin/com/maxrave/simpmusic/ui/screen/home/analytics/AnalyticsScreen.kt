@@ -28,6 +28,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -399,6 +402,9 @@ fun AnalyticsScreen(
                                 wrapped = ready.wrapped,
                                 onClick = { navController.navigate(WrappedDestination) },
                             )
+                        }
+                        if (wrappedReady != null) {
+                            WrappedShareButton(onClick = { navController.navigate(WrappedDestination) })
                         }
                     }
                 }
@@ -1014,6 +1020,25 @@ private fun StepArrow(
  * quarter more than last week" does. It is simply absent when the previous period held nothing,
  * because every figure would otherwise read as an infinite increase in a new user's first week.
  */
+@Composable
+private fun WrappedShareButton(onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Button(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = CircleShape,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = colors.primary,
+            contentColor = colors.onPrimary,
+        ),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("↗", color = LocalContentColor.current)
+            Text("Buat kartu bagikan", color = LocalContentColor.current, style = typo().labelLarge)
+        }
+    }
+}
+
 @Composable
 private fun HeadlineCount(
     uiState: AnalyticsUiState,
