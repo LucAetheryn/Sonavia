@@ -124,9 +124,6 @@ actual fun LiquidGlassAppBottomNavigationBar(
             BottomNavScreen.Library,
             BottomNavScreen.Profile,
         )
-    val visibleSelectedIndex =
-        selectedIndex.takeIf { index -> barTabs.any { it.ordinal == index } }
-            ?: BottomNavScreen.Home.ordinal
     var selectedIndex by rememberSaveable {
         mutableIntStateOf(
             when (startDestination) {
@@ -140,6 +137,9 @@ actual fun LiquidGlassAppBottomNavigationBar(
             },
         )
     }
+    val visibleSelectedIndex =
+        selectedIndex.takeIf { index -> barTabs.any { it.ordinal == index } }
+            ?: BottomNavScreen.Home.ordinal
     // A tab can disappear from the bar under the user: tracking gets turned off while Analytics is
     // selected, or the YouTube session ends while Mix for you is. Fall back to Home in both cases so
     // nothing is left highlighted.
