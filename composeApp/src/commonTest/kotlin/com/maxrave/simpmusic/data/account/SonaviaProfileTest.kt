@@ -1,0 +1,63 @@
+package com.maxrave.simpmusic.data.account
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
+
+class SonaviaProfileTest {
+    @Test fun usernameValidationEnforcesPatternAndBounds() {
+        listOf("abc", "a_b", "a.b", "user2026").forEach { assertTrue(SonaviaProfileRules.validUsername(it)) }
+        listOf("ab", ".abc", "abc.", "a..b", "Upper", "a-b", "a".repeat(21)).forEach {
+            assertFalse(SonaviaProfileRules.validUsername(it), it)
+        }
+    }
+
+    @Test fun displayNameIsTrimmedAndBounded() {
+        assertTrue(SonaviaProfileRules.validDisplayName("  Sonavia  "))
+        assertFalse(SonaviaProfileRules.validDisplayName("   "))
+        assertFalse(SonaviaProfileRules.validDisplayName("x".repeat(41)))
+        assertEquals("Lucky Praditya", SonaviaProfileRules.normalizedDisplayName("  Lucky   Praditya "))
+    }
+
+    @Test fun initialNamesAreCleanedAndCollisionGetsSuffix() {
+        assertEquals("lucky.praditya", SonaviaProfileRules.usernameFromEmail("lucky.praditya@example.com"))
+        assertEquals("lucky.praditya2", SonaviaProfileRules.usernameFromEmail("lucky.praditya@example.com") { it == "lucky.praditya" })
+        assertTrue(SonaviaProfileRules.validUsername(SonaviaProfileRules.usernameFromEmail("!!!@example.com")))
+        assertEquals("Lucky Praditya", SonaviaProfileRules.displayNameFromEmail("lucky.praditya@example.com"))
+    }
+
+    @Test fun avatarSeedIsDeterministicAndStyleSensitive() {
+        assertEquals(SonaviaProfileRules.avatarSeed("lucky", 2), SonaviaProfileRules.avatarSeed("lucky", 2))
+        assertNotEquals(SonaviaProfileRules.avatarSeed("lucky", 2), SonaviaProfileRules.avatarSeed("lucky", 3))
+    }
+
+    @Test fun firestoreFieldsOmitDisabledSnapshotsAndLimitLists() {
+        val profile = SonaviaProfile(
+            displayName = "Lucky", username = "lucky", joinedAt = 1L, public = true,
+            show = ProfileVisibility(streak = true, minutes = false, topSongs = true, topArtists = false),
+            streakDays = 4, minutes30d = 99, plays30d = 20,
+            topSongs = (1..8).map { PublicSong("Track $it", "Artist $it") },
+            topArtists = (1..8).map { "Artist $it" },
+        )
+        val fields = buildFirestoreProfileFields(profile)
+        assertTrue("streakDays" in fields)
+        assertFalse("minutes30d" in fields)
+        assertFalse("plays30d" in fields)
+        assertTrue("topSongs" in fields)
+        assertFalse("topArtists" in fields)
+        val songs = fields["topSongs"]!!.toString()
+        assertTrue(songs.contains("Track 5"))
+        assertFalse(songs.contains("Track 6"))
+
+        val privateFields = buildFirestoreProfileFields(profile.copy(public = false))
+        assertFalse("streakDays" in privateFields)
+        assertFalse("topSongs" in privateFields)
+    }
+
+    @Test fun joinedMonthUsesIndonesianMonthName() {
+        // 1 Desember 2026 00:00 UTC
+        assertEquals("Bergabung Desember 2026", SonaviaProfileRules.joinedMonthYear(1796083200000L))
+    }
+}
