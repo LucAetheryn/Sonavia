@@ -4,6 +4,7 @@ import com.maxrave.simpmusic.viewModel.AlbumViewModel
 import com.maxrave.simpmusic.utils.VersionManager
 import com.maxrave.simpmusic.viewModel.AnalyticsViewModel
 import com.maxrave.simpmusic.viewModel.ProfileViewModel
+import com.maxrave.simpmusic.viewModel.SonaviaProfileViewModel
 import com.maxrave.simpmusic.viewModel.AccountViewModel
 import com.maxrave.simpmusic.viewModel.SpotifyLibraryViewModel
 import com.maxrave.simpmusic.viewModel.BlockedContentViewModel
@@ -244,6 +245,7 @@ val viewModelModule =
                 get(),
             )
         }
+        viewModel { SonaviaProfileViewModel(get(), get(), get(), get()) }
         viewModel {
             AnalyticsViewModel(
                 get(),

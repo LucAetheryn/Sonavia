@@ -58,6 +58,32 @@ class SonaviaProfileTest {
         assertFalse("topSongs" in privateFields)
     }
 
+    @Test fun snapshotOnlyIncludesEnabledSectionsAndCapsTopLists() {
+        val snapshot = createProfileStatsSnapshot(
+            public = true,
+            show = ProfileVisibility(streak = true, minutes = false, topSongs = true, topArtists = true),
+            streakDays = 7, minutes30d = 800, plays30d = 50,
+            topSongs = (1..8).map { PublicSong("Lagu $it", "Artis $it") },
+            topArtists = (1..8).map { "Artis $it" },
+        )
+        assertEquals(7, snapshot.streakDays)
+        assertEquals(null, snapshot.minutes30d)
+        assertEquals(null, snapshot.plays30d)
+        assertEquals(5, snapshot.topSongs.size)
+        assertEquals(5, snapshot.topArtists.size)
+    }
+
+    @Test fun masterPublicSwitchOffProducesAnEmptySnapshot() {
+        val snapshot = createProfileStatsSnapshot(
+            public = false,
+            show = ProfileVisibility(true, true, true, true),
+            streakDays = 9, minutes30d = 900, plays30d = 99,
+            topSongs = listOf(PublicSong("Lagu", "Artis")),
+            topArtists = listOf("Artis"),
+        )
+        assertEquals(ProfileStatsSnapshot(), snapshot)
+    }
+
     @Test fun joinedMonthUsesIndonesianMonthName() {
         // 1 Desember 2026 00:00 UTC
         assertEquals("Bergabung Desember 2026", SonaviaProfileRules.joinedMonthYear(1796083200000L))

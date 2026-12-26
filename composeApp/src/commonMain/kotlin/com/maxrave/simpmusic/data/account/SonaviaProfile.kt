@@ -32,6 +32,34 @@ data class ProfileVisibility(
 
 data class PublicSong(val title: String, val artist: String)
 
+data class ProfileStatsSnapshot(
+    val streakDays: Int? = null,
+    val minutes30d: Int? = null,
+    val plays30d: Int? = null,
+    val topSongs: List<PublicSong> = emptyList(),
+    val topArtists: List<String> = emptyList(),
+)
+
+/** Membentuk snapshot privat-safe dari statistik lokal sesuai saklar publik. */
+fun createProfileStatsSnapshot(
+    public: Boolean,
+    show: ProfileVisibility,
+    streakDays: Int,
+    minutes30d: Int,
+    plays30d: Int,
+    topSongs: List<PublicSong>,
+    topArtists: List<String>,
+): ProfileStatsSnapshot {
+    if (!public) return ProfileStatsSnapshot()
+    return ProfileStatsSnapshot(
+        streakDays = streakDays.coerceAtLeast(0).takeIf { show.streak },
+        minutes30d = minutes30d.coerceAtLeast(0).takeIf { show.minutes },
+        plays30d = plays30d.coerceAtLeast(0).takeIf { show.minutes },
+        topSongs = topSongs.takeIf { show.topSongs }.orEmpty().take(5),
+        topArtists = topArtists.takeIf { show.topArtists }.orEmpty().take(5),
+    )
+}
+
 object SonaviaProfileRules {
     private val usernamePattern = Regex("^[a-z0-9_][a-z0-9._]{1,18}[a-z0-9_]$")
     private val invalidUsernameChars = Regex("[^a-z0-9._]")
@@ -95,14 +123,22 @@ object SonaviaProfileRules {
         require(validDisplayName(profile.displayName)) { "Nama tampilan harus 1–40 karakter." }
         require(validUsername(profile.username)) { "Nama pengguna tidak valid." }
         require(profile.avatarStyle in 0..5)
-        val enabled = profile.public
+        val snapshot = createProfileStatsSnapshot(
+            public = profile.public,
+            show = profile.show,
+            streakDays = profile.streakDays ?: 0,
+            minutes30d = profile.minutes30d ?: 0,
+            plays30d = profile.plays30d ?: 0,
+            topSongs = profile.topSongs,
+            topArtists = profile.topArtists,
+        )
         return profile.copy(
             displayName = normalizedDisplayName(profile.displayName),
-            streakDays = profile.streakDays?.takeIf { enabled && profile.show.streak }?.coerceAtLeast(0),
-            minutes30d = profile.minutes30d?.takeIf { enabled && profile.show.minutes }?.coerceAtLeast(0),
-            plays30d = profile.plays30d?.takeIf { enabled && profile.show.minutes }?.coerceAtLeast(0),
-            topSongs = profile.topSongs.takeIf { enabled && profile.show.topSongs }.orEmpty().take(5),
-            topArtists = profile.topArtists.takeIf { enabled && profile.show.topArtists }.orEmpty().take(5),
+            streakDays = snapshot.streakDays,
+            minutes30d = snapshot.minutes30d,
+            plays30d = snapshot.plays30d,
+            topSongs = snapshot.topSongs,
+            topArtists = snapshot.topArtists,
         )
     }
 }
