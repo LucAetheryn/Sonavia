@@ -215,7 +215,7 @@ fun AnalyticsScreen(
     }
     var showReceipt by rememberSaveable { mutableStateOf(false) }
     // The receipt has something to print once the period's top tracks and its totals are both in.
-    val receiptReady = uiState.topTracks.data?.isNotEmpty() == true && uiState.stats.data != null
+    val receiptReady = uiState.topTracks.data != null && uiState.stats.data != null
     // Outside the items so a year with no play leaves no section gap behind.
     val hasListeningYear = uiState.listeningYear.data?.playsByDay?.isNotEmpty() == true
     // Held only to decide whether the Wrapped banner has anything to point at. The entry needs
@@ -560,6 +560,7 @@ fun AnalyticsScreen(
                 accountName = accountName,
                 seedColor = pageBackground,
                 onDismiss = { showReceipt = false },
+                onPeriodChange = analyticsViewModel::setCustomRange,
             )
         }
     }
