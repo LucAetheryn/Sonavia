@@ -189,3 +189,10 @@ Ruang lingkup lanjutan dalam satu rangkaian pengerjaan: audit penemuan fitur/nav
 - Tes unit mencakup PCM 8/16/float, PCM 24/32-bit yang hanya dinamai pada Android 12+, encoding tak dikenal, dan nilai kosong.
 - USB DAC fisik dan sink format tetap BELUM DIUJI karena memerlukan perangkat; bit-perfect tetap tidak diklaim.
 - Status build: MENUNGGU CI. Build lokal tidak tersedia di sesi GitHub API.
+
+
+## Widget Favorit — 26 Desember 2026
+- Menambahkan provider Glance Favorit yang mengamati liked songs lokal dan memulai lagu yang ditekan melalui SharedViewModel.
+- Menambahkan receiver, metadata provider 2x2 yang dapat diubah ukuran, preview picker, dan label Indonesia.
+- Tidak mengubah provider widget Cover 2x2 maupun Pemutar 4x1.
+- Build: MENUNGGU CI. Uji launcher, cold start, dan resize: BELUM DIUJI.

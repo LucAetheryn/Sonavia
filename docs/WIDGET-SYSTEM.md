@@ -58,3 +58,10 @@ Each provider must define a truthful static preview layout, not reuse another wi
 - Resize behavior is tested on at least two launcher implementations, including the user's Vivo launcher when available.
 - Cold-start actions, playback state, artwork loading, and empty-library states are tested.
 - Memory, battery, and update frequency are profiled before adding more widget providers.
+
+
+### Widget Favorit
+- Provider `Sonavia Favorit` membaca `SongRepository.getLikedSongs()` dari pustaka lokal.
+- Menampilkan dua baris pada tinggi widget ringkas atau hingga empat baris pada ukuran lebih tinggi. Menekan lagu memulai playback melalui player aplikasi.
+- Preview picker terpisah; tidak menggunakan lagu contoh sebagai data runtime.
+- Perlu diuji pada launcher dan ukuran sel nyata; CI belum memverifikasi interaksi RemoteViews.
