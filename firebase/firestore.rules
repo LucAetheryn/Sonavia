@@ -43,6 +43,8 @@ service cloud.firestore {
         && d.displayName is string && d.displayName.size() >= 1 && d.displayName.size() <= 40
         && d.username is string && d.username.matches('^[a-z0-9_][a-z0-9._]{1,18}[a-z0-9_]$')
         && !d.username.matches('.*\\.\\..*')
+        && existsAfter(/databases/$(database)/documents/usernames/$(d.username))
+        && getAfter(/databases/$(database)/documents/usernames/$(d.username)).data.uid == request.auth.uid
         && d.avatarStyle is int && d.avatarStyle >= 0 && d.avatarStyle <= 5
         && d.joinedAt is int && d.joinedAt > 0 && d.public is bool && validShow(d.show)
         && (!('streakDays' in d) || (d.streakDays is int && d.streakDays >= 0 && d.streakDays <= 10000 && d.public && d.show.streak))
@@ -72,7 +74,9 @@ service cloud.firestore {
         && request.resource.data.uid is string && request.resource.data.uid == request.auth.uid
         && name.matches('^[a-z0-9_][a-z0-9._]{1,18}[a-z0-9_]$') && !name.matches('.*\\.\\..*');
       allow update: if false;
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid
+        && (!existsAfter(/databases/$(database)/documents/profiles/$(request.auth.uid))
+          || getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.username != name);
     }
     // Selain tiga koleksi di atas, semua akses ditolak.
     match /{document=**} { allow read, write: if false; }

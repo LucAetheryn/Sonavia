@@ -33,7 +33,7 @@ data class ProfileVisibility(
 data class PublicSong(val title: String, val artist: String)
 
 object SonaviaProfileRules {
-    private val usernamePattern = Regex("^[a-z0-9][a-z0-9._]{1,18}[a-z0-9_]$")
+    private val usernamePattern = Regex("^[a-z0-9_][a-z0-9._]{1,18}[a-z0-9_]$")
     private val invalidUsernameChars = Regex("[^a-z0-9._]")
     private val repeatedDots = Regex("\\.{2,}")
 

@@ -321,3 +321,10 @@ Kode saat ini: `59ef2038a608ce8bbf13a8d03c73c3ee4453cd23` di `main`. Versi kerja
 - Sisa: [ ] model + validator + tes; [ ] REST profile, username atomik, hapus akun; [ ] snapshot analytics aktual; [ ] layar Profil dan Profil Publik; [ ] kartu akun di Setelan dan avatar header Kamu; [ ] preview CI offline dua tema; [ ] tes JVM; [ ] Debug/Release hijau; [ ] inspeksi foto; [ ] verifikasi APK dan fingerprint.
 - Asumsi: profil publik hanya pratinjau milik sendiri; tidak dibuat pencarian orang lain. Avatar deterministik lokal, tanpa Storage. Snapshot diunggah saat profil dibuka/perubahan saklar, bukan tiap putaran lagu.
 - Tool tersedia untuk sesi ini adalah GitHub API, tanpa checkout Gradle lokal. Build/test harus dibuktikan oleh Actions; jangan klaim lolos sebelum hasil CI. Jangan naikkan versi kecuali APK baru benar-benar dibangun.
+
+
+### Lanjutan checkpoint profil — 27 Desember 2026
+- Ditambahkan model domain `SonaviaProfile`, `ProfileVisibility`, `PublicSong`, validator username/display name, penurunan nama awal dari email dengan penanganan bentrok, seed avatar deterministik, formatter bulan bergabung, dan serializer Firestore typed-fields yang menghilangkan snapshot nonaktif serta membatasi daftar lima item.
+- Ditambahkan tes JVM/common untuk pola nama, batas panjang, nama awal email/konflik, seed avatar, snapshot sesuai saklar, batas daftar, dan format Desember 2026.
+- Aturan profil diperketat lagi: pembuatan/pembaruan profil mensyaratkan reservasi username tersedia setelah batch (`getAfter`), dan penghapusan reservasi hanya diizinkan bila profil setelah batch tidak lagi menunjuk nama tersebut. Ini mendukung commit atomik dan mencegah profil menunjuk nama yang tidak dimiliki.
+- Kode model/tes dan aturan masih menunggu hasil workflow; tidak ada klaim lolos kompilasi.
