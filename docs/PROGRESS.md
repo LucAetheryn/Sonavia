@@ -96,3 +96,14 @@ Sesi ini mengikuti backlog A–G dari instruksi 26 Desember. Redesain 11 layar P
 - Ditambahkan override tema pratinjau melalui query theme=light|dark pada deep link sonavia://preview/.... Override hanya state komposisi sementara dan tidak memanggil setter DataStore, sehingga preferensi pengguna tidak berubah.
 - Skrip CI kini mengambil Beranda, Cari, Kamu, Setelan, Dengarkan Bersama, Akun Sonavia, dan Pemutar pada tema gelap serta terang. Nama berkas diawali tema-dark- / tema-light-.
 - Status inspeksi visual: menunggu artefak dari workflow setelah commit ini; tidak ada klaim inspeksi sebelum file PNG baru tersedia.
+
+## Audit backlog C/D/E/F/C2/G — 26 Desember 2026 (HEAD d305cea)
+
+- HEAD main diverifikasi sebelum perubahan: d305cea60164e26a7ec7f72e45fcc1b5d6613d10; identitas commit Lucky Praditya / noreply sesuai instruksi. Debug #192 dan Release uji #97 pada HEAD tersebut sukses.
+- `docs/FEATURES.md` dan `docs/SONAVIA-WRAPPED.md` dibaca; file layar/desain paralel tidak disentuh.
+- Checklist: [ ] C Wrapped; [ ] D pemutar/pustaka; [ ] E Discord; [ ] F layanan Android; [ ] C2 Sound Lab; [ ] G stabilitas/signature.
+- C: akumulator audible wall-time mengganti estimasi posisi playhead saat akhir track. Sampel hanya menghitung saat player isPlaying dan playhead maju wajar; pause/buffering/seek discontinuity tidak dihitung; durasi dibatasi durasi track; qualifying threshold 30 detik atau 50% track pendek. Unit test disiapkan untuk pause, seek, cap durasi, dan threshold.
+- C masih belum lengkap: checkpoint database periodik belum ada, jadi force-stop sebelum flush dapat kehilangan sesi aktif; private session, pengecualian, ekspor, penghapusan riwayat terkontrol, All-Time/monthly UI dan kalender/streak belum diselesaikan.
+- C2: `AudioOutputRouter` sudah membaca AudioManager/AudioDeviceInfo, AudioTrack.routedDevice dan format Track. Itu bukan bukti format sink DAC atau bit-perfect; perangkat fisik belum tersedia.
+- D/E/F masih parsial menurut source audit. Tidak dibuat stub, tidak ditambahkan credential pihak ketiga. Discord Social SDK native belum dapat dipasang secara sah/terverifikasi tanpa paket dan syarat distribusi resmi.
+- Tidak mengubah file desain paralel, package ID, versionCode, keystore, atau workflow publikasi.

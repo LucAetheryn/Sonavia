@@ -11,6 +11,7 @@ import android.media.AudioManager
 import android.media.audiofx.AudioEffect
 import android.media.audiofx.LoudnessEnhancer
 import android.os.Build
+import android.os.SystemClock
 import com.maxrave.common.ASC
 import com.maxrave.common.CUSTOM_ORDER
 import com.maxrave.common.Config.ALBUM_CLICK
@@ -36,6 +37,7 @@ import com.maxrave.domain.data.model.browse.album.Track
 import com.maxrave.domain.data.model.mediaService.SponsorSkipSegments
 import com.maxrave.domain.data.model.searchResult.songs.Artist
 import com.maxrave.domain.data.model.streams.YouTubeWatchEndpoint
+import com.maxrave.domain.data.model.analytics.AudiblePlaybackAccumulator
 import com.maxrave.domain.data.player.DelayEffect
 import com.maxrave.domain.data.player.EightDDirection
 import com.maxrave.domain.data.player.EightDEffect
@@ -272,6 +274,7 @@ internal class MediaServiceHandlerImpl(
     private var getFormatJob: Job? = null
 
     private var progressJob: Job? = null
+    private val audiblePlayback = AudiblePlaybackAccumulator()
 
     private var bufferedJob: Job? = null
 
@@ -1029,6 +1032,7 @@ internal class MediaServiceHandlerImpl(
                     delay(tickIntervalMs)
                     longTrackResume.onTick()
                     _simpleMediaState.value = SimpleMediaState.Progress(player.currentPosition)
+                    observeAudiblePlayback()
                     sinceLastPositionSaveMs += tickIntervalMs
                     if (sinceLastPositionSaveMs >= positionPersistIntervalMs) {
                         sinceLastPositionSaveMs = 0
@@ -2751,6 +2755,7 @@ internal class MediaServiceHandlerImpl(
                 discordRPC?.closeRPC()
             }
             discordRPC = null
+            finishAudiblePlayback(nowPlayingState.value.songEntity)
             // Save state first
             mayBeSaveRecentSong(true)
             mayBeSavePlaybackState()
@@ -2862,6 +2867,7 @@ internal class MediaServiceHandlerImpl(
             nowPlayingState.value.songEntity?.let { updateDiscordRpc(it) }
         } else {
             stopProgressUpdate()
+            finishAudiblePlayback(nowPlayingState.value.songEntity)
             mayBeSaveRecentSong()
             saveLongTrackPosition()
             mayBeSavePlaybackState()
@@ -2891,13 +2897,7 @@ internal class MediaServiceHandlerImpl(
         Logger.w(TAG, "Checking current state before transition ${simpleMediaState.value}")
         val lastPlayed = nowPlayingState.value.songEntity
         val currentState = simpleMediaState.value
-        if (currentState is SimpleMediaState.Progress &&
-            lastPlayed != null &&
-            lastPlayed.durationSeconds > 0 &&
-            lastPlayed.videoId != dislikedSongs.unheardVideoId
-        ) {
-            mayBeTrackingListeningLocal(lastPlayed, currentState.progress)
-        }
+        finishAudiblePlayback(lastPlayed)
         Logger.w(TAG, "Smooth Switching Transition Current Position: ${player.currentPosition}")
         mayBeNormalizeVolume()
         Logger.w(TAG, "REASON onMediaItemTransition: $reason")
@@ -2946,39 +2946,37 @@ internal class MediaServiceHandlerImpl(
         }
     }
 
-    private fun mayBeTrackingListeningLocal(
-        song: SongEntity,
-        currentPositionMillis: Long,
-    ) {
+    private fun observeAudiblePlayback() {
+        val song = nowPlayingState.value.songEntity ?: return
+        if (song.durationSeconds <= 0) return
+        if (audiblePlayback.currentTrackId() != song.videoId) {
+            val previous = nowPlayingState.value.songEntity?.takeIf { it.videoId == audiblePlayback.currentTrackId() }
+            finishAudiblePlayback(previous)
+            audiblePlayback.begin(song.videoId, player.currentPosition, SystemClock.elapsedRealtime(), song.durationSeconds * 1_000L)
+            return
+        }
+        audiblePlayback.sample(player.currentPosition, SystemClock.elapsedRealtime(), player.isPlaying)
+    }
+
+    private fun finishAudiblePlayback(song: SongEntity?) {
+        val listenedMs = audiblePlayback.finish()
+        if (song == null || listenedMs <= 0L || song.durationSeconds <= 0) return
         coroutineScope.launch {
-            val trackingEnabled = dataStoreManager.localTrackingEnabled.first() == TRUE
-            if (!trackingEnabled) {
-                return@launch
+            if (dataStoreManager.localTrackingEnabled.first() != TRUE) return@launch
+            val durationMs = song.durationSeconds * 1_000L
+            if (!AudiblePlaybackAccumulator.qualifies(listenedMs, durationMs)) return@launch
+            analyticsRepository.insertPlaybackEvent(
+                videoId = song.videoId,
+                channelIds = song.artistId ?: emptyList(),
+                albumBrowseId = song.albumId,
+                durationSecond = song.durationSeconds.toLong(),
+                listenedSecond = (listenedMs / 1_000L).coerceAtMost(song.durationSeconds.toLong()),
+            ).collect { eventId ->
+                Logger.d(TAG, "Recorded audible listening for ${song.title}: event=$eventId, seconds=${listenedMs / 1_000L}")
             }
-            val percent = (currentPositionMillis / (song.durationSeconds * 1000f))
-            Logger.w(TAG, "${song.title} - $currentPositionMillis ms listened, duration: ${song.durationSeconds * 1000} ms, percent: $percent")
-            if (percent < 0.2f) {
-                Logger.d(TAG, "Not enough listening time for ${song.title}, skipping tracking")
-                return@launch
-            }
-            Logger.d(TAG, "Tracking listening for ${song.title} at position $currentPositionMillis ms")
-            analyticsRepository
-                .insertPlaybackEvent(
-                    videoId = song.videoId,
-                    channelIds = song.artistId ?: emptyList(),
-                    albumBrowseId = song.albumId,
-                    durationSecond = song.durationSeconds.toLong(),
-                    listenedSecond =
-                        if (percent >= 0.8f) {
-                            song.durationSeconds.toLong()
-                        } else {
-                            (currentPositionMillis / 1000)
-                        },
-                ).collect {
-                    Logger.d(TAG, "Inserted playback event for ${song.title}: $it")
-                }
         }
     }
+
 
     private fun updateDiscordRpc(song: SongEntity) {
         coroutineScope.launch {
