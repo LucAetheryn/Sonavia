@@ -76,6 +76,7 @@ internal fun ShareImageSheet(
     // False while the image still waits on something it draws (a card's artwork), so Save and Share
     // cannot capture a placeholder.
     ready: Boolean = true,
+    shareText: String? = null,
     image: @Composable (captureModifier: Modifier) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -179,7 +180,7 @@ internal fun ShareImageSheet(
                                 busy = true
                                 scope.launch {
                                     val bytes = captureController.captureAsync().await().toPngByteArray()
-                                    val ok = bytes != null && shareImage(bytes, fileName, title)
+                                    val ok = bytes != null && shareImage(bytes, fileName, title, shareText = shareText)
                                     if (!ok) showToast(shareFailedMessage, ToastGravity.Bottom)
                                     busy = false
                                 }

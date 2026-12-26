@@ -145,6 +145,12 @@ fun ProfileEditScreen(
         }
     }
 
+    LaunchedEffect(state.accountDeleted) {
+        if (state.accountDeleted) {
+            navController.navigate(ProfileDestination) { popUpTo(ProfileEditDestinationRouteId) { inclusive = true } }
+        }
+    }
+
     if (confirmSignOut) {
         AlertDialog(
             onDismissRequest = { confirmSignOut = false },
@@ -233,9 +239,6 @@ fun ProfileEditScreen(
                     }
                 }
                 if (state.isError) Text(state.message.orEmpty(), color = colors.error, textAlign = TextAlign.Center)
-                if (state.accountDeleted) {
-                    navController.navigate(ProfileDestination) { popUpTo(ProfileEditDestinationRouteId) { inclusive = true } }
-                }
                 Spacer(Modifier.height(20.dp))
             }
         }

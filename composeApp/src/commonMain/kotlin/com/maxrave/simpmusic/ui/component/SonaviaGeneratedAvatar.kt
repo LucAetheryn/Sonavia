@@ -48,7 +48,7 @@ fun SonaviaGeneratedAvatar(
     ) {
         Canvas(Modifier.fillMaxSize()) {
             val angle = (style % 6) * (PI.toFloat() / 3f)
-            val direction = Offset(kotlin.math.cos(angle) * size.width, kotlin.math.sin(angle) * size.height)
+            val direction = Offset(kotlin.math.cos(angle) * this.size.width, kotlin.math.sin(angle) * this.size.height)
             drawRect(
                 Brush.linearGradient(
                     colors = listOf(colors.primary, colors.surfaceContainerHigh, colors.surfaceContainerLowest),

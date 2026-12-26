@@ -142,6 +142,7 @@ fun PublicProfileScreen(
             seedColor = colors.primary,
             fileNamePrefix = "sonavia-profile",
             onDismiss = { share = false },
+            shareText = "@${profile.username} di Sonavia",
             image = { capture ->
                 ProfileShareCard(profile, capture)
             },
