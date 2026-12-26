@@ -277,7 +277,7 @@ private fun ListeningReceiptPaper(
                 .padding(start = 20.dp, top = 40.dp, end = 20.dp, bottom = 16.dp),
     ) {
         Text(
-            text = "SIMPMUSIC",
+            text = "SONAVIA",
             modifier = Modifier.fillMaxWidth(),
             style =
                 TextStyle(
