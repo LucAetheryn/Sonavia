@@ -116,6 +116,8 @@ import com.maxrave.simpmusic.utils.ROOM_CODE_LENGTH
 import com.maxrave.simpmusic.utils.RoomFormProblem
 import com.maxrave.simpmusic.utils.listenTogetherLink
 import com.maxrave.simpmusic.viewModel.ListenTogetherViewModel
+import com.maxrave.simpmusic.viewModel.ListenTogetherSettingsViewModel
+import org.simpmusic.listentogether.ListenTogetherClient
 import com.maxrave.simpmusic.viewModel.SharedViewModel
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.getString
@@ -213,6 +215,12 @@ fun ListenTogetherScreen(
     sharedViewModel: SharedViewModel = koinInject(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val settingsViewModel: ListenTogetherSettingsViewModel = koinViewModel()
+    val configuredServerUrl by settingsViewModel.serverUrl.collectAsStateWithLifecycle()
+    val serverLabel = remember(configuredServerUrl) {
+        configuredServerUrl.ifBlank { ListenTogetherClient.DEFAULT_SERVER_URL }
+            .substringAfter(\"://\").substringBefore(\"/\").ifBlank { \"Server Sonavia\" }
+    }
     val displayName by viewModel.displayName.collectAsStateWithLifecycle()
     val codeInput by viewModel.roomCodeInput.collectAsStateWithLifecycle()
     val clipboard = LocalClipboardManager.current
@@ -259,35 +267,7 @@ fun ListenTogetherScreen(
         // glass backdrop source — the back button is a sibling of that source and nesting order is
         // what keeps the RuntimeShader from feeding back into itself.
         val bg = MaterialTheme.colorScheme.background
-        val glow =
-            if (bg.luminance() > 0.5f) {
-                lerp(MaterialTheme.colorScheme.primary, Color.White, 0.85f)
-            } else {
-                MaterialTheme.colorScheme.primary.rgbFactor(0.3f)
-            }
-        // The backdrop SOURCE is this ground box — page colour plus the glow — not the content
-        // columns: glass shows whatever its source recorded, and with the source on the (mostly
-        // transparent) content the back button rendered as a solid black coin over a tinted page.
-        // Same arrangement as AlbumScreen's landscape header: a matchParentSize sibling that takes
-        // part in no measurement, with the button kept OUTSIDE it — nesting the button inside the
-        // source is the render-feedback loop that kills the RuntimeShader.
-        Box(Modifier.matchParentSize().layerBackdrop(backdrop)) {
-            Box(Modifier.matchParentSize().background(bg))
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .height(360.dp)
-                    .angledGradientBackground(listOf(glow, bg), 25f),
-            ) {
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(180.dp)
-                        .align(Alignment.BottomCenter)
-                        .background(artworkScrimBrush(bg)),
-                )
-            }
-        }
+        Box(Modifier.matchParentSize().background(bg))
 
         if (wide) {
             Row(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
@@ -307,7 +287,7 @@ fun ListenTogetherScreen(
                         // this column and takes part in no measurement, so nothing else pushes down for it.
                         Spacer(Modifier.height(BACK_BUTTON_STRIP))
                         TitleBlock(inRoom = state.inRoom)
-                        ConnectionLine(state.connection, viewModel::connect, viewModel::disconnect)
+                        ConnectionLine(state.connection, serverLabel, viewModel::connect, viewModel::disconnect)
                         AnimatedVisibility(visible = state.inRoom) {
                             RoomCodePoster(state, copyCode, shareCode, showQr)
                         }
@@ -326,7 +306,7 @@ fun ListenTogetherScreen(
                                 .fillMaxSize()
                                 .verticalScroll(workScroll)
                                 .padding(start = 4.dp, end = 40.dp, top = 30.dp)
-                                .animateContentSize(),
+                                ,
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
                         WorkArea(state, displayName, codeInput, viewModel, { managing = it }, openSettings)
@@ -365,7 +345,7 @@ fun ListenTogetherScreen(
             )
         }
 
-        BackButton(backdrop) { navController.navigateUp() }
+        BackButton { navController.navigateUp() }
     }
 
     managing?.let { member ->
@@ -548,7 +528,7 @@ private fun CreditFooter() {
 }
 
 /** Prefix for the share button; the code alone means nothing to the recipient. */
-private const val SHARE_PREFIX = "Join my SimpMusic room with code "
+private const val SHARE_PREFIX = "Gabung ke ruang Sonavia dengan kode "
 
 // ───────────────────────────────── structure ─────────────────────────────────
 
@@ -556,30 +536,20 @@ private const val SHARE_PREFIX = "Join my SimpMusic room with code "
 private val BACK_BUTTON_STRIP = 56.dp
 
 @Composable
-private fun BoxScope.BackButton(
-    backdrop: PlatformBackdrop,
-    onBack: () -> Unit,
-) {
-    // Glass, like every other back button in the app. It only works as an OVERLAY: in the scrolling
-    // column it used to sit in, what is behind it is the flat page background, and glass with
-    // nothing to refract renders as a grey coin. Floating it over the content gives it the page to
-    // refract — and keeps it reachable once the page has scrolled, which the in-flow one did not.
-    LiquidGlassIconButton(
-        backdrop = backdrop,
-        imageVector = SimpIcons.ArrowBackIosNew,
-        // NOT the default Color.White: every other caller sits on a ForceDark screen, but this page
-        // follows the theme — at light theme a white glyph sits on light glass (or on the light
-        // fallback pill) and disappears. onSurface flips with the scheme.
-        tint = MaterialTheme.colorScheme.onSurface,
-        shape = RoundedCornerShape(24.dp),
-        modifier =
-            Modifier
-                .align(Alignment.TopStart)
-                .windowInsetsPadding(WindowInsets.statusBars)
-                .padding(start = 12.dp, top = 8.dp)
-                .size(48.dp),
-        onClick = onBack,
-    )
+private fun BoxScope.BackButton(onBack: () -> Unit) {
+    Box(
+        Modifier.align(Alignment.TopStart)
+            .windowInsetsPadding(WindowInsets.statusBars)
+            .padding(start = 12.dp, top = 8.dp)
+            .size(48.dp)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.7f), CircleShape)
+            .clickable(onClick = onBack),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(SimpIcons.ArrowBackIosNew, contentDescription = "Kembali", tint = MaterialTheme.colorScheme.primary)
+    }
 }
 
 /**
@@ -592,7 +562,7 @@ private fun TitleBlock(inRoom: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = stringResource(Res.string.listen_together),
-            style = typo().titleLarge.copy(fontSize = scaledSp(32), lineHeight = scaledSp(36)),
+            style = typo().titleLarge.copy(fontFamily = FontFamily.Serif, fontSize = scaledSp(32), lineHeight = scaledSp(36)),
             color = MaterialTheme.colorScheme.onBackground,
         )
         if (!inRoom) {
@@ -614,71 +584,51 @@ private fun TitleBlock(inRoom: Boolean) {
 @Composable
 private fun ConnectionLine(
     connection: RoomConnection,
+    serverLabel: String,
     onConnect: () -> Unit,
     onDisconnect: () -> Unit,
 ) {
     val connected = connection is RoomConnection.Connected
-    val accent =
-        when (connection) {
-            is RoomConnection.Connected -> MaterialTheme.colorScheme.primary
-            is RoomConnection.Connecting -> MaterialTheme.colorScheme.tertiary
-            is RoomConnection.Failed -> MaterialTheme.colorScheme.error
-            RoomConnection.Disconnected -> MaterialTheme.colorScheme.onSurfaceVariant
-        }
-    val label =
-        when (connection) {
-            is RoomConnection.Connected -> stringResource(Res.string.lt_connected)
-            is RoomConnection.Connecting -> stringResource(Res.string.lt_connecting)
-            is RoomConnection.Failed -> connection.reason
-            RoomConnection.Disconnected -> stringResource(Res.string.lt_not_connected)
-        }
-
-    // Connecting is the one state the user is waiting on, and a static dot is indistinguishable
-    // from a stuck one.
-    val pulse = rememberInfiniteTransition(label = "ltConnecting")
-    val dotAlpha by pulse.animateFloat(
-        initialValue = 1f,
-        targetValue = 0.2f,
-        animationSpec = infiniteRepeatable(tween(650), RepeatMode.Reverse),
-        label = "ltConnectingAlpha",
-    )
-
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Box(
-            Modifier
-                .size(7.dp)
-                .clip(CircleShape)
-                .background(
-                    if (connection is RoomConnection.Connecting) accent.copy(alpha = dotAlpha) else accent,
+    val accent = when (connection) {
+        is RoomConnection.Connected -> MaterialTheme.colorScheme.primary
+        is RoomConnection.Connecting -> MaterialTheme.colorScheme.tertiary
+        is RoomConnection.Failed -> MaterialTheme.colorScheme.error
+        RoomConnection.Disconnected -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    val label = when (connection) {
+        is RoomConnection.Connected -> stringResource(Res.string.lt_connected)
+        is RoomConnection.Connecting -> stringResource(Res.string.lt_connecting)
+        is RoomConnection.Failed -> connection.reason
+        RoomConnection.Disconnected -> stringResource(Res.string.lt_not_connected)
+    }
+    Surface {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 13.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(9.dp),
+        ) {
+            Box(Modifier.size(8.dp).clip(CircleShape).background(accent))
+            Column(Modifier.weight(1f)) {
+                Text(label, style = typo().bodyMedium, color = accent, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(serverLabel, style = typo().bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Box(Modifier.width(1.dp).height(28.dp).background(MaterialTheme.colorScheme.outlineVariant))
+            FilledTonalButton(
+                onClick = { if (connected) onDisconnect() else onConnect() },
+                shape = CircleShape,
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 7.dp),
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                 ),
-        )
-        Column(Modifier.weight(1f)) {
-            Text(label, style = typo().bodyMedium, color = accent, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(
-                "The Meowery · Poland",
-                style = typo().bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            ) {
+                Text(
+                    text = if (connected) stringResource(Res.string.lt_disconnect) else stringResource(Res.string.lt_connect),
+                    style = typo().labelMedium,
+                    maxLines = 1,
+                )
+            }
         }
-        Text(
-            text =
-                if (connected) {
-                    stringResource(Res.string.lt_disconnect)
-                } else {
-                    stringResource(Res.string.lt_connect)
-                },
-            style = typo().labelMedium,
-            color = if (connected) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
-            modifier =
-                Modifier
-                    .clip(CircleShape)
-                    .clickable { if (connected) onDisconnect() else onConnect() }
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-        )
     }
 }
 
