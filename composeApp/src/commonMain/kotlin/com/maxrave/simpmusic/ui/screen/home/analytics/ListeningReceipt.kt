@@ -2,6 +2,8 @@ package com.maxrave.simpmusic.ui.screen.home.analytics
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,11 +18,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -50,7 +57,9 @@ import com.maxrave.simpmusic.ui.icon.Share
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.theme.poppinsFontFamily
 import com.maxrave.simpmusic.viewModel.AnalyticsUiState
+import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.imageResource
 import org.jetbrains.compose.resources.stringResource
@@ -75,11 +84,7 @@ import simpmusic.composeapp.generated.resources.space_mono_regular
 import kotlin.math.roundToInt
 
 /** One printed row: how many times it was played, what it was, and how long it runs. */
-internal data class ReceiptLine(
-    val plays: Int,
-    val item: String,
-    val durationSeconds: Int,
-)
+internal data class ReceiptLine(val quantity: String, val plays: Int, val item: String, val amount: String, val totalSeconds: Long)
 
 /** Everything the listening receipt prints, worked out from what the Analytics screen shows. */
 internal data class ListeningReceipt(
@@ -88,15 +93,57 @@ internal data class ListeningReceipt(
     val name: String?,
     val printedOn: LocalDate,
     val lines: List<ReceiptLine>,
-    /** Seeds the barcode and the auth code, so the same ten songs always print the same marks. */
+    val amountHeader: String,
+    val totalLabel: String,
+    val totalValue: String,
+    val lineLimit: Int,
     val seed: Int,
 ) {
     val itemCount: Int get() = lines.sumOf { it.plays }
-
-    /** Receiptify's arithmetic: each line costs QTY × AMT, and the total is their sum. */
-    val totalSeconds: Long get() = lines.sumOf { it.plays.toLong() * it.durationSeconds.coerceAtLeast(0) }
-
+    val totalSeconds: Long get() = lines.sumOf { it.totalSeconds.coerceAtLeast(0) }
     val authCode: String get() = (seed.toUInt() % 1_000_000u).toString().padStart(6, '0')
+}
+
+
+@Composable
+private fun ReceiptChoices(
+    kind: ReceiptKind, onKind: (ReceiptKind) -> Unit,
+    paperTheme: ReceiptPaperTheme, onPaperTheme: (ReceiptPaperTheme) -> Unit,
+    lineLimit: Int, onLineLimit: (Int) -> Unit,
+    period: String, onPeriod: (String) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ReceiptChoice("Lagu", kind == ReceiptKind.TRACKS, Modifier.weight(1f)) { onKind(ReceiptKind.TRACKS) }
+            ReceiptChoice("Artis", kind == ReceiptKind.ARTISTS, Modifier.weight(1f)) { onKind(ReceiptKind.ARTISTS) }
+            ReceiptChoice("Album", kind == ReceiptKind.ALBUMS, Modifier.weight(1f)) { onKind(ReceiptKind.ALBUMS) }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf("7d" to "7 hari", "4w" to "4 minggu", "6m" to "6 bulan").forEach { (key, label) ->
+                ReceiptChoice(label, period == key, Modifier.weight(1f)) { onPeriod(key) }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ReceiptChoice("Tahun ini", period == "ytd", Modifier.weight(1f)) { onPeriod("ytd") }
+            ReceiptChoice("Semua waktu", period == "all", Modifier.weight(1f)) { onPeriod("all") }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(5, 10, 20).forEach { count -> ReceiptChoice("$count baris", lineLimit == count, Modifier.weight(1f)) { onLineLimit(count) } }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ReceiptChoice("Putih", paperTheme == ReceiptPaperTheme.WHITE, Modifier.weight(1f)) { onPaperTheme(ReceiptPaperTheme.WHITE) }
+            ReceiptChoice("Ivory", paperTheme == ReceiptPaperTheme.IVORY, Modifier.weight(1f)) { onPaperTheme(ReceiptPaperTheme.IVORY) }
+            ReceiptChoice("Gelap", paperTheme == ReceiptPaperTheme.DARK, Modifier.weight(1f)) { onPaperTheme(ReceiptPaperTheme.DARK) }
+        }
+    }
+}
+
+@Composable
+private fun ReceiptChoice(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Box(modifier.clip(RoundedCornerShape(16.dp)).background(if (selected) colors.primaryContainer else colors.surfaceContainerHigh).clickable(onClick = onClick).padding(horizontal = 7.dp, vertical = 9.dp), contentAlignment = Alignment.Center) {
+        Text(label, color = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant, fontSize = 11.sp, maxLines = 1)
+    }
 }
 
 /**
@@ -109,16 +156,34 @@ internal fun ShareReceiptSheet(
     accountName: String?,
     seedColor: Color,
     onDismiss: () -> Unit,
+    onPeriodChange: (LocalDate, LocalDate) -> Unit,
 ) {
-    val receipt = listeningReceipt(uiState, accountName)
+    var kind by remember { mutableStateOf(ReceiptKind.TRACKS) }
+    var paperTheme by remember { mutableStateOf(ReceiptPaperTheme.WHITE) }
+    var lineLimit by remember { mutableStateOf(10) }
+    var period by remember { mutableStateOf("7d") }
+    val receipt = listeningReceipt(uiState, accountName, kind, lineLimit)
     ShareImageSheet(
         title = stringResource(Res.string.receipt_share_title),
         seedColor = seedColor,
         fileNamePrefix = "Sonavia_receipt",
         onDismiss = onDismiss,
     ) { captureModifier ->
-        // The shadow sits outside the captured node: it belongs to the sheet, not to the image.
-        ListeningReceiptPaper(receipt = receipt, modifier = Modifier.shadow(16.dp).then(captureModifier))
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            ReceiptChoices(kind, { kind = it }, paperTheme, { paperTheme = it }, lineLimit, { lineLimit = it }, period) { selected ->
+                period = selected
+                val today = now().date
+                val (start, end) = when (selected) {
+                    "7d" -> today.minus(DatePeriod(days = 6)) to today
+                    "4w" -> today.minus(DatePeriod(days = 27)) to today
+                    "6m" -> today.minus(DatePeriod(months = 6)) to today
+                    "ytd" -> LocalDate(today.year, 1, 1) to today
+                    else -> LocalDate(2000, 1, 1) to today
+                }
+                onPeriodChange(start, end)
+            }
+            ListeningReceiptPaper(receipt, paperTheme, Modifier.shadow(16.dp).then(captureModifier))
+        }
     }
 }
 
@@ -167,11 +232,20 @@ internal fun ReceiptEntryCard(
 }
 
 @Composable
-private fun listeningReceipt(
-    uiState: AnalyticsUiState,
-    accountName: String?,
-): ListeningReceipt {
-    val top = uiState.topTracks.data.orEmpty().take(RECEIPT_LINES)
+private fun listeningReceipt(uiState: AnalyticsUiState, accountName: String?, kind: ReceiptKind = ReceiptKind.TRACKS, lineLimit: Int = 10): ListeningReceipt {
+    val allLines = when (kind) {
+        ReceiptKind.TRACKS -> uiState.topTracks.data.orEmpty().map { (played, song) ->
+            val plays = played.playCount.coerceAtLeast(0)
+            ReceiptLine(plays.toString(), plays, listOf(song.title.withoutFeaturing(), song.artistName.orEmpty().joinToString(", ")).filter { it.isNotBlank() }.joinToString(" - "), receiptClock(song.durationSeconds), song.durationSeconds.coerceAtLeast(0).toLong() * plays)
+        }
+        ReceiptKind.ARTISTS -> uiState.topArtists.data.orEmpty().mapIndexed { index, (played, artist) ->
+            ReceiptLine((index + 1).toString(), played.playCount, artist.name, played.playCount.toString(), 0L)
+        }
+        ReceiptKind.ALBUMS -> uiState.topAlbums.data.orEmpty().mapIndexed { index, (played, album) ->
+            ReceiptLine((index + 1).toString(), played.playCount, listOf(album.title, album.artistName.orEmpty().joinToString(", ")).filter { it.isNotBlank() }.joinToString(" - "), played.playCount.toString(), album.durationSeconds.coerceAtLeast(0).toLong() * played.playCount.coerceAtLeast(0))
+        }
+    }
+    val top = allLines.take(lineLimit.coerceIn(5, 20))
     val start = uiState.periodStart
     val end = uiState.periodEnd
     // At the present the range's own name says it. Once the navigator has stepped back, "Last 30
@@ -189,8 +263,12 @@ private fun listeningReceipt(
         orderNumber = uiState.stats.data?.plays ?: top.sumOf { it.first.playCount.toLong() },
         name = accountName,
         printedOn = printedOn,
-        lines = top.map { (played, song) -> song.toReceiptLine(played.playCount) },
-        seed = fnv1a(top.joinToString("|") { it.second.title }),
+        lines = top,
+        amountHeader = if (kind == ReceiptKind.TRACKS) "DUR." else "PLAYS",
+        totalLabel = if (kind == ReceiptKind.ARTISTS) "TOTAL PLAYS" else "TOTAL TIME",
+        totalValue = if (kind == ReceiptKind.ARTISTS) top.sumOf { it.plays }.toString() else receiptTotal(top.sumOf { it.totalSeconds }),
+        lineLimit = lineLimit,
+        seed = fnv1a(top.joinToString("|") { it.item }),
     )
 }
 
@@ -254,17 +332,17 @@ private fun barcodeBars(
 
 /** The printed receipt itself — every size here is the approved mock's, in dp and sp. */
 @Composable
-private fun ListeningReceiptPaper(
-    receipt: ListeningReceipt,
-    modifier: Modifier = Modifier,
-) {
+private fun ListeningReceiptPaper(receipt: ListeningReceipt, paperTheme: ReceiptPaperTheme = ReceiptPaperTheme.WHITE, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val paperColor = when (paperTheme) { ReceiptPaperTheme.WHITE -> colors.surface; ReceiptPaperTheme.IVORY -> colors.surfaceContainerLow; ReceiptPaperTheme.DARK -> colors.inverseSurface }
+    val ink = if (paperTheme == ReceiptPaperTheme.DARK) colors.inverseOnSurface else colors.onSurface
     val scan = imageResource(Res.drawable.receipt_paper)
     val mono =
         TextStyle(
             fontFamily = FontFamily(Font(Res.font.space_mono_regular)),
             fontSize = 16.sp,
             lineHeight = 20.sp,
-            color = Ink,
+            color = ink,
         )
     val order = receipt.orderNumber.toString().padStart(4, '0')
     val date = receipt.printedOn
@@ -273,7 +351,7 @@ private fun ListeningReceiptPaper(
             modifier
                 .fillMaxWidth()
                 .widthIn(max = ShareLyricsCardMaxWidth)
-                .paper(scan)
+                .paper(scan, paperColor, paperTheme == ReceiptPaperTheme.WHITE)
                 .padding(start = 20.dp, top = 40.dp, end = 20.dp, bottom = 16.dp),
     ) {
         Text(
@@ -320,25 +398,20 @@ private fun ListeningReceiptPaper(
                 ).uppercase(),
             style = mono,
         )
-        DashedRule()
-        ReceiptRow(
-            qty = stringResource(Res.string.receipt_qty),
-            item = stringResource(Res.string.receipt_item),
-            amount = stringResource(Res.string.receipt_amount),
-            style = mono,
-        )
-        DashedRule()
-        receipt.lines.forEach { line ->
-            ReceiptRow(
-                qty = line.plays.toString(),
-                item = line.item,
-                amount = receiptClock(line.durationSeconds),
-                style = mono,
-            )
+        DashedRule(ink)
+        if (receipt.lines.isEmpty()) {
+            Text("Belum cukup data", modifier = Modifier.fillMaxWidth().padding(vertical = 28.dp), style = mono.copy(textAlign = TextAlign.Center))
+        } else {
+            ReceiptRow(qty = if (receipt.amountHeader == "DUR.") stringResource(Res.string.receipt_qty) else "NO.", item = stringResource(Res.string.receipt_item), amount = receipt.amountHeader, style = mono)
+            DashedRule(ink)
+            receipt.lines.forEach { line -> ReceiptRow(qty = line.quantity, item = line.item, amount = line.amount, style = mono) }
+            if (receipt.lines.size < receipt.lineLimit) {
+                Text("Dengarkan lebih banyak untuk memenuhi struk.", style = mono.copy(fontSize = 11.sp, lineHeight = 14.sp), modifier = Modifier.padding(top = 8.dp))
+            }
+            DashedRule(ink)
+            SumRow(stringResource(Res.string.receipt_item_count), receipt.itemCount.toString(), mono)
+            SumRow(receipt.totalLabel, receipt.totalValue, mono)
         }
-        DashedRule()
-        SumRow(stringResource(Res.string.receipt_item_count), receipt.itemCount.toString(), mono)
-        SumRow(stringResource(Res.string.receipt_total), receiptTotal(receipt.totalSeconds), mono)
         DashedRule()
         Text(
             text = stringResource(Res.string.receipt_card, date.year).uppercase(),
@@ -356,6 +429,7 @@ private fun ListeningReceiptPaper(
         )
         Barcode(
             seed = receipt.seed,
+            ink = ink,
             modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 10.dp, bottom = 4.dp),
         )
         Text(
@@ -409,7 +483,7 @@ private fun SumRow(
 }
 
 @Composable
-private fun DashedRule() {
+private fun DashedRule(ink: Color) {
     Canvas(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).height(1.5.dp)) {
         drawLine(
             color = Ink,
@@ -422,10 +496,7 @@ private fun DashedRule() {
 }
 
 @Composable
-private fun Barcode(
-    seed: Int,
-    modifier: Modifier = Modifier,
-) {
+private fun Barcode(seed: Int, ink: Color, modifier: Modifier = Modifier) {
     val bars = remember(seed) { barcodeBars(seed, BARCODE_WIDTH) }
     Canvas(modifier = modifier.size(BARCODE_WIDTH.dp, BARCODE_HEIGHT.dp)) {
         val unit = 1.dp.toPx()
@@ -440,25 +511,19 @@ private fun Barcode(
  * receipt is more paper rather than stretched paper. The flat grey under it shows only until the
  * scan is decoded; the clip keeps the last tile from running past the receipt's bottom edge.
  */
-private fun Modifier.paper(scan: ImageBitmap): Modifier =
-    drawBehind {
-        drawRect(PaperBase)
+private fun Modifier.paper(scan: ImageBitmap, paperColor: Color, texture: Boolean): Modifier = drawBehind {
+    drawRect(paperColor)
+    if (texture) {
         val width = size.width.roundToInt()
         val tileHeight = (size.width * scan.height / scan.width).roundToInt().coerceAtLeast(1)
-        clipRect {
-            var y = 0
-            while (y < size.height) {
-                drawImage(image = scan, dstOffset = IntOffset(0, y), dstSize = IntSize(width, tileHeight))
-                y += tileHeight
-            }
-        }
+        clipRect { var y = 0; while (y < size.height) { drawImage(image = scan, dstOffset = IntOffset(0, y), dstSize = IntSize(width, tileHeight)); y += tileHeight } }
     }
+}
 
-private const val RECEIPT_LINES = 10
+enum class ReceiptKind { TRACKS, ARTISTS, ALBUMS }
+enum class ReceiptPaperTheme { WHITE, IVORY, DARK }
 private const val BARCODE_WIDTH = 210
 private const val BARCODE_HEIGHT = 42
-private val Ink = Color(0xFF1C1C1C)
-private val PaperBase = Color(0xFFE4E4E4)
 
 /** 340dp × 0.17 ≈ 58dp: the slip sits inside the card's 68dp picture with a margin either side. */
 private const val THUMBNAIL_SCALE = 0.17f
