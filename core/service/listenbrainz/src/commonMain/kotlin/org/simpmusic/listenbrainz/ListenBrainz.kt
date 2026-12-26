@@ -33,7 +33,7 @@ import kotlin.coroutines.cancellation.CancellationException
 
 private const val TAG = "ListenBrainz"
 private const val API = "https://api.listenbrainz.org/1/"
-private const val CLIENT_NAME = "SimpMusic"
+private const val CLIENT_NAME = "Sonavia"
 
 /** What a listen says about a track, in the shape of ListenBrainz's `track_metadata`. */
 data class ListenBrainzTrack(
