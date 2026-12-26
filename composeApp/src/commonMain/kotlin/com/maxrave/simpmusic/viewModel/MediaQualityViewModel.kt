@@ -90,7 +90,7 @@ class MediaQualityViewModel(
     /** Apply a conservative mobile-data preset without changing Wi-Fi or download quality. */
     fun applyDataSaverPreset() {
         setAudioMobile(QUALITY.items.first().toString())
-        setVideoMobile(VIDEO_QUALITY.items.first().toString())
+        setVideoMobile(VIDEO_QUALITY.items.last().toString())
         setSmallerArtwork(true)
     }
 }
