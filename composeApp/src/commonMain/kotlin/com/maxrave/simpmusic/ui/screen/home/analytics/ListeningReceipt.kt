@@ -36,6 +36,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -48,7 +50,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.maxrave.domain.data.entities.SongEntity
 import com.maxrave.domain.extension.now
 import com.maxrave.simpmusic.ui.component.EntryCard
 import com.maxrave.simpmusic.ui.component.ShareImageSheet
@@ -236,13 +237,13 @@ private fun listeningReceipt(uiState: AnalyticsUiState, accountName: String?, ki
     val allLines = when (kind) {
         ReceiptKind.TRACKS -> uiState.topTracks.data.orEmpty().map { (played, song) ->
             val plays = played.playCount.coerceAtLeast(0)
-            ReceiptLine(plays.toString(), plays, listOf(song.title.withoutFeaturing(), song.artistName.orEmpty().joinToString(", ")).filter { it.isNotBlank() }.joinToString(" - "), receiptClock(song.durationSeconds), song.durationSeconds.coerceAtLeast(0).toLong() * plays)
+            ReceiptLine(plays.toString(), plays, receiptDisplayName(song.title, song.artistName.orEmpty()), receiptTotal(played.totalListeningTime), played.totalListeningTime.coerceAtLeast(0))
         }
         ReceiptKind.ARTISTS -> uiState.topArtists.data.orEmpty().mapIndexed { index, (played, artist) ->
             ReceiptLine((index + 1).toString(), played.playCount, artist.name, played.playCount.toString(), 0L)
         }
         ReceiptKind.ALBUMS -> uiState.topAlbums.data.orEmpty().mapIndexed { index, (played, album) ->
-            ReceiptLine((index + 1).toString(), played.playCount, listOf(album.title, album.artistName.orEmpty().joinToString(", ")).filter { it.isNotBlank() }.joinToString(" - "), played.playCount.toString(), album.durationSeconds.coerceAtLeast(0).toLong() * played.playCount.coerceAtLeast(0))
+            ReceiptLine((index + 1).toString(), played.playCount, listOf(album.title, album.artistName.orEmpty().joinToString(", ")).filter { it.isNotBlank() }.joinToString(" - "), played.playCount.toString(), 0L)
         }
     }
     val top = allLines.take(lineLimit.coerceIn(5, 20))
@@ -265,8 +266,8 @@ private fun listeningReceipt(uiState: AnalyticsUiState, accountName: String?, ki
         printedOn = printedOn,
         lines = top,
         amountHeader = if (kind == ReceiptKind.TRACKS) "DUR." else "PLAYS",
-        totalLabel = if (kind == ReceiptKind.ARTISTS) "TOTAL PLAYS" else "TOTAL TIME",
-        totalValue = if (kind == ReceiptKind.ARTISTS) top.sumOf { it.plays }.toString() else receiptTotal(top.sumOf { it.totalSeconds }),
+        totalLabel = if (kind == ReceiptKind.TRACKS) "TOTAL TIME" else "TOTAL PLAYS",
+        totalValue = if (kind == ReceiptKind.TRACKS) receiptTotal(top.sumOf { it.totalSeconds }) else top.sumOf { it.plays }.toString(),
         lineLimit = lineLimit,
         seed = fnv1a(top.joinToString("|") { it.item }),
     )
@@ -275,14 +276,21 @@ private fun listeningReceipt(uiState: AnalyticsUiState, accountName: String?, ki
 private val FEATURING = Regex("""\s*[(\[](feat\.?|ft\.?|featuring)\s[^)\]]*[)\]]""", RegexOption.IGNORE_CASE)
 
 /** `Song (feat. A, B & C)` → `Song`: the guest list is what pushes a title past its two rows. */
-private fun String.withoutFeaturing(): String = replace(FEATURING, "").trim().ifBlank { this }
+internal fun String.withoutFeaturing(): String = replace(FEATURING, "").trim().ifBlank { this }
+
+internal fun receiptDisplayName(title: String, artists: List<String>): String =
+    listOf(title.withoutFeaturing(), artists.joinToString(", ")).filter { it.isNotBlank() }.joinToString(" - ")
+
+internal fun receiptTotalPlays(lines: List<ReceiptLine>): Int = lines.sumOf { it.plays }
+
+internal fun receiptTotalListeningSeconds(lines: List<ReceiptLine>): Long = lines.sumOf { it.totalSeconds.coerceAtLeast(0) }
 
 /** `3:20`, the price column. A song whose length was never stored prints as dashes. */
-private fun receiptClock(seconds: Int): String =
+internal fun receiptClock(seconds: Int): String =
     if (seconds <= 0) "--:--" else "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
 
 /** `3:17:23` — hours always shown, as the total line of a Receiptify receipt prints them. */
-private fun receiptTotal(seconds: Long): String =
+internal fun receiptTotal(seconds: Long): String =
     "${seconds / 3600}:${(seconds / 60 % 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}"
 
 /** 32-bit FNV-1a, so one list of songs hashes the same on every device and every run. */
@@ -324,8 +332,16 @@ private fun barcodeBars(
 @Composable
 private fun ListeningReceiptPaper(receipt: ListeningReceipt, paperTheme: ReceiptPaperTheme = ReceiptPaperTheme.WHITE, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
-    val paperColor = when (paperTheme) { ReceiptPaperTheme.WHITE -> colors.surface; ReceiptPaperTheme.IVORY -> colors.surfaceContainerLow; ReceiptPaperTheme.DARK -> colors.inverseSurface }
-    val ink = if (paperTheme == ReceiptPaperTheme.DARK) colors.inverseOnSurface else colors.onSurface
+    val isLightSurface = colors.surface.luminance() > 0.5f
+    val paperColor = when (paperTheme) {
+        ReceiptPaperTheme.WHITE -> colors.surface
+        ReceiptPaperTheme.IVORY -> lerp(colors.surface, Color(0xFFFFF0D6), 0.72f)
+        ReceiptPaperTheme.DARK -> if (isLightSurface) colors.inverseSurface else colors.surface
+    }
+    val ink = when (paperTheme) {
+        ReceiptPaperTheme.DARK -> if (isLightSurface) colors.inverseOnSurface else colors.onSurface
+        else -> colors.onSurface
+    }
     val scan = imageResource(Res.drawable.receipt_paper)
     val mono =
         TextStyle(
