@@ -328,3 +328,9 @@ Kode saat ini: `59ef2038a608ce8bbf13a8d03c73c3ee4453cd23` di `main`. Versi kerja
 - Ditambahkan tes JVM/common untuk pola nama, batas panjang, nama awal email/konflik, seed avatar, snapshot sesuai saklar, batas daftar, dan format Desember 2026.
 - Aturan profil diperketat lagi: pembuatan/pembaruan profil mensyaratkan reservasi username tersedia setelah batch (`getAfter`), dan penghapusan reservasi hanya diizinkan bila profil setelah batch tidak lagi menunjuk nama tersebut. Ini mendukung commit atomik dan mencegah profil menunjuk nama yang tidak dimiliki.
 - Kode model/tes dan aturan masih menunggu hasil workflow; tidak ada klaim lolos kompilasi.
+
+### Klien REST profil — checkpoint 27 Desember 2026
+- Ditambahkan `SonaviaProfileClient`: GET profil, cek ketersediaan username lewat GET, simpan profil via Firestore `documents:commit` (perubahan username memakai create dengan `exists=false`, update profil, delete reservasi lama), dan urutan hapus dokumen cloud lalu `accounts:delete` setelah autentikasi ulang.
+- Kegagalan permission ditampilkan sebagai pesan aturan Firestore belum diperbarui; konflik precondition/username dipetakan ke “Sudah dipakai”. Kata sandi tidak ditulis ke log.
+- Alur ini belum dihubungkan ke `AccountViewModel`/UI; penghapusan sesi lokal setelah Auth delete dan retry UI masih harus diimplementasikan. Data lagu/playlist lokal tidak disentuh oleh klien penghapusan.
+- Build terbaru untuk kode ini masih menunggu Actions; belum TERUJI. Jangan distribusikan APK.
