@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -16,7 +17,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,6 +47,16 @@ fun MoodCategoryCard(
     onClick: () -> Unit,
 ) {
     val badge = painterResource(Res.drawable.monochrome)
+    // Nada hangat dari tema, bukan palet pelangi: tiap kategori sedikit berbeda (dari judulnya) tetapi
+    // semuanya satu keluarga dengan emas Sonavia, dan teksnya mengikuti tema agar terbaca di terang/gelap.
+    val scheme = MaterialTheme.colorScheme
+    val h = kotlin.math.abs(title.hashCode())
+    val tileColors =
+        listOf(
+            lerp(scheme.surfaceContainerHigh, scheme.primary, 0.28f + (h % 5) * 0.06f),
+            lerp(scheme.surfaceContainerLow, scheme.primary, 0.06f + ((h / 5) % 4) * 0.035f),
+        )
+    val tileText = scheme.onSurface
     Box(
         modifier =
             modifier
@@ -53,7 +64,7 @@ fun MoodCategoryCard(
                 .aspectRatio(2f)
                 .clip(RoundedCornerShape(10.dp))
                 .angledGradientBackground(
-                    colors = playlistTitleGradient(title),
+                    colors = tileColors,
                     degrees = 45f,
                 ).drawBehind {
                     // PlaylistThumbnailPainter sizes the badge off the width because its tile is
@@ -66,7 +77,7 @@ fun MoodCategoryCard(
                     val centerY = radius * 2f
                     drawCircle(
                         center = Offset(centerX, centerY),
-                        color = Color.White,
+                        color = scheme.primary.copy(alpha = 0.85f),
                         radius = radius,
                     )
                     val badgeSize = size.copy(width = radius * 3f, height = radius * 3f)
@@ -100,7 +111,7 @@ fun MoodCategoryCard(
         Text(
             text = title,
             style = typo().titleSmall,
-            color = Color.White,
+            color = tileText,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier =
