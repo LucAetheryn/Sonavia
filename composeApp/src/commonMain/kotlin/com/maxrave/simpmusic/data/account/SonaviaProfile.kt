@@ -68,7 +68,12 @@ object SonaviaProfileRules {
             .replace(Regex("[._+-]+"), " ")
             .replace(Regex("\\s+"), " ")
             .trim()
-        return normalizedDisplayName(local.ifBlank { "Pendengar Sonavia" })
+        val words = normalizedDisplayName(local.ifBlank { "Pendengar Sonavia" })
+            .split(' ')
+            .filter(String::isNotBlank)
+        return words.joinToString(" ") { word ->
+            word.replaceFirstChar { first -> first.titlecase() }
+        }
     }
 
     /** Hash stabil lintas pemanggilan; tidak memakai random maupun data jaringan. */

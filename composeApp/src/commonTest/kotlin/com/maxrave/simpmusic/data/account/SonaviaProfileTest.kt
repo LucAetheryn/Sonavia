@@ -26,6 +26,8 @@ class SonaviaProfileTest {
         assertEquals("lucky.praditya2", SonaviaProfileRules.usernameFromEmail("lucky.praditya@example.com") { it == "lucky.praditya" })
         assertTrue(SonaviaProfileRules.validUsername(SonaviaProfileRules.usernameFromEmail("!!!@example.com")))
         assertEquals("Lucky Praditya", SonaviaProfileRules.displayNameFromEmail("lucky.praditya@example.com"))
+        assertEquals("A B C1", SonaviaProfileRules.displayNameFromEmail("a_b-c1@x.id"))
+        assertEquals("Pendengar Sonavia", SonaviaProfileRules.displayNameFromEmail("@x.id"))
     }
 
     @Test fun avatarSeedIsDeterministicAndStyleSensitive() {
