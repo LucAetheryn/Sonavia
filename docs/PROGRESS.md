@@ -210,3 +210,34 @@ Ruang lingkup lanjutan dalam satu rangkaian pengerjaan: audit penemuan fitur/nav
 - Reset selera tersedia pada lapisan data dengan menyimpan set kosong.
 - Belum ada kontrol UI untuk tindakan "kurangi yang seperti ini" / reset pada menu pemutar; D2 tetap PARSIAL.
 - Menambah fixture test untuk penalti artis yang dikurangi. Build: MENUNGGU CI.
+
+
+## Lanjutan perbaikan item PARSIAL — checkpoint 26 Desember 2026
+
+### Perubahan kode pada rangkaian ini
+- `df41f0f`: ekstraksi pemetaan format AudioTrack ke `AudioTrackFormat` dan tes unit untuk PCM 8/16/float, 24/32-bit berdasarkan API level, encoding tak dikenal, dan nilai kosong. Ini menguji label format yang benar-benar dibaca dari AudioTrack; tidak menyimpulkan format fisik DAC atau bit-perfect.
+- `b5f1336`: widget Favorit Glance baru, membaca liked songs dari database lokal, memutar lagu yang dipilih, preview picker dan resize 2x2+. Provider Cover 2x2 dan Pemutar 4x1 tidak diubah.
+- `be36e45`: ranker radio lokal yang memakai playback events, durasi didengar, quick skip, replay, favorite, artist dan genre; fallback urutan katalog untuk cold-start; repeat score cap dan batas dua kandidat berturut-turut per artis. Tes fixture untuk cold-start, affinity, quick skip dan favorite.
+- `9a695c4`: persistensi DataStore untuk daftar artis yang dikurangi; ranker memberi penalti pada artis tersebut dan reset data dapat dilakukan dengan set kosong. Kontrol UI tindakan "kurangi yang seperti ini" dan reset selera belum terhubung.
+
+### Status CI
+- Pada saat checkpoint, Release uji #110 untuk commit `be36e45` masih berjalan.
+- Debug #206 dan Release uji #111 untuk commit `9a695c4` masih pending, tanpa job. Debug #202 (commit checkpoint lama `5bcaf73`) masih berjalan.
+- Run debug/release sebelumnya yang antre pada concurrency yang sama beberapa kali berstatus cancelled. Tidak ada klaim build lolos untuk commit baru ini. Status: MENUNGGU CI.
+- Build lokal tidak dapat dijalankan dari sesi GitHub API; tidak ada Gradle checkout/container repository lokal.
+
+### Sisa item PARSIAL — jangan ditandai selesai
+- [ ] Widget: widget Favorit baru ditambahkan; Lyrics, Recently Played, Quick Controls/Calendar (bila data mendukung), dan tes launcher/resize/cold-start masih tersisa.
+- [ ] Wrapped: YTD/story poster dan playback accumulator lama dipertahankan; checkpoint force-stop/idempotensi, private session, pengecualian track/playlist, ekspor, All-Time/periode UI, streak/kalender dan tes akurasi masih tersisa.
+- [ ] Sound Lab: formatter AudioTrack sekarang punya unit test; DAC USB fisik dan tes rute/format sink di perangkat tetap BELUM DIUJI. Bit-perfect tetap tidak diklaim.
+- [ ] Player/library: file lokal SAF/MediaStore, rename/move reconciliation, tag editor, M3U/CSV, smart playlist dan sumber lossless resmi dengan akun pengguna masih tersisa.
+- [ ] Rekomendasi: scoring lokal terhubung pada related radio; persistensi artis yang dikurangi ada. Kontrol UI untuk reduce-similar/reset belum tersambung; sinyal replay dan genre hanya seakurat event dan metadata lokal yang tersedia; validasi metrik riwayat simulasi belum dijalankan.
+- [ ] Discord: Activity/Rich Presence/OAuth lama dipertahankan; native Social SDK tidak ditambahkan karena belum ada verifikasi SDK resmi, kelayakan distribusi, dan akun uji.
+- [ ] Layanan Android: Last.fm, ListenBrainz, Android Auto, recognition Quick Settings, Connect, Listen Together, Music Canvas sudah ada sebagian; verifikasi E2E memerlukan API key/token/akun, perangkat kedua, head unit dan layanan eksternal.
+- [ ] Stabilitas: profiling, soak, crash/ANR, battery/memory/performance, kompatibilitas perangkat, dan update-in-place pada perangkat 2.9.3 masih belum diuji.
+- [ ] Rilis: versionCode masih 71 dan belum ada APK final. Setelah perubahan selesai, naikkan di atas 71, build release, cocokkan fingerprint signing lama, lalu minta persetujuan sebelum publikasi.
+
+### Integritas
+- `applicationId=app.sonavia`, signing key, database pengguna dan workflow publikasi tidak diubah.
+- Tidak ada rilis yang dipublikasikan.
+- Semua perubahan di atas adalah implementasi kode, bukan bukti uji perangkat fisik.
