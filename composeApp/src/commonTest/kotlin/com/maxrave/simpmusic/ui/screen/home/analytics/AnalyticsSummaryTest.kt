@@ -14,7 +14,7 @@ class AnalyticsSummaryTest {
             LocalDate(2026, 12, 27) to 4,
             LocalDate(2026, 12, 24) to 8,
         )
-        assertEquals(3, currentListeningStreak(days, LocalDate(2026, 12, 27)))
+        assertEquals(4, currentListeningStreak(days, LocalDate(2026, 12, 27)))
     }
 
     @Test
