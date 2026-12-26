@@ -1,7 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.other
 
 import simpmusic.composeapp.generated.resources.sonavia_logo_transparent
-import com.maxrave.simpmusic.ui.component.SimpMusicChartButton
 import androidx.compose.foundation.Image
 
 import androidx.compose.animation.AnimatedContent
@@ -189,7 +188,6 @@ fun SearchScreen(
     sharedViewModel: SharedViewModel = koinInject(),
     navController: NavController,
 ) {
-    val uriHandler = LocalUriHandler.current
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val searchScreenState by searchViewModel.searchScreenState.collectAsStateWithLifecycle()
@@ -694,11 +692,6 @@ fun SearchScreen(
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier.fillMaxWidth(),
                                     )
-                                    SimpMusicChartButton(
-                                        modifier = Modifier.padding(top = 10.dp),
-                                    ) {
-                                        uriHandler.openUri("https://chart.simpmusic.org")
-                                    }
                                 }
                             }
                             mood.sections.forEachIndexed { index, section ->
