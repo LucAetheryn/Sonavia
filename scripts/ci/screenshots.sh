@@ -76,6 +76,8 @@ for theme in dark light; do
   adb shell am force-stop "$PKG"
   timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/beranda?theme=$theme" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
   sleep 25; anr; shot "tema-$theme-beranda"
+  # dialog "Peringatan" (masuk ke YouTube) muncul lagi di tiap proses baru dan menutupi tombol Cari
+  tap "Batalkan" "Batal" "Cancel"; sleep 2
   adb shell input tap 950 2230; sleep 3; shot "tema-$theme-cari"
   root || { echo "tidak kembali ke layar akar ($theme)"; exit 1; }
   tap "Kamu" || { echo "tab Kamu tidak ditemukan ($theme)"; exit 1; }

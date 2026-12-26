@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import com.maxrave.simpmusic.ui.component.PlaceholderArt
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.crossfade
@@ -187,6 +188,7 @@ private fun SonaviaArtwork(
             .background(surface)
             .border(1.dp, border, shape),
     ) {
+        PlaceholderArt(seed = thumbnailUrl)
         AsyncImage(
             model = ImageRequest.Builder(LocalPlatformContext.current)
                 .data(thumbnailUrl)
