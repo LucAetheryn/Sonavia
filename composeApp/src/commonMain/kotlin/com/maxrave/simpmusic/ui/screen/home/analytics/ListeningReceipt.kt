@@ -363,7 +363,7 @@ private fun ListeningReceiptPaper(receipt: ListeningReceipt, paperTheme: Receipt
                     fontWeight = FontWeight.Bold,
                     fontSize = 38.sp,
                     lineHeight = 40.sp,
-                    color = Ink,
+                    color = ink,
                     textAlign = TextAlign.Center,
                 ),
         )
@@ -375,7 +375,7 @@ private fun ListeningReceiptPaper(receipt: ListeningReceipt, paperTheme: Receipt
                     fontFamily = poppinsFontFamily(),
                     fontSize = 14.sp,
                     lineHeight = 18.sp,
-                    color = Ink,
+                    color = ink,
                     textAlign = TextAlign.Center,
                 ),
         )
@@ -412,7 +412,7 @@ private fun ListeningReceiptPaper(receipt: ListeningReceipt, paperTheme: Receipt
             SumRow(stringResource(Res.string.receipt_item_count), receipt.itemCount.toString(), mono)
             SumRow(receipt.totalLabel, receipt.totalValue, mono)
         }
-        DashedRule()
+        DashedRule(ink)
         Text(
             text = stringResource(Res.string.receipt_card, date.year).uppercase(),
             modifier = Modifier.padding(top = 14.dp),
@@ -486,7 +486,7 @@ private fun SumRow(
 private fun DashedRule(ink: Color) {
     Canvas(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).height(1.5.dp)) {
         drawLine(
-            color = Ink,
+            color = ink,
             start = Offset(0f, size.height / 2),
             end = Offset(size.width, size.height / 2),
             strokeWidth = size.height,
@@ -501,7 +501,7 @@ private fun Barcode(seed: Int, ink: Color, modifier: Modifier = Modifier) {
     Canvas(modifier = modifier.size(BARCODE_WIDTH.dp, BARCODE_HEIGHT.dp)) {
         val unit = 1.dp.toPx()
         bars.forEach { (x, barWidth) ->
-            drawRect(color = Ink, topLeft = Offset(x * unit, 0f), size = Size(barWidth * unit, size.height))
+            drawRect(color = ink, topLeft = Offset(x * unit, 0f), size = Size(barWidth * unit, size.height))
         }
     }
 }
