@@ -15,6 +15,11 @@ data class AudioOutput(
     val kind: AudioOutputKind,
     val isActive: Boolean,
     val key: String = id,
+    /** Format configured on the active Android AudioTrack; not the DAC's physical sink format. */
+    val audioTrackSampleRateHz: Int? = null,
+    val audioTrackEncoding: String? = null,
+    val audioTrackBitDepth: Int? = null,
+    val audioTrackChannelCount: Int? = null,
 )
 
 enum class AudioOutputKind {

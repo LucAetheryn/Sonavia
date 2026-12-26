@@ -98,6 +98,11 @@ internal fun SonaviaSignalPathDialog(
                 listOf(
                     "Perangkat" to confirmedOutput?.name?.takeIf { it.isNotBlank() },
                     "Jenis" to outputKind,
+                    "Sample rate masuk AudioTrack" to confirmedOutput?.audioTrackSampleRateHz?.let { it.toKhz() },
+                    "Format masuk AudioTrack" to confirmedOutput?.audioTrackEncoding,
+                    "Bit depth masuk AudioTrack" to confirmedOutput?.audioTrackBitDepth?.let { "$it-bit" },
+                    "Kanal masuk AudioTrack" to confirmedOutput?.audioTrackChannelCount?.let { it.toString() },
+                    "Format sink / DAC" to "Tidak diekspos Android pada jalur ini",
                 ),
                 confirmedOutput != null,
             ),
@@ -174,7 +179,7 @@ internal fun SonaviaSignalPathDialog(
                     border = BorderStroke(1.dp, colors.outlineVariant),
                 ) {
                     Text(
-                        "Mode bit-perfect belum dikonfirmasi oleh backend pada sesi ini. Informasi yang tidak tersedia tidak akan diasumsikan.",
+                        "Nilai AudioTrack adalah format yang diserahkan aplikasi ke Android, bukan bukti format fisik DAC. Android tidak melaporkan hasil mixer/resampler untuk jalur umum ini; bit-perfect tetap belum terverifikasi.",
                         color = colors.onSurfaceVariant,
                         fontSize = 11.sp,
                         modifier = Modifier.padding(10.dp).fillMaxWidth(),

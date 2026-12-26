@@ -2,6 +2,7 @@ package com.maxrave.media3.exoplayer
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioFormat
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
@@ -99,8 +100,24 @@ internal class AudioOutputRouter(
     }
 
     /** Nothing about the route is remembered: whatever the reason to ask, the answer is worked out afresh. */
+    private fun currentPlayingTrack(): AudioTrack? =
+        if (isPlaying()) {
+            tracks.mapNotNull { it.get() }.lastOrNull { it.playState == AudioTrack.PLAYSTATE_PLAYING }
+        } else {
+            null
+        }
+
     private fun publishActiveOutput() {
-        _activeOutput.value = confirmedDevice(usableDevices())?.let { outputOf(it, isActive = true) }
+        val devices = usableDevices()
+        val playing = currentPlayingTrack()
+        val device = playing?.let { runCatching { it.routedDevice }.getOrNull() } ?: confirmedDevice(devices)
+        // Do not pair a track's format with a guessed/system route. The format is only attached
+        // when the AudioTrack itself confirms the same output device.
+        val formatTrack =
+            playing?.takeIf {
+                device != null && runCatching { it.routedDevice?.id == device.id }.getOrDefault(false)
+            }
+        _activeOutput.value = device?.let { outputOf(it, isActive = true, track = formatTrack) }
     }
 
     /**
@@ -109,8 +126,9 @@ internal class AudioOutputRouter(
      * hand back. Two playing at once, in a crossfade, share attributes and preferred device, so they agree.
      */
     private fun confirmedDevice(devices: List<AudioDeviceInfo>): AudioDeviceInfo? {
-        val playing = if (isPlaying()) tracks.mapNotNull { it.get() }.lastOrNull { it.playState == AudioTrack.PLAYSTATE_PLAYING } else null
-        playing?.routedDevice?.let { return it }
+        currentPlayingTrack()?.let { playing ->
+            runCatching { playing.routedDevice }.getOrNull()?.let { return it }
+        }
         // Paused: the pick this app routes to, or else the system's own answer. Never the guess
         // [systemDeviceId] falls back to, which is good enough for the output sheet only.
         preferredDevice?.let { picked -> devices.firstOrNull { it.id == picked.id } }?.let { return it }
@@ -144,9 +162,23 @@ internal class AudioOutputRouter(
     private fun outputOf(
         device: AudioDeviceInfo,
         isActive: Boolean,
+        track: AudioTrack? = null,
     ): AudioOutput {
         val kind = kindOf(device.type) ?: AudioOutputKind.OTHER
         val name = nameOf(device)
+        val encoding = track?.let { runCatching { it.audioFormat }.getOrNull() }
+        val (encodingLabel, bitDepth) =
+            when {
+                encoding == AudioFormat.ENCODING_PCM_8BIT -> "PCM 8-bit" to 8
+                encoding == AudioFormat.ENCODING_PCM_16BIT -> "PCM 16-bit" to 16
+                encoding == AudioFormat.ENCODING_PCM_FLOAT -> "PCM float" to null
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                    encoding == AudioFormat.ENCODING_PCM_24BIT_PACKED -> "PCM 24-bit packed" to 24
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                    encoding == AudioFormat.ENCODING_PCM_32BIT -> "PCM 32-bit" to 32
+                encoding != null -> "Encoding #$encoding" to null
+                else -> null to null
+            }
         return AudioOutput(
             id = device.id.toString(),
             name = name,
@@ -159,6 +191,12 @@ internal class AudioOutputRouter(
                     AudioOutputKind.WIRED -> "wired"
                     else -> listOf(kind.name.lowercase(), name).filter { it.isNotEmpty() }.joinToString(":")
                 },
+            // AudioTrack reports the PCM format handed to Android, not the physical DAC's
+            // post-mixer/resampler format. Keep these fields separate and label them honestly.
+            audioTrackSampleRateHz = track?.let { runCatching { it.sampleRate }.getOrNull() }?.takeIf { it > 0 },
+            audioTrackEncoding = encodingLabel,
+            audioTrackBitDepth = bitDepth,
+            audioTrackChannelCount = track?.let { runCatching { it.channelCount }.getOrNull() }?.takeIf { it > 0 },
         )
     }
 
