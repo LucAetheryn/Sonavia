@@ -161,7 +161,7 @@ internal fun ShareReceiptSheet(
     var kind by remember { mutableStateOf(ReceiptKind.TRACKS) }
     var paperTheme by remember { mutableStateOf(ReceiptPaperTheme.WHITE) }
     var lineLimit by remember { mutableStateOf(10) }
-    var period by remember { mutableStateOf("7d") }
+    var period by remember(uiState.dayRange, uiState.customRange, uiState.periodStart, uiState.periodEnd) { mutableStateOf(when { uiState.customRange?.lengthInDays == 28 -> "4w"; uiState.customRange?.start?.year == 2000 -> "all"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.THIS_YEAR -> "ytd"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.LAST_7_DAYS -> "7d"; else -> "7d" }) }
     val receipt = listeningReceipt(uiState, accountName, kind, lineLimit)
     ShareImageSheet(
         title = stringResource(Res.string.receipt_share_title),
@@ -260,7 +260,7 @@ private fun listeningReceipt(uiState: AnalyticsUiState, accountName: String?, ki
     val printedOn = remember { now().date }
     return ListeningReceipt(
         period = period,
-        orderNumber = uiState.stats.data?.plays ?: top.sumOf { it.first.playCount.toLong() },
+        orderNumber = uiState.stats.data?.plays ?: top.sumOf { it.plays.toLong() },
         name = accountName,
         printedOn = printedOn,
         lines = top,
@@ -271,16 +271,6 @@ private fun listeningReceipt(uiState: AnalyticsUiState, accountName: String?, ki
         seed = fnv1a(top.joinToString("|") { it.item }),
     )
 }
-
-private fun SongEntity.toReceiptLine(plays: Int): ReceiptLine =
-    ReceiptLine(
-        plays = plays,
-        item =
-            listOf(title.withoutFeaturing(), artistName.orEmpty().joinToString(", "))
-                .filter { it.isNotBlank() }
-                .joinToString(" - "),
-        durationSeconds = durationSeconds,
-    )
 
 private val FEATURING = Regex("""\s*[(\[](feat\.?|ft\.?|featuring)\s[^)\]]*[)\]]""", RegexOption.IGNORE_CASE)
 
