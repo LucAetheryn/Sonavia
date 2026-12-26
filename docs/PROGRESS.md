@@ -145,3 +145,13 @@ Ruang lingkup lanjutan dalam satu rangkaian pengerjaan: audit penemuan fitur/nav
 - Small icon notifikasi tetap berupa siluet monochrome yang sah; logo penuh/transparan digunakan pada konteks yang mendukung artwork.
 - Lirik dapat dipindahkan antar-tampilan dengan gesture yang tidak bertabrakan dengan scroll/sinkronisasi.
 - Video menampilkan frame nyata, memiliki kontrol tap/fullscreen, dan tidak menyamarkan kegagalan render sebagai playback sukses.
+
+
+## Perbaikan video musik — 26 Desember 2026
+
+- Item 1: akar masalah render yang teridentifikasi adalah pemakaian `SurfaceView` pada player yang ditempatkan di dalam clipping/graphics layer dan animasi Compose `Crossfade`. `SurfaceView` memakai lapisan komposisi terpisah dari hierarki Compose sehingga dapat tertutup atau tampil hitam walau audio/decoder tetap berjalan.
+- Mengganti ketiga jalur tampilan video Media3 (canvas crop, canvas non-crop, dan pemutar video/fullscreen dengan subtitle) ke `TextureView` melalui `PlayerSurface`, agar frame ikut dalam komposisi, clipping, dan animasi Compose.
+- Menambahkan unit test yang mengunci pemilihan surface ke `SURFACE_TYPE_TEXTURE_VIEW` agar regresi pemakaian SurfaceView pada layout Compose terdeteksi.
+- Validasi lokal Gradle tidak tersedia pada sesi berbasis GitHub API; perubahan dikirim untuk validasi CI. Status build: MENUNGGU CI. Uji frame aktual tetap BELUM DIUJI pada perangkat fisik.
+- Debug #200 (run `51940238519`) tidak membuat job karena antrean concurrency group `sonavia-build` masih ditempati Debug #199 (run `51940200477`, masih `in_progress`). Tool GitHub yang tersedia pada sesi ini tidak menyediakan endpoint cancel-run atau rerun-full-run, sehingga run #200 tidak dapat dibatalkan/dijalankan ulang melalui konektor. Tidak mengubah workflow dan tidak memaksa pembatalan.
+- Package ID `app.sonavia`, versionCode 71, signing key, dan publikasi rilis tidak disentuh.

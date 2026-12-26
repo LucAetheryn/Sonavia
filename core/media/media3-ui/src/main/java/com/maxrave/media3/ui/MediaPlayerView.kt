@@ -57,7 +57,7 @@ import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.compose.PlayerSurface
-import androidx.media3.ui.compose.SURFACE_TYPE_SURFACE_VIEW
+import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
 import androidx.media3.ui.compose.modifiers.resizeWithContentScale
 import androidx.media3.ui.compose.state.rememberPresentationState
 import coil3.compose.AsyncImage
@@ -74,6 +74,10 @@ import com.maxrave.media3.ui.extension.KeepScreenOn
 import org.koin.compose.koinInject
 import org.koin.core.qualifier.named
 import kotlin.math.roundToInt
+
+// TextureView participates in Compose clipping and Crossfade layers; SurfaceView can be
+// composited above Compose content and appear black/hidden inside transformed player layouts.
+internal const val SONAVIA_VIDEO_SURFACE_TYPE = SURFACE_TYPE_TEXTURE_VIEW
 
 /** One client for every canvas player; it reads the network settings per connection, so it follows changes. */
 private val canvasHttpClient: OkHttpClient by lazy { OkHttpClient.Builder().applyAppNetwork().build() }
@@ -195,7 +199,7 @@ fun MediaPlayerView(
         Box(modifier = modifier.graphicsLayer { clip = true }) {
             PlayerSurface(
                 player = exoPlayer,
-                surfaceType = SURFACE_TYPE_SURFACE_VIEW,
+                surfaceType = SONAVIA_VIDEO_SURFACE_TYPE,
                 modifier =
                     Modifier
                         .fillMaxSize()
@@ -214,7 +218,7 @@ fun MediaPlayerView(
         Box(modifier = modifier.graphicsLayer { clip = true }) {
             PlayerSurface(
                 player = exoPlayer,
-                surfaceType = SURFACE_TYPE_SURFACE_VIEW,
+                surfaceType = SONAVIA_VIDEO_SURFACE_TYPE,
                 modifier =
                     Modifier
                         .fillMaxHeight()
@@ -477,7 +481,7 @@ fun MediaPlayerViewWithSubtitle(
             } else {
                 PlayerSurface(
                     player = player,
-                    surfaceType = SURFACE_TYPE_SURFACE_VIEW,
+                    surfaceType = SONAVIA_VIDEO_SURFACE_TYPE,
                     modifier =
                         Modifier
                             .wrapContentSize()
