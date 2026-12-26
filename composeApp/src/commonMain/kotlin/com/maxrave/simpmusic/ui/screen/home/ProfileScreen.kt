@@ -27,6 +27,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import com.maxrave.simpmusic.ui.component.SonaviaIcon
+import com.maxrave.simpmusic.ui.component.SonaviaIconData
+import com.maxrave.simpmusic.ui.component.SonaviaIcons
+import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.SpotifyLibraryDestination
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
@@ -105,7 +114,7 @@ fun ProfileScreen(
             Column {
                 Text(name ?: "Pendengar Sonavia", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                 Text(
-                    if (signedIn) "Masuk dengan akun Sonavia" else "Belum masuk. Masuk lewat Pengaturan",
+                    if (signedIn) "Masuk dengan akun Sonavia" else "Belum masuk. Masuk atau buat akun Sonavia di bawah.",
                     color = Muted,
                     fontSize = 12.sp,
                 )
@@ -176,6 +185,25 @@ fun ProfileScreen(
                 }
             }
         }
+        ProfileCard {
+            Text("JALAN PINTAS", color = Muted, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+            Spacer(Modifier.height(4.dp))
+            ProfileShortcut(SonaviaIcons.Profile, if (signedIn) "Akun Sonavia" else "Masuk atau buat akun", "Cadangkan dan pulihkan pustaka") {
+                navController.navigate(AccountDestination)
+            }
+            ProfileShortcut(SonaviaIcons.Import, "Pustaka Spotify", "Salin playlist Spotify ke Sonavia") {
+                navController.navigate(SpotifyLibraryDestination)
+            }
+            ProfileShortcut(SonaviaIcons.Together, "Dengarkan Bersama", "Satu lagu, satu posisi, bersama") {
+                navController.navigate(ListenTogetherDestination)
+            }
+            ProfileShortcut(SonaviaIcons.Settings, "Setelan", "Pemutaran, tampilan, data, layanan") {
+                navController.navigate(SettingsDestination)
+            }
+            ProfileShortcut(SonaviaIcons.Note, "Info Sonavia", "Pembuat, lisensi, dan kredit") {
+                navController.navigate(InfoSonaviaDestination)
+            }
+        }
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -195,5 +223,34 @@ private fun ProfileCard(content: @Composable () -> Unit) {
                 .padding(18.dp),
     ) {
         content()
+    }
+}
+
+@Composable
+private fun ProfileShortcut(
+    icon: SonaviaIconData,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+            contentAlignment = Alignment.Center,
+        ) {
+            SonaviaIcon(icon, contentDescription = null, size = 20.dp)
+        }
+        Column(Modifier.weight(1f).padding(start = 14.dp)) {
+            Text(title, color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(subtitle, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+        }
+        SonaviaIcon(SonaviaIcons.Chevron, contentDescription = null, size = 18.dp, modifier = Modifier.rotate(-90f))
     }
 }

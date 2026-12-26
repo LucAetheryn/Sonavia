@@ -67,7 +67,7 @@ fun SettingHubRow(
             SonaviaIcon(icon, contentDescription = null, size = 20.dp)
         }
         Column(Modifier.weight(1f).padding(start = 14.dp)) {
-            Text(title, style = typo().bodyLarge)
+            Text(title, style = typo().bodyLarge, color = MaterialTheme.colorScheme.onBackground)
             if (subtitle != null) {
                 Text(subtitle, style = typo().bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
