@@ -60,6 +60,29 @@ for kind in player jalur bersama spotify masuk akun pspotify bagian; do
   adb shell input keyevent 4; sleep 2
 done
 
+
+# Uji layar utama dalam kedua tema. Query theme hanya mengubah AppTheme pada proses preview,
+# bukan nilai tema yang disimpan pengguna.
+for theme in dark light; do
+  adb shell am force-stop "$PKG"
+  timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/beranda?theme=$theme" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
+  sleep 25; anr; shot "tema-$theme-beranda"
+  adb shell input tap 950 2230; sleep 3; shot "tema-$theme-cari"
+  adb shell input keyevent 4; sleep 2; anr
+  tap "Kamu" || { echo "tab Kamu tidak ditemukan ($theme)"; exit 1; }
+  sleep 2; shot "tema-$theme-kamu"
+  adb shell input keyevent 4; sleep 2; anr
+  tap "Beranda" || true
+  tap "Setelan" || { echo "Setelan tidak ditemukan ($theme)"; exit 1; }
+  sleep 2; shot "tema-$theme-setelan"
+  timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/bersama?theme=$theme" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
+  sleep 6; anr; shot "tema-$theme-bersama"
+  timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/akun?theme=$theme" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
+  sleep 6; anr; shot "tema-$theme-akun"
+  timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/player?theme=$theme" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
+  sleep 6; anr; shot "tema-$theme-player"
+done
+
 adb logcat -d -s AndroidRuntime:E DEBUG:F libc:F > "$OUT/crash.log" 2>&1
 timeout 30 adb logcat -d -t 400 > "$OUT/logcat-tail.txt" 2>&1
 adb shell dumpsys activity activities | grep -m5 -i "mResumedActivity\|topResumed" > "$OUT/resumed.txt" 2>&1 || true

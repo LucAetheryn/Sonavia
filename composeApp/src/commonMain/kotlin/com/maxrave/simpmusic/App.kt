@@ -173,6 +173,8 @@ fun App(
     val nowPlayingData by viewModel.nowPlayingState.collectAsStateWithLifecycle()
     val updateData by viewModel.updateResponse.collectAsStateWithLifecycle()
     val intent by viewModel.intent.collectAsStateWithLifecycle()
+    // Preview-only theme override for CI screenshots; never writes to DataStore.
+    var previewThemeMode by rememberSaveable { mutableStateOf<String?>(null) }
     val showNotificationPermissionDialog by viewModel.showNotificationPermissionDialog.collectAsStateWithLifecycle()
 
     val isLiquidGlassEnabled by viewModel.getEnableLiquidGlass().collectAsStateWithLifecycle(DataStoreManager.FALSE)
@@ -258,9 +260,18 @@ fun App(
             // clearing the intent changes this effect's key and would cancel the wait.
             navController.currentBackStackEntryFlow.first()
             if (data.scheme == "sonavia" && data.host == "preview") {
+                // Pratinjau CI dapat memaksa tema tanpa mengubah preferensi tema pengguna.
+                previewThemeMode =
+                    when (data.getQueryParameter("theme")?.lowercase()) {
+                        "light" -> DataStoreManager.THEME_MODE_LIGHT
+                        "dark" -> DataStoreManager.THEME_MODE_DARK
+                        else -> null
+                    }
                 // Pratinjau data contoh untuk tangkapan layar CI: sonavia://preview/player
                 viewModel.setIntent(null)
                 when (val kind = data.pathSegments.firstOrNull() ?: "player") {
+                    // Rute dasar agar skrip CI dapat mengatur tema sebelum memotret layar utama.
+                    "beranda" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.home.HomeDestination)
                     // Layar asli yang tidak butuh data: dibuka apa adanya agar bisa difoto.
                     "bersama" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherDestination)
                     "spotify" -> navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.login.SpotifyLoginDestination)
@@ -573,7 +584,7 @@ fun App(
     val isTabletLandscape = isTablet && currentOrientation() == Orientation.LANDSCAPE
 
     AppTheme(
-        themeMode = themeMode,
+        themeMode = previewThemeMode ?: themeMode,
         themeColorSource = themeColorSource,
         customThemeColor = parseThemeColorHex(customThemeColorHex),
         // The setting governs Desktop too, the same as Android: off, every glass surface draws flat.

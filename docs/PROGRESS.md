@@ -90,3 +90,9 @@ Sesi ini mengikuti backlog A–G dari instruksi 26 Desember. Redesain 11 layar P
 - Artefak `screenshots` run Debug #187 diperiksa. `02-cari.png` berisi Profil/Kamu; `05-profil.png` berisi Setelan; `06-info.png` berisi Pustaka. Ini membuktikan navigasi skrip salah, bukan sekadar nama file.
 - `scripts/ci/screenshots.sh` diperbaiki agar mengetuk ikon Cari pada koordinat tombol yang benar, memakai label `Pustaka`/`Kamu`, dan mengambil Info Sonavia dari Setelan. Skrip sekarang gagal eksplisit bila elemen berlabel tidak ditemukan, agar tidak menyimpan layar yang salah dengan nama yang meyakinkan.
 - Tema terang/gelap dan pemeriksaan foto per layar belum ditambahkan; menunggu implementasi parameter tema preview yang aman tanpa mengubah preferensi pengguna.
+
+### Pratinjau tema CI
+
+- Ditambahkan override tema pratinjau melalui query theme=light|dark pada deep link sonavia://preview/.... Override hanya state komposisi sementara dan tidak memanggil setter DataStore, sehingga preferensi pengguna tidak berubah.
+- Skrip CI kini mengambil Beranda, Cari, Kamu, Setelan, Dengarkan Bersama, Akun Sonavia, dan Pemutar pada tema gelap serta terang. Nama berkas diawali tema-dark- / tema-light-.
+- Status inspeksi visual: menunggu artefak dari workflow setelah commit ini; tidak ada klaim inspeksi sebelum file PNG baru tersedia.
