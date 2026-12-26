@@ -43,6 +43,7 @@ import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
 import androidx.glance.layout.fillMaxWidth
+import androidx.glance.layout.height
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.text.FontWeight
@@ -66,6 +67,7 @@ import com.maxrave.simpmusic.viewModel.UIEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -126,8 +128,15 @@ open class TurntableWidget :
                 var bgColor by remember { mutableStateOf(Color.Black) }
 
                 val thumbUrl by remember { derivedStateOf { screenDataState.thumbnailURL } }
+                var timelineState by remember { mutableStateOf(sharedViewModel.timeline.value) }
 
                 LaunchedEffect(bgColor) { updateWidget(context) }
+
+                // The shared timeline is sampled once per second so the launcher gets real playback
+                // progress without inheriting the player's much faster internal polling cadence.
+                LaunchedEffect(Unit) {
+                    sharedViewModel.timeline.sample(1_000).collectLatest { timelineState = it }
+                }
 
                 LaunchedEffect(rawArtwork) {
                     rawArtwork?.asImageBitmap()?.let { paletteState.generate(it) }
@@ -164,14 +173,18 @@ open class TurntableWidget :
                 val widgetSize = LocalSize.current
                 if (widgetSize.width > widgetSize.height * 1.7f) {
                     // 4 x 1: one slim row with artwork, track information and all controls.
-                    Row(
+                    Column(
                         modifier = GlanceModifier
                             .fillMaxSize()
                             .background(ImageProvider(R.drawable.widget_turntable_frame))
-                            .padding(horizontal = 8.dp, vertical = 6.dp)
+                            .padding(horizontal = 8.dp, vertical = 5.dp)
                             .clickable(actionStartActivity<MainActivity>(), rippleOverride = R.drawable.no_ripple),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        Row(
+                            modifier = GlanceModifier.fillMaxWidth().defaultWeight(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
                         Box(
                             modifier = GlanceModifier
                                 .size(44.dp)
@@ -256,6 +269,27 @@ open class TurntableWidget :
                                     sharedViewModel.onUIEvent(UIEvent.Next)
                                 },
                         )
+                        }
+                        val progress = if (timelineState.total > 0L) {
+                            (timelineState.current.toFloat() / timelineState.total.toFloat()).coerceIn(0f, 1f)
+                        } else {
+                            0f
+                        }
+                        Box(
+                            modifier = GlanceModifier
+                                .fillMaxWidth()
+                                .height(3.dp)
+                                .background(ColorProvider(Color(0x553F4548))),
+                        ) {
+                            if (progress > 0f) {
+                                Box(
+                                    modifier = GlanceModifier
+                                        .fillMaxWidth(progress)
+                                        .height(3.dp)
+                                        .background(ColorProvider(Color(0xFFFF6A45))),
+                                ) {}
+                            }
+                        }
                     }
                 } else {
                     // 2 x 2: album art becomes the tile; controls sit on a compact lower strip.
