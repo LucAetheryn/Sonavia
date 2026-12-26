@@ -29,6 +29,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
+import kotlin.time.Clock
 
 data class AccountUiState(
     val configured: Boolean = SonaviaCloudConfig.isConfigured,
@@ -107,7 +108,7 @@ class AccountViewModel(
                 }.toString()
             val fresh = client.fresh(current).also { saveSession(it) }
             client.putBackup(fresh, payload)
-            _state.value = _state.value.copy(lastBackupAt = System.currentTimeMillis())
+            _state.value = _state.value.copy(lastBackupAt = Clock.System.now().toEpochMilliseconds())
             null
         }
 
