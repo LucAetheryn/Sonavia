@@ -133,6 +133,10 @@ Pemeriksaan dilakukan pada kode di branch `main`, bukan hanya berdasarkan README
 | Android Auto, Quick Settings Tile, lock-screen surfaces | Bangun |
 | Listen Together, voting queue, scrobbling | Sebagian ada; perlu audit per integrasi |
 
+## Dokumen spesifikasi pendukung
+- [Sonavia Wrapped](SONAVIA-WRAPPED.md): event model lokal, aturan hitung, privasi, story cards, dan acceptance criteria.
+- [Widget System](WIDGET-SYSTEM.md): katalog widget, ukuran target, preview, performa, dan acceptance criteria.
+
 ## 10. Pembeda Sonavia
 Signal Path Inspector · Quality Ladder · Device Profiles · Jam Bersama · Harmonic Mix · Time Notes · Library Time Machine · Privacy Ledger (rincian di README).
 
