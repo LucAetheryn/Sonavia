@@ -174,13 +174,7 @@ internal fun ShareReceiptSheet(
             ReceiptChoices(kind, { kind = it }, paperTheme, { paperTheme = it }, lineLimit, { lineLimit = it }, period) { selected ->
                 period = selected
                 val today = now().date
-                val (start, end) = when (selected) {
-                    "7d" -> today.minus(DatePeriod(days = 6)) to today
-                    "4w" -> today.minus(DatePeriod(days = 27)) to today
-                    "6m" -> today.minus(DatePeriod(months = 6)) to today
-                    "ytd" -> LocalDate(today.year, 1, 1) to today
-                    else -> LocalDate(2000, 1, 1) to today
-                }
+                val (start, end) = receiptPeriodRange(selected, today)
                 onPeriodChange(start, end)
             }
             ListeningReceiptPaper(receipt, paperTheme, Modifier.shadow(16.dp).then(captureModifier))
@@ -460,7 +454,7 @@ private fun ReceiptRow(
             text = item.uppercase(),
             modifier = Modifier.weight(1f),
             style = style,
-            maxLines = 2,
+            maxLines = RECEIPT_ITEM_MAX_LINES,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
@@ -528,6 +522,16 @@ private fun Modifier.paper(scan: ImageBitmap, paperColor: Color, texture: Boolea
 
 enum class ReceiptKind { TRACKS, ARTISTS, ALBUMS }
 enum class ReceiptPaperTheme { WHITE, IVORY, DARK }
+
+internal fun receiptPeriodRange(key: String, today: LocalDate): Pair<LocalDate, LocalDate> = when (key) {
+    "7d" -> today.minus(DatePeriod(days = 6)) to today
+    "4w" -> today.minus(DatePeriod(days = 27)) to today
+    "6m" -> today.minus(DatePeriod(months = 6)) to today
+    "ytd" -> LocalDate(today.year, 1, 1) to today
+    else -> LocalDate(2000, 1, 1) to today
+}
+
+internal const val RECEIPT_ITEM_MAX_LINES = 2
 private const val BARCODE_WIDTH = 210
 private const val BARCODE_HEIGHT = 42
 
