@@ -42,6 +42,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -59,6 +60,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -558,6 +560,38 @@ private fun BoxScope.BackButton(onBack: () -> Unit) {
  * layout every generated screen has, and it left nothing on the page holding rank.
  */
 @Composable
+fun ListenTogetherPreview() {
+    val server = ListenTogetherClient.DEFAULT_SERVER_URL.substringAfter("://").substringBefore("/")
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Spacer(Modifier.height(BACK_BUTTON_STRIP))
+            TitleBlock(inRoom = false)
+            ConnectionLine(RoomConnection.Disconnected, server, {}, {})
+            NameField("", {}, false, false, {})
+            PrimaryButton("Buat ruang", true, {})
+            DividerLabel("atau bergabung dengan kode")
+            CodeInput("", {})
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextAction(SimpIcons.QrCodeScanner, "Pindai kode QR", MaterialTheme.colorScheme.primary) {}
+                Box(Modifier.weight(1f)) { SecondaryButton("Gabung ke ruang", false, {}) }
+            }
+            Text(
+                "ⓘ  Keluar dari aplikasi atau beralih terlalu lama akan memutus kamu dari ruang.",
+                style = typo().bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            CreditFooter()
+            Spacer(Modifier.height(96.dp))
+        }
+        BackButton {}
+    }
+}
+
+@Composable
 private fun TitleBlock(inRoom: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
@@ -996,17 +1030,12 @@ private fun TextAction(
     color: Color,
     onClick: () -> Unit,
 ) {
-    // A real Material button, not a Row with clickable on it: that hand-rolled version had no
-    // ripple, no pressed state and no guaranteed minimum touch target.
-    FilledTonalButton(
+    OutlinedButton(
         onClick = onClick,
         shape = CircleShape,
-        colors =
-            ButtonDefaults.filledTonalButtonColors(
-                containerColor = color.copy(alpha = 0.12f),
-                contentColor = color,
-            ),
-        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp),
+        border = BorderStroke(1.dp, color.copy(alpha = 0.62f)),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = color),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
