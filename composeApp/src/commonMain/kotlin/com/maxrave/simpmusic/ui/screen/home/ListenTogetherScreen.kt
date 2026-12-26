@@ -333,7 +333,7 @@ fun ListenTogetherScreen(
             ) {
                 Spacer(Modifier.height(BACK_BUTTON_STRIP))
                 TitleBlock(inRoom = state.inRoom)
-                ConnectionLine(state.connection, viewModel::connect, viewModel::disconnect)
+                ConnectionLine(state.connection, serverLabel, viewModel::connect, viewModel::disconnect)
                 AnimatedVisibility(visible = state.inRoom) {
                     RoomCodePoster(state, copyCode, shareCode, showQr)
                 }
