@@ -1,0 +1,282 @@
+package com.maxrave.simpmusic.ui.screen.home
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
+import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.PublicProfileDestination
+import com.maxrave.simpmusic.viewModel.SonaviaProfileViewModel
+import com.maxrave.simpmusic.viewModel.UsernameAvailability
+import org.koin.compose.viewmodel.koinViewModel
+
+private enum class ProfileSheet { AVATAR, DISPLAY_NAME, USERNAME, DELETE }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ProfileEditScreen(
+    navController: NavController,
+    viewModel: SonaviaProfileViewModel = koinViewModel(),
+) {
+    val state by viewModel.state.collectAsState()
+    val profile = state.profile
+    var sheet by remember { mutableStateOf<ProfileSheet?>(null) }
+    var displayDraft by remember { mutableStateOf("") }
+    var avatarDraft by remember { mutableStateOf(0) }
+    var password by remember { mutableStateOf("") }
+    var showPassword by remember { mutableStateOf(false) }
+    var confirmSignOut by remember { mutableStateOf(false) }
+
+    LaunchedEffect(state.email) { if (state.email != null) viewModel.openProfile() }
+    val colors = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxSize().background(colors.background)) {
+        TopAppBar(
+            title = { Text("Profil", fontFamily = FontFamily.Serif, fontSize = 25.sp) },
+            navigationIcon = { IconButton(onClick = { navController.navigateUp() }) { Text("‹", fontSize = 32.sp) } },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background, titleContentColor = colors.onBackground),
+        )
+        if (state.email == null && !state.loading) {
+            Column(Modifier.fillMaxSize().padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                Text("Masuk untuk mengatur profil", color = colors.onSurface, fontSize = 21.sp, fontFamily = FontFamily.Serif)
+                Spacer(Modifier.height(18.dp))
+                ProfileGoldButton("Masuk atau buat akun") { navController.navigate(AccountDestination) }
+            }
+        } else if (profile == null) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(state.message ?: "Memuat profil…", color = colors.onSurfaceVariant)
+            }
+        } else {
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).windowInsetsPadding(WindowInsets.navigationBars)
+                    .padding(horizontal = 22.dp, vertical = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                SonaviaGeneratedAvatar(profile.username, profile.displayName, profile.avatarStyle, size = 124.dp)
+                OutlinedButton(onClick = { avatarDraft = profile.avatarStyle; sheet = ProfileSheet.AVATAR }) {
+                    Text("Ganti avatar", color = colors.primary)
+                }
+                Text(profile.displayName, color = colors.onBackground, fontSize = 25.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text("@${profile.username}", color = colors.onSurfaceVariant)
+                Text(state.email.orEmpty(), color = colors.onSurfaceVariant, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
+                ProfilePanel {
+                    ProfileSettingRow("Nama tampilan", profile.displayName) {
+                        displayDraft = profile.displayName
+                        sheet = ProfileSheet.DISPLAY_NAME
+                    }
+                    ProfileDivider()
+                    ProfileSettingRow("Nama pengguna", "@${profile.username}") {
+                        viewModel.onUsernameDraftChanged(profile.username)
+                        sheet = ProfileSheet.USERNAME
+                    }
+                }
+                ProfilePanel {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Tampilkan statistik di profil publik", color = colors.onSurface, fontWeight = FontWeight.SemiBold)
+                            Text("Tidak ada yang terlihat orang lain sebelum kamu menyalakannya.", color = colors.onSurfaceVariant, fontSize = 12.sp)
+                        }
+                        Switch(checked = profile.public, onCheckedChange = viewModel::setPublic)
+                    }
+                    ProfileDivider()
+                    ProfileSettingRow("Lihat profil publik", "Pratinjau milikmu") {
+                        navController.navigate(PublicProfileDestination)
+                    }
+                }
+                ProfilePanel {
+                    TextButton(onClick = { confirmSignOut = true }) { Text("Keluar", color = colors.error) }
+                    TextButton(onClick = { password = ""; sheet = ProfileSheet.DELETE }) { Text("Hapus akun", color = colors.error) }
+                }
+                state.message?.let { Text(it, color = if (state.isError) colors.error else colors.primary, textAlign = TextAlign.Center) }
+                Spacer(Modifier.height(20.dp))
+            }
+        }
+    }
+
+    if (confirmSignOut) {
+        AlertDialog(
+            onDismissRequest = { confirmSignOut = false },
+            title = { Text("Keluar dari Sonavia?") },
+            text = { Text("Kamu bisa masuk lagi kapan saja.") },
+            confirmButton = { TextButton(onClick = { confirmSignOut = false; viewModel.signOut(); navController.navigate(ProfileDestination) { popUpTo(ProfileDestination) { inclusive = false } } }) { Text("Keluar") } },
+            dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text("Batal") } },
+        )
+    }
+
+    when (sheet) {
+        ProfileSheet.AVATAR -> ModalBottomSheet(onDismissRequest = { sheet = null }) {
+            Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                Text("Pilih avatar", fontFamily = FontFamily.Serif, fontSize = 22.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    (0..2).forEach { style ->
+                        Box(Modifier.clip(CircleShape).border(if (avatarDraft == style) 3.dp else 1.dp, if (avatarDraft == style) colors.primary else colors.outlineVariant, CircleShape).clickable { avatarDraft = style }) {
+                            SonaviaGeneratedAvatar(profile?.username.orEmpty(), profile?.displayName.orEmpty(), style, size = 76.dp)
+                        }
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    (3..5).forEach { style ->
+                        Box(Modifier.clip(CircleShape).border(if (avatarDraft == style) 3.dp else 1.dp, if (avatarDraft == style) colors.primary else colors.outlineVariant, CircleShape).clickable { avatarDraft = style }) {
+                            SonaviaGeneratedAvatar(profile?.username.orEmpty(), profile?.displayName.orEmpty(), style, size = 76.dp)
+                        }
+                    }
+                }
+                ProfileGoldButton("Simpan") { viewModel.saveAvatar(avatarDraft); sheet = null }
+                Spacer(Modifier.height(12.dp))
+            }
+        }
+        ProfileSheet.DISPLAY_NAME -> ModalBottomSheet(onDismissRequest = { sheet = null }) {
+            Column(Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text("Nama tampilan", fontFamily = FontFamily.Serif, fontSize = 22.sp)
+                OutlinedTextField(displayDraft, { displayDraft = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, supportingText = { Text("1 sampai 40 karakter") })
+                ProfileGoldButton("Simpan", enabled = displayDraft.trim().length in 1..40 && displayDraft.trim() != profile?.displayName) {
+                    viewModel.saveDisplayName(displayDraft); sheet = null
+                }
+                Spacer(Modifier.height(18.dp))
+            }
+        }
+        ProfileSheet.USERNAME -> ModalBottomSheet(onDismissRequest = { sheet = null }) {
+            Column(Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("Nama pengguna", fontFamily = FontFamily.Serif, fontSize = 22.sp)
+                OutlinedTextField(
+                    value = state.usernameDraft, onValueChange = viewModel::onUsernameDraftChanged,
+                    modifier = Modifier.fillMaxWidth(), singleLine = true, prefix = { Text("@") },
+                    supportingText = {
+                        val status = when (state.usernameAvailability) {
+                            UsernameAvailability.AVAILABLE -> "Tersedia"
+                            UsernameAvailability.TAKEN -> "Sudah dipakai"
+                            UsernameAvailability.INVALID -> "Tidak valid"
+                            UsernameAvailability.CHECKING -> "Memeriksa…"
+                            UsernameAvailability.UNCHANGED -> "Nama pengguna saat ini"
+                            UsernameAvailability.IDLE -> ""
+                        }
+                        Text(if (status.isNotBlank()) status else "3 sampai 20 karakter: huruf kecil, angka, titik, garis bawah",
+                            color = when (state.usernameAvailability) {
+                                UsernameAvailability.AVAILABLE -> colors.primary
+                                UsernameAvailability.TAKEN, UsernameAvailability.INVALID -> colors.error
+                                else -> colors.onSurfaceVariant
+                            })
+                    },
+                )
+                ProfileGoldButton("Simpan", enabled = state.usernameAvailability == UsernameAvailability.AVAILABLE) {
+                    viewModel.saveUsername(); sheet = null
+                }
+                Spacer(Modifier.height(18.dp))
+            }
+        }
+        ProfileSheet.DELETE -> ModalBottomSheet(onDismissRequest = { if (!state.busy) sheet = null }) {
+            Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text("Hapus akun Sonavia?", fontFamily = FontFamily.Serif, fontSize = 24.sp, textAlign = TextAlign.Center)
+                Text("Cadangan di awan dan akunmu dihapus permanen. Lagu dan playlist di perangkat ini tetap ada.", color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
+                OutlinedTextField(
+                    value = password, onValueChange = { password = it }, modifier = Modifier.fillMaxWidth(),
+                    singleLine = true, label = { Text("Masukkan kata sandi") },
+                    visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = { TextButton(onClick = { showPassword = !showPassword }) { Text(if (showPassword) "Sembunyi" else "Lihat") } },
+                )
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    OutlinedButton(onClick = { sheet = null }, modifier = Modifier.weight(1f), enabled = !state.busy) { Text("Batal") }
+                    ProfileGoldButton(if (state.busy) "Menghapus…" else "Hapus permanen", modifier = Modifier.weight(1f), enabled = password.isNotBlank() && !state.busy) {
+                        viewModel.deleteAccount(password)
+                    }
+                }
+                if (state.isError) Text(state.message.orEmpty(), color = colors.error, textAlign = TextAlign.Center)
+                if (state.accountDeleted) {
+                    navController.navigate(ProfileDestination) { popUpTo(ProfileEditDestinationRouteId) { inclusive = true } }
+                }
+                Spacer(Modifier.height(20.dp))
+            }
+        }
+        null -> Unit
+    }
+}
+
+@Composable
+private fun ProfilePanel(content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceContainerLow)
+        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(18.dp)).padding(16.dp)) { content() }
+}
+
+@Composable
+private fun ProfileSettingRow(title: String, value: String, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
+            Text(value, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+        }
+        Text("›", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 24.sp)
+    }
+}
+
+@Composable
+private fun ProfileDivider() {
+    Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
+}
+
+@Composable
+private fun ProfileGoldButton(
+    label: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) {
+    Button(
+        onClick = onClick, enabled = enabled, modifier = modifier,
+        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
+        shape = CircleShape,
+    ) { Text(label, color = LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
+}
+
+private val ProfileEditDestinationRouteId = com.maxrave.simpmusic.ui.navigation.destination.home.ProfileEditDestination

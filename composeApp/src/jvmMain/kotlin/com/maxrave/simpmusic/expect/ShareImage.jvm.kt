@@ -32,6 +32,7 @@ actual suspend fun shareImage(
     fileName: String,
     chooserTitle: String,
     mimeType: String,
+    shareText: String?,
 ): Boolean =
     withContext(Dispatchers.IO) {
         runCatching {

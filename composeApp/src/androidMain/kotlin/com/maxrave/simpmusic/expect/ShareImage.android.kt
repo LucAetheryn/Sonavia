@@ -67,6 +67,7 @@ actual suspend fun shareImage(
     fileName: String,
     chooserTitle: String,
     mimeType: String,
+    shareText: String?,
 ): Boolean =
     withContext(Dispatchers.IO) {
         runCatching {
@@ -83,6 +84,7 @@ actual suspend fun shareImage(
                 Intent(Intent.ACTION_SEND).apply {
                     type = mimeType
                     putExtra(Intent.EXTRA_STREAM, uri)
+                    shareText?.let { putExtra(Intent.EXTRA_TEXT, it) }
                     // Without this the receiving app gets a uri it is not allowed to open.
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }

@@ -28,4 +28,5 @@ expect suspend fun shareImage(
     fileName: String,
     chooserTitle: String,
     mimeType: String = "image/png",
+    shareText: String? = null,
 ): Boolean

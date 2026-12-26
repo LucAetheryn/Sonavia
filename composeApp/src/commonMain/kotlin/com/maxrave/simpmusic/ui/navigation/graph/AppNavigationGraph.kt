@@ -23,11 +23,15 @@ import com.maxrave.simpmusic.getPlatform
 import com.maxrave.simpmusic.ui.navigation.destination.home.AnalyticsDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileEditDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.PublicProfileDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.SonaviaPreviewDestination
 import com.maxrave.simpmusic.ui.screen.other.SonaviaPreviewScreen
 import androidx.navigation.toRoute
 import com.maxrave.simpmusic.ui.screen.home.InfoSonaviaScreen
 import com.maxrave.simpmusic.ui.screen.home.ProfileScreen
+import com.maxrave.simpmusic.ui.screen.home.ProfileEditScreen
+import com.maxrave.simpmusic.ui.screen.home.PublicProfileScreen
 import com.maxrave.simpmusic.ui.navigation.destination.home.HomeDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.WrappedDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.WidgetDestination
@@ -123,6 +127,16 @@ fun AppNavigationGraph(
                 innerPadding = innerPadding,
                 navController = navController,
             )
+        }
+        screen<ProfileEditDestination> {
+            androidx.compose.runtime.LaunchedEffect(Unit) { hideNavBar() }
+            DisposableEffect(Unit) { onDispose { showNavBar(false) } }
+            ProfileEditScreen(navController)
+        }
+        screen<PublicProfileDestination> {
+            androidx.compose.runtime.LaunchedEffect(Unit) { hideNavBar() }
+            DisposableEffect(Unit) { onDispose { showNavBar(false) } }
+            PublicProfileScreen(navController)
         }
         screen<AnalyticsDestination> {
             AnalyticsScreen(
