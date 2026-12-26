@@ -221,7 +221,7 @@ fun ListenTogetherScreen(
     val configuredServerUrl by settingsViewModel.serverUrl.collectAsStateWithLifecycle()
     val serverLabel = remember(configuredServerUrl) {
         configuredServerUrl.ifBlank { ListenTogetherClient.DEFAULT_SERVER_URL }
-            .substringAfter(\"://\").substringBefore(\"/\").ifBlank { \"Server Sonavia\" }
+            .substringAfter("://").substringBefore("/").ifBlank { "Server Sonavia" }
     }
     val displayName by viewModel.displayName.collectAsStateWithLifecycle()
     val codeInput by viewModel.roomCodeInput.collectAsStateWithLifecycle()
@@ -240,11 +240,6 @@ fun ListenTogetherScreen(
             sharedViewModel.requestListenTogetherRoom(null)
         }
     }
-
-    // The back button refracts whatever the page has drawn, so the CONTENT is the backdrop source
-    // and the button is its SIBLING — the same arrangement Album/Playlist/Analytics use. Nesting the
-    // button inside the source is the render-feedback loop that kills the RuntimeShader.
-    val backdrop = rememberBackdrop(MaterialTheme.colorScheme.background)
 
     BoxWithConstraints(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
@@ -290,9 +285,7 @@ fun ListenTogetherScreen(
                         Spacer(Modifier.height(BACK_BUTTON_STRIP))
                         TitleBlock(inRoom = state.inRoom)
                         ConnectionLine(state.connection, serverLabel, viewModel::connect, viewModel::disconnect)
-                        AnimatedVisibility(visible = state.inRoom) {
-                            RoomCodePoster(state, copyCode, shareCode, showQr)
-                        }
+                        if (state.inRoom) RoomCodePoster(state, copyCode, shareCode, showQr)
                     }
                     VerticalScrollBar(
                         scrollState = identityScroll,
@@ -328,15 +321,13 @@ fun ListenTogetherScreen(
                         .verticalScroll(pageScroll)
                         .padding(innerPadding)
                         .padding(horizontal = 24.dp, vertical = 14.dp)
-                        .animateContentSize(),
+
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
                 Spacer(Modifier.height(BACK_BUTTON_STRIP))
                 TitleBlock(inRoom = state.inRoom)
                 ConnectionLine(state.connection, serverLabel, viewModel::connect, viewModel::disconnect)
-                AnimatedVisibility(visible = state.inRoom) {
-                    RoomCodePoster(state, copyCode, shareCode, showQr)
-                }
+                if (state.inRoom) RoomCodePoster(state, copyCode, shareCode, showQr)
                 WorkArea(state, displayName, codeInput, viewModel, { managing = it }, openSettings)
                 // Sonavia: ruang agar isi terbawah bisa digulir di atas bar navigasi melayang.
                 Spacer(Modifier.height(96.dp))
@@ -389,28 +380,16 @@ private fun ColumnScope.WorkArea(
     onManage: (RoomMember) -> Unit,
     onSettings: () -> Unit,
 ) {
-    // Held so the card keeps its text while it animates out — `state.error` is already null by then
-    // and the card would collapse through a frame of empty space.
-    var lastError by remember { mutableStateOf("") }
-    LaunchedEffect(state.error) { state.error?.let { lastError = it } }
-    AnimatedVisibility(visible = state.error != null) {
-        ErrorCard(message = lastError, onDismiss = viewModel::clearError)
-    }
+    state.error?.let { ErrorCard(message = it, onDismiss = viewModel::clearError) }
 
     when {
         state.inRoom -> {
-            AnimatedVisibility(visible = state.waitingFor.isNotEmpty()) {
-                BufferBanner(state.waitingForNames)
+            if (state.waitingFor.isNotEmpty()) BufferBanner(state.waitingForNames)
+            if (state.isHost && state.joinRequests.isNotEmpty()) {
+                JoinRequests(state.joinRequests, viewModel::approveJoin, viewModel::rejectJoin)
             }
-            AnimatedVisibility(visible = state.isHost && state.joinRequests.isNotEmpty()) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    JoinRequests(state.joinRequests, viewModel::approveJoin, viewModel::rejectJoin)
-                }
-            }
-            AnimatedVisibility(visible = state.isHost && state.suggestions.isNotEmpty()) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Suggestions(state.suggestions, viewModel::approveSuggestion, viewModel::rejectSuggestion)
-                }
+            if (state.isHost && state.suggestions.isNotEmpty()) {
+                Suggestions(state.suggestions, viewModel::approveSuggestion, viewModel::rejectSuggestion)
             }
             Members(
                 members = state.members,
@@ -593,7 +572,7 @@ fun ListenTogetherPreview() {
 
 @Composable
 private fun TitleBlock(inRoom: Boolean) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             text = stringResource(Res.string.listen_together),
             style = typo().titleLarge.copy(fontFamily = FontFamily.Serif, fontSize = scaledSp(32), lineHeight = scaledSp(36)),
@@ -604,6 +583,8 @@ private fun TitleBlock(inRoom: Boolean) {
                 text = stringResource(Res.string.lt_tagline),
                 style = typo().bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
             )
         }
     }
@@ -736,11 +717,9 @@ private fun RoomCodePoster(
             ) {
                 // A silent clipboard write is indistinguishable from a dead button, and this one
                 // is the whole point of the screen — the tick is the only proof it did anything.
-                Crossfade(targetState = copied, label = "ltCopied") { done ->
-                    GlyphButton(if (done) SimpIcons.Check else SimpIcons.ContentCopy) {
-                        onCopyCode()
-                        copied = true
-                    }
+                GlyphButton(if (copied) SimpIcons.Check else SimpIcons.ContentCopy) {
+                    onCopyCode()
+                    copied = true
                 }
                 GlyphButton(SimpIcons.Share, onClick = onShareCode)
                 GlyphButton(
