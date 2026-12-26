@@ -111,6 +111,7 @@ import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsSectionDesti
 import com.maxrave.simpmusic.ui.component.LocalSettingSectionPage
 import com.maxrave.simpmusic.ui.component.SettingHubCard
 import com.maxrave.simpmusic.ui.component.SettingHubRow
+import com.maxrave.simpmusic.ui.screen.home.SonaviaAccountHubCard
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.common.LIMIT_CACHE_SIZE
 import com.maxrave.common.QUALITY
@@ -934,6 +935,7 @@ fun SettingScreen(
                         containerColor = settingGroupBackground(),
                     )
                     if (showHub) {
+                        SonaviaAccountHubCard(navController)
                         SettingHubCard {
                             SettingHubRow(SonaviaIcons.Profile, "Sonavia Connect", "Akun, profil, sinkron login dan pustaka antarperangkat") { navController.navigate(SettingsSectionDestination("akun")) }
                             SettingHubRow(SonaviaIcons.Play, "Sound Lab", "Equalizer, efek audio, kualitas dan keluaran") { navController.navigate(SettingsSectionDestination("pemutaran")) }

@@ -36,6 +36,7 @@ data class AccountUiState(
     val busy: Boolean = false,
     val message: String? = null,
     val isError: Boolean = false,
+    val lastBackupAt: Long? = null,
 )
 
 class AccountViewModel(
@@ -69,6 +70,14 @@ class AccountViewModel(
         password: String,
     ) = run("Akun dibuat dan sudah masuk.") { client.signUp(email, password).also { saveSession(it) } }
 
+    fun refreshBackupInfo() {
+        viewModelScope.launch {
+            val current = session ?: return@launch
+            runCatching { client.getBackup(client.fresh(current).also { saveSession(it) }) }
+                .onSuccess { backup -> _state.value = _state.value.copy(lastBackupAt = backup?.second) }
+        }
+    }
+
     fun signOut() {
         viewModelScope.launch {
             session = null
@@ -96,7 +105,9 @@ class AccountViewModel(
                     put("liked", JsonArray(liked.map { JsonPrimitive(it.videoId) }))
                     put("data", json.parseToJsonElement(json.encodeToString(data)))
                 }.toString()
-            client.putBackup(client.fresh(current).also { saveSession(it) }, payload)
+            val fresh = client.fresh(current).also { saveSession(it) }
+            client.putBackup(fresh, payload)
+            _state.value = _state.value.copy(lastBackupAt = System.currentTimeMillis())
             null
         }
 

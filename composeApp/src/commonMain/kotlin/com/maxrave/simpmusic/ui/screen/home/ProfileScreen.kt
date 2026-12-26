@@ -32,6 +32,9 @@ import com.maxrave.simpmusic.ui.component.SonaviaIcon
 import com.maxrave.simpmusic.ui.component.SonaviaIconData
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileEditDestination
+import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
+import com.maxrave.simpmusic.data.account.SonaviaProfileRules
 import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsDestination
@@ -91,23 +94,22 @@ fun ProfileScreen(
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(76.dp).clip(CircleShape).background(Card).border(2.dp, Accent, CircleShape),
+                modifier = Modifier.size(76.dp).clip(CircleShape)
+                    .then(if (signedIn) Modifier.clickable { navController.navigate(ProfileEditDestination) } else Modifier)
+                    .border(2.dp, Accent, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                if (thumb != null) {
-                    AsyncImage(
-                        model = thumb,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
+                if (signedIn) {
+                    val email = name.orEmpty()
+                    val username = SonaviaProfileRules.usernameFromEmail(email)
+                    SonaviaGeneratedAvatar(
+                        username = username,
+                        displayName = SonaviaProfileRules.displayNameFromEmail(email),
+                        style = 0,
+                        size = 76.dp,
                     )
                 } else {
-                    Text(
-                        (name ?: "S").take(1).uppercase(),
-                        color = Accent,
-                        fontSize = 30.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Text("S", color = Accent, fontSize = 30.sp, fontWeight = FontWeight.Bold)
                 }
             }
             Spacer(Modifier.width(16.dp))
