@@ -38,6 +38,8 @@ fun SonaviaPreviewScreen(kind: String) {
         "receipt-albums-ivory" -> com.maxrave.simpmusic.ui.screen.home.analytics.SonaviaReceiptPreview("albums", "ivory")
         "receipt-albums-dark" -> com.maxrave.simpmusic.ui.screen.home.analytics.SonaviaReceiptPreview("albums", "dark")
         "widget" -> com.maxrave.simpmusic.ui.screen.home.WidgetGalleryPreview()
+        "bersama" -> com.maxrave.simpmusic.ui.screen.home.ListenTogetherPreview()
+        "analytics" -> com.maxrave.simpmusic.ui.screen.home.analytics.AnalyticsOverviewPreview()
         "info" -> com.maxrave.simpmusic.ui.screen.home.InfoSonaviaPreview()
         "player" -> SonaviaPlayerPreview()
         "jalur" -> {

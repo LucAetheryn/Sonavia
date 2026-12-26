@@ -1628,3 +1628,95 @@ private fun SongRow(
         },
     )
 }
+
+@Composable
+fun AnalyticsOverviewPreview() {
+    val c = MaterialTheme.colorScheme
+    Column(
+        Modifier.fillMaxSize().background(c.background).verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 18.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("‹", color = c.primary, fontSize = 28.sp)
+            Spacer(Modifier.width(12.dp))
+            Text("Wrapped & statistik", color = c.onBackground, fontFamily = FontFamily.Serif, fontSize = 27.sp)
+            Spacer(Modifier.weight(1f))
+            Text("Tahun ini  ⌄", color = c.primary, fontSize = 11.sp)
+        }
+        val facts = listOf("124" to "Total putar", "18 jam" to "Waktu dengar", "4" to "Rata-rata per hari", "21 Des" to "Hari tersibuk")
+        facts.chunked(2).forEach { rowFacts ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                rowFacts.forEach { (value, label) ->
+                    Column(
+                        Modifier.weight(1f).clip(RoundedCornerShape(16.dp))
+                            .background(c.surfaceContainerLow).border(1.dp, c.outlineVariant, RoundedCornerShape(16.dp))
+                            .padding(14.dp),
+                    ) {
+                        Text(value, color = c.onSurface, fontFamily = FontFamily.Serif, fontSize = 23.sp)
+                        Text(label, color = c.onSurfaceVariant, fontSize = 11.sp)
+                    }
+                }
+            }
+        }
+        Text("RANGKAIAN HARIAN                                  6 hari", color = c.primary, fontFamily = FontFamily.Serif, fontSize = 12.sp)
+        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            repeat(14) { i ->
+                Box(Modifier.weight(1f).height(12.dp).clip(CircleShape).background(c.primary.copy(alpha = if (i > 7) 0.85f else 0.16f)))
+            }
+        }
+        Text("KALENDER MENDENGARKAN", color = c.onSurface, fontFamily = FontFamily.Serif, fontSize = 12.sp)
+        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            repeat(4) { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    repeat(7) { col ->
+                        Box(Modifier.weight(1f).height(18.dp).clip(RoundedCornerShape(4.dp))
+                            .background(c.primary.copy(alpha = ((row + col) % 4 + 1) * 0.18f)))
+                    }
+                }
+            }
+        }
+        Text("JAM MENDENGARKAN", color = c.onSurface, fontFamily = FontFamily.Serif, fontSize = 12.sp)
+        Row(Modifier.fillMaxWidth().height(86.dp), horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.Bottom) {
+            repeat(24) { i ->
+                val h = (18 + ((i * 17) % 65)).dp
+                Box(Modifier.weight(1f).height(h).clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
+                    .background(c.primary.copy(alpha = if (i == 18) 1f else 0.24f)))
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(c.surfaceContainerLow).padding(12.dp)) {
+                Text("LAGU TERATAS", color = c.primary, fontFamily = FontFamily.Serif, fontSize = 11.sp)
+                repeat(5) { i ->
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+                        Text("${i + 1}", color = c.primary, fontSize = 10.sp)
+                        Spacer(Modifier.width(6.dp))
+                        Column {
+                            Text("Judul lagu", color = c.onSurface, fontSize = 10.sp)
+                            Text("Nama artis", color = c.onSurfaceVariant, fontSize = 9.sp)
+                        }
+                    }
+                }
+            }
+            Column(Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(c.surfaceContainerLow).padding(12.dp)) {
+                Text("ARTIS TERATAS", color = c.primary, fontFamily = FontFamily.Serif, fontSize = 11.sp)
+                repeat(5) { i ->
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 11.dp)) {
+                        Text("${i + 1}", color = c.primary, fontSize = 10.sp)
+                        Spacer(Modifier.width(6.dp))
+                        Box(Modifier.size(22.dp).clip(CircleShape).background(c.primary.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+                            Text("A", color = c.primary, fontSize = 9.sp)
+                        }
+                        Spacer(Modifier.width(6.dp))
+                        Text("Nama artis", color = c.onSurface, fontSize = 10.sp)
+                    }
+                }
+            }
+        }
+        Box(Modifier.fillMaxWidth().clip(CircleShape).background(c.primary).padding(14.dp), contentAlignment = Alignment.Center) {
+            Text("Buat kartu bagikan", color = c.onPrimary, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(40.dp))
+    }
+}
+

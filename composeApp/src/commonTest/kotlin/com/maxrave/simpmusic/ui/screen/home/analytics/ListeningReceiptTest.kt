@@ -14,7 +14,7 @@ class ListeningReceiptTest {
 
     @Test
     fun itemNamesDropFeaturingAndKeepArtistCredit() {
-        assertEquals("Midnight City - M83", receiptDisplayName("Midnight City (feat. Someone)", listOf("M83")))
+        assertEquals("Judul lagu - Nama artis", receiptDisplayName("Judul lagu (feat. Tamu)", listOf("Nama artis")))
     }
 
     @Test

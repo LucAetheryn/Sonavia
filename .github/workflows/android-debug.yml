@@ -31,6 +31,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Terima lisensi Android SDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Uji unit analytics dan struk
+        shell: bash
+        run: ./gradlew :composeApp:jvmTest --no-daemon
       - name: Build
         shell: bash
         env:
