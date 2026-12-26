@@ -110,6 +110,7 @@ import simpmusic.composeapp.generated.resources.wrapped_share
 import simpmusic.composeapp.generated.resources.wrapped_tap_to_begin
 import simpmusic.composeapp.generated.resources.wrapped_tap_to_continue
 import simpmusic.composeapp.generated.resources.wrapped_year
+import simpmusic.composeapp.generated.resources.wrapped_year_to_date
 import kotlin.random.Random
 
 /**
