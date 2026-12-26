@@ -203,3 +203,10 @@ Ruang lingkup lanjutan dalam satu rangkaian pengerjaan: audit penemuan fitur/nav
 - Diintegrasikan pada pemuatan katalog radio. Untuk pengguna baru/tidak ada history, urutan katalog asli dipertahankan.
 - Menambahkan fixture tests untuk cold start, afinitas artis/genre dari sesi dengar panjang, dan penalti quick-skip dengan bonus favorit.
 - Belum ada aksi UI "kurangi yang seperti ini" atau reset taste yang persisten; belum mengklaim rekomendasi lengkap. Build: MENUNGGU CI.
+
+
+## Preferensi kurangi kemiripan rekomendasi — 26 Desember 2026
+- Menyimpan set ID artis yang dikurangi pada Preferences DataStore (tanpa mengubah Room schema); ranking radio memberi penalti pada kandidat dari artis tersebut.
+- Reset selera tersedia pada lapisan data dengan menyimpan set kosong.
+- Belum ada kontrol UI untuk tindakan "kurangi yang seperti ini" / reset pada menu pemutar; D2 tetap PARSIAL.
+- Menambah fixture test untuk penalti artis yang dikurangi. Build: MENUNGGU CI.

@@ -193,6 +193,12 @@ interface DataStoreManager {
     /** Move on when a song disliked on YouTube comes up by itself. Off by default. */
     val skipDislikedSongs: Flow<Boolean>
 
+    /** Artist ids the user asked the radio to reduce; empty means normal personal ranking. */
+    val reducedRecommendationArtistIds: Flow<Set<String>>
+
+    /** Replaces the muted-similarity set. Pass an empty set to reset recommendation taste. */
+    suspend fun setReducedRecommendationArtistIds(artistIds: Set<String>)
+
     suspend fun setSkipDislikedSongs(skip: Boolean)
 
     /** Pause at volume zero, and play again when the volume comes back. Off by default. */

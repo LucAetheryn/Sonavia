@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.maxrave.common.SELECTED_LANGUAGE
 import com.maxrave.common.SUPPORTED_LANGUAGE
 import com.maxrave.common.SponsorBlockType
@@ -630,6 +631,18 @@ internal class DataStoreManagerImpl(
         withContext(Dispatchers.IO) {
             settingsDataStore.edit { settings ->
                 settings[SKIP_DISLIKED_SONGS] = if (skip) TRUE else FALSE
+            }
+        }
+    }
+
+    override val reducedRecommendationArtistIds: Flow<Set<String>> =
+        settingsDataStore.data.map { preferences -> preferences[REDUCED_RECOMMENDATION_ARTISTS] ?: emptySet() }.distinctUntilChanged()
+
+    override suspend fun setReducedRecommendationArtistIds(artistIds: Set<String>) {
+        withContext(Dispatchers.IO) {
+            settingsDataStore.edit { settings ->
+                if (artistIds.isEmpty()) settings.remove(REDUCED_RECOMMENDATION_ARTISTS)
+                else settings[REDUCED_RECOMMENDATION_ARTISTS] = artistIds
             }
         }
     }
@@ -2125,6 +2138,7 @@ internal class DataStoreManagerImpl(
         val RADIO_AUDIO_ONLY = stringPreferencesKey("radio_audio_only")
         val SKIP_AI_ARTISTS = stringPreferencesKey("skip_ai_artists")
         val SKIP_DISLIKED_SONGS = stringPreferencesKey("skip_disliked_songs")
+        val REDUCED_RECOMMENDATION_ARTISTS = stringSetPreferencesKey("reduced_recommendation_artists")
         val PAUSE_WHEN_MUTED = stringPreferencesKey("pause_when_muted")
         val RESUME_LONG_TRACKS = stringPreferencesKey("resume_long_tracks")
         val VIDEO_QUALITY = stringPreferencesKey("video_quality")

@@ -1898,7 +1898,8 @@ internal class MediaServiceHandlerImpl(
         val ids = (events.map { it.videoId } + candidates.map { it.videoId }).distinct()
         val songs = songRepository.getSongsByListVideoId(ids).first()
         val likedIds = songRepository.getLikedSongs().first().map { it.videoId }.toSet()
-        return LocalRecommendationRanker.rank(candidates, events, songs, likedIds)
+        val reducedArtists = dataStoreManager.reducedRecommendationArtistIds.first()
+        return LocalRecommendationRanker.rank(candidates, events, songs, likedIds, reducedArtists)
     }
 
     override suspend fun loadMoreCatalog(

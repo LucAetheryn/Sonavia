@@ -25,6 +25,7 @@ internal object LocalRecommendationRanker {
         events: List<PlaybackEventEntity>,
         songs: List<SongEntity>,
         likedIds: Set<String>,
+        reducedArtistIds: Set<String> = emptySet(),
         maxPerArtist: Int = 2,
     ): List<Track> {
         if (events.isEmpty() || songs.isEmpty()) return candidates
@@ -58,8 +59,9 @@ internal object LocalRecommendationRanker {
             val cached = songById[track.videoId]
             val genres = cached?.genres.orEmpty().map { it.id }.toSet()
             val previous = signals[track.videoId]
+            val reducedPenalty = artists.count { it in reducedArtistIds } * 5f
             val score =
-                artists.sumOf { (artistAffinity[it] ?: 0f).toDouble() }.toFloat() +
+                -reducedPenalty + artists.sumOf { (artistAffinity[it] ?: 0f).toDouble() }.toFloat() +
                     genres.sumOf { (genreAffinity[it] ?: 0f).toDouble() }.toFloat() +
                     (if (track.videoId in likedIds) 1.5f else 0f) +
                     (previous?.let { it.plays.coerceAtMost(3) * 0.35f - it.quickSkips * 2f - (it.plays - 3).coerceAtLeast(0) * 1.25f } ?: 0f)

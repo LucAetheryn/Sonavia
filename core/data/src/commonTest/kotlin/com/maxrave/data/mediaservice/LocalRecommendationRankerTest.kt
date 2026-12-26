@@ -41,6 +41,16 @@ class LocalRecommendationRankerTest {
     }
 
     @Test
+    fun reducedArtistPreferencePushesSimilarArtistsDown() {
+        val candidates = listOf(track("similar", "artist-a"), track("other", "artist-b"))
+        val history = listOf(song("played", "artist-a", "ambient"))
+        val ranked = LocalRecommendationRanker.rank(
+            candidates, listOf(event("played", 150)), history, emptySet(), setOf("artist-a"),
+        )
+        assertEquals("other", ranked.first().videoId)
+    }
+
+    @Test
     fun quickSkipReducesArtistAffinityAndFavoritesReceiveSmallBoost() {
         val candidates = listOf(track("skipped", "artist-a"), track("liked", "artist-b"))
         val history = listOf(song("old", "artist-a", "ambient"))
