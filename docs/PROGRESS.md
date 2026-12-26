@@ -182,3 +182,10 @@ Ruang lingkup lanjutan dalam satu rangkaian pengerjaan: audit penemuan fitur/nav
 - Tidak mengubah `applicationId=app.sonavia`, signing key, workflow publikasi, atau menerbitkan release tanpa persetujuan.
 - VersionCode 71 adalah versi terpasang/teruji terakhir; APK update final berikutnya harus memakai versionCode lebih tinggi dan signing certificate yang sama.
 - Tool GitHub write/build workflow pada sesi ini mencapai batas panggilan sebelum commit kode tambahan. Lanjutkan dari checklist ini, bukan dengan mengklaim item A–G selesai.
+
+
+## Validasi Sound Lab — 26 Desember 2026
+- Ekstraksi pemetaan encoding AudioTrack ke helper deterministik `AudioTrackFormat`; UI tetap menyebut format sebagai format yang diserahkan ke Android, bukan format DAC.
+- Tes unit mencakup PCM 8/16/float, PCM 24/32-bit yang hanya dinamai pada Android 12+, encoding tak dikenal, dan nilai kosong.
+- USB DAC fisik dan sink format tetap BELUM DIUJI karena memerlukan perangkat; bit-perfect tetap tidak diklaim.
+- Status build: MENUNGGU CI. Build lokal tidak tersedia di sesi GitHub API.

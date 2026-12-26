@@ -167,18 +167,7 @@ internal class AudioOutputRouter(
         val kind = kindOf(device.type) ?: AudioOutputKind.OTHER
         val name = nameOf(device)
         val encoding = track?.let { runCatching { it.format.encoding }.getOrNull() }
-        val (encodingLabel, bitDepth) =
-            when {
-                encoding == AudioFormat.ENCODING_PCM_8BIT -> "PCM 8-bit" to 8
-                encoding == AudioFormat.ENCODING_PCM_16BIT -> "PCM 16-bit" to 16
-                encoding == AudioFormat.ENCODING_PCM_FLOAT -> "PCM float" to null
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                    encoding == AudioFormat.ENCODING_PCM_24BIT_PACKED -> "PCM 24-bit packed" to 24
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                    encoding == AudioFormat.ENCODING_PCM_32BIT -> "PCM 32-bit" to 32
-                encoding != null -> "Encoding #$encoding" to null
-                else -> null to null
-            }
+        val (encodingLabel, bitDepth) = AudioTrackFormat.describe(encoding, Build.VERSION.SDK_INT)
         return AudioOutput(
             id = device.id.toString(),
             name = name,
