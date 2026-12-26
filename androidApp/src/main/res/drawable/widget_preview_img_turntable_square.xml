@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Square fallback preview for launchers that use previewImage instead of previewLayout. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FF100E0B" />
+            <corners android:radius="16dp" />
+            <stroke android:width="1dp" android:color="#554C5B65" />
+            <size android:width="144dp" android:height="144dp" />
+        </shape>
+    </item>
+    <item
+        android:width="128dp"
+        android:height="128dp"
+        android:left="8dp"
+        android:top="8dp"
+        android:gravity="top|left">
+        <shape android:shape="rectangle">
+            <solid android:color="#FF323A40" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <item
+        android:width="128dp"
+        android:height="38dp"
+        android:left="8dp"
+        android:bottom="8dp"
+        android:gravity="bottom|left">
+        <shape android:shape="rectangle">
+            <solid android:color="#D9100E0B" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item
+        android:width="72dp"
+        android:height="4dp"
+        android:left="36dp"
+        android:bottom="28dp"
+        android:gravity="bottom|left">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFE8EEF1" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+    <item
+        android:width="48dp"
+        android:height="3dp"
+        android:left="48dp"
+        android:bottom="18dp"
+        android:gravity="bottom|left">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFF6A45" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+</layer-list>
