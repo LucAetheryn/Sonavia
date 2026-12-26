@@ -162,7 +162,7 @@ internal fun ShareReceiptSheet(
     var kind by remember { mutableStateOf(ReceiptKind.TRACKS) }
     var paperTheme by remember { mutableStateOf(ReceiptPaperTheme.WHITE) }
     var lineLimit by remember { mutableStateOf(10) }
-    var period by remember(uiState.dayRange, uiState.customRange, uiState.periodStart, uiState.periodEnd) { mutableStateOf(when { uiState.customRange?.lengthInDays == 28 -> "4w"; uiState.customRange?.start?.year == 2000 -> "all"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.THIS_YEAR -> "ytd"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.LAST_7_DAYS -> "7d"; else -> "7d" }) }
+    var period by remember(uiState.dayRange, uiState.customRange, uiState.periodStart, uiState.periodEnd) { mutableStateOf(when { uiState.customRange?.lengthInDays == 28 -> "4w"; uiState.customRange?.lengthInDays in 180..184 -> "6m"; uiState.customRange?.start?.year == 2000 -> "all"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.THIS_YEAR -> "ytd"; uiState.dayRange == com.maxrave.simpmusic.viewModel.AnalyticsUiState.DayRange.LAST_7_DAYS -> "7d"; else -> "" }) }
     val receipt = listeningReceipt(uiState, accountName, kind, lineLimit)
     ShareImageSheet(
         title = stringResource(Res.string.receipt_share_title),
@@ -333,7 +333,7 @@ private fun ListeningReceiptPaper(receipt: ListeningReceipt, paperTheme: Receipt
         ReceiptPaperTheme.DARK -> if (isLightSurface) colors.inverseSurface else colors.surface
     }
     val ink = when (paperTheme) {
-        ReceiptPaperTheme.DARK -> if (isLightSurface) colors.inverseOnSurface else colors.onSurface
+        ReceiptPaperTheme.DARK -> colors.tertiary
         else -> colors.onSurface
     }
     val scan = imageResource(Res.drawable.receipt_paper)
@@ -459,7 +459,7 @@ private fun ReceiptRow(
         )
         Text(
             text = amount,
-            modifier = Modifier.width(54.dp),
+            modifier = Modifier.width(80.dp),
             style = style.copy(textAlign = TextAlign.End),
             maxLines = 1,
             softWrap = false,
