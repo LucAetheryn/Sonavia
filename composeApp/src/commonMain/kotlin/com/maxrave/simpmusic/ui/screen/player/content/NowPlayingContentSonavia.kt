@@ -4,6 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -60,16 +64,6 @@ fun NowPlayingContentSonavia(
     actions: NowPlayingContentActions,
 ) {
     val colors = MaterialTheme.colorScheme
-    val ink = colors.onSurface
-    val muted = colors.onSurfaceVariant
-    val surface = colors.surfaceContainerLow
-    val border = colors.outlineVariant
-    val accent = colors.primary
-    val playPauseInk = colors.onPrimary
-    val duration = state.timelineState.total.coerceAtLeast(0L)
-    val position = state.timelineState.current.coerceIn(0L, duration.coerceAtLeast(0L))
-    val progress = (state.sliderValue / 100f).coerceIn(0f, 1f)
-    val control = state.controllerState
     var showSignalPath by remember { mutableStateOf(false) }
     if (showSignalPath) {
         SonaviaSignalPathDialog(
@@ -80,171 +74,272 @@ fun NowPlayingContentSonavia(
             onDismiss = { showSignalPath = false },
         )
     }
-    Column(
-        modifier =
-            Modifier
-                .fillMaxSize()
-                .background(colors.background)
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween,
+
+    // The player is composed for both compact portrait phones and wide/landscape windows.
+    // Keep one set of controls and actions so both layouts operate on the same playback state.
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.background),
     ) {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = actions.onDismiss) {
-                SonaviaIcon(SonaviaIcons.Chevron, contentDescription = "Tutup pemutar", tint = ink)
+        val isWide = maxWidth > maxHeight
+        val artworkSize = if (isWide) {
+            minOf(maxHeight - 32.dp, maxWidth * 0.42f).coerceAtLeast(180.dp)
+        } else {
+            minOf(maxWidth - 40.dp, maxHeight * 0.38f).coerceAtLeast(180.dp)
+        }
+
+        if (isWide) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 28.dp, vertical = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(28.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SonaviaArtwork(state.screenData.thumbnailURL, artworkSize, colors.surfaceContainerLow, colors.outlineVariant)
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    SonaviaPlayerHeader(state.screenData.playlistName, actions.onDismiss, actions.onShowMoreSheet)
+                    SonaviaTrackDetails(state, actions)
+                    SonaviaProgress(state, actions, showSignalPath)
+                    SonaviaTransportControls(state, actions)
+                    SonaviaPlayerUtilities(actions)
+                }
             }
-            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("SEDANG DIPUTAR", color = muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.6.sp)
-                Text(
-                    state.screenData.playlistName.ifBlank { "Sonavia" },
-                    color = ink,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+        } else {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(18.dp),
+            ) {
+                SonaviaPlayerHeader(state.screenData.playlistName, actions.onDismiss, actions.onShowMoreSheet)
+                SonaviaArtwork(state.screenData.thumbnailURL, artworkSize, colors.surfaceContainerLow, colors.outlineVariant)
+                Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SonaviaTrackDetails(state, actions)
+                    SonaviaProgress(state, actions, showSignalPath)
+                }
+                SonaviaTransportControls(state, actions)
+                SonaviaPlayerUtilities(actions)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SonaviaPlayerHeader(
+    playlistName: String,
+    onDismiss: () -> Unit,
+    onMore: () -> Unit,
+) {
+    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = onDismiss) {
+            SonaviaIcon(SonaviaIcons.Chevron, contentDescription = "Tutup pemutar", tint = MaterialTheme.colorScheme.onSurface)
+        }
+        Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                "SEDANG DIPUTAR",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.6.sp,
+            )
+            Text(
+                playlistName.ifBlank { "Sonavia" },
+                color = MaterialTheme.colorScheme.onSurface,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        IconButton(onClick = onMore) {
+            SonaviaIcon(SonaviaIcons.More, contentDescription = "Lainnya", tint = MaterialTheme.colorScheme.onSurface)
+        }
+    }
+}
+
+@Composable
+private fun SonaviaArtwork(
+    thumbnailUrl: String,
+    size: androidx.compose.ui.unit.Dp,
+    surface: Color,
+    border: Color,
+) {
+    val shape = RoundedCornerShape(20.dp)
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(shape)
+            .background(surface)
+            .border(1.dp, border, shape),
+    ) {
+        AsyncImage(
+            model = ImageRequest.Builder(LocalPlatformContext.current)
+                .data(thumbnailUrl)
+                .crossfade(true)
+                .build(),
+            contentDescription = "Sampul album",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize().padding(1.dp).clip(RoundedCornerShape(19.dp)),
+        )
+    }
+}
+
+@Composable
+private fun SonaviaTrackDetails(
+    state: NowPlayingContentState,
+    actions: NowPlayingContentActions,
+) {
+    val colors = MaterialTheme.colorScheme
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                state.screenData.nowPlayingTitle,
+                color = colors.onSurface,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(5.dp))
+            Text(
+                state.screenData.artistName,
+                color = colors.onSurfaceVariant,
+                fontSize = 14.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        IconButton(onClick = { actions.onUIEvent(UIEvent.ToggleLike) }) {
+            SonaviaIcon(
+                SonaviaIcons.Heart,
+                contentDescription = if (state.likeStatus) "Hapus dari suka" else "Suka",
+                tint = if (state.likeStatus) colors.primary else colors.onSurface,
+                size = 28.dp,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SonaviaProgress(
+    state: NowPlayingContentState,
+    actions: NowPlayingContentActions,
+    onOpenSignalPath: Boolean,
+) {
+    val colors = MaterialTheme.colorScheme
+    val duration = state.timelineState.total.coerceAtLeast(0L)
+    val position = state.timelineState.current.coerceIn(0L, duration)
+    val progress = (state.sliderValue / 100f).coerceIn(0f, 1f)
+    Surface(
+        modifier = Modifier.clickable { actions.onShowInfo() },
+        color = colors.surfaceContainerLow,
+        shape = CircleShape,
+        border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Box(Modifier.size(7.dp).clip(CircleShape).background(colors.primary))
+            Text(
+                "JALUR SINYAL · " + (state.audioQualityLabel ?: "belum terbaca"),
+                color = colors.onSurfaceVariant,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Medium,
+                letterSpacing = 0.8.sp,
+                maxLines = 1,
+            )
+        }
+    }
+    Slider(
+        value = progress,
+        onValueChange = { actions.onSliderChange(it * 100f) },
+        onValueChangeFinished = actions.onSliderChangeFinished,
+        valueRange = 0f..1f,
+        colors = SliderDefaults.colors(
+            thumbColor = colors.primary,
+            activeTrackColor = colors.primary,
+            inactiveTrackColor = colors.surfaceContainerHighest,
+        ),
+    )
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(formatSonaviaTime(position), color = colors.onSurfaceVariant, fontSize = 11.sp)
+        Text(formatSonaviaTime(duration), color = colors.onSurfaceVariant, fontSize = 11.sp)
+    }
+}
+
+@Composable
+private fun SonaviaTransportControls(
+    state: NowPlayingContentState,
+    actions: NowPlayingContentActions,
+) {
+    val control = state.controllerState
+    val ink = MaterialTheme.colorScheme.onSurface
+    val accent = MaterialTheme.colorScheme.primary
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        TransportButton(SonaviaIcons.Shuffle, "Acak", if (control.isShuffle) accent else ink) {
+            actions.onUIEvent(UIEvent.Shuffle)
+        }
+        TransportButton(SonaviaIcons.Prev, "Sebelumnya", ink, enabled = control.isPreviousAvailable) {
+            actions.onUIEvent(UIEvent.Previous)
+        }
+        Surface(
+            modifier = Modifier.size(68.dp),
+            shape = CircleShape,
+            color = accent,
+            onClick = { actions.onUIEvent(UIEvent.PlayPause) },
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                SonaviaIcon(
+                    if (control.isPlaying) SonaviaIcons.Pause else SonaviaIcons.Play,
+                    contentDescription = if (control.isPlaying) "Jeda" else "Putar",
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                    accent = MaterialTheme.colorScheme.onPrimary,
+                    size = 32.dp,
                 )
             }
-            IconButton(onClick = actions.onShowMoreSheet) {
-                SonaviaIcon(SonaviaIcons.More, contentDescription = "Lainnya", tint = ink)
-            }
         }
-
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(1f)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(surface),
-        ) {
-            AsyncImage(
-                model =
-                    ImageRequest
-                        .Builder(LocalPlatformContext.current)
-                        .data(state.screenData.thumbnailURL)
-                        .crossfade(true)
-                        .build(),
-                contentDescription = "Sampul album",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
+        TransportButton(SonaviaIcons.Next, "Berikutnya", ink, enabled = control.isNextAvailable) {
+            actions.onUIEvent(UIEvent.Next)
         }
+        TransportButton(
+            SonaviaIcons.Repeat,
+            when (control.repeatState) {
+                RepeatState.One -> "Ulangi satu lagu"
+                RepeatState.All -> "Ulangi semua"
+                else -> "Ulangi"
+            },
+            if (control.repeatState == RepeatState.None) ink else accent,
+        ) { actions.onUIEvent(UIEvent.Repeat) }
+    }
+}
 
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        state.screenData.nowPlayingTitle,
-                        color = ink,
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Spacer(Modifier.height(5.dp))
-                    Text(
-                        state.screenData.artistName,
-                        color = muted,
-                        fontSize = 14.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                IconButton(onClick = { actions.onUIEvent(UIEvent.ToggleLike) }) {
-                    SonaviaIcon(
-                        SonaviaIcons.Heart,
-                        contentDescription = if (state.likeStatus) "Hapus dari suka" else "Suka",
-                        tint = if (state.likeStatus) accent else ink,
-                        size = 28.dp,
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(8.dp))
-            Surface(
-                modifier = Modifier.clickable { showSignalPath = true },
-                color = surface,
-                shape = CircleShape,
-                border = androidx.compose.foundation.BorderStroke(1.dp, border),
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Box(Modifier.size(7.dp).clip(CircleShape).background(accent))
-                    Text(
-                        "JALUR SINYAL · " + (state.audioQualityLabel ?: "belum terbaca"),
-                        color = muted,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Medium,
-                        letterSpacing = 0.8.sp,
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(6.dp))
-            Slider(
-                value = progress,
-                onValueChange = { actions.onSliderChange(it * 100f) },
-                onValueChangeFinished = actions.onSliderChangeFinished,
-                valueRange = 0f..1f,
-                colors =
-                    SliderDefaults.colors(
-                        thumbColor = accent,
-                        activeTrackColor = accent,
-                        inactiveTrackColor = colors.surfaceContainerHighest,
-                    ),
-            )
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(formatSonaviaTime(position), color = muted, fontSize = 11.sp)
-                Text(formatSonaviaTime(duration), color = muted, fontSize = 11.sp)
-            }
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            TransportButton(SonaviaIcons.Shuffle, "Acak", if (control.isShuffle) accent else ink) { actions.onUIEvent(UIEvent.Shuffle) }
-            TransportButton(SonaviaIcons.Prev, "Sebelumnya", ink, enabled = control.isPreviousAvailable) { actions.onUIEvent(UIEvent.Previous) }
-            Surface(
-                modifier = Modifier.size(68.dp),
-                shape = CircleShape,
-                color = accent,
-                onClick = { actions.onUIEvent(UIEvent.PlayPause) },
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    SonaviaIcon(
-                        if (control.isPlaying) SonaviaIcons.Pause else SonaviaIcons.Play,
-                        contentDescription = if (control.isPlaying) "Jeda" else "Putar",
-                        tint = playPauseInk,
-                        accent = playPauseInk,
-                        size = 32.dp,
-                    )
-                }
-            }
-            TransportButton(SonaviaIcons.Next, "Berikutnya", ink, enabled = control.isNextAvailable) { actions.onUIEvent(UIEvent.Next) }
-            TransportButton(
-                SonaviaIcons.Repeat,
-                when (control.repeatState) {
-                    RepeatState.One -> "Ulangi satu lagu"
-                    RepeatState.All -> "Ulangi semua"
-                    else -> "Ulangi"
-                },
-                if (control.repeatState == RepeatState.None) ink else accent,
-            ) { actions.onUIEvent(UIEvent.Repeat) }
-        }
-
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            PlayerUtilityAction("Lirik", SonaviaIcons.Lyrics, actions.onShowFullscreenLyrics, Modifier.weight(1f))
-            PlayerUtilityAction("Antrean", SonaviaIcons.Queue, actions.onShowQueue, Modifier.weight(1f))
-            PlayerUtilityAction("Keluaran", SonaviaIcons.Output, actions.onShowAudioOutput, Modifier.weight(1f))
-            PlayerUtilityAction("Pewaktu", SonaviaIcons.Timer, actions.onShowSleepTimer, Modifier.weight(1f))
-        }
+@Composable
+private fun SonaviaPlayerUtilities(actions: NowPlayingContentActions) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        PlayerUtilityAction("Lirik", SonaviaIcons.Lyrics, actions.onShowFullscreenLyrics, Modifier.weight(1f))
+        PlayerUtilityAction("Antrean", SonaviaIcons.Queue, actions.onShowQueue, Modifier.weight(1f))
+        PlayerUtilityAction("Keluaran", SonaviaIcons.Output, actions.onShowAudioOutput, Modifier.weight(1f))
+        PlayerUtilityAction("Pewaktu", SonaviaIcons.Timer, actions.onShowSleepTimer, Modifier.weight(1f))
     }
 }
 
