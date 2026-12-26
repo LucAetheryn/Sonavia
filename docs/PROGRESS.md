@@ -272,3 +272,40 @@ HEAD kode tervalidasi: `fc58180221305bae129047a2e842ad272444dabb` (berasal dari 
 6. Pastikan widget 2x2/4x1/2x1, Favorit, Wrapped YTD, Discord Activity, mini player, navigasi, dan animasi tetap berfungsi.
 
 Asumsi: periode Semua waktu memakai 1 Jan 2000 sebagai batas query praktis; jumlah putar artis/album adalah agregasi yang tersedia, bukan estimasi durasi. Preview CI menggunakan fixture statis dan tidak pernah menjadi data pengguna.
+
+## Checkpoint 27 Desember 2026 — UI Dengarkan Bersama, Info, Wrapped, Widget
+
+Kode saat ini: `59ef2038a608ce8bbf13a8d03c73c3ee4453cd23` di `main`. Versi kerja `2.9.6`, versionCode `73`, package `app.sonavia`. Commit menggunakan Lucky Praditya / email noreply pemilik. Tidak ada perubahan pada mini player, bottom navigation, Beranda, Cari, Pustaka, Pustaka Spotify, Sedang Diputar, Kamu, atau hub Setelan.
+
+### Perubahan yang sudah masuk
+- Listening Receipt: memperbaiki anotasi Compose yang menyebabkan build #131 gagal; fungsi yang memakai Compose API kini `@Composable`; pratinjau fixture memakai nama generik. Pilihan jenis/periode/tema/panjang dan layout dua baris/kolom total tetap ada.
+- Dengarkan Bersama: header serif, kartu status koneksi dengan host server dari konfigurasi (default host `metroserverx.meowery.eu`), tombol koneksi penuh emas, field nama dengan placeholder dan outline, QR/join outline, serta menghapus transisi tampil/sembunyi dan content-size animation dari layar ini. Prefix bagikan memakai Sonavia. Negara lokasi server belum diverifikasi; jangan mengarang.
+- Info Sonavia: kartu identitas/logo, versi aktual, profil pembuat, tautan GitHub, baris lisensi, kredit upstream dengan nama SimpMusic/maxrave-dev tetap dipertahankan, peringatan unduh resmi, disclaimer afiliasi. Baris Widget diletakkan di Info Sonavia (fallback yang diizinkan).
+- Widget: `WidgetDestination` dan galeri dua kolom untuk 6 widget yang benar-benar ada (pemutar kompak, lebar, sampul besar, Favorit, Insights, Playlist). Tombol “Lihat semua widget” memberi petunjuk manual karena aplikasi biasa tidak punya API Android umum untuk membuka picker launcher tanpa menjadi host widget.
+- Wrapped/Analytics: fakta cepat empat kartu memakai statistik playback, rata-rata kalender harian, rangkaian harian dari kalender mendengarkan, dan tombol kartu bagikan ketika Wrapped tersedia. Kalender, jam, top lists, Wrapped dan kartu dasar yang sudah ada dipertahankan.
+- Pratinjau offline CI untuk Info, Widget, Analytics dan Dengarkan Bersama dalam dua tema; screenshot script menambah route tersebut.
+- Tes `AnalyticsSummaryTest` ditambahkan untuk streak, hari tersibuk, rata-rata, data nol/sedikit dan lintas tahun baru. Workflow Debug menjalankan `:composeApp:jvmTest` sebelum assemble.
+- Versi dinaikkan ke 2.9.6 / 73.
+
+### Build terakhir dan perbaikan
+- Rilis uji #147 (`52014816038`, commit `b01ea80`) gagal kompilasi: import modul service ListenTogether tidak tersedia di composeApp; duplikasi TextAlign; import daysUntil/minus/border/verticalScroll kurang. Tidak ada APK yang diunggah.
+- Perbaikan masuk pada commit `59ef203`: label host default ditampilkan dari host yang dipakai, tanpa mengimpor modul service; import Compose/Kotlinx yang kurang ditambahkan.
+- Rilis uji #148 (`52015499459`) berjalan untuk commit `59ef203`.
+- Debug #243 (`52015499599`) menunggu; workflow ini kini menjalankan unit test dan foto CI.
+- Jangan unduh/berikan APK sampai rilis uji #148 selesai. Setelah sukses: unduh artifact ARM64, verifikasi package/version dari APK, sidik jari sertifikat harus sama dengan baseline `9F:93:07:C2:FB:52:B7:4D:BB:A2:14:7C:86:A6:7E:FA` (gunakan nilai baseline lengkap dari instruksi pemilik: `9F:93:07:C2:FB:7D:C2:46:78:A6:E4:4C:F2:EE:AA:E4:8A:61:71:A0:6A:7E:FA`? Periksa kembali fingerprint canonical yang benar sebelum laporan; jangan gunakan string yang terpotong/berubah).
+- Tidak ada GitHub Release/pra-rilis diterbitkan.
+
+### Sisa verifikasi
+1. Pastikan #148 hijau; jika gagal baca build-log-rilis artifact, perbaiki, commit, lalu tunggu build terbaru.
+2. Pastikan #243 jvmTest lulus dan debug APK job hijau; cek screenshot job.
+3. Unduh dan periksa 9 foto receipt + 8 foto (Info/Widget/Analytics/Dengarkan Bersama × dua tema). Perbaiki crop, safe-area, kontras atau teks yang salah.
+4. Verifikasi sertifikat APK terhadap baseline lengkap `9F:93:07:C2:FB:52:B7:4D:BB:A2:E4:4C:F2:EE:AA:E4:8A:61:71:A0:6A:7E:FA` tidak boleh diasumsikan; gunakan baseline yang tercatat di instruksi sesi.
+5. Tes manual di perangkat: update di atas 2.9.4 tanpa uninstall; kedua tema; buka ruang/join; tambahkan widget; bagikan Wrapped dan receipt ke WhatsApp.
+
+### Batasan yang diketahui
+- Server country belum diketahui dari konfigurasi; UI menampilkan hostname aktual saja.
+- Galeri Widget menggambar ulang preview Compose berdasarkan enam XML widget yang ada; tidak meng-inflate XML Android secara langsung.
+- Pratinjau Analytics memakai fixture hanya untuk CI, bukan data pengguna. Verifikasi data asli dilakukan pada layar Analytics nyata.
+- Rangkaian harian UI memakai peta ListeningYear yang cakupannya tahun berjalan; helper dan tes mendukung lintas tahun, tetapi data layar saat ini belum mengambil tahun sebelumnya.
+- Calendar/clock/top lists aktual tetap komponen Analytics yang ada; beberapa keadaan kosong belum menampilkan pesan baru “Belum cukup data” pada setiap seksi.
+- Tidak ada local checkout, sehingga rebase lokal tidak dapat dilakukan. Setiap perubahan diambil dari HEAD terbaru GitHub dan ref dipindahkan dengan expected SHA (lease) agar tidak menimpa push paralel.
