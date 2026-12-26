@@ -309,3 +309,15 @@ Kode saat ini: `59ef2038a608ce8bbf13a8d03c73c3ee4453cd23` di `main`. Versi kerja
 - Rangkaian harian UI memakai peta ListeningYear yang cakupannya tahun berjalan; helper dan tes mendukung lintas tahun, tetapi data layar saat ini belum mengambil tahun sebelumnya.
 - Calendar/clock/top lists aktual tetap komponen Analytics yang ada; beberapa keadaan kosong belum menampilkan pesan baru “Belum cukup data” pada setiap seksi.
 - Tidak ada local checkout, sehingga rebase lokal tidak dapat dilakukan. Setiap perubahan diambil dari HEAD terbaru GitHub dan ref dipindahkan dengan expected SHA (lease) agar tidak menimpa push paralel.
+
+
+## Sesi 27 Desember 2026 — checkpoint Profil Sonavia
+
+- Audit HEAD `main`: `ca4299bfaf755fc697df492d7c53f3cc9a8d4565`; versi kerja 2.9.6 / versionCode 73; package target `app.sonavia`.
+- Dokumen diperiksa: `docs/PROGRESS.md`, `docs/AKUN.md`, `firebase/firestore.rules`, klien akun pada `composeApp/src/commonMain/kotlin/com/maxrave/simpmusic/data/account/SonaviaAccountClient.kt`, dan `docs/design/PERINTAH-GPT.md`.
+- Temuan: klien akun hanya menangani Auth REST, refresh token, backup dan restore. Belum ada profil, username, atau delete-account. Aturan lama hanya mengatur `users/{uid}`.
+- Perubahan checkpoint: perluasan aturan Firestore untuk `profiles/{uid}` dan `usernames/{username}`; aturan `users/{uid}` tetap dengan dua field. Panduan `docs/AKUN.md` ditambah langkah publikasi ulang manual dan penjelasan Spark.
+- Aturan baru BELUM DIUJI pada emulator/server. Pemilik harus memublikasikan aturan di Firebase Console.
+- Sisa: [ ] model + validator + tes; [ ] REST profile, username atomik, hapus akun; [ ] snapshot analytics aktual; [ ] layar Profil dan Profil Publik; [ ] kartu akun di Setelan dan avatar header Kamu; [ ] preview CI offline dua tema; [ ] tes JVM; [ ] Debug/Release hijau; [ ] inspeksi foto; [ ] verifikasi APK dan fingerprint.
+- Asumsi: profil publik hanya pratinjau milik sendiri; tidak dibuat pencarian orang lain. Avatar deterministik lokal, tanpa Storage. Snapshot diunggah saat profil dibuka/perubahan saklar, bukan tiap putaran lagu.
+- Tool tersedia untuk sesi ini adalah GitHub API, tanpa checkout Gradle lokal. Build/test harus dibuktikan oleh Actions; jangan klaim lolos sebelum hasil CI. Jangan naikkan versi kecuali APK baru benar-benar dibangun.
