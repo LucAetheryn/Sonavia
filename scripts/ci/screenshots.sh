@@ -18,6 +18,15 @@ shot() {
 tap() { python3 scripts/ci/ui_tap.py "$@"; }
 # dialog "tidak merespons" (ANR) dari peluncur emulator yang lambat: pilih Tunggu
 anr() { tap "Wait" "Tunggu"; }
+# Kembali sampai bilah navigasi utama tampil (layar akar). Bilah disembunyikan di Setelan, Info, dll.,
+# jadi satu kali Back tidak cukup; mengetuk "Beranda" sekaligus memastikan kita ada di akar.
+root() {
+  for i in 1 2 3 4 5 6; do
+    tap "Beranda" && return 0
+    adb shell input keyevent 4; sleep 2; anr
+  done
+  return 1
+}
 
 adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1 || true
 for k in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $k 0 >/dev/null 2>&1 || true; done
@@ -41,14 +50,14 @@ shot 01-beranda
 # Tombol Cari adalah ikon mandiri di kanan bilah navigasi (tidak punya label teks).
 # Koordinat berasal dari bounds klik emulator Pixel 6 pada resolusi 1080x2400.
 adb shell input tap 950 2230; sleep 3; shot 02-cari
-adb shell input keyevent 4; sleep 3; anr
+root || { echo "tidak kembali ke layar akar (setelah Cari)"; exit 1; }
 tap "Pustaka" || { echo "tab Pustaka tidak ditemukan"; exit 1; }
 sleep 2; shot 03-pustaka
 tap "Setelan" || { echo "tombol Setelan tidak ditemukan"; exit 1; }
 sleep 2; shot 04-setelan
 tap "Info Sonavia" || { echo "baris Info Sonavia tidak ditemukan"; exit 1; }
 sleep 2; shot 05-info
-adb shell input keyevent 4; sleep 2; anr
+root || { echo "tidak kembali ke layar akar (setelah Info)"; exit 1; }
 tap "Kamu" || { echo "tab Kamu tidak ditemukan"; exit 1; }
 sleep 2; shot 06-kamu
 
@@ -68,11 +77,10 @@ for theme in dark light; do
   timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/beranda?theme=$theme" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
   sleep 25; anr; shot "tema-$theme-beranda"
   adb shell input tap 950 2230; sleep 3; shot "tema-$theme-cari"
-  adb shell input keyevent 4; sleep 2; anr
+  root || { echo "tidak kembali ke layar akar ($theme)"; exit 1; }
   tap "Kamu" || { echo "tab Kamu tidak ditemukan ($theme)"; exit 1; }
   sleep 2; shot "tema-$theme-kamu"
-  adb shell input keyevent 4; sleep 2; anr
-  tap "Beranda" || true
+  root || true
   tap "Setelan" || { echo "Setelan tidak ditemukan ($theme)"; exit 1; }
   sleep 2; shot "tema-$theme-setelan"
   timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/bersama?theme=$theme" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
