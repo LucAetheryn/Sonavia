@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import com.maxrave.logger.Logger
 import com.maxrave.simpmusic.data.account.selectAvatarJpegQuality
+import com.maxrave.simpmusic.data.account.selectCoverJpegQuality
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.koin.mp.KoinPlatform.getKoin
@@ -38,6 +39,39 @@ actual suspend fun persistProfileAvatar(uid: String, bytes: ByteArray): String? 
 }
 actual suspend fun deleteProfileAvatar(uid: String): Boolean = withContext(Dispatchers.IO) {
     runCatching { avatarFile(uid).let { !it.exists() || it.delete() } }.getOrDefault(false)
+}
+private fun profileCoverFile(uid: String): File {
+    val safe = uid.filter { it.isLetterOrDigit() || it == '-' || it == '_' }.take(128)
+    require(safe.isNotBlank())
+    val context = getKoin().get<Context>()
+    return File(File(context.filesDir, "profile_covers/$safe").apply { mkdirs() }, "profile_cover.jpg")
+}
+actual fun profileCoverUri(uid: String): String? = runCatching { profileCoverFile(uid).takeIf { it.isFile && it.length() > 0 }?.toURI()?.toString() }.getOrNull()
+actual suspend fun persistProfileCover(uid: String, bytes: ByteArray): String? = withContext(Dispatchers.IO) {
+    runCatching { require(bytes.isNotEmpty() && bytes.size <= 200000); profileCoverFile(uid).apply { writeBytes(bytes) }.toURI().toString() }.getOrNull()
+}
+actual suspend fun deleteProfileCover(uid: String): Boolean = withContext(Dispatchers.IO) {
+    runCatching { profileCoverFile(uid).let { !it.exists() || it.delete() } }.getOrDefault(false)
+}
+actual suspend fun createCoverJpeg(uri: String, zoom: Float, panX: Float, panY: Float): ByteArray? = withContext(Dispatchers.IO) {
+    runCatching {
+        val context = getKoin().get<Context>()
+        val source = context.contentResolver.openInputStream(Uri.parse(uri))?.use { BitmapFactory.decodeStream(it) } ?: error("Foto tidak dapat dibaca.")
+        val ratio = source.width.toFloat() / source.height.toFloat()
+        val baseWidth = if (ratio > 3f) (source.height * 3f).toInt() else source.width
+        val baseHeight = if (ratio > 3f) source.height else (source.width / 3f).toInt()
+        val cropWidth = (baseWidth / zoom.coerceIn(1f, 4f)).toInt().coerceAtLeast(1)
+        val cropHeight = (baseHeight / zoom.coerceIn(1f, 4f)).toInt().coerceAtLeast(1)
+        val maxX = (source.width - cropWidth).coerceAtLeast(0)
+        val maxY = (source.height - cropHeight).coerceAtLeast(0)
+        val left = ((maxX / 2f) + panX.coerceIn(-1f, 1f) * maxX / 2f).toInt().coerceIn(0, maxX)
+        val top = ((maxY / 2f) + panY.coerceIn(-1f, 1f) * maxY / 2f).toInt().coerceIn(0, maxY)
+        val output = Bitmap.createScaledBitmap(Bitmap.createBitmap(source, left, top, cropWidth, cropHeight), 1080, 360, true)
+        val quality = selectCoverJpegQuality(sizeAtQuality = { q -> ByteArrayOutputStream().use { output.compress(Bitmap.CompressFormat.JPEG, q, it); it.size() } })
+            ?: error("Foto terlalu besar. Pilih foto lain.")
+        ByteArrayOutputStream().use { outputStream -> output.compress(Bitmap.CompressFormat.JPEG, quality, outputStream); outputStream.toByteArray() }
+            .also { require(it.size <= 200000) { "Foto terlalu besar. Pilih foto lain." } }
+    }.onFailure { Logger.w(TAG, "Cover processing failed: ${it.message}") }.getOrNull()
 }
 actual suspend fun createAvatarJpeg(uri: String, zoom: Float, panX: Float, panY: Float): ByteArray? = withContext(Dispatchers.IO) {
     runCatching {

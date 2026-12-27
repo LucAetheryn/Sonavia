@@ -132,6 +132,19 @@ class SonaviaProfileTest {
         assertEquals("123", fields["updatedAt"]!!.jsonObject["integerValue"]!!.jsonPrimitive.content)
         kotlin.test.assertFails { buildProfileMediaFields("x".repeat(70001), 1L) }
     }
+    @Test fun coverJpegQualityAndLimitAreEnforced() {
+        assertEquals(60, selectCoverJpegQuality(sizeAtQuality = { q -> when (q) { 90 -> 260001; 80 -> 230000; 70 -> 210001; 60 -> 180000; else -> 90000 } }))
+        assertEquals(null, selectCoverJpegQuality(sizeAtQuality = { 200001 }))
+        assertTrue(validateCoverJpeg(ByteArray(200000) { 1 }))
+        assertFalse(validateCoverJpeg(ByteArray(200001) { 1 }))
+    }
+    @Test fun coverFieldsAndUpdateMaskDoNotOverwriteAvatar() {
+        val fields = buildProfileCoverFields("YWJj", 456L)
+        assertTrue("cover" in fields); assertFalse("avatar" in fields)
+        assertEquals(listOf("cover", "updatedAt"), profileMediaUpdateMask("cover"))
+        assertEquals(listOf("avatar", "updatedAt"), profileMediaUpdateMask("avatar"))
+        assertEquals(null, decodeProfileMediaBase64("not-base64", 200000))
+    }
     @Test fun joinedMonthUsesIndonesianMonthName() {
         // 1 Desember 2026 00:00 UTC
         assertEquals("Bergabung Desember 2026", SonaviaProfileRules.joinedMonthYear(1796083200000L))

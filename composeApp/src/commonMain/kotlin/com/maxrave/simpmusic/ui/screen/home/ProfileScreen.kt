@@ -19,6 +19,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +40,7 @@ import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileEditDestinati
 import com.maxrave.simpmusic.ui.navigation.destination.home.PublicProfileDestination
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
 import com.maxrave.simpmusic.ui.component.SonaviaAvatar
+import com.maxrave.simpmusic.ui.component.SonaviaCover
 import com.maxrave.simpmusic.data.account.SonaviaProfileRules
 import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherDestination
@@ -102,50 +105,29 @@ fun ProfileScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text(
-            "Kamu",
-            color = Ink,
-            fontSize = 30.sp,
-            fontFamily = FontFamily.Serif,
-            fontWeight = FontWeight.Normal,
-        )
-
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(76.dp).clip(CircleShape)
-                    .then(if (sonaviaSignedIn) Modifier.clickable { navController.navigate(ProfileEditDestination) } else Modifier)
-                    .border(2.dp, Accent, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (sonaviaSignedIn) {
-                    SonaviaAvatar(
-                        uid = accountProfile.uid,
-                        username = sonaviaUsername.orEmpty(),
-                        displayName = sonaviaDisplayName.orEmpty(),
-                        style = accountProfile.profile?.avatarStyle ?: 0,
-                        size = 76.dp,
-                    )
-                } else {
-                    Text("S", color = Accent, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+        if (sonaviaSignedIn) {
+            Box(Modifier.fillMaxWidth().height(208.dp)) {
+                SonaviaCover(accountProfile.uid, accountProfile.profile?.coverStyle ?: accountProfile.profile?.avatarStyle ?: 0, 160.dp,
+                    modifier = Modifier.align(Alignment.TopCenter), revision = accountProfile.coverRevision)
+                Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    SonaviaAvatar(accountProfile.uid, sonaviaUsername.orEmpty(), sonaviaDisplayName.orEmpty(), accountProfile.profile?.avatarStyle ?: 0, size = 96.dp)
+                    Text(sonaviaDisplayName.orEmpty(), color = Ink, fontSize = 26.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text("@${sonaviaUsername.orEmpty()}", color = Muted, fontSize = 13.sp)
                 }
             }
-            Spacer(Modifier.width(16.dp))
-            Column {
-                Text(
-                    if (sonaviaSignedIn) sonaviaDisplayName.orEmpty() else "Pendengar Sonavia",
-                    color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    if (sonaviaSignedIn) "@${sonaviaUsername.orEmpty()}"
-                    else "Belum masuk. Masuk atau buat akun Sonavia di bawah.",
-                    color = Muted, fontSize = 12.sp,
-                )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedButton(onClick = { navController.navigate(ProfileEditDestination) }, modifier = Modifier.weight(1f)) { Text("Ubah profil", maxLines = 1) }
+                OutlinedButton(onClick = { navController.navigate(PublicProfileDestination) }, modifier = Modifier.weight(1f)) { Text("Profil publik", maxLines = 1) }
             }
-        }
-
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(onClick = { navController.navigate(ProfileEditDestination) }, modifier = Modifier.weight(1f)) { Text("Ubah profil", maxLines = 1) }
-            OutlinedButton(onClick = { navController.navigate(PublicProfileDestination) }, modifier = Modifier.weight(1f), enabled = sonaviaSignedIn) { Text("Profil publik", maxLines = 1) }
+        } else {
+            Box(Modifier.fillMaxWidth().height(184.dp)) {
+                SonaviaCover(null, 0, 160.dp, modifier = Modifier.align(Alignment.TopCenter))
+                SonaviaAvatar(null, "", "Pendengar Sonavia", 0, size = 88.dp, modifier = Modifier.align(Alignment.BottomCenter))
+            }
+            Text("Masuk atau buat akun", color = Ink, fontSize = 24.sp, fontFamily = FontFamily.Serif, modifier = Modifier.align(Alignment.CenterHorizontally))
+            Button(onClick = { navController.navigate(AccountDestination) }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
+                Text("Masuk atau buat akun", color = colors.onPrimary)
+            }
         }
 
         ProfileCard {
@@ -160,6 +142,12 @@ fun ProfileScreen(
             Text("Total ${state.totalMinutes} menit didengar", color = Muted, fontSize = 13.sp)
         }
 
+        ProfileCard {
+            Text("MINGGU INI", color = Muted, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+            Text("${state.weekMinutes} menit waktu dengar", color = Ink, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+            Text(state.weekTopSong ?: "Belum cukup data", color = if (state.weekTopSong == null) Muted else Ink, fontSize = 13.sp)
+            Text(state.weekTopArtist ?: "Belum cukup data", color = if (state.weekTopArtist == null) Muted else Ink, fontSize = 13.sp)
+        }
         ProfileCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {

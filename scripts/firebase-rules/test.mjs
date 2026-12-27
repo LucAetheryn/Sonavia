@@ -10,7 +10,7 @@ const env = await initializeTestEnvironment({
 });
 const showNone = { streak: false, minutes: false, topSongs: false, topArtists: false };
 const makeProfile = (username, isPublic = false) => ({
-  displayName: "Pendengar Uji", username, avatarStyle: 0,
+  displayName: "Pendengar Uji", username, avatarStyle: 0, coverStyle: 3,
   joinedAt: 1796083200000, public: isPublic, show: { ...showNone },
 });
 async function createProfile(db, uid, username, isPublic = false) {
@@ -75,6 +75,7 @@ try {
     await assertFails(setDoc(doc(alice, "profileMedia", "bad_cover"), { cover: "c".repeat(300001), updatedAt: 1796083200000 }));
     await assertFails(setDoc(doc(alice, "profileMedia", "bad_type"), { avatar: 12, updatedAt: 1796083200000 }));
     await assertFails(setDoc(doc(alice, "profileMedia", "bad_field"), { avatar: "x", unknown: true, updatedAt: 1796083200000 }));
+    await assertFails(setDoc(doc(alice, "profiles", "bad_cover_style"), { ...profile("bad_cover_style"), coverStyle: 6 }));
   });
   await check("username menolak format dan field salah, serta tidak dapat diperbarui", async () => {
     await assertFails(setDoc(doc(alice, "usernames", "Bad.Name"), { uid: "alice" }));

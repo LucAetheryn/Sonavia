@@ -45,4 +45,23 @@ actual suspend fun persistProfileAvatar(uid: String, bytes: ByteArray): String? 
 actual suspend fun deleteProfileAvatar(uid: String): Boolean = withContext(Dispatchers.IO) {
     runCatching { val path = profileAvatarPath(uid).toPath(); if (fileSystem().exists(path)) fileSystem().delete(path); true }.getOrDefault(false)
 }
+private fun profileCoverPath(uid: String) =
+    "${fileDir()}/profile_covers/${uid.filter { it.isLetterOrDigit() || it == '-' || it == '_' }.take(128)}/profile_cover.jpg"
+actual fun profileCoverUri(uid: String): String? = runCatching {
+    val path = profileCoverPath(uid)
+    path.takeIf { fileSystem().exists(it.toPath()) }?.let { NSURL.fileURLWithPath(it).absoluteString }
+}.getOrNull()
+actual suspend fun persistProfileCover(uid: String, bytes: ByteArray): String? = withContext(Dispatchers.IO) {
+    runCatching {
+        require(bytes.isNotEmpty() && bytes.size <= 200000)
+        val path = profileCoverPath(uid).toPath()
+        fileSystem().createDirectories(path.parent!!)
+        fileSystem().write(path) { write(bytes) }
+        NSURL.fileURLWithPath(path.toString()).absoluteString
+    }.getOrNull()
+}
+actual suspend fun deleteProfileCover(uid: String): Boolean = withContext(Dispatchers.IO) {
+    runCatching { val path = profileCoverPath(uid).toPath(); if (fileSystem().exists(path)) fileSystem().delete(path); true }.getOrDefault(false)
+}
+actual suspend fun createCoverJpeg(uri: String, zoom: Float, panX: Float, panY: Float): ByteArray? = null
 actual suspend fun createAvatarJpeg(uri: String, zoom: Float, panX: Float, panY: Float): ByteArray? = null

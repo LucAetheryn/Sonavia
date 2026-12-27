@@ -28,3 +28,7 @@ expect suspend fun createAvatarJpeg(uri: String, zoom: Float, panX: Float, panY:
 expect fun profileAvatarUri(uid: String): String?
 expect suspend fun persistProfileAvatar(uid: String, bytes: ByteArray): String?
 expect suspend fun deleteProfileAvatar(uid: String): Boolean
+expect suspend fun createCoverJpeg(uri: String, zoom: Float, panX: Float, panY: Float): ByteArray?
+expect fun profileCoverUri(uid: String): String?
+expect suspend fun persistProfileCover(uid: String, bytes: ByteArray): String?
+expect suspend fun deleteProfileCover(uid: String): Boolean

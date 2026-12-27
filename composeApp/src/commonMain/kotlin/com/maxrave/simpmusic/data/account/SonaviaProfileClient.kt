@@ -40,6 +40,8 @@ class SonaviaProfileClient {
     private fun documentsUrl(path: String) =
         "https://firestore.googleapis.com/v1/projects/${SonaviaCloudConfig.PROJECT_ID}/databases/(default)/documents/$path"
 
+    private fun profileMediaMask(field: String) = com.maxrave.simpmusic.data.account.profileMediaUpdateMask(field).joinToString("&") { "updateMask.fieldPaths=$it" }
+
     private fun commitUrl() =
         "https://firestore.googleapis.com/v1/projects/${SonaviaCloudConfig.PROJECT_ID}/databases/(default)/documents:commit"
 
@@ -47,7 +49,7 @@ class SonaviaProfileClient {
         val fields = buildProfileMediaFields(avatarBase64, kotlin.time.Clock.System.now().toEpochMilliseconds())
         val response = http.request {
             method = HttpMethod.Patch
-            url(documentsUrl("profileMedia/${session.uid}") + "?updateMask.fieldPaths=avatar&updateMask.fieldPaths=updatedAt")
+            url(documentsUrl("profileMedia/${session.uid}") + "?" + profileMediaMask("avatar"))
             header(HttpHeaders.Authorization, "Bearer ${session.idToken}")
             contentType(ContentType.Application.Json)
             setBody(buildJsonObject { put("fields", fields) }.toString())
@@ -55,6 +57,26 @@ class SonaviaProfileClient {
         parse(response)
     }
 
+    suspend fun putProfileCover(session: SonaviaSession, coverBase64: String?) {
+        val fields = buildProfileCoverFields(coverBase64, kotlin.time.Clock.System.now().toEpochMilliseconds())
+        val response = http.request {
+            method = HttpMethod.Patch
+            url(documentsUrl("profileMedia/${session.uid}") + "?" + profileMediaMask("cover"))
+            header(HttpHeaders.Authorization, "Bearer ${session.idToken}")
+            contentType(ContentType.Application.Json)
+            setBody(buildJsonObject { put("fields", fields) }.toString())
+        }
+        parse(response)
+    }
+    suspend fun getProfileCover(session: SonaviaSession): String? {
+        val response = http.request {
+            method = HttpMethod.Get
+            url(documentsUrl("profileMedia/${session.uid}"))
+            header(HttpHeaders.Authorization, "Bearer ${session.idToken}")
+        }
+        if (response.status == HttpStatusCode.NotFound) return null
+        return parse(response)["fields"]?.jsonObject?.get("cover")?.jsonObject?.get("stringValue")?.jsonPrimitive?.content
+    }
     suspend fun getProfileMedia(session: SonaviaSession): String? {
         val response = http.request {
             method = HttpMethod.Get
@@ -94,6 +116,7 @@ class SonaviaProfileClient {
             displayName = fields.string("displayName").orEmpty(),
             username = fields.string("username").orEmpty(),
             avatarStyle = fields.int("avatarStyle") ?: 0,
+            coverStyle = fields.int("coverStyle"),
             joinedAt = fields.long("joinedAt") ?: 0L,
             public = fields.bool("public") ?: false,
             show = visibility,

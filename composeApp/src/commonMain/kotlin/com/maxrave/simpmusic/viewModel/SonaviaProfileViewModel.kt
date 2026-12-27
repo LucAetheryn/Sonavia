@@ -38,6 +38,7 @@ data class SonaviaProfileUiState(
     val email: String? = null,
     val uid: String? = null,
     val avatarRevision: Long = 0L,
+    val coverRevision: Long = 0L,
     val profile: SonaviaProfile? = null,
     val loading: Boolean = true,
     val busy: Boolean = false,
@@ -90,6 +91,7 @@ class SonaviaProfileViewModel(
                 val current = freshSession() ?: return@launch
                 val found = client.getProfile(current)
                 syncAvatarFromCloud(current)
+                syncCoverFromCloud(current)
                 _state.value = _state.value.copy(profile = found, loading = false)
             }.onFailure(::showError)
         }
@@ -102,6 +104,7 @@ class SonaviaProfileViewModel(
         try {
             val found = client.getProfile(current)
             syncAvatarFromCloud(current)
+            syncCoverFromCloud(current)
             val profile = found ?: createInitialProfile(current)
             _state.value = _state.value.copy(profile = profile, usernameDraft = profile.username, loading = false)
             refreshSnapshotIfPublic(profile)
@@ -146,6 +149,48 @@ class SonaviaProfileViewModel(
         }
     }
 
+    private suspend fun syncCoverFromCloud(current: SonaviaSession) {
+        val encoded = runCatching { client.getProfileCover(current) }.getOrNull() ?: return
+        val bytes = com.maxrave.simpmusic.data.account.decodeProfileMediaBase64(encoded, 200000) ?: return
+        if (com.maxrave.simpmusic.expect.ui.persistProfileCover(current.uid, bytes) != null) {
+            _state.value = _state.value.copy(coverRevision = _state.value.coverRevision + 1L)
+        }
+    }
+    fun saveProfileCover(bytes: ByteArray) {
+        val uid = session?.uid ?: return
+        if (!com.maxrave.simpmusic.data.account.validateCoverJpeg(bytes)) {
+            _state.value = _state.value.copy(message = "Foto terlalu besar. Pilih foto lain.", isError = true)
+            return
+        }
+        viewModelScope.launch {
+            if (com.maxrave.simpmusic.expect.ui.persistProfileCover(uid, bytes) == null) {
+                _state.value = _state.value.copy(message = "Foto gagal disimpan di perangkat.", isError = true)
+                return@launch
+            }
+            _state.value = _state.value.copy(coverRevision = _state.value.coverRevision + 1L,
+                message = "Foto tersimpan di perangkat. Sinkron ke awan menunggu.", isError = false)
+            runCatching {
+                val current = freshSession() ?: error("Masuk lagi untuk menyinkronkan sampul.")
+                client.putProfileCover(current, com.maxrave.simpmusic.data.account.encodeProfileMediaBase64(bytes))
+            }.onSuccess { _state.value = _state.value.copy(message = "Sampul profil disimpan.", isError = false) }
+        }
+    }
+    fun removeProfileCover() {
+        val uid = session?.uid ?: return
+        viewModelScope.launch {
+            val removed = com.maxrave.simpmusic.expect.ui.deleteProfileCover(uid)
+            if (removed) _state.value = _state.value.copy(coverRevision = _state.value.coverRevision + 1L)
+            _state.value = _state.value.copy(message = "Foto tersimpan di perangkat. Sinkron ke awan menunggu.", isError = false)
+            runCatching {
+                val current = freshSession() ?: error("Masuk lagi untuk menyinkronkan penghapusan sampul.")
+                client.putProfileCover(current, null)
+            }.onSuccess { _state.value = _state.value.copy(message = "Sampul dihapus.", isError = false) }
+        }
+    }
+    fun saveCoverStyle(style: Int) {
+        if (style !in 0..5) return
+        updateProfile("Sampul diperbarui.") { it.copy(coverStyle = style) }
+    }
     fun saveProfileAvatar(bytes: ByteArray) {
         val uid = session?.uid ?: return
         if (!com.maxrave.simpmusic.data.account.validateAvatarJpeg(bytes)) {
@@ -250,6 +295,7 @@ class SonaviaProfileViewModel(
                 val current = freshSession() ?: throw SonaviaAccountException("Masuk lagi untuk melanjutkan.")
                 client.deleteAccount(current, password, profile.username)
                 com.maxrave.simpmusic.expect.ui.deleteProfileAvatar(current.uid)
+                com.maxrave.simpmusic.expect.ui.deleteProfileCover(current.uid)
                 dataStoreManager.putString(SESSION_KEY, "")
                 session = null
             }

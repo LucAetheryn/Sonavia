@@ -38,7 +38,7 @@ service cloud.firestore {
         && (a.size() < 5 || (a[4] is string && a[4].size() <= 120));
     }
     function validProfile(d) {
-      return d.keys().hasOnly(['displayName', 'username', 'avatarStyle', 'joinedAt', 'public', 'show', 'streakDays', 'minutes30d', 'plays30d', 'topSongs', 'topArtists'])
+      return d.keys().hasOnly(['displayName', 'username', 'avatarStyle', 'coverStyle', 'joinedAt', 'public', 'show', 'streakDays', 'minutes30d', 'plays30d', 'topSongs', 'topArtists'])
         && d.keys().hasAll(['displayName', 'username', 'avatarStyle', 'joinedAt', 'public', 'show'])
         && d.displayName is string && d.displayName.size() >= 1 && d.displayName.size() <= 40
         && d.username is string && d.username.matches('^[a-z0-9_][a-z0-9._]{1,18}[a-z0-9_]$')
@@ -46,6 +46,7 @@ service cloud.firestore {
         && existsAfter(/databases/$(database)/documents/usernames/$(d.username))
         && getAfter(/databases/$(database)/documents/usernames/$(d.username)).data.uid == request.auth.uid
         && d.avatarStyle is int && d.avatarStyle >= 0 && d.avatarStyle <= 5
+        && (!('coverStyle' in d) || (d.coverStyle is int && d.coverStyle >= 0 && d.coverStyle <= 5))
         && d.joinedAt is int && d.joinedAt > 0 && d.public is bool && validShow(d.show)
         && (!('streakDays' in d) || (d.streakDays is int && d.streakDays >= 0 && d.streakDays <= 10000 && d.public && d.show.streak))
         && (!('minutes30d' in d) || (d.minutes30d is int && d.minutes30d >= 0 && d.minutes30d <= 50000 && d.public && d.show.minutes))

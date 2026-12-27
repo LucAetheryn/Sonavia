@@ -13,6 +13,7 @@ data class SonaviaProfile(
     val displayName: String,
     val username: String,
     val avatarStyle: Int = 0,
+    val coverStyle: Int? = null,
     val joinedAt: Long,
     val public: Boolean = false,
     val show: ProfileVisibility = ProfileVisibility(),
@@ -158,6 +159,7 @@ fun buildFirestoreProfileFields(input: SonaviaProfile): JsonObject {
         put("displayName", buildJsonObject { put("stringValue", profile.displayName) })
         put("username", buildJsonObject { put("stringValue", profile.username) })
         put("avatarStyle", buildJsonObject { put("integerValue", profile.avatarStyle.toString()) })
+        profile.coverStyle?.let { style -> put("coverStyle", buildJsonObject { put("integerValue", style.coerceIn(0, 5).toString()) }) }
         put("joinedAt", buildJsonObject { put("integerValue", profile.joinedAt.toString()) })
         put("public", buildJsonObject { put("booleanValue", profile.public) })
         put("show", buildJsonObject {

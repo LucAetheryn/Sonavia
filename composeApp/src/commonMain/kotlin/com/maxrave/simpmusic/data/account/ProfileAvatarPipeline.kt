@@ -8,6 +8,24 @@ fun selectAvatarJpegQuality(maxBytes: Int = 40000, sizeAtQuality: (Int) -> Int):
     require(maxBytes > 0)
     return avatarJpegQualities().firstOrNull { sizeAtQuality(it) in 1..maxBytes }
 }
+fun coverJpegQualities() = listOf(90, 80, 70, 60, 50, 40)
+fun selectCoverJpegQuality(maxBytes: Int = 200000, sizeAtQuality: (Int) -> Int): Int? {
+    require(maxBytes > 0)
+    return coverJpegQualities().firstOrNull { sizeAtQuality(it) in 1..maxBytes }
+}
+fun validateCoverJpeg(bytes: ByteArray, maxBytes: Int = 200000) = maxBytes > 0 && bytes.isNotEmpty() && bytes.size <= maxBytes
+fun profileMediaUpdateMask(field: String): List<String> {
+    require(field == "avatar" || field == "cover")
+    return listOf(field, "updatedAt")
+}
+fun buildProfileCoverFields(coverBase64: String?, updatedAt: Long): kotlinx.serialization.json.JsonObject =
+    kotlinx.serialization.json.buildJsonObject {
+        if (coverBase64 != null) {
+            require(coverBase64.length <= 300000) { "Foto terlalu besar. Pilih foto lain." }
+            put("cover", kotlinx.serialization.json.buildJsonObject { put("stringValue", coverBase64) })
+        }
+        put("updatedAt", kotlinx.serialization.json.buildJsonObject { put("integerValue", updatedAt.toString()) })
+    }
 fun validateAvatarJpeg(bytes: ByteArray, maxBytes: Int = 40000) =
     maxBytes > 0 && bytes.isNotEmpty() && bytes.size <= maxBytes
 fun encodeProfileMediaBase64(bytes: ByteArray): String {

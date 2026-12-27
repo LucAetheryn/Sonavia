@@ -42,4 +42,17 @@ actual suspend fun persistProfileAvatar(uid: String, bytes: ByteArray): String? 
 actual suspend fun deleteProfileAvatar(uid: String): Boolean = withContext(Dispatchers.IO) {
     runCatching { profileAvatarFile(uid).let { !it.exists() || it.delete() } }.getOrDefault(false)
 }
+private fun profileCoverFile(uid: String): File {
+    val safe = uid.filter { it.isLetterOrDigit() || it == '-' || it == '_' }.take(128)
+    require(safe.isNotBlank())
+    return File(File(System.getProperty("user.home"), ".simpmusic/profile_covers/$safe").apply { mkdirs() }, "profile_cover.jpg")
+}
+actual fun profileCoverUri(uid: String): String? = runCatching { profileCoverFile(uid).takeIf { it.isFile }?.toURI()?.toString() }.getOrNull()
+actual suspend fun persistProfileCover(uid: String, bytes: ByteArray): String? = withContext(Dispatchers.IO) {
+    runCatching { require(bytes.isNotEmpty() && bytes.size <= 200000); profileCoverFile(uid).apply { writeBytes(bytes) }.toURI().toString() }.getOrNull()
+}
+actual suspend fun deleteProfileCover(uid: String): Boolean = withContext(Dispatchers.IO) {
+    runCatching { profileCoverFile(uid).let { !it.exists() || it.delete() } }.getOrDefault(false)
+}
+actual suspend fun createCoverJpeg(uri: String, zoom: Float, panX: Float, panY: Float): ByteArray? = null
 actual suspend fun createAvatarJpeg(uri: String, zoom: Float, panX: Float, panY: Float): ByteArray? = null

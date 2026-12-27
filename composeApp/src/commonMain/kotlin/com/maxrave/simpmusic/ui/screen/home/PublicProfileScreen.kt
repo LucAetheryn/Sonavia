@@ -55,6 +55,7 @@ import com.maxrave.simpmusic.data.account.SonaviaProfile
 import com.maxrave.simpmusic.ui.component.PlaceholderArt
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
 import com.maxrave.simpmusic.ui.component.SonaviaAvatar
+import com.maxrave.simpmusic.ui.component.SonaviaCover
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.icon.ArrowBackIosNew
 import com.maxrave.simpmusic.ui.component.ShareImageSheet
@@ -105,9 +106,14 @@ fun PublicProfileScreen(
                 Box(Modifier.clip(CircleShape).border(1.dp, colors.primary.copy(alpha = .72f), CircleShape).padding(horizontal = 12.dp, vertical = 6.dp)) {
                     Text("Pratinjau: begini orang lain melihatnya", color = colors.primary, style = MaterialTheme.typography.labelSmall)
                 }
-                SonaviaAvatar(state.uid, profile.username, profile.displayName, profile.avatarStyle, size = 104.dp)
-                Text(profile.displayName, color = colors.onSurface, fontSize = 24.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold)
-                Text("@${profile.username}", color = colors.onSurfaceVariant)
+                Box(Modifier.fillMaxWidth().height(210.dp)) {
+                    SonaviaCover(state.uid, profile.coverStyle ?: profile.avatarStyle, 160.dp, modifier = Modifier.align(Alignment.TopCenter))
+                    Column(Modifier.align(Alignment.BottomCenter), horizontalAlignment = Alignment.CenterHorizontally) {
+                        SonaviaAvatar(state.uid, profile.username, profile.displayName, profile.avatarStyle, size = 96.dp)
+                        Text(profile.displayName, color = colors.onSurface, fontSize = 24.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold)
+                        Text("@${profile.username}", color = colors.onSurfaceVariant)
+                    }
+                }
                 Text(com.maxrave.simpmusic.data.account.SonaviaProfileRules.joinedMonthYear(profile.joinedAt), color = colors.onSurfaceVariant, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
                 if (profile.show.streak) PublicProfilePanel("RANGKAIAN HARIAN") {
                     Text(profile.streakDays?.let { "$it hari" } ?: "Belum cukup data", fontFamily = FontFamily.Monospace, fontSize = 20.sp, color = colors.onSurface)
@@ -204,6 +210,7 @@ private fun ProfileShareCard(profile: SonaviaProfile, modifier: Modifier = Modif
     Column(modifier.width(320.dp).clip(RoundedCornerShape(26.dp)).background(colors.surfaceContainerLow)
         .border(1.dp, colors.primary, RoundedCornerShape(26.dp)).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("SONAVIA", color = colors.primary, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
+        SonaviaCover(uid, profile.coverStyle ?: profile.avatarStyle, 112.dp)
         SonaviaAvatar(uid, profile.username, profile.displayName, profile.avatarStyle, size = 92.dp)
         Text(profile.displayName, color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Text("@${profile.username}", color = colors.onSurfaceVariant)

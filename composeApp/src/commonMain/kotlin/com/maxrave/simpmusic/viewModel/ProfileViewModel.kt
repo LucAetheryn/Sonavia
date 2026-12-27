@@ -4,22 +4,29 @@ import androidx.lifecycle.viewModelScope
 import com.maxrave.domain.extension.now
 import com.maxrave.domain.manager.DataStoreManager
 import com.maxrave.domain.repository.AnalyticsRepository
+import com.maxrave.domain.repository.ArtistRepository
+import com.maxrave.domain.repository.SongRepository
 import com.maxrave.simpmusic.data.account.SonaviaSession
 import com.maxrave.simpmusic.viewModel.base.BaseViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
+import kotlinx.datetime.atTime
 
 /** Data kartu profil Sonavia. Semuanya dihitung lokal dari riwayat dengar; tidak ada server. */
 data class ProfileUiState(
     val totalMinutes: Long = 0L,
+    val weekMinutes: Long = 0L,
+    val weekTopSong: String? = null,
+    val weekTopArtist: String? = null,
     val level: Int = 1,
     /** 0f..1f menuju level berikutnya. */
     val levelProgress: Float = 0f,
@@ -34,6 +41,8 @@ data class ProfileUiState(
 class ProfileViewModel(
     private val analyticsRepository: AnalyticsRepository,
     private val dataStoreManager: DataStoreManager,
+    private val songRepository: SongRepository,
+    private val artistRepository: ArtistRepository,
 ) : BaseViewModel() {
     // Profil mengikuti sesi akun Sonavia (email + kata sandi), bukan AccountName milik YouTube Music.
     // Flow DataStore membuat status profil ikut berubah segera setelah login atau logout.
@@ -57,9 +66,12 @@ class ProfileViewModel(
     private val playsByDay = MutableStateFlow<Map<LocalDate, Int>>(emptyMap())
 
     private val totalSeconds = MutableStateFlow(0L)
+    private val weekMinutes = MutableStateFlow(0L)
+    private val weekTopSong = MutableStateFlow<String?>(null)
+    private val weekTopArtist = MutableStateFlow<String?>(null)
 
     val uiState: StateFlow<ProfileUiState> =
-        combine(totalSeconds, playsByDay) { seconds, plays -> buildState(seconds, plays) }
+        combine(totalSeconds, playsByDay, weekMinutes, weekTopSong, weekTopArtist) { seconds, plays, week, song, artist -> buildState(seconds, plays, week, song, artist) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProfileUiState())
 
     private companion object {
@@ -69,6 +81,19 @@ class ProfileViewModel(
     init {
         viewModelScope.launch {
             analyticsRepository.getTotalListeningTimeInSeconds().collect { totalSeconds.value = it }
+        }
+        viewModelScope.launch {
+            val today = now().date
+            val monday = today.minus(DatePeriod(days = today.dayOfWeek.ordinal))
+            val start = monday.atTime(0, 0)
+            val end = today.atTime(23, 59, 59)
+            weekMinutes.value = analyticsRepository.getPeriodStats(start, end).lastOrNull()?.listenedSeconds?.div(60L) ?: 0L
+            val song = analyticsRepository.queryTopPlayedSongsInRange(start, end).lastOrNull().orEmpty().firstOrNull()
+                ?.let { songRepository.getSongById(it.videoId).lastOrNull() }
+            weekTopSong.value = song?.let { "${it.title} — ${it.artistName?.joinToString(", ").orEmpty()}" }
+            val artist = analyticsRepository.queryTopArtistsInRange(start, end).lastOrNull().orEmpty().firstOrNull()
+                ?.let { artistRepository.getArtistById(it.channelId).lastOrNull()?.name }
+            weekTopArtist.value = artist
         }
         viewModelScope.launch {
             val year = now().year
@@ -81,6 +106,9 @@ class ProfileViewModel(
     private fun buildState(
         seconds: Long,
         plays: Map<LocalDate, Int>,
+        week: Long,
+        topSong: String?,
+        topArtist: String?,
     ): ProfileUiState {
         val minutes = seconds / 60L
         // Level n dimulai pada 10 * (n-1)^2 menit: cepat naik di awal, makin berat kemudian.
@@ -104,6 +132,9 @@ class ProfileViewModel(
 
         return ProfileUiState(
             totalMinutes = minutes,
+            weekMinutes = week,
+            weekTopSong = topSong,
+            weekTopArtist = topArtist,
             level = level,
             levelProgress = progress,
             minutesToNextLevel = (next - minutes).coerceAtLeast(0L),

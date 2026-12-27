@@ -62,6 +62,9 @@ import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
 import com.maxrave.simpmusic.ui.component.SonaviaAvatar
 import com.maxrave.simpmusic.expect.ui.photoPickerResult
 import com.maxrave.simpmusic.expect.ui.createAvatarJpeg
+import com.maxrave.simpmusic.expect.ui.createCoverJpeg
+import com.maxrave.simpmusic.ui.component.SonaviaCover
+import com.maxrave.simpmusic.ui.component.SonaviaGeneratedCover
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.input.pointer.pointerInput
@@ -82,7 +85,7 @@ import com.maxrave.simpmusic.viewModel.SonaviaProfileViewModel
 import com.maxrave.simpmusic.viewModel.UsernameAvailability
 import org.koin.compose.viewmodel.koinViewModel
 
-private enum class ProfileSheet { AVATAR, DISPLAY_NAME, USERNAME, DELETE }
+private enum class ProfileSheet { AVATAR, COVER, DISPLAY_NAME, USERNAME, DELETE }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -95,6 +98,8 @@ fun ProfileEditScreen(
     var sheet by remember { mutableStateOf<ProfileSheet?>(null) }
     var displayDraft by remember { mutableStateOf("") }
     var avatarDraft by remember { mutableStateOf(0) }
+    var coverDraft by remember { mutableStateOf(0) }
+    var cropForCover by remember { mutableStateOf(false) }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
     var confirmSignOut by remember { mutableStateOf(false) }
@@ -107,12 +112,14 @@ fun ProfileEditScreen(
 
     LaunchedEffect(state.email) { if (state.email != null) viewModel.openProfile() }
     val colors = MaterialTheme.colorScheme
-    LaunchedEffect(state.message, state.busy, state.profile?.avatarStyle, state.profile?.displayName, state.profile?.username) {
+    LaunchedEffect(state.message, state.busy, state.profile?.avatarStyle, state.profile?.coverStyle, state.profile?.displayName, state.profile?.username) {
         val saved = state.profile
         if (!state.busy && saved != null) {
             when (state.message) {
                 "Avatar diperbarui." -> if (sheet == ProfileSheet.AVATAR && saved.avatarStyle == avatarDraft) sheet = null
                 "Foto profil disimpan." -> if (sheet == ProfileSheet.AVATAR) sheet = null
+                "Sampul diperbarui." -> if (sheet == ProfileSheet.COVER && saved.coverStyle == coverDraft) sheet = null
+                "Sampul profil disimpan." -> if (sheet == ProfileSheet.COVER) sheet = null
                 "Nama tampilan disimpan." -> if (sheet == ProfileSheet.DISPLAY_NAME && saved.displayName == SonaviaProfileRules.normalizedDisplayName(displayDraft)) sheet = null
                 "Nama pengguna disimpan." -> if (sheet == ProfileSheet.USERNAME && saved.username == state.usernameDraft) sheet = null
             }
@@ -141,6 +148,8 @@ fun ProfileEditScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
+                SonaviaCover(state.uid, profile.coverStyle ?: profile.avatarStyle, 150.dp, revision = state.coverRevision)
+                OutlinedButton(onClick = { coverDraft = profile.coverStyle ?: profile.avatarStyle; sheet = ProfileSheet.COVER }) { Text("Sampul", color = colors.primary) }
                 SonaviaAvatar(state.uid, profile.username, profile.displayName, profile.avatarStyle, size = 124.dp)
                 OutlinedButton(onClick = { avatarDraft = profile.avatarStyle; sheet = ProfileSheet.AVATAR }) {
                     Text("Ganti avatar", color = colors.primary)
@@ -210,8 +219,8 @@ fun ProfileEditScreen(
     cropUri?.let { uri ->
         Dialog(onDismissRequest = { cropUri = null }) {
             Column(Modifier.fillMaxWidth().background(colors.surface, RoundedCornerShape(22.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text("Atur foto profil", fontFamily = FontFamily.Serif, fontSize = 22.sp, color = colors.onSurface)
-                Box(Modifier.size(280.dp).clip(CircleShape).border(2.dp, colors.primary, CircleShape).pointerInput(uri) {
+                Text(if (cropForCover) "Atur sampul" else "Atur foto profil", fontFamily = FontFamily.Serif, fontSize = 22.sp, color = colors.onSurface)
+                Box(Modifier.fillMaxWidth().height(if (cropForCover) 112.dp else 280.dp).clip(if (cropForCover) RoundedCornerShape(12.dp) else CircleShape).border(2.dp, colors.primary, if (cropForCover) RoundedCornerShape(12.dp) else CircleShape).pointerInput(uri) {
                     detectTransformGestures { _, pan, zoom, _ ->
                         cropZoom = (cropZoom * zoom).coerceIn(1f, 4f)
                         cropPanX = (cropPanX + pan.x / size.width * 2f).coerceIn(-1f, 1f)
@@ -229,8 +238,8 @@ fun ProfileEditScreen(
                     ProfileGoldButton("Simpan", modifier = Modifier.weight(1f)) {
                         cropUri = null
                         scope.launch {
-                            val jpeg = createAvatarJpeg(uri, cropZoom, cropPanX, cropPanY)
-                            if (jpeg == null) viewModel.saveProfileAvatar(byteArrayOf()) else viewModel.saveProfileAvatar(jpeg)
+                            val jpeg = if (cropForCover) createCoverJpeg(uri, cropZoom, cropPanX, cropPanY) else createAvatarJpeg(uri, cropZoom, cropPanX, cropPanY)
+                            if (jpeg == null) { if (cropForCover) viewModel.saveProfileCover(byteArrayOf()) else viewModel.saveProfileAvatar(byteArrayOf()) } else if (cropForCover) viewModel.saveProfileCover(jpeg) else viewModel.saveProfileAvatar(jpeg)
                         }
                     }
                 }
@@ -239,10 +248,29 @@ fun ProfileEditScreen(
     }
 
     when (sheet) {
+        ProfileSheet.COVER -> ModalBottomSheet(onDismissRequest = { sheet = null }) {
+            Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text("Sampul", fontFamily = FontFamily.Serif, fontSize = 22.sp)
+                OutlinedButton(onClick = { cropForCover = true; photoPicker.launch() }, modifier = Modifier.fillMaxWidth()) { Text("Pilih dari album") }
+                (0..5).chunked(3).forEach { styles ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        styles.forEach { style ->
+                            Box(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).border(if (coverDraft == style) 3.dp else 1.dp, if (coverDraft == style) colors.primary else colors.outlineVariant, RoundedCornerShape(10.dp)).clickable { coverDraft = style }) {
+                                SonaviaGeneratedCover(style, Modifier.fillMaxWidth(), 58.dp)
+                            }
+                        }
+                    }
+                }
+                TextButton(onClick = { viewModel.removeProfileCover() }, enabled = !state.busy) { Text("Hapus sampul", color = colors.error) }
+                if (state.message != null) Text(state.message.orEmpty(), color = if (state.isError) colors.error else colors.primary, textAlign = TextAlign.Center)
+                ProfileGoldButton("Simpan sampul", enabled = !state.busy) { viewModel.saveCoverStyle(coverDraft) }
+                Spacer(Modifier.height(10.dp))
+            }
+        }
         ProfileSheet.AVATAR -> ModalBottomSheet(onDismissRequest = { sheet = null }) {
             Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
                 Text("Ganti avatar", fontFamily = FontFamily.Serif, fontSize = 22.sp)
-                OutlinedButton(onClick = { photoPicker.launch() }, modifier = Modifier.fillMaxWidth()) { Text("Pilih dari album") }
+                OutlinedButton(onClick = { cropForCover = false; photoPicker.launch() }, modifier = Modifier.fillMaxWidth()) { Text("Pilih dari album") }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     (0..2).forEach { style ->
                         Box(Modifier.clip(CircleShape).border(if (avatarDraft == style) 3.dp else 1.dp, if (avatarDraft == style) colors.primary else colors.outlineVariant, CircleShape).clickable { avatarDraft = style }) {

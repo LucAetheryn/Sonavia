@@ -458,3 +458,13 @@ HEAD awal diverifikasi: bb60b81bba0ef2ae96b8cb67a7db7d16165ede4a; package app.so
 1. Setelah CI rules lulus, salin seluruh firebase/firestore.rules terbaru ke Firebase Console → Firestore Database → Rules → Publish.
 2. Uji build 2.9.9/76 hanya setelah Rilis uji sukses dan sertifikat sama dengan baseline.
 3. Uji perangkat untuk foto/sampul belum dapat dilakukan pada checkpoint ini karena pemilih album/cropper belum tersedia.
+
+
+## Sampul profil dan halaman Kamu — 27 Desember 2026
+
+- Basis: `7468c7e`; Rilis uji #194 membangun 2.9.9 / versionCode 76. Versi target pekerjaan ini 2.9.10 / 77.
+- Android sampul: crop 3:1, 1080×360, JPEG kualitas bertahap 90–40, batas 200.000 byte; file lokal per UID di `profile_covers/{uid}/profile_cover.jpg`.
+- Sinkronisasi memakai `profileMedia/{uid}` dengan updateMask khusus `cover,updatedAt`; avatar tetap memiliki updateMask sendiri.
+- Enam desain sampul lokal memakai Canvas dan gradasi hangat. Penghapusan akun membersihkan file sampul dan avatar lokal.
+- Tes JVM ditambah untuk pemilih kualitas/batas 200 KB, updateMask terpisah, dan Base64 rusak. Firestore rules menerima `coverStyle` opsional.
+- Status akhir build, Emulator, screenshot, dan sertifikat APK menunggu Actions commit ini; belum dinyatakan lolos.
