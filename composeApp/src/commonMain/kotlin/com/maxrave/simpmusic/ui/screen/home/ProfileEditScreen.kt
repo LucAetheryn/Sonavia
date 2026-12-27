@@ -54,6 +54,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.maxrave.simpmusic.data.account.SonaviaProfileRules
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
 import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
@@ -81,6 +82,16 @@ fun ProfileEditScreen(
 
     LaunchedEffect(state.email) { if (state.email != null) viewModel.openProfile() }
     val colors = MaterialTheme.colorScheme
+    LaunchedEffect(state.message, state.busy, state.profile?.avatarStyle, state.profile?.displayName, state.profile?.username) {
+        val saved = state.profile
+        if (!state.busy && saved != null) {
+            when (state.message) {
+                "Avatar diperbarui." -> if (sheet == ProfileSheet.AVATAR && saved.avatarStyle == avatarDraft) sheet = null
+                "Nama tampilan disimpan." -> if (sheet == ProfileSheet.DISPLAY_NAME && saved.displayName == SonaviaProfileRules.normalizedDisplayName(displayDraft)) sheet = null
+                "Nama pengguna disimpan." -> if (sheet == ProfileSheet.USERNAME && saved.username == state.usernameDraft) sheet = null
+            }
+        }
+    }
     Column(Modifier.fillMaxSize().background(colors.background)) {
         CenterAlignedTopAppBar(
             title = { Text("Profil", fontFamily = FontFamily.Serif, fontSize = 25.sp) },
@@ -182,7 +193,8 @@ fun ProfileEditScreen(
                         }
                     }
                 }
-                ProfileGoldButton("Simpan") { viewModel.saveAvatar(avatarDraft); sheet = null }
+                if (state.isError) Text(state.message.orEmpty(), color = colors.error, textAlign = TextAlign.Center)
+                ProfileGoldButton("Simpan", enabled = !state.busy) { viewModel.saveAvatar(avatarDraft) }
                 Spacer(Modifier.height(12.dp))
             }
         }
@@ -190,8 +202,9 @@ fun ProfileEditScreen(
             Column(Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Nama tampilan", fontFamily = FontFamily.Serif, fontSize = 22.sp)
                 OutlinedTextField(displayDraft, { displayDraft = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, supportingText = { Text("1 sampai 40 karakter") })
-                ProfileGoldButton("Simpan", enabled = displayDraft.trim().length in 1..40 && displayDraft.trim() != profile?.displayName) {
-                    viewModel.saveDisplayName(displayDraft); sheet = null
+                if (state.isError) Text(state.message.orEmpty(), color = colors.error, textAlign = TextAlign.Center)
+                ProfileGoldButton("Simpan", enabled = !state.busy && displayDraft.trim().length in 1..40 && displayDraft.trim() != profile?.displayName) {
+                    viewModel.saveDisplayName(displayDraft)
                 }
                 Spacer(Modifier.height(18.dp))
             }
@@ -220,8 +233,8 @@ fun ProfileEditScreen(
                     },
                 )
                 state.message?.let { Text(it, color = colors.error, fontSize = 12.sp) }
-                ProfileGoldButton("Simpan", enabled = state.usernameAvailability == UsernameAvailability.AVAILABLE) {
-                    viewModel.saveUsername(); sheet = null
+                ProfileGoldButton("Simpan", enabled = !state.busy && state.usernameAvailability == UsernameAvailability.AVAILABLE) {
+                    viewModel.saveUsername()
                 }
                 Spacer(Modifier.height(18.dp))
             }

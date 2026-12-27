@@ -71,12 +71,13 @@ service cloud.firestore {
       allow create: if request.auth != null
         && !exists(/databases/$(database)/documents/usernames/$(name))
         && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.keys().hasAll(['uid'])
-        && request.resource.data.uid is string && request.resource.data.uid == request.auth.uid
+        && request.resource.data.uid is string && request.resource.data.uid.size() >= 1 && request.resource.data.uid.size() <= 128 && request.resource.data.uid == request.auth.uid
         && name.matches('^[a-z0-9_][a-z0-9._]{1,18}[a-z0-9_]$') && !name.matches('.*\\.\\..*');
       allow update: if false;
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid
-        && (!existsAfter(/databases/$(database)/documents/profiles/$(request.auth.uid))
-          || getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.username != name);
+      allow delete: if request.auth != null && (!exists(/databases/$(database)/documents/usernames/$(name))
+        || (resource.data.uid == request.auth.uid
+          && (!existsAfter(/databases/$(database)/documents/profiles/$(request.auth.uid))
+            || getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.username != name)));
     }
     // Selain tiga koleksi di atas, semua akses ditolak.
     match /{document=**} { allow read, write: if false; }

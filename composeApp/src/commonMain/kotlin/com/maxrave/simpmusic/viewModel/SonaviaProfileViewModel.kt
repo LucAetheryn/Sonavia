@@ -107,20 +107,28 @@ class SonaviaProfileViewModel(
 
     private suspend fun createInitialProfile(current: SonaviaSession): SonaviaProfile {
         val base = SonaviaProfileRules.usernameFromEmail(current.email)
-        var candidate = base
-        var suffix = 2
-        while (!client.isUsernameAvailable(current, candidate)) {
-            val tail = suffix++.toString()
-            candidate = base.take(20 - tail.length) + tail
-            if (suffix > 10000) throw SonaviaAccountException("Tidak bisa membuat nama pengguna unik.")
+        var suffix = 1
+        while (suffix <= 10000) {
+            val candidate = if (suffix == 1) base else {
+                val tail = suffix.toString()
+                base.take(20 - tail.length) + tail
+            }
+            suffix++
+            if (!client.isUsernameAvailable(current, candidate)) continue
+            val profile = SonaviaProfile(
+                displayName = SonaviaProfileRules.displayNameFromEmail(current.email),
+                username = candidate,
+                joinedAt = Clock.System.now().toEpochMilliseconds(),
+            )
+            try {
+                client.saveProfile(current, profile)
+                return profile
+            } catch (error: SonaviaAccountException) {
+                // Availability is only a pre-check; a concurrent claimant may win before commit.
+                if (error.message != "Sudah dipakai.") throw error
+            }
         }
-        val profile = SonaviaProfile(
-            displayName = SonaviaProfileRules.displayNameFromEmail(current.email),
-            username = candidate,
-            joinedAt = Clock.System.now().toEpochMilliseconds(),
-        )
-        client.saveProfile(current, profile)
-        return profile
+        throw SonaviaAccountException("Tidak bisa membuat nama pengguna unik.")
     }
 
     fun saveDisplayName(value: String) = updateProfile("Nama tampilan disimpan.") { it.copy(displayName = value.trim()) }
