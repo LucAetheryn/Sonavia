@@ -81,7 +81,8 @@ try {
     batch.delete(doc(alice, "usernames", "alice_01"));
     await assertSucceeds(batch.commit());
     await assertSucceeds(getDoc(doc(alice, "usernames", "alice_new")));
-    await assertFails(getDoc(doc(alice, "usernames", "alice_01")));
+    const released = await assertSucceeds(getDoc(doc(alice, "usernames", "alice_01")));
+    assert.equal(released.exists(), false);
   });
   await check("users/{uid} tetap menerima hanya backup dan updatedAt", async () => {
     await assertSucceeds(setDoc(doc(alice, "users", "alice"), { backup: "{}", updatedAt: 1796083200000 }));
