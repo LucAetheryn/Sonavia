@@ -225,7 +225,15 @@ class SonaviaProfileViewModel(
             }
             _state.value = result.fold(
                 onSuccess = { _state.value.copy(profile = it, usernameDraft = it.username, busy = false, message = success, isError = false) },
-                onFailure = { _state.value.copy(busy = false, message = friendlyMessage(it), isError = true) },
+                onFailure = {
+                    val message = friendlyMessage(it)
+                    _state.value.copy(
+                        busy = false,
+                        message = message,
+                        isError = true,
+                        usernameAvailability = if (message == "Sudah dipakai.") UsernameAvailability.TAKEN else _state.value.usernameAvailability,
+                    )
+                },
             )
         }
     }

@@ -135,12 +135,15 @@ fun PublicProfileScreen(
                 }
                 PublicProfilePanel("YANG TAMPIL") {
                     if (!profile.public) Text("Nyalakan statistik di Profil dulu", color = colors.onSurfaceVariant)
-                    PublicProfileToggle("Rangkaian harian", profile.show.streak) { viewModel.setVisibility(profile.show.copy(streak = it)) }
-                    PublicProfileToggle("Waktu dengar", profile.show.minutes) { viewModel.setVisibility(profile.show.copy(minutes = it)) }
-                    PublicProfileToggle("Lagu andalan", profile.show.topSongs) { viewModel.setVisibility(profile.show.copy(topSongs = it)) }
-                    PublicProfileToggle("Artis andalan", profile.show.topArtists) { viewModel.setVisibility(profile.show.copy(topArtists = it)) }
+                    PublicProfileToggle("Rangkaian harian", profile.show.streak, enabled = !state.busy) { viewModel.setVisibility(profile.show.copy(streak = it)) }
+                    PublicProfileToggle("Waktu dengar", profile.show.minutes, enabled = !state.busy) { viewModel.setVisibility(profile.show.copy(minutes = it)) }
+                    PublicProfileToggle("Lagu andalan", profile.show.topSongs, enabled = !state.busy) { viewModel.setVisibility(profile.show.copy(topSongs = it)) }
+                    PublicProfileToggle("Artis andalan", profile.show.topArtists, enabled = !state.busy) { viewModel.setVisibility(profile.show.copy(topArtists = it)) }
                 }
-                Button(onClick = { share = true }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = colors.primary), shape = CircleShape) {
+                state.message?.let {
+                    Text(it, color = if (state.isError) colors.error else colors.primary, fontSize = 12.sp, textAlign = TextAlign.Center)
+                }
+                Button(onClick = { share = true }, enabled = !state.busy, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = colors.primary), shape = CircleShape) {
                     Text("Bagikan profil", color = LocalContentColor.current)
                 }
                 Text("Hanya yang kamu nyalakan yang terlihat. Riwayat lengkapmu tetap di perangkat.", color = colors.onSurfaceVariant, fontSize = 11.sp, textAlign = TextAlign.Center)
