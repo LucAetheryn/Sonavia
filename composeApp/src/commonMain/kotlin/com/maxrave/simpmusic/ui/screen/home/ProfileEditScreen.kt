@@ -51,11 +51,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.maxrave.simpmusic.data.account.SonaviaProfileRules
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
+import com.maxrave.simpmusic.ui.component.SonaviaIcon
+import com.maxrave.simpmusic.ui.component.SonaviaIconData
+import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.PublicProfileDestination
@@ -123,12 +127,12 @@ fun ProfileEditScreen(
                 Text("@${profile.username}", color = colors.onSurfaceVariant)
                 Text(state.email.orEmpty(), color = colors.onSurfaceVariant, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
                 ProfilePanel {
-                    ProfileSettingRow("Nama tampilan", profile.displayName) {
+                    ProfileSettingRow("Nama tampilan", profile.displayName, icon = SonaviaIcons.Profile) {
                         displayDraft = profile.displayName
                         sheet = ProfileSheet.DISPLAY_NAME
                     }
                     ProfileDivider()
-                    ProfileSettingRow("Nama pengguna", "@${profile.username}") {
+                    ProfileSettingRow("Nama pengguna", "@${profile.username}", symbol = "@") {
                         viewModel.onUsernameDraftChanged(profile.username)
                         sheet = ProfileSheet.USERNAME
                     }
@@ -142,7 +146,7 @@ fun ProfileEditScreen(
                         Switch(checked = profile.public, onCheckedChange = viewModel::setPublic)
                     }
                     ProfileDivider()
-                    ProfileSettingRow("Lihat profil publik", "Pratinjau milikmu") {
+                    ProfileSettingRow("Lihat profil publik", "Pratinjau milikmu", icon = SonaviaIcons.Eq) {
                         navController.navigate(PublicProfileDestination)
                     }
                 }
@@ -270,13 +274,32 @@ private fun ProfilePanel(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun ProfileSettingRow(title: String, value: String, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(title, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
-            Text(value, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+private fun ProfileSettingRow(
+    title: String,
+    value: String,
+    icon: SonaviaIconData? = null,
+    symbol: String? = null,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(colors.primary.copy(alpha = .12f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (icon != null) {
+                SonaviaIcon(icon, contentDescription = null, size = 18.dp, tint = colors.primary, accent = colors.primary)
+            } else {
+                Text(symbol.orEmpty(), color = colors.primary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            }
         }
-        Text("›", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 24.sp)
+        Text(title, Modifier.weight(1f), color = colors.onSurface, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(value, color = colors.onSurfaceVariant, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End)
+        Text("›", color = colors.onSurfaceVariant, fontSize = 24.sp)
     }
 }
 

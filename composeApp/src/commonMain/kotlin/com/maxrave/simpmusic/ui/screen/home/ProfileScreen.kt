@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import coil3.compose.AsyncImage
 import com.maxrave.simpmusic.viewModel.ProfileViewModel
 import com.maxrave.simpmusic.viewModel.SonaviaProfileViewModel
@@ -68,7 +69,10 @@ fun ProfileScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val sonaviaProfileViewModel: SonaviaProfileViewModel = koinViewModel()
     val accountProfile by sonaviaProfileViewModel.state.collectAsStateWithLifecycle()
-    LaunchedEffect(accountProfile.email) { if (accountProfile.email != null) sonaviaProfileViewModel.loadExistingProfile() }
+    val currentEntry by navController.currentBackStackEntryAsState()
+    LaunchedEffect(accountProfile.email, currentEntry) {
+        if (accountProfile.email != null) sonaviaProfileViewModel.loadExistingProfile()
+    }
     val colors = MaterialTheme.colorScheme
     val Bg = colors.background
     val Card = colors.surfaceContainerLow

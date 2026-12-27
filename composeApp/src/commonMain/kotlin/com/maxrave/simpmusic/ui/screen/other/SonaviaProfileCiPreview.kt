@@ -20,12 +20,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -89,7 +92,13 @@ fun SonaviaProfileCiPreview(kind: String) {
         return
     }
     if (kind == "public-profile-off") {
-        Column(Modifier.fillMaxSize().background(colors.background).padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Column(Modifier.fillMaxSize().background(colors.background)) {
+            CenterAlignedTopAppBar(
+                title = { Text("Profil Publik", fontFamily = FontFamily.Serif, fontSize = 24.sp) },
+                navigationIcon = { TextButton(onClick = {}) { Text("‹", fontSize = 28.sp) } },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background, titleContentColor = colors.onBackground),
+            )
+            Column(Modifier.fillMaxSize().padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Text("Profil publikmu mati", fontFamily = FontFamily.Serif, fontSize = 24.sp, color = colors.onSurface)
             Text("Nyalakan di Profil untuk membagikan statistik", color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
             PreviewGoldButton("Buka pengaturan profil")
@@ -100,17 +109,21 @@ fun SonaviaProfileCiPreview(kind: String) {
                     Switch(checked = false, onCheckedChange = {}, enabled = false)
                 }
             }
+            }
         }
         return
     }
     Column(Modifier.fillMaxSize().background(colors.background)) {
-        Text(
-            when (kind) {
-                "public-profile-on" -> "Profil Publik"
-                else -> "Profil"
+        CenterAlignedTopAppBar(
+            title = {
+                Text(
+                    if (kind == "public-profile-on") "Profil Publik" else "Profil",
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 25.sp,
+                )
             },
-            modifier = Modifier.fillMaxWidth().padding(20.dp),
-            color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 26.sp,
+            navigationIcon = { TextButton(onClick = {}) { Text("‹", fontSize = 28.sp) } },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background, titleContentColor = colors.onBackground),
         )
         if (kind == "public-profile-on") {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -131,6 +144,12 @@ fun SonaviaProfileCiPreview(kind: String) {
                             Text("Judul Lagu", color = colors.onSurface)
                             Text("Nama Artis", color = colors.onSurfaceVariant, fontSize = 12.sp)
                         }
+                    }
+                }
+                PreviewPanel("ARTIS ANDALAN") {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        SonaviaGeneratedAvatar("namaartis", "Nama Artis", 0, size = 48.dp)
+                        Text("Nama Artis", color = colors.onSurface)
                     }
                 }
                 PreviewPanel("YANG TAMPIL") {
@@ -199,10 +218,10 @@ fun SonaviaProfileCiPreview(kind: String) {
             Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Hapus akun Sonavia?", fontFamily = FontFamily.Serif, fontSize = 24.sp)
                 Text("Cadangan di awan dan akunmu dihapus permanen. Lagu dan playlist di perangkat ini tetap ada.", color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
-                OutlinedTextField("", {}, modifier = Modifier.fillMaxWidth(), label = { Text("Masukkan kata sandi") }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
+                OutlinedTextField("", {}, modifier = Modifier.fillMaxWidth(), label = { Text("Masukkan kata sandi") }, visualTransformation = PasswordVisualTransformation(), trailingIcon = { TextButton(onClick = {}) { Text("Lihat") } }, singleLine = true)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedButton(onClick = {}, modifier = Modifier.weight(1f)) { Text("Batal") }
-                    PreviewGoldButton("Hapus permanen", Modifier.weight(1f))
+                    PreviewGoldButton("Hapus permanen", Modifier.weight(1f), enabled = false)
                 }
                 Spacer(Modifier.height(18.dp))
             }
@@ -220,8 +239,8 @@ private fun PreviewPanel(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun PreviewGoldButton(label: String, modifier: Modifier = Modifier) {
-    Button(onClick = {}, modifier = modifier, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary), shape = CircleShape) {
+private fun PreviewGoldButton(label: String, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    Button(onClick = {}, enabled = enabled, modifier = modifier, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary), shape = CircleShape) {
         Text(label, color = LocalContentColor.current)
     }
 }
