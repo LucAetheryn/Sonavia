@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -90,8 +91,8 @@ fun SonaviaProfileCiPreview(kind: String) {
         ModalBottomSheet(onDismissRequest = {}) {
             Column(Modifier.fillMaxWidth().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Sampul", fontFamily = FontFamily.Serif, fontSize = 22.sp)
-                Box(Modifier.fillMaxWidth().height(100.dp).clip(RoundedCornerShape(16.dp))) {
-                    SonaviaGeneratedCover(2, Modifier.fillMaxSize(), 100.dp)
+                Box(Modifier.fillMaxWidth().aspectRatio(3f).height(120.dp).clip(RoundedCornerShape(16.dp))) {
+                    SonaviaGeneratedCover(2, Modifier.fillMaxSize(), 120.dp)
                 }
                 OutlinedButton(onClick = {}) { Text("Pilih dari album") }
                 (0..5).chunked(3).forEach { styles -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -108,7 +109,7 @@ fun SonaviaProfileCiPreview(kind: String) {
         Column(Modifier.fillMaxSize().background(colors.background).verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             if (signedIn) {
-                Box(Modifier.fillMaxWidth().height(208.dp)) {
+                Box(Modifier.fillMaxWidth().height(224.dp)) {
                     SonaviaGeneratedCover(2, Modifier.fillMaxWidth().height(160.dp))
                     if (kind == "profile-kamu-cover-photo") Canvas(Modifier.fillMaxWidth().height(160.dp)) {
                         drawRect(Brush.linearGradient(listOf(Color(0xFF8B765B), Color(0xFFF1E6D2), Color(0xFF6D5140))))
@@ -122,8 +123,8 @@ fun SonaviaProfileCiPreview(kind: String) {
                     }
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    PreviewGoldButton("Ubah profil")
-                    PreviewGoldButton("Profil publik")
+                    PreviewGoldButton("Ubah profil", Modifier.weight(1f).fillMaxWidth().height(48.dp))
+                    PreviewGoldButton("Profil publik", Modifier.weight(1f).fillMaxWidth().height(48.dp))
                 }
             } else {
                 Spacer(Modifier.height(32.dp))
