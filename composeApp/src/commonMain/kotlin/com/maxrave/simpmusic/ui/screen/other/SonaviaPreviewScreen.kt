@@ -41,7 +41,7 @@ fun SonaviaPreviewScreen(kind: String) {
         "bersama" -> com.maxrave.simpmusic.ui.screen.home.ListenTogetherPreview()
         "analytics" -> com.maxrave.simpmusic.ui.screen.home.analytics.AnalyticsOverviewPreview()
         "info" -> com.maxrave.simpmusic.ui.screen.home.InfoSonaviaPreview()
-        "profile", "profile-avatar", "profile-username", "profile-delete", "public-profile-on", "public-profile-off", "account-hub-in", "account-hub-out" -> SonaviaProfileCiPreview(kind)
+        "profile", "profile-avatar", "profile-avatar-sheet", "profile-avatar-photo", "profile-username", "profile-delete", "public-profile-on", "public-profile-off", "account-hub-in", "account-hub-out" -> SonaviaProfileCiPreview(kind)
         "player" -> SonaviaPlayerPreview()
         "jalur" -> {
             SonaviaPlayerPreview()

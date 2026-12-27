@@ -112,6 +112,7 @@ fun ProfileEditScreen(
         if (!state.busy && saved != null) {
             when (state.message) {
                 "Avatar diperbarui." -> if (sheet == ProfileSheet.AVATAR && saved.avatarStyle == avatarDraft) sheet = null
+                "Foto profil disimpan." -> if (sheet == ProfileSheet.AVATAR) sheet = null
                 "Nama tampilan disimpan." -> if (sheet == ProfileSheet.DISPLAY_NAME && saved.displayName == SonaviaProfileRules.normalizedDisplayName(displayDraft)) sheet = null
                 "Nama pengguna disimpan." -> if (sheet == ProfileSheet.USERNAME && saved.username == state.usernameDraft) sheet = null
             }

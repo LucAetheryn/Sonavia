@@ -80,6 +80,21 @@ fun SonaviaProfileCiPreview(kind: String) {
         topSongs = (1..5).map { PublicSong("Judul Lagu $it", "Nama Artis $it") },
         topArtists = (1..5).map { "Nama Artis $it" },
     )
+    if (kind == "profile-avatar-photo") {
+        Column(Modifier.fillMaxSize().background(colors.background).padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
+            Text("Foto avatar contoh", fontFamily = FontFamily.Serif, fontSize = 24.sp, color = colors.onSurface)
+            Canvas(Modifier.size(180.dp).clip(CircleShape)) {
+                drawRect(Brush.linearGradient(listOf(colors.primary, colors.tertiary, colors.surfaceContainerHigh)))
+                drawCircle(colors.onSurface.copy(alpha = .16f), radius = size.minDimension * .47f, center = Offset(size.width * .5f, size.height * .5f))
+                drawCircle(colors.onSurface.copy(alpha = .92f), radius = size.minDimension * .31f, center = Offset(size.width * .5f, size.height * .47f))
+                drawOval(colors.surfaceContainerHighest, topLeft = Offset(size.width * .20f, size.height * .06f), size = androidx.compose.ui.geometry.Size(size.width * .60f, size.height * .48f))
+                drawCircle(colors.surfaceContainerHigh, radius = size.minDimension * .21f, center = Offset(size.width * .5f, size.height * .48f))
+                drawOval(colors.primary, topLeft = Offset(size.width * .13f, size.height * .70f), size = androidx.compose.ui.geometry.Size(size.width * .74f, size.height * .42f))
+            }
+            Text("Dibuat dari Canvas untuk screenshot CI; tidak memakai gambar eksternal.", color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
+        }
+        return
+    }
     if (kind.startsWith("account-hub")) {
         Column(Modifier.fillMaxSize().background(colors.background).padding(20.dp)) {
             SettingHubCard {
@@ -231,9 +246,10 @@ fun SonaviaProfileCiPreview(kind: String) {
         }
     }
     when (kind) {
-        "profile-avatar" -> ModalBottomSheet(onDismissRequest = {}) {
-            Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Pilih avatar", fontFamily = FontFamily.Serif, fontSize = 22.sp)
+        "profile-avatar", "profile-avatar-sheet" -> ModalBottomSheet(onDismissRequest = {}) {
+            Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("Ganti avatar", fontFamily = FontFamily.Serif, fontSize = 22.sp)
+                OutlinedButton(onClick = {}) { Text("Pilih dari album") }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(16.dp)) {
                     (0..5).forEach { style ->
                         Box(Modifier.border(if (style == 2) 3.dp else 1.dp, if (style == 2) colors.primary else colors.outlineVariant, CircleShape).clickable {}) {
@@ -241,7 +257,8 @@ fun SonaviaProfileCiPreview(kind: String) {
                         }
                     }
                 }
-                PreviewGoldButton("Simpan")
+                TextButton(onClick = {}) { Text("Hapus foto", color = colors.error) }
+                PreviewGoldButton("Simpan avatar")
                 Spacer(Modifier.height(20.dp))
             }
         }
