@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -87,10 +86,10 @@ fun PublicProfileScreen(
                 }
                 PublicProfilePanel("YANG TAMPIL") {
                     Text("Nyalakan statistik di Profil dulu", color = colors.onSurfaceVariant, fontSize = 12.sp)
-                    PublicProfileToggle("Rangkaian harian", false, {}, enabled = false)
-                    PublicProfileToggle("Waktu dengar", false, {}, enabled = false)
-                    PublicProfileToggle("Lagu andalan", false, {}, enabled = false)
-                    PublicProfileToggle("Artis andalan", false, {}, enabled = false)
+                    PublicProfileToggle("Rangkaian harian", false, enabled = false) {}
+                    PublicProfileToggle("Waktu dengar", false, enabled = false) {}
+                    PublicProfileToggle("Lagu andalan", false, enabled = false) {}
+                    PublicProfileToggle("Artis andalan", false, enabled = false) {}
                 }
             }
         } else {
@@ -181,7 +180,7 @@ private fun PublicProfileValue(label: String, value: String) {
 }
 
 @Composable
-private fun PublicProfileToggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean = true) {
+private fun PublicProfileToggle(label: String, checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface)
         Switch(checked = checked, onCheckedChange = onChange, enabled = enabled)

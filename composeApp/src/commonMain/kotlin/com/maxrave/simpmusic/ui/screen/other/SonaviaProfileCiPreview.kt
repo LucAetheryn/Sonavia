@@ -13,12 +13,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -50,6 +50,7 @@ import com.maxrave.simpmusic.ui.component.SonaviaIcons
  * Data sintetis khusus screenshot CI. Route ini tidak dipakai aplikasi normal dan tidak menulis
  * data contoh ke DataStore, riwayat dengar, atau Firestore.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SonaviaProfileCiPreview(kind: String) {
     val colors = MaterialTheme.colorScheme

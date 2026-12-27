@@ -250,7 +250,7 @@ class SonaviaProfileViewModel(
         val songs = if (show.topSongs) {
             analyticsRepository.queryTopPlayedSongsInRange(start, end).lastOrNull().orEmpty().take(5)
                 .mapNotNull { songRepository.getSongById(it.videoId).lastOrNull() }
-                .map { PublicSong(it.title, it.artistName) }
+                .map { PublicSong(it.title, it.artistName?.joinToString(", ").orEmpty()) }
         } else emptyList()
         val artists = if (show.topArtists) {
             analyticsRepository.queryTopArtistsInRange(start, end).lastOrNull().orEmpty().take(5)
