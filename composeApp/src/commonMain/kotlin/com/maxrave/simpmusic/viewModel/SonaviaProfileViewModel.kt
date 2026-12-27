@@ -163,9 +163,8 @@ class SonaviaProfileViewModel(
                 isError = false,
             )
             runCatching {
-                freshSession()?.let {
-                    client.putProfileMedia(it, com.maxrave.simpmusic.data.account.encodeProfileMediaBase64(bytes))
-                }
+                val current = freshSession() ?: error("Masuk lagi untuk menyinkronkan foto.")
+                client.putProfileMedia(current, com.maxrave.simpmusic.data.account.encodeProfileMediaBase64(bytes))
             }.onSuccess {
                 _state.value = _state.value.copy(message = "Foto profil disimpan.", isError = false)
             }
@@ -181,8 +180,10 @@ class SonaviaProfileViewModel(
                 message = "Foto tersimpan di perangkat. Sinkron ke awan menunggu.",
                 isError = false,
             )
-            runCatching { freshSession()?.let { client.putProfileMedia(it, null) } }
-                .onSuccess { _state.value = _state.value.copy(message = "Foto dihapus.", isError = false) }
+            runCatching {
+                val current = freshSession() ?: error("Masuk lagi untuk menyinkronkan penghapusan foto.")
+                client.putProfileMedia(current, null)
+            }.onSuccess { _state.value = _state.value.copy(message = "Foto dihapus.", isError = false) }
         }
     }
 
