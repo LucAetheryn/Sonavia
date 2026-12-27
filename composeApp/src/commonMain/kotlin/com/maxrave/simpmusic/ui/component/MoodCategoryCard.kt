@@ -29,10 +29,10 @@ import com.maxrave.simpmusic.ui.theme.ArtworkShape
 import com.maxrave.simpmusic.ui.theme.typo
 import org.jetbrains.compose.resources.painterResource
 import simpmusic.composeapp.generated.resources.Res
-import simpmusic.composeapp.generated.resources.monochrome
+import simpmusic.composeapp.generated.resources.sonavia_logo_transparent
 
 /**
- * A "Moods & Genres" browse category tile: the [playlistTitleGradient] and SimpMusic badge of an
+ * A "Moods & Genres" browse category tile: the [playlistTitleGradient] and Sonavia badge of an
  * artwork-less playlist tile, plus the tilted cover Spotify puts on its browse cards.
  *
  * [artworkUrl] is null until resolved — the category list carries no artwork at all, so the cover
@@ -46,7 +46,7 @@ fun MoodCategoryCard(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val badge = painterResource(Res.drawable.monochrome)
+    val badge = painterResource(Res.drawable.sonavia_logo_transparentchrome)
     // Nada hangat dari tema, bukan palet pelangi: tiap kategori sedikit berbeda (dari judulnya) tetapi
     // semuanya satu keluarga dengan emas Sonavia, dan teksnya mengikuti tema agar terbaca di terang/gelap.
     val scheme = MaterialTheme.colorScheme

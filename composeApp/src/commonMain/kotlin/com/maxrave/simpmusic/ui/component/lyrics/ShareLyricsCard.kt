@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.painterResource
 import simpmusic.composeapp.generated.resources.Res
-import simpmusic.composeapp.generated.resources.mono
+import simpmusic.composeapp.generated.resources.sonavia_logo_transparent
 
 /**
  * The card's preferred width — a ceiling, not a fixed size.
@@ -168,7 +168,7 @@ internal fun ShareCardSignature(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                painter = painterResource(Res.drawable.mono),
+                painter = painterResource(Res.drawable.sonavia_logo_transparent),
                 contentDescription = null,
                 tint = background.shareTintOn(content),
                 modifier = Modifier.size(10.dp),

@@ -48,7 +48,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import simpmusic.composeapp.generated.resources.Res
-import simpmusic.composeapp.generated.resources.mono
+import simpmusic.composeapp.generated.resources.sonavia_logo_transparent
 import simpmusic.composeapp.generated.resources.wrapped_archetype_deep_diver
 import simpmusic.composeapp.generated.resources.wrapped_archetype_devotee
 import simpmusic.composeapp.generated.resources.wrapped_archetype_explorer
@@ -336,7 +336,7 @@ private fun PosterLabel(
  * the ink the panel writes in (`onSurface`) and the logo prints back through it in the panel's own
  * ground (`surface`), which is what keeps the mark readable whatever the artwork seeded.
  *
- * `Res.drawable.mono` is the app's logo, not an icon: `SimpIcons` is the Material Symbols set and
+ * `Res.drawable.sonavia_logo_transparent` is the app's logo, not an icon: `SimpIcons` is the Material Symbols set and
  * has no wordmark in it, and CLAUDE.md keeps the two logos as drawables on purpose. This is the
  * only `painterResource` left in the file.
  */
