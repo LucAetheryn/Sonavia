@@ -125,3 +125,17 @@ jobs:
           git add "$SAFE"
           git commit -m "Tangkapan layar $BRANCH @ ${SHA::7}" || true
           git push origin screenshots
+
+  firestore-rules:
+    name: Uji aturan Firestore (Emulator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pasang Firebase CLI dan penguji aturan
+        run: npm install --prefix scripts/firebase-rules --no-audit --no-fund
+      - name: Jalankan pengujian Firestore Emulator
+        run: scripts/firebase-rules/node_modules/.bin/firebase emulators:exec --only firestore --project demo-sonavia-profile "node scripts/firebase-rules/test.mjs"
