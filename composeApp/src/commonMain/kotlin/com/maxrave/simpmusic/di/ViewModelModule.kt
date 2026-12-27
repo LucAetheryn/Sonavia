@@ -243,6 +243,8 @@ val viewModelModule =
             ProfileViewModel(
                 get(),
                 get(),
+                get(),
+                get(),
             )
         }
         viewModel { SonaviaProfileViewModel(get(), get(), get(), get()) }

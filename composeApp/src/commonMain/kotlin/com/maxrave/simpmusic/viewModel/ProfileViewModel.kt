@@ -87,7 +87,7 @@ class ProfileViewModel(
             val monday = today.minus(DatePeriod(days = today.dayOfWeek.ordinal))
             val start = monday.atTime(0, 0)
             val end = today.atTime(23, 59, 59)
-            weekMinutes.value = analyticsRepository.getPeriodStats(start, end).lastOrNull()?.listenedSeconds?.div(60L) ?: 0L
+            weekMinutes.value = analyticsRepository.getPeriodStats(start, end).listenedSeconds / 60L
             val song = analyticsRepository.queryTopPlayedSongsInRange(start, end).lastOrNull().orEmpty().firstOrNull()
                 ?.let { songRepository.getSongById(it.videoId).lastOrNull() }
             weekTopSong.value = song?.let { "${it.title} — ${it.artistName?.joinToString(", ").orEmpty()}" }
@@ -106,7 +106,7 @@ class ProfileViewModel(
     private fun buildState(
         seconds: Long,
         plays: Map<LocalDate, Int>,
-        week: Long,
+        weekMinutesValue: Long,
         topSong: String?,
         topArtist: String?,
     ): ProfileUiState {
@@ -121,7 +121,7 @@ class ProfileViewModel(
         val today = now().date
         val todayIndex = today.dayOfWeek.ordinal
         val monday = today.minus(DatePeriod(days = todayIndex))
-        val week = List(7) { index -> ((plays[LocalDate.fromEpochDays(monday.toEpochDays() + index)] ?: 0) > 0) }
+        val weekDays = List(7) { index -> ((plays[LocalDate.fromEpochDays(monday.toEpochDays() + index)] ?: 0) > 0) }
 
         var cursor = if ((plays[today] ?: 0) > 0) today else today.minus(DatePeriod(days = 1))
         var streak = 0
@@ -132,16 +132,16 @@ class ProfileViewModel(
 
         return ProfileUiState(
             totalMinutes = minutes,
-            weekMinutes = week,
+            weekMinutes = weekMinutesValue,
             weekTopSong = topSong,
             weekTopArtist = topArtist,
             level = level,
             levelProgress = progress,
             minutesToNextLevel = (next - minutes).coerceAtLeast(0L),
-            weekDays = week,
+            weekDays = weekDays,
             todayIndex = todayIndex,
             streakDays = streak,
-            activeDaysThisWeek = week.count { it },
+            activeDaysThisWeek = weekDays.count { it },
         )
     }
 }

@@ -75,7 +75,7 @@ try {
     await assertFails(setDoc(doc(alice, "profileMedia", "bad_cover"), { cover: "c".repeat(300001), updatedAt: 1796083200000 }));
     await assertFails(setDoc(doc(alice, "profileMedia", "bad_type"), { avatar: 12, updatedAt: 1796083200000 }));
     await assertFails(setDoc(doc(alice, "profileMedia", "bad_field"), { avatar: "x", unknown: true, updatedAt: 1796083200000 }));
-    await assertFails(setDoc(doc(alice, "profiles", "bad_cover_style"), { ...profile("bad_cover_style"), coverStyle: 6 }));
+    await assertFails(setDoc(doc(alice, "profiles", "bad_cover_style"), { ...makeProfile("bad_cover_style"), coverStyle: 6 }));
   });
   await check("username menolak format dan field salah, serta tidak dapat diperbarui", async () => {
     await assertFails(setDoc(doc(alice, "usernames", "Bad.Name"), { uid: "alice" }));
