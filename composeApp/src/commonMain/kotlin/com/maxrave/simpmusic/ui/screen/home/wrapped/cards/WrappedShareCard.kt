@@ -367,7 +367,7 @@ private fun PosterSignature(wrapped: WrappedYear) {
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = painterResource(Res.drawable.mono),
+                    painter = painterResource(Res.drawable.sonavia_logo_transparent),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.surface,
                     modifier = Modifier.size(10.dp),

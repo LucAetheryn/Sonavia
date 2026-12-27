@@ -46,7 +46,7 @@ fun MoodCategoryCard(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val badge = painterResource(Res.drawable.sonavia_logo_transparentchrome)
+    val badge = painterResource(Res.drawable.sonavia_logo_transparent)
     // Nada hangat dari tema, bukan palet pelangi: tiap kategori sedikit berbeda (dari judulnya) tetapi
     // semuanya satu keluarga dengan emas Sonavia, dan teksnya mengikuti tema agar terbaca di terang/gelap.
     val scheme = MaterialTheme.colorScheme

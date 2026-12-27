@@ -213,7 +213,7 @@ fun painterPlaylistThumbnail(
                     ),
             )
         }
-    val painterRes = painterResource(Res.drawable.sonavia_logo_transparentchrome)
+    val painterRes = painterResource(Res.drawable.sonavia_logo_transparent)
     return PlaylistThumbnailPainter(
         size = Size(
             width = with(density) { sizeDp.first.toPx() },
