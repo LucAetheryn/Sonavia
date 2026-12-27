@@ -45,7 +45,7 @@ class SonaviaProfileTest {
 
     @Test fun firestoreFieldsOmitDisabledSnapshotsAndLimitLists() {
         val profile = SonaviaProfile(
-            displayName = "Lucky", username = "lucky", joinedAt = 1L, public = true,
+            displayName = "Lucky", username = "lucky", avatarStyle = 2, joinedAt = 1L, public = true,
             show = ProfileVisibility(streak = true, minutes = false, topSongs = true, topArtists = false),
             streakDays = 4, minutes30d = 99, plays30d = 20,
             topSongs = (1..8).map { PublicSong("Track $it", "Artist $it") },
