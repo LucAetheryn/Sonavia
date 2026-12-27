@@ -85,7 +85,22 @@ fun SonaviaProfileCiPreview(kind: String) {
                     SettingHubRow(SonaviaIcons.Download, "Cadangkan sekarang", "belum pernah") {}
                     SettingHubRow(SonaviaIcons.Import, "Pulihkan dari akun", "Pulihkan pustaka perangkat ini") {}
                 } else {
-                    SettingHubRow(SonaviaIcons.Profile, "Masuk atau buat akun", "Masuk untuk mengatur profil dan cadangan") {}
+                    Row(
+                        Modifier.fillMaxWidth().padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(colors.surfaceContainerHighest),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            SonaviaGeneratedAvatar("", "Pendengar Sonavia", 0, size = 34.dp)
+                        }
+                        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                            Text("Masuk atau buat akun", color = colors.onSurface)
+                            Text("Masuk untuk mengatur profil dan cadangan", color = colors.onSurfaceVariant, fontSize = 12.sp)
+                        }
+                        PreviewGoldButton("Masuk")
+                    }
                 }
             }
         }

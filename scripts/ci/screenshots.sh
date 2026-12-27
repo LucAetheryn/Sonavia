@@ -82,6 +82,11 @@ for theme in dark light; do
     timeout 40 adb shell am start -a android.intent.action.VIEW -d "sonavia://preview/$kind?theme=$theme" -n "$PKG/com.maxrave.simpmusic.MainActivity" >/dev/null 2>&1 || true
     sleep 8; anr
     shot "tema-$theme-$kind"
+    if [[ "$kind" == "public-profile-on" ]]; then
+      adb shell input swipe 540 2050 540 620 350
+      sleep 2; anr
+      shot "tema-$theme-public-profile-on-bawah"
+    fi
   done
 done
 
