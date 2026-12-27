@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -23,6 +24,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -43,6 +46,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -50,6 +54,8 @@ import com.maxrave.simpmusic.data.account.ProfileVisibility
 import com.maxrave.simpmusic.data.account.SonaviaProfile
 import com.maxrave.simpmusic.ui.component.PlaceholderArt
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
+import com.maxrave.simpmusic.ui.icon.SimpIcons
+import com.maxrave.simpmusic.ui.icon.ArrowBackIosNew
 import com.maxrave.simpmusic.ui.component.ShareImageSheet
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileEditDestination
 import com.maxrave.simpmusic.viewModel.SonaviaProfileViewModel
@@ -72,7 +78,7 @@ fun PublicProfileScreen(
         }
         CenterAlignedTopAppBar(
             title = { Text("Profil Publik", fontFamily = FontFamily.Serif, fontSize = 24.sp) },
-            navigationIcon = { TextButton(onClick = { navController.navigateUp() }) { Text("‹", fontSize = 28.sp) } },
+            navigationIcon = { IconButton(onClick = { navController.navigateUp() }) { Icon(SimpIcons.ArrowBackIosNew, contentDescription = "Kembali", tint = colors.onSurface, modifier = Modifier.size(22.dp)) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background, titleContentColor = colors.onBackground),
         )
         if (profile == null) {
@@ -95,8 +101,8 @@ fun PublicProfileScreen(
         } else {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).windowInsetsPadding(WindowInsets.navigationBars)
                 .padding(horizontal = 20.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Box(Modifier.clip(CircleShape).border(1.dp, colors.primary, CircleShape).padding(horizontal = 14.dp, vertical = 6.dp)) {
-                    Text("Pratinjau: begini orang lain melihatnya", color = colors.primary, fontSize = 10.sp)
+                Box(Modifier.clip(CircleShape).border(1.dp, colors.primary.copy(alpha = .72f), CircleShape).padding(horizontal = 12.dp, vertical = 6.dp)) {
+                    Text("Pratinjau: begini orang lain melihatnya", color = colors.primary, style = MaterialTheme.typography.labelSmall)
                 }
                 SonaviaGeneratedAvatar(profile.username, profile.displayName, profile.avatarStyle, size = 104.dp)
                 Text(profile.displayName, color = colors.onSurface, fontSize = 24.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold)
@@ -107,6 +113,7 @@ fun PublicProfileScreen(
                 }
                 if (profile.show.minutes) PublicProfilePanel("SEBULAN TERAKHIR") {
                     PublicProfileValue("Waktu dengar", profile.minutes30d?.let { "$it menit" } ?: "Belum cukup data")
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outlineVariant.copy(alpha = .7f)))
                     PublicProfileValue("Diputar", profile.plays30d?.let { "$it kali" } ?: "Belum cukup data")
                 }
                 if (profile.show.topSongs) PublicProfilePanel("LAGU ANDALAN") {
@@ -176,9 +183,9 @@ private fun PublicProfilePanel(title: String, content: @Composable () -> Unit) {
 
 @Composable
 private fun PublicProfileValue(label: String, value: String) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, color = MaterialTheme.colorScheme.onSurface, fontFamily = FontFamily.Monospace)
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(label, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+        Text(value, Modifier.widthIn(max = 148.dp), color = MaterialTheme.colorScheme.onSurface, fontFamily = FontFamily.Monospace, fontSize = 12.sp, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End)
     }
 }
 

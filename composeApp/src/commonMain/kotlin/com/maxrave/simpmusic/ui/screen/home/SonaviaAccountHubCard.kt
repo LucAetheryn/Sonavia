@@ -1,6 +1,8 @@
 package com.maxrave.simpmusic.ui.screen.home
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +16,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -21,6 +24,7 @@ import androidx.navigation.NavController
 import com.maxrave.simpmusic.ui.component.SettingHubCard
 import com.maxrave.simpmusic.ui.component.SettingHubRow
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
+import com.maxrave.simpmusic.ui.component.SonaviaIcon
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.simpmusic.data.account.SonaviaProfileRules
 import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
@@ -63,7 +67,7 @@ fun SonaviaAccountHubCard(
                     Text(profile?.displayName ?: SonaviaProfileRules.displayNameFromEmail(profileState.email.orEmpty()), color = MaterialTheme.colorScheme.onSurface)
                     Text(profile?.username?.let { "@$it" } ?: "@${SonaviaProfileRules.usernameFromEmail(profileState.email.orEmpty())}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                 }
-                Text("›", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 24.sp)
+                SonaviaIcon(SonaviaIcons.Chevron, contentDescription = null, modifier = Modifier.rotate(-90f), size = 18.dp, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             SettingHubRow(SonaviaIcons.Download, "Cadangkan sekarang", accountState.lastBackupAt?.let { "Terakhir dicadangkan: ${formatBackupDate(it)}" } ?: "belum pernah") {
                 accountViewModel.backup()
@@ -72,8 +76,25 @@ fun SonaviaAccountHubCard(
                 accountViewModel.restore()
             }
         } else {
-            SettingHubRow(SonaviaIcons.Profile, "Masuk atau buat akun", "Masuk untuk mengatur profil dan cadangan") {
-                navController.navigate(AccountDestination)
+            Row(
+                Modifier.fillMaxWidth().clickable { navController.navigate(AccountDestination) }
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier.size(36.dp).clip(RoundedCornerShape(10.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    SonaviaIcon(SonaviaIcons.Profile, contentDescription = null, size = 20.dp)
+                }
+                Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                    Text("Masuk atau buat akun", color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleMedium)
+                    Text("Masuk untuk mengatur profil dan cadangan", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                }
+                Box(Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.primary).padding(horizontal = 12.dp, vertical = 6.dp)) {
+                    Text("Masuk", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.labelSmall)
+                }
             }
         }
         if (accountState.message != null) {

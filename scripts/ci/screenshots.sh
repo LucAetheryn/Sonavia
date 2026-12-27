@@ -75,7 +75,7 @@ for kind in tracks artists albums; do
   done
 done
 
-# Pratinjau offline untuk layar baru dan Wrapped, pada kedua tema.
+# Pratinjau offline untuk layar baru dan Wrapped, pada kedua tema. Fixture profile-delete berisi kata sandi contoh agar tombol aktif terlihat; account-hub-in/out memotret kedua keadaan akun.
 for theme in dark light; do
   for kind in info widget analytics bersama profile profile-avatar profile-username profile-delete public-profile-on public-profile-off account-hub-in account-hub-out; do
     adb shell am force-stop "$PKG"

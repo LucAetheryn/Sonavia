@@ -2,7 +2,7 @@
 
 Tanggal audit: 27 Desember 2026  
 Repository: `LucAetheryn/Sonavia` · branch `main`  
-Versi kerja: `2.9.7` · versionCode `74`  
+Versi kerja: `2.9.8` · versionCode `75`  
 Target package: `app.sonavia`
 
 ## Ruang lingkup
@@ -392,3 +392,16 @@ Versi kerja: `2.9.7` / versionCode `74` · package `app.sonavia`.
 7. Hapus akun. Pastikan cadangan cloud dan akun terhapus, akun tidak bisa masuk lagi, tetapi lagu, playlist, unduhan, dan riwayat lokal tetap ada. Bila Auth delete gagal, coba ulang tanpa kehilangan data lokal.
 8. Ulangi alur di tema terang dan gelap.
 9. Instal APK 2.9.7 di atas instalasi Sonavia sebelumnya tanpa uninstall setelah fingerprint APK baru cocok dengan baseline.
+
+
+## 27 Desember 2026 — Perapian Profil dan Profil Publik
+
+- Basis perubahan: `f41f3b1` (Debug #277 dan Rilis uji #182 sukses). Rilis uji #182 membangun APK 2.9.7 / versionCode 74 dari commit tersebut; karena commit baru harus menghasilkan APK yang dapat dipasang sebagai pembaruan, versi dinaikkan ke 2.9.8 / 75.
+- Ruang lingkup: halaman Profil, Profil Publik, kartu akun hub Setelan, fixture pratinjau offline, skrip foto CI, katalog versi, dan dokumen ini. Logika akun, Firestore, mini player, bottom navigation, dan layar lain tidak diubah.
+- Profil: baris identitas satu baris dengan label bodyLarge, nilai muted berbatas lebar, ikon kotak emas redup dan chevron; judul saklar privasi diringkas; tindakan akun tetap teks merah.
+- Sheet hapus akun: ikon gembok dan mata; foto CI memakai kata sandi contoh agar tombol emas aktif terlihat. Fixture tidak menulis data ke akun atau Firestore.
+- Profil Publik: chip pratinjau pil bergaris emas, nilai statistik rata kanan mono dengan pemisah, fixture lima lagu dan lima artis.
+- Hub Setelan: keadaan belum masuk memakai titleMedium/bodySmall dan pil Masuk; keadaan masuk memakai avatar 44 dp, nama, username, chevron, cadangkan dan pulihkan.
+- Tombol kembali memakai ikon chevron kiri dengan target sentuh IconButton.
+- Verifikasi commit ini: menunggu Debug, jvmTest, Firestore Emulator, foto CI dua tema, dan Rilis uji. Status build sebelumnya tidak dianggap sebagai bukti commit ini.
+- Tidak ada GitHub Release. Package ID tetap `app.sonavia`; fingerprint rilis yang diharapkan tetap `9F:93:07:C2:FB:52:B7:4D:BB:A2:14:7C:86:FB:F7:DC:46:78:A6:E4:4C:F2:EE:AA:E4:8A:61:71:A0:6A:7E:FA`.

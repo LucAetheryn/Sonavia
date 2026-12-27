@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -46,6 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -59,10 +61,13 @@ import com.maxrave.simpmusic.data.account.SonaviaProfileRules
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
 import com.maxrave.simpmusic.ui.component.SonaviaIcon
 import com.maxrave.simpmusic.ui.component.SonaviaIconData
+import com.maxrave.simpmusic.ui.component.SonaviaIconLayer
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.PublicProfileDestination
+import com.maxrave.simpmusic.ui.icon.SimpIcons
+import com.maxrave.simpmusic.ui.icon.ArrowBackIosNew
 import com.maxrave.simpmusic.viewModel.SonaviaProfileViewModel
 import com.maxrave.simpmusic.viewModel.UsernameAvailability
 import org.koin.compose.viewmodel.koinViewModel
@@ -99,7 +104,7 @@ fun ProfileEditScreen(
     Column(Modifier.fillMaxSize().background(colors.background)) {
         CenterAlignedTopAppBar(
             title = { Text("Profil", fontFamily = FontFamily.Serif, fontSize = 25.sp) },
-            navigationIcon = { IconButton(onClick = { navController.navigateUp() }) { Text("‹", fontSize = 32.sp) } },
+            navigationIcon = { IconButton(onClick = { navController.navigateUp() }) { Icon(SimpIcons.ArrowBackIosNew, contentDescription = "Kembali", tint = colors.onSurface, modifier = Modifier.size(22.dp)) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background, titleContentColor = colors.onBackground),
         )
         if (state.email == null && !state.loading) {
@@ -140,7 +145,7 @@ fun ProfileEditScreen(
                 ProfilePanel {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text("Tampilkan statistik di profil publik", color = colors.onSurface, fontWeight = FontWeight.SemiBold)
+                            Text("Tampilkan statistik di profil publik", color = colors.onSurface, style = MaterialTheme.typography.bodyLarge)
                             Text("Tidak ada yang terlihat orang lain sebelum kamu menyalakannya.", color = colors.onSurfaceVariant, fontSize = 12.sp)
                         }
                         Switch(checked = profile.public, onCheckedChange = viewModel::setPublic)
@@ -151,8 +156,14 @@ fun ProfileEditScreen(
                     }
                 }
                 ProfilePanel {
-                    TextButton(onClick = { confirmSignOut = true }) { Text("Keluar", color = colors.error) }
-                    TextButton(onClick = { password = ""; sheet = ProfileSheet.DELETE }) { Text("Hapus akun", color = colors.error) }
+                    Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                        TextButton(onClick = { confirmSignOut = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text("Keluar", color = colors.error, style = MaterialTheme.typography.bodyLarge)
+                        }
+                        TextButton(onClick = { password = ""; showPassword = false; sheet = ProfileSheet.DELETE }, modifier = Modifier.fillMaxWidth()) {
+                            Text("Hapus akun", color = colors.error, style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
                 }
                 state.message?.let { Text(it, color = if (state.isError) colors.error else colors.primary, textAlign = TextAlign.Center) }
                 Spacer(Modifier.height(20.dp))
@@ -251,7 +262,12 @@ fun ProfileEditScreen(
                     value = password, onValueChange = { password = it }, modifier = Modifier.fillMaxWidth(),
                     singleLine = true, label = { Text("Masukkan kata sandi") },
                     visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
-                    trailingIcon = { TextButton(onClick = { showPassword = !showPassword }) { Text(if (showPassword) "Sembunyi" else "Lihat") } },
+                    leadingIcon = { SonaviaIcon(ProfileLockIcon, contentDescription = "Kata sandi", size = 18.dp, tint = colors.onSurfaceVariant) },
+                    trailingIcon = {
+                        IconButton(onClick = { showPassword = !showPassword }) {
+                            SonaviaIcon(if (showPassword) ProfileEyeIcon else ProfileEyeOffIcon, contentDescription = if (showPassword) "Sembunyikan kata sandi" else "Tampilkan kata sandi", size = 20.dp, tint = colors.onSurfaceVariant)
+                        }
+                    },
                 )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedButton(onClick = { sheet = null }, modifier = Modifier.weight(1f), enabled = !state.busy) { Text("Batal") }
@@ -288,7 +304,7 @@ private fun ProfileSettingRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
-            Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(colors.primary.copy(alpha = .12f)),
+            Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(colors.primary.copy(alpha = .12f)),
             contentAlignment = Alignment.Center,
         ) {
             if (icon != null) {
@@ -297,9 +313,9 @@ private fun ProfileSettingRow(
                 Text(symbol.orEmpty(), color = colors.primary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
             }
         }
-        Text(title, Modifier.weight(1f), color = colors.onSurface, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(value, color = colors.onSurfaceVariant, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End)
-        Text("›", color = colors.onSurfaceVariant, fontSize = 24.sp)
+        Text(title, Modifier.weight(1f), color = colors.onSurface, style = MaterialTheme.typography.bodyLarge, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+        Text(value, Modifier.widthIn(max = 116.dp), color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End)
+        SonaviaIcon(SonaviaIcons.Chevron, contentDescription = null, modifier = Modifier.rotate(-90f), size = 18.dp, tint = colors.onSurfaceVariant)
     }
 }
 
@@ -323,3 +339,8 @@ private fun ProfileGoldButton(
 }
 
 private val ProfileEditDestinationRouteId = com.maxrave.simpmusic.ui.navigation.destination.home.ProfileEditDestination
+
+
+private val ProfileLockIcon = SonaviaIconData(listOf(SonaviaIconLayer("M7 10V7a5 5 0 0 1 10 0v3M6 10h12v10H6zM12 14v2", accent = false, width = 1.75f)))
+private val ProfileEyeIcon = SonaviaIconData(listOf(SonaviaIconLayer("M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z", accent = false, width = 1.75f)))
+private val ProfileEyeOffIcon = SonaviaIconData(listOf(SonaviaIconLayer("M3 3l18 18M10.6 6.2A10.8 10.8 0 0 1 12 6c6.3 0 9.5 6 9.5 6a16 16 0 0 1-3.1 3.7M6.2 6.9C3.8 8.5 2.5 12 2.5 12s3.2 6 9.5 6c1 0 2-.2 2.9-.5", accent = false, width = 1.75f)))

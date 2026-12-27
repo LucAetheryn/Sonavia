@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,6 +21,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -34,9 +37,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -47,7 +52,12 @@ import com.maxrave.simpmusic.ui.component.PlaceholderArt
 import com.maxrave.simpmusic.ui.component.SettingHubCard
 import com.maxrave.simpmusic.ui.component.SettingHubRow
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
+import com.maxrave.simpmusic.ui.component.SonaviaIcon
+import com.maxrave.simpmusic.ui.component.SonaviaIconData
+import com.maxrave.simpmusic.ui.component.SonaviaIconLayer
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
+import com.maxrave.simpmusic.ui.icon.SimpIcons
+import com.maxrave.simpmusic.ui.icon.ArrowBackIosNew
 
 /**
  * Data sintetis khusus screenshot CI. Route ini tidak dipakai aplikasi normal dan tidak menulis
@@ -67,8 +77,8 @@ fun SonaviaProfileCiPreview(kind: String) {
         streakDays = 0,
         minutes30d = 0,
         plays30d = 0,
-        topSongs = listOf(PublicSong("Judul Lagu", "Nama Artis")),
-        topArtists = listOf("Nama Artis"),
+        topSongs = (1..5).map { PublicSong("Judul Lagu $it", "Nama Artis $it") },
+        topArtists = (1..5).map { "Nama Artis $it" },
     )
     if (kind.startsWith("account-hub")) {
         Column(Modifier.fillMaxSize().background(colors.background).padding(20.dp)) {
@@ -80,7 +90,7 @@ fun SonaviaProfileCiPreview(kind: String) {
                             Text(profile.displayName, color = colors.onSurface)
                             Text("@${profile.username}", color = colors.onSurfaceVariant, fontSize = 12.sp)
                         }
-                        Text("›", color = colors.onSurfaceVariant, fontSize = 24.sp)
+                        SonaviaIcon(SonaviaIcons.Chevron, contentDescription = null, modifier = Modifier.rotate(-90f), size = 18.dp, tint = colors.onSurfaceVariant)
                     }
                     SettingHubRow(SonaviaIcons.Download, "Cadangkan sekarang", "belum pernah") {}
                     SettingHubRow(SonaviaIcons.Import, "Pulihkan dari akun", "Pulihkan pustaka perangkat ini") {}
@@ -96,10 +106,12 @@ fun SonaviaProfileCiPreview(kind: String) {
                             SonaviaGeneratedAvatar("", "Pendengar Sonavia", 0, size = 34.dp)
                         }
                         Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                            Text("Masuk atau buat akun", color = colors.onSurface)
-                            Text("Masuk untuk mengatur profil dan cadangan", color = colors.onSurfaceVariant, fontSize = 12.sp)
+                            Text("Masuk atau buat akun", color = colors.onSurface, style = MaterialTheme.typography.titleMedium)
+                            Text("Masuk untuk mengatur profil dan cadangan", color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                         }
-                        PreviewGoldButton("Masuk")
+                        Box(Modifier.clip(CircleShape).background(colors.primary).padding(horizontal = 12.dp, vertical = 6.dp)) {
+                            Text("Masuk", color = colors.onPrimary, style = MaterialTheme.typography.labelSmall)
+                        }
                     }
                 }
             }
@@ -110,7 +122,7 @@ fun SonaviaProfileCiPreview(kind: String) {
         Column(Modifier.fillMaxSize().background(colors.background)) {
             CenterAlignedTopAppBar(
                 title = { Text("Profil Publik", fontFamily = FontFamily.Serif, fontSize = 24.sp) },
-                navigationIcon = { TextButton(onClick = {}) { Text("‹", fontSize = 28.sp) } },
+                navigationIcon = { IconButton(onClick = {}) { Icon(SimpIcons.ArrowBackIosNew, contentDescription = "Kembali", tint = colors.onSurface, modifier = Modifier.size(22.dp)) } },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background, titleContentColor = colors.onBackground),
             )
             Column(Modifier.fillMaxSize().padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
@@ -137,34 +149,44 @@ fun SonaviaProfileCiPreview(kind: String) {
                     fontSize = 25.sp,
                 )
             },
-            navigationIcon = { TextButton(onClick = {}) { Text("‹", fontSize = 28.sp) } },
+            navigationIcon = { IconButton(onClick = {}) { Icon(SimpIcons.ArrowBackIosNew, contentDescription = "Kembali", tint = colors.onSurface, modifier = Modifier.size(22.dp)) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background, titleContentColor = colors.onBackground),
         )
         if (kind == "public-profile-on") {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("PRATINJAU: BEGINI ORANG LAIN MELIHATNYA", color = colors.primary, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                Box(Modifier.clip(CircleShape).border(1.dp, colors.primary.copy(alpha = .72f), CircleShape).padding(horizontal = 12.dp, vertical = 6.dp)) {
+                    Text("Pratinjau: begini orang lain melihatnya", color = colors.primary, style = MaterialTheme.typography.labelSmall)
+                }
                 SonaviaGeneratedAvatar(profile.username, profile.displayName, profile.avatarStyle, size = 104.dp)
                 Text(profile.displayName, color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 Text("@${profile.username}", color = colors.onSurfaceVariant)
                 Text("Bergabung Desember 2026", color = colors.onSurfaceVariant, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
                 PreviewPanel("RANGKAIAN HARIAN") { Text("00 hari", color = colors.onSurface, fontFamily = FontFamily.Monospace) }
                 PreviewPanel("SEBULAN TERAKHIR") {
-                    Text("Waktu dengar     000 menit", color = colors.onSurface)
-                    Text("Diputar          000 kali", color = colors.onSurface)
+                    PreviewProfileValue("Waktu dengar", "1.234 menit")
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outlineVariant.copy(alpha = .7f)))
+                    PreviewProfileValue("Diputar", "256 kali")
                 }
                 PreviewPanel("LAGU ANDALAN") {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        PlaceholderArt("Judul Lagu", Modifier.size(42.dp).clip(RoundedCornerShape(8.dp)))
-                        Column(Modifier.weight(1f).padding(start = 10.dp)) {
-                            Text("Judul Lagu", color = colors.onSurface)
-                            Text("Nama Artis", color = colors.onSurfaceVariant, fontSize = 12.sp)
+                    profile.topSongs.take(5).forEachIndexed { index, song ->
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text((index + 1).toString(), color = colors.onSurfaceVariant, fontFamily = FontFamily.Monospace)
+                            PlaceholderArt(song.title, Modifier.size(42.dp).clip(RoundedCornerShape(8.dp)))
+                            Column(Modifier.weight(1f)) {
+                                Text(song.title, color = colors.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(song.artist, color = colors.onSurfaceVariant, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
                         }
                     }
                 }
                 PreviewPanel("ARTIS ANDALAN") {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        SonaviaGeneratedAvatar("namaartis", "Nama Artis", 0, size = 48.dp)
-                        Text("Nama Artis", color = colors.onSurface)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        profile.topArtists.take(5).forEach { artist ->
+                            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                SonaviaGeneratedAvatar(artist, artist, 0, size = 42.dp)
+                                Text(artist, color = colors.onSurfaceVariant, fontSize = 9.sp, maxLines = 2, textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
                     }
                 }
                 PreviewPanel("YANG TAMPIL") {
@@ -186,20 +208,24 @@ fun SonaviaProfileCiPreview(kind: String) {
                 Text("@${profile.username}", color = colors.onSurfaceVariant)
                 Text("nama@contoh.id", color = colors.onSurfaceVariant, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
                 PreviewPanel("PROFIL") {
-                    Text("Nama tampilan                         Nama Tampilan", color = colors.onSurface)
-                    Text("Nama pengguna                       @namapengguna", color = colors.onSurface)
+                    PreviewProfileSettingRow("Nama tampilan", "Nama Tampilan", icon = SonaviaIcons.Profile)
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outlineVariant))
+                    PreviewProfileSettingRow("Nama pengguna", "@namapengguna", symbol = "@")
                 }
                 PreviewPanel("PRIVASI") {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Tampilkan statistik di profil publik", Modifier.weight(1f), color = colors.onSurface)
+                        Text("Tampilkan statistik di profil publik", Modifier.weight(1f), color = colors.onSurface, style = MaterialTheme.typography.bodyLarge)
                         Switch(checked = false, onCheckedChange = {})
                     }
                     Text("Tidak ada yang terlihat orang lain sebelum kamu menyalakannya.", color = colors.onSurfaceVariant, fontSize = 12.sp)
-                    Text("Lihat profil publik     ›", color = colors.onSurface)
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outlineVariant))
+                    PreviewProfileSettingRow("Lihat profil publik", "Pratinjau milikmu", icon = SonaviaIcons.Eq)
                 }
                 PreviewPanel("AKUN") {
-                    Text("Keluar", color = colors.error)
-                    Text("Hapus akun", color = colors.error)
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("Keluar", color = colors.error, style = MaterialTheme.typography.bodyLarge)
+                        Text("Hapus akun", color = colors.error, style = MaterialTheme.typography.bodyLarge)
+                    }
                 }
             }
         }
@@ -233,10 +259,10 @@ fun SonaviaProfileCiPreview(kind: String) {
             Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Hapus akun Sonavia?", fontFamily = FontFamily.Serif, fontSize = 24.sp)
                 Text("Cadangan di awan dan akunmu dihapus permanen. Lagu dan playlist di perangkat ini tetap ada.", color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
-                OutlinedTextField("", {}, modifier = Modifier.fillMaxWidth(), label = { Text("Masukkan kata sandi") }, visualTransformation = PasswordVisualTransformation(), trailingIcon = { TextButton(onClick = {}) { Text("Lihat") } }, singleLine = true)
+                OutlinedTextField("contoh-kata-sandi", {}, modifier = Modifier.fillMaxWidth(), label = { Text("Masukkan kata sandi") }, leadingIcon = { SonaviaIcon(PreviewLockIcon, contentDescription = "Kata sandi", size = 18.dp, tint = colors.onSurfaceVariant) }, visualTransformation = PasswordVisualTransformation(), trailingIcon = { IconButton(onClick = {}) { SonaviaIcon(PreviewEyeIcon, contentDescription = "Tampilkan kata sandi", size = 20.dp, tint = colors.onSurfaceVariant) } }, singleLine = true)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedButton(onClick = {}, modifier = Modifier.weight(1f)) { Text("Batal") }
-                    PreviewGoldButton("Hapus permanen", Modifier.weight(1f), enabled = false)
+                    PreviewGoldButton("Hapus permanen", Modifier.weight(1f), enabled = true)
                 }
                 Spacer(Modifier.height(18.dp))
             }
@@ -259,3 +285,28 @@ private fun PreviewGoldButton(label: String, modifier: Modifier = Modifier, enab
         Text(label, color = LocalContentColor.current)
     }
 }
+
+
+@Composable
+private fun PreviewProfileSettingRow(title: String, value: String, icon: com.maxrave.simpmusic.ui.component.SonaviaIconData? = null, symbol: String? = null) {
+    val colors = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Box(Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(colors.primary.copy(alpha = .12f)), contentAlignment = Alignment.Center) {
+            if (icon != null) SonaviaIcon(icon, contentDescription = null, size = 18.dp, tint = colors.primary, accent = colors.primary) else Text(symbol.orEmpty(), color = colors.primary, fontWeight = FontWeight.Bold)
+        }
+        Text(title, Modifier.weight(1f), color = colors.onSurface, style = MaterialTheme.typography.bodyLarge, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+        Text(value, Modifier.widthIn(max = 116.dp), color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End)
+        SonaviaIcon(SonaviaIcons.Chevron, contentDescription = null, modifier = Modifier.rotate(-90f), size = 18.dp, tint = colors.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun PreviewProfileValue(label: String, value: String) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(label, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+        Text(value, Modifier.widthIn(max = 148.dp), color = MaterialTheme.colorScheme.onSurface, fontFamily = FontFamily.Monospace, fontSize = 12.sp, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End)
+    }
+}
+
+private val PreviewLockIcon = SonaviaIconData(listOf(SonaviaIconLayer("M7 10V7a5 5 0 0 1 10 0v3M6 10h12v10H6zM12 14v2", accent = false, width = 1.75f)))
+private val PreviewEyeIcon = SonaviaIconData(listOf(SonaviaIconLayer("M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z", accent = false, width = 1.75f)))
