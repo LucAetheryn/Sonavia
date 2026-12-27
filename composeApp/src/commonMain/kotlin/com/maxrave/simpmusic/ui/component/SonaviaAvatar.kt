@@ -1,6 +1,8 @@
 package com.maxrave.simpmusic.ui.component
 import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
@@ -13,7 +15,8 @@ import com.maxrave.simpmusic.expect.ui.profileAvatarUri
 fun SonaviaAvatar(uid: String?, username: String, displayName: String, style: Int, size: Dp = 96.dp, modifier: Modifier = Modifier) {
     val uri = uid?.let(::profileAvatarUri)
     val painter = rememberAsyncImagePainter(uri)
-    if (uri != null && painter.state is AsyncImagePainter.State.Success) {
+    val painterState by painter.state.collectAsState()
+    if (uri != null && painterState is AsyncImagePainter.State.Success) {
         Image(painter, contentDescription = "Foto profil", modifier = modifier.size(size), contentScale = ContentScale.Crop)
     } else {
         SonaviaGeneratedAvatar(username, displayName, style.coerceIn(0, 5), modifier = modifier, size = size)

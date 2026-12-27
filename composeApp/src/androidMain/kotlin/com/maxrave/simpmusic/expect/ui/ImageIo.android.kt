@@ -50,9 +50,9 @@ actual suspend fun createAvatarJpeg(uri: String, zoom: Float, panX: Float, panY:
         val top = ((maxY / 2f) + panY.coerceIn(-1f, 1f) * maxY / 2f).toInt().coerceIn(0, maxY)
         val cropped = Bitmap.createBitmap(source, left, top, side, side)
         val output = Bitmap.createScaledBitmap(cropped, 256, 256, true)
-        val quality = selectAvatarJpegQuality { q ->
+        val quality = selectAvatarJpegQuality(sizeAtQuality = { q ->
             ByteArrayOutputStream().use { stream -> output.compress(Bitmap.CompressFormat.JPEG, q, stream); stream.size() }
-        } ?: error("Foto terlalu besar. Pilih foto lain.")
+        }) ?: error("Foto terlalu besar. Pilih foto lain.")
         ByteArrayOutputStream().use { stream -> output.compress(Bitmap.CompressFormat.JPEG, quality, stream); stream.toByteArray() }
             .also { require(it.size <= 40000) { "Foto terlalu besar. Pilih foto lain." } }
     }.onFailure { Logger.w(TAG, "Avatar processing failed: ${it.message}") }.getOrNull()
