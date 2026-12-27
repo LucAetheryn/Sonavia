@@ -45,3 +45,26 @@ sampai hari berikutnya; Firebase tidak menagih tanpa kartu.
 ## Yang disimpan dan tidak
 Disimpan: email, daftar suka, playlist lokal, pengaturan ringan. Tidak disimpan: kata sandi
 (ditangani Firebase), token YouTube/Spotify, cookie.
+
+
+## Profil Sonavia, privasi, dan penghapusan akun
+
+Data profil disimpan terpisah dari dokumen cadangan:
+- profiles/{uid}: nama tampilan, username, gaya avatar generated, waktu bergabung, status publik, saklar visibilitas, dan snapshot statistik terbatas.
+- usernames/{username}: reservasi satu field uid untuk memastikan nama pengguna unik.
+- users/{uid} tetap khusus cadangan dengan field backup dan updatedAt; jangan mengubah bentuk dokumen ini.
+
+Profil publik mati secara bawaan. Saat saklar induk mati, aplikasi mengirim public=false dan menghapus semua field snapshot statistik dari dokumen profil. Saat aktif, hanya bagian yang saklarnya dinyalakan yang disimpan. Snapshot diperbarui ketika halaman Profil/Profil Publik dibuka dan ketika saklar berubah, bukan pada setiap putaran lagu. Judul lagu dan nama artis pada snapshot adalah teks dari riwayat lokal 30 hari terakhir; URL gambar/sampul tidak disimpan.
+
+Avatar dibuat lokal dari username dan salah satu dari enam gaya. Tidak ada foto profil yang diunggah. Fitur ini tidak menggunakan Firebase Storage, Cloud Functions, atau layanan berbayar; tetap pada paket Spark.
+
+### Menghapus akun
+1. Aplikasi meminta kata sandi dan melakukan autentikasi ulang ke Firebase Authentication.
+2. Aplikasi menghapus dokumen users/{uid}, profiles/{uid}, dan usernames/{username} dalam satu commit Firestore.
+3. Aplikasi meminta Firebase Authentication menghapus akun.
+4. Setelah berhasil, sesi akun di perangkat dihapus.
+
+Lagu, playlist, unduhan, dan riwayat yang tersimpan lokal tidak dihapus oleh alur penghapusan akun. Jika langkah terakhir (penghapusan Auth) gagal setelah dokumen Firestore terhapus, aplikasi harus mempertahankan sesi lokal sampai pengguna dapat mencoba lagi; jangan menghapus data lokal sebagai bagian dari retry.
+
+### Pemeriksaan aturan
+Aturan terbaru harus dipublikasikan ulang secara manual dari firebase/firestore.rules di Firebase Console → Firestore Database → Rules → Publikasikan. Sampai aturan baru dipublikasikan, aplikasi menampilkan pesan ramah: “Aturan basis data belum diperbarui. Coba lagi nanti.” Aturan baru belum dianggap teruji terhadap server asli sebelum pemilik melakukan publikasi dan uji manual.

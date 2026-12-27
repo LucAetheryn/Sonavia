@@ -1,8 +1,8 @@
 # Sonavia — Engineering Progress
 
-Tanggal audit: 26 Desember 2026  
+Tanggal audit: 27 Desember 2026  
 Repository: `LucAetheryn/Sonavia` · branch `main`  
-Versi kerja: `2.9.5` · versionCode `72`  
+Versi kerja: `2.9.6` · versionCode `73`  
 Target package: `app.sonavia`
 
 ## Ruang lingkup
@@ -334,3 +334,53 @@ Kode saat ini: `59ef2038a608ce8bbf13a8d03c73c3ee4453cd23` di `main`. Versi kerja
 - Kegagalan permission ditampilkan sebagai pesan aturan Firestore belum diperbarui; konflik precondition/username dipetakan ke “Sudah dipakai”. Kata sandi tidak ditulis ke log.
 - Alur ini belum dihubungkan ke `AccountViewModel`/UI; penghapusan sesi lokal setelah Auth delete dan retry UI masih harus diimplementasikan. Data lagu/playlist lokal tidak disentuh oleh klien penghapusan.
 - Build terbaru untuk kode ini masih menunggu Actions; belum TERUJI. Jangan distribusikan APK.
+
+
+## Sesi lanjutan Profil Sonavia — 27 Desember 2026 (HEAD sebelum dokumentasi: 0f50891)
+
+### Perubahan sesi
+- 41ba120 — perbaikan displayNameFromEmail: normalisasi spasi/pemisah dan kapitalisasi huruf pertama tiap kata; tambah tes email a_b-c1@x.id dan fallback nama kosong. Debug #250 sebelumnya membuktikan kegagalan tepat pada ekspektasi Lucky Praditya.
+- 92147fd — helper snapshot statistik murni, filter sesuai saklar, batas lima item, snapshot kosong ketika saklar induk mati; tes helper; SonaviaProfileViewModel mulai menghubungkan sesi DataStore, Firestore REST, analytics lokal dan Koin.
+- bc908ce — pembuatan profil otomatis dibatasi hanya saat openProfile() dipanggil dari halaman Profil; kartu Setelan hanya membaca profil yang sudah ada.
+- d564cf6 — route ProfileEditDestination dan PublicProfileDestination, composable avatar generatif enam gaya, halaman edit Profil dan pratinjau Profil Publik; dukungan Intent.EXTRA_TEXT pada berbagi gambar Android dengan teks @username di Sonavia.
+- 027dff6 — berbagi kartu profil meneruskan teks share Android; navigasi sukses hapus akun dipindahkan ke LaunchedEffect.
+- 2dc3bea — kartu akun di atas hub Setelan (cadangkan/pulihkan dan timestamp cadangan) serta avatar generated di header tab Kamu yang membuka halaman Profil. Tidak mengubah konten lain pada dua layar tersebut.
+- 0ddf6e6 — route pratinjau CI offline untuk Profil, tiga sheet, Profil Publik aktif/mati, kartu akun masuk/keluar; screenshot script menambah delapan keadaan pada tema gelap dan terang.
+- 2664860 — sinkron sesi profil dari DataStore agar layar yang dibuka sebelum login dapat pulih setelah login; kartu akun membaca profil tanpa membuat profil otomatis.
+- 0f50891 — header tab Kamu memakai nama/avatar profil yang sudah tersimpan bila ada, dengan fallback deterministik dari email.
+- Klien REST, aturan Firestore, dan panduan awal profil tetap berasal dari checkpoint sebelumnya.
+
+### Status langkah
+| Langkah | Status | Bukti / sisa |
+|---|---|---|
+| 1. Perbaikan tes nama email | PARSIAL — menunggu hasil | Perbaikan implementasi dan dua ekspektasi baru masuk 41ba120; Debug #251 berjalan lama lalu digantikan oleh push berikutnya. Belum ada hasil hijau yang terkonfirmasi untuk :composeApp:jvmTest. |
+| 2. ViewModel, sesi, snapshot, debounce, delete | PARSIAL | SonaviaProfileViewModel menghubungkan Firestore REST, sesi DataStore, validasi username/debounce 400 ms, statistik analytics lokal 30 hari, snapshot sesuai saklar, sign-out dan delete-account. Tes helper snapshot ditambahkan. Belum ada build hijau; belum diuji pada Firebase nyata. |
+| 3. UI Profil dan Profil Publik | PARSIAL | Halaman, sheet avatar/nama/username/hapus, halaman publik, avatar reusable, tombol share card dan dua pintu masuk dibuat. Beberapa detail desain/keadaan UI masih perlu inspeksi visual dan perbaikan; halaman publik mati menampilkan instruksi dan tombol ke pengaturan. |
+| 4. Tes dan foto CI | PARSIAL | Preview offline dan script untuk 8 keadaan × 2 tema ditambahkan. Belum ada artefak screenshot baru yang dapat diperiksa; belum ada hasil JVM hijau. |
+| 5. Debug/Rilis | MENUNGGU | Debug #260 (52028621505) dan Rilis uji #165 (52028621516) mengantre untuk commit 0f50891. Tidak ada APK final, tidak ada version bump, tidak ada GitHub Release. Fingerprint belum diperiksa pada APK baru. |
+
+### Asumsi dan batasan
+- ProfileDestination yang sudah ada tetap merupakan tab Kamu; halaman pengaturan profil baru memakai ProfileEditDestination, agar tidak mengganti/mengganggu bottom navigation.
+- Profil otomatis dibuat hanya ketika halaman edit Profil dibuka. Kartu Setelan dan tab Kamu hanya membaca profil yang sudah ada.
+- Snapshot statistik memakai AnalyticsRepository dan data playback lokal: getListeningYear untuk streak; getPeriodStats dan query top tracks/artists untuk 30 hari terakhir. Tidak ada angka atau lagu contoh pada UI normal.
+- Username diperiksa setelah debounce 400 ms. Pemeriksaan awal tidak mengunci nama; keunikan final dijamin oleh precondition dan commit Firestore atomik.
+- Hapus akun menghapus dokumen cloud dan akun Auth; tidak memanggil repository lagu/playlist lokal. Jika penghapusan Auth gagal setelah dokumen cloud terhapus, sesi lokal tetap ada sehingga UI dapat mencoba ulang.
+- Preview menggunakan fixture statis khusus SonaviaProfileCiPreview; fixture tidak ditulis ke DataStore, analytics, atau Firestore.
+- Pengguna hanya perlu mengunggah aturan Firestore terbaru ke konsol. Aturan belum diuji terhadap Emulator/server asli.
+- Tidak ada unggah foto profil, Firebase Storage, Cloud Functions, atau layanan berbayar. Tidak ada secret/keystore/token di repo.
+
+### Tindakan pemilik dan uji manual
+1. Setelah kode stabil, salin firebase/firestore.rules terbaru ke Firebase Console → Firestore Database → Rules → Publikasikan.
+2. Buat akun baru; buka Profil untuk memastikan profil otomatis terbentuk.
+3. Ubah nama tampilan, username, dan avatar. Uji username yang sudah dipakai akun kedua.
+4. Nyalakan statistik publik dan periksa snapshot; matikan lagi dan pastikan seluruh snapshot terhapus dari dokumen profiles/{uid}.
+5. Bagikan kartu profil; pastikan teks share @username di Sonavia.
+6. Keluar lalu masuk lagi; hapus akun dan pastikan lagu/playlist lokal tetap ada serta akun tidak dapat masuk lagi.
+7. Ulangi pemeriksaan di tema terang dan gelap.
+8. Instal APK baru di atas versi lama tanpa uninstall setelah package ID dan SHA-256 sertifikat diverifikasi.
+
+### CI
+- Debug #250 gagal karena SonaviaProfileTest.initialNamesAreCleanedAndCollisionGetsSuffix (131 tests, 1 failed). Log menyebut SonaviaProfileTest.kt:28; commit 41ba120 memperbaiki implementasi, bukan tes.
+- Debug #251 dan Rilis uji #156 untuk 41ba120 mulai berjalan, tetapi digantikan oleh push berikutnya; belum ada hasil tes hijau yang dapat diklaim.
+- Debug #260 dan Rilis uji #165 untuk 0f50891 adalah build terbaru saat checkpoint ini. Tunggu run terbaru yang mencakup seluruh perubahan; run yang dibatalkan oleh push baru bukan kegagalan kode.
+- Baseline signing SHA-256: 9F:93:07:C2:FB:52:B7:4D:BB:A2:14:7C:86:FB:F7:DC:46:78:A6:E4:4C:F2:EE:AA:E4:8A:61:71:A0:6A:7E:FA.
