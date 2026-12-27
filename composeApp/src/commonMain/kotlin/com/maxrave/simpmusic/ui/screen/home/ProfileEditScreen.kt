@@ -103,7 +103,7 @@ fun ProfileEditScreen(
     }
     Column(Modifier.fillMaxSize().background(colors.background)) {
         CenterAlignedTopAppBar(
-            title = { Text("Profil", fontFamily = FontFamily.Serif, fontSize = 25.sp) },
+            title = { Text("Ubah profil", fontFamily = FontFamily.Serif, fontSize = 25.sp) },
             navigationIcon = { IconButton(onClick = { navController.navigateUp() }) { Icon(SimpIcons.ArrowBackIosNew, contentDescription = "Kembali", tint = colors.onSurface, modifier = Modifier.size(22.dp)) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background, titleContentColor = colors.onBackground),
         )

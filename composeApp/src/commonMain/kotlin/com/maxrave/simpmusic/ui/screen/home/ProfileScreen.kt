@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,6 +35,7 @@ import com.maxrave.simpmusic.ui.component.SonaviaIconData
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileEditDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.PublicProfileDestination
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
 import com.maxrave.simpmusic.data.account.SonaviaProfileRules
 import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
@@ -136,6 +138,11 @@ fun ProfileScreen(
                     color = Muted, fontSize = 12.sp,
                 )
             }
+        }
+
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            OutlinedButton(onClick = { navController.navigate(ProfileEditDestination) }, modifier = Modifier.weight(1f)) { Text("Ubah profil", maxLines = 1) }
+            OutlinedButton(onClick = { navController.navigate(PublicProfileDestination) }, modifier = Modifier.weight(1f), enabled = sonaviaSignedIn) { Text("Profil publik", maxLines = 1) }
         }
 
         ProfileCard {

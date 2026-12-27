@@ -155,3 +155,35 @@ Wajah Sonavia 11 layar Prompt Stitch, mini player, dan bottom navigation tidak t
 Setiap fitur diberi status Direncanakan / Dikerjakan / Ada (kode) / Build lolos / Terverifikasi perangkat / Terhambat. Jangan menaikkan status hanya karena UI atau kode sudah ada.
 
 Setiap fase dianggap selesai hanya jika build lolos dan fiturnya diuji di perangkat.
+
+
+## Audit menu dan fitur yang dibahas — 27 Desember 2026
+
+Status berikut adalah hasil pemeriksaan source pada HEAD bb60b81, bukan klaim uji perangkat. Terjangkau berarti ada pintu navigasi/permukaan sistem yang ditemukan, bukan berarti fitur lengkap.
+
+| Fitur | Status di kode | Terjangkau dari menu/permukaan | Tindakan |
+|---|---|---|---|
+| Pemutar file lokal (SAF/MediaStore) | BELUM ADA jalur pemutaran lokal lengkap | Tidak | Bangun; perlu picker dokumen, URI persist, katalog dan integrasi player. |
+| Editor tag file | BELUM ADA | Tidak | Bangun; perlu izin tulis URI dan dukungan format aman. |
+| Playlist pintar | ADA SEBAGIAN: playlist dinamis bawaan, belum editor aturan | Ya, sebagian lewat Pustaka | Tambah rule builder setelah model aturan dan tes tersedia. |
+| Kurangi yang seperti ini dan reset selera | BELUM DITEMUKAN kontrol preferensi persisten | Tidak | Bangun model preferensi, dampak ranking, dan reset. |
+| Quick Settings pengenal lagu | ADA RecognitionTileService, bukan tile kontrol pemutar | Quick Settings Android | Uji tile, izin mikrofon, dan layanan nyata. |
+| Android Auto | ADA Car App/MediaSession service | Permukaan Android Auto | Uji head unit dan task templates. |
+| Jam Bersama | BELUM ADA antrean bersama/voting terpisah; Listen Together tersedia | Dengarkan Bersama tersedia dari Kamu | Rancang fitur terpisah; jangan samakan dengan sinkronisasi sesi. |
+| Lirik per kata | BELUM ADA sinkronisasi word-by-word | Pemutar/lirik per baris | Bangun parser timestamp kata dan fallback LRC baris. |
+| Equalizer parametrik | BELUM ADA; equalizer 10-band/AutoEq dasar tersedia | Setelan suara/equalizer | Bangun DSP parametrik dan preset per perangkat. |
+| Music Canvas | ADA SEBAGIAN: repository/model tersedia, renderer belum terverifikasi | Tidak ditemukan pintu khusus | Sambungkan setelah sumber/API dan renderer nyata tervalidasi. |
+| Library Time Machine | BELUM ADA | Tidak | Butuh snapshot/versioning library lokal dan retensi. |
+| Wrapped All-Time | ADA SEBAGIAN: YTD/kartu dasar; All-Time belum | Pintu Wrapped/insight untuk fitur dasar | Implementasi agregasi All-Time, periode, dan UI. |
+| Wrapped privasi/sesi privat | ADA SEBAGIAN: toggle tracking dan clear history; sesi privat/pengecualian belum | Pintu Wrapped/insight | Tambah exclusion/private session dan tes persistensi. |
+| Wrapped ekspor/hapus riwayat | ADA SEBAGIAN: poster share dan clear history; ekspor data terstruktur belum | Pintu Wrapped/insight | Tambah ekspor JSON/CSV dan konfirmasi hapus. |
+| Last.fm | ADA kode scrobble/offline queue | Setelan layanan | Uji API key dan akun nyata; jangan masukkan secret ke repo. |
+| ListenBrainz | ADA kode scrobble/offline queue | Setelan layanan | Uji token akun nyata dan deduplikasi. |
+| Sonavia Connect | ADA SEBAGIAN: Login Sync + Library Sync LAN/QR | Setelan/sinkronisasi | Audit keamanan dan uji dua perangkat; bukan sinkron semua data. |
+
+### Audit popup dan ikon
+
+- Tiga popup upstream ReviewDialog, BlogPromoDialog, dan FootgunsStarDialog dihapus dari pemanggilan Home dan file komponennya.
+- Pemeriksaan otomatis CI ditambahkan untuk mencegah pemanggilan ulang string/painter promo upstream dan Res.drawable.mono pada UI umum.
+- Ikon launcher bawaan dan lima alias yang diperiksa memakai adaptive icon/foreground Sonavia. Variasi liquid glass, old school, minimalism light/dark, dan pixel dipertahankan karena foreground-nya aset Sonavia. Audit runtime setelah update tetap perlu perangkat.
+- Drawable lama mono.xml sengaja belum dihapus sampai pemakaian lintas modul/notifikasi dan atribusi dipastikan tidak memerlukan aset tersebut. Small notification icon harus tetap monochrome Sonavia.

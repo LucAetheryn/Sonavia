@@ -405,3 +405,56 @@ Versi kerja: `2.9.7` / versionCode `74` · package `app.sonavia`.
 - Tombol kembali memakai ikon chevron kiri dengan target sentuh IconButton.
 - Verifikasi commit ini: menunggu Debug, jvmTest, Firestore Emulator, foto CI dua tema, dan Rilis uji. Status build sebelumnya tidak dianggap sebagai bukti commit ini.
 - Tidak ada GitHub Release. Package ID tetap `app.sonavia`; fingerprint rilis yang diharapkan tetap `9F:93:07:C2:FB:52:B7:4D:BB:A2:14:7C:86:FB:F7:DC:46:78:A6:E4:4C:F2:EE:AA:E4:8A:61:71:A0:6A:7E:FA`.
+
+
+## Sesi pemilik — audit profil, media, popup, dan menu (27 Desember 2026)
+
+HEAD awal diverifikasi: bb60b81bba0ef2ae96b8cb67a7db7d16165ede4a; package app.sonavia; versi awal 2.9.8 / 75. Workspace lokal tidak memiliki checkout Git; perubahan dibuat melalui Git Data API dengan parent HEAD terverifikasi, tanpa force update. Tidak ada GitHub Release.
+
+### Checklist sesi
+- [x] Verifikasi branch main dan HEAD.
+- [x] Baca docs/PROGRESS.md, docs/FEATURES.md, docs/AKUN.md, docs/design/PERINTAH-PROFIL.md.
+- [x] Audit menu kandidat dan catat status kode/akses di docs/FEATURES.md.
+- [x] Hapus pemicu dan komponen popup upstream dari Home.
+- [x] Tambah tombol eksplisit Ubah profil / Profil publik di tab Kamu; judul editor menjadi Ubah profil.
+- [x] Tambah aturan dan tes Emulator untuk koleksi profileMedia/{uid}.
+- [x] Tambah penghapusan dokumen profileMedia/{uid} pada commit hapus akun.
+- [x] Naikkan versi kerja ke 2.9.9 / versionCode 76.
+- [x] Tambah pemeriksaan CI agar popup/aset promo upstream tidak masuk lagi ke UI umum.
+- [ ] Android Photo Picker + cropper + JPEG compression <=40 KB avatar / <=200 KB cover.
+- [ ] Penyimpanan foto lokal, Base64 Firestore, composable avatar bersama, fallback rusak/offline.
+- [ ] Sampul profil dan sheet pilihan enam cover.
+- [ ] UI Kamu hero cover/avatar, ringkasan dengar aktual, dan foto CI untuk keadaan masuk/keluar.
+- [ ] Audit lengkap semua dialog/notifikasi/Discord/Listen Together untuk drawable lama, alias ikon runtime dan monochrome notifikasi.
+- [ ] Jalankan jvmTest, Firestore Emulator, screenshot dua tema, build Debug dan Rilis uji pada commit final; inspeksi PNG.
+- [ ] Periksa APK package/version/signature dan update-in-place di perangkat.
+
+### Perubahan pada checkpoint ini
+1. Home tidak lagi memanggil atau mengimpor ReviewDialog, BlogPromoDialog, atau FootgunsStarDialog; komponen popup tersebut dihapus dari tree. Banner update/pesan sistem non-promosi dipertahankan.
+2. Tab Kamu memperoleh dua pintu: Ubah profil dan Profil publik. Editor menampilkan judul Ubah profil. Layout hero sampul/foto belum dibuat.
+3. Firestore Rules mengenali profileMedia/{uid}: owner-only write, get publik hanya saat profiles/{uid}.public == true, list ditolak, avatar <=70.000 karakter, cover <=300.000 karakter, updatedAt integer, field ketat.
+4. Emulator tests mencakup baca privat/publik, larangan list, batas avatar/cover, tipe dan field asing. Penghapusan akun menambahkan delete profileMedia/{uid} dalam batch yang sama.
+5. Versi katalog dinaikkan menjadi 2.9.9 / 76. CI Debug menjalankan pemeriksaan sumber popup upstream sebelum build.
+6. Dokumentasi audit fitur dan langkah publikasi ulang aturan diperbarui.
+
+### Status tiap bagian
+| Bagian | Status | Bukti / sisa |
+|---|---|---|
+| 1. Foto profil album | PARSIAL | Aturan Firestore + skenario Emulator ditambahkan; Photo Picker, crop, kompresi, penyimpanan lokal/awan, fallback, dan UI belum dibuat. |
+| 2. Kamu satu halaman | PARSIAL | Tab Kamu tetap root, tombol Ubah profil/Profil publik ditambahkan, editor diganti judul. Hero cover, avatar overlap, layout dan foto CI belum dibuat. |
+| 3. Sampul profil | TERHAMBAT | Belum ada cropper 3:1, enam sampul, penyimpanan lokal/Base64 atau UI. Perlu implementasi Android Photo Picker dan media store internal. |
+| 4. Audit fitur/menu | BUILD LOLOS BELUM DIUJI | Audit source dan tabel ada di FEATURES.md; fitur besar/layanan/perangkat tetap parsial/terhambat, tidak dibuat stub. |
+| 5. Popup/logo lama | PARSIAL | Pemanggilan tiga popup upstream dihapus; pemeriksaan CI ditambahkan; launcher adaptive icon yang diperiksa memakai aset Sonavia. Audit drawable mono/notifikasi/Discord/Listen Together dan screenshot bukti masih perlu. |
+| 6. Tes dan rilis | PARSIAL | VersionName 2.9.9/code76 disiapkan; build final belum dijalankan. Tidak ada klaim APK aman sebelum fingerprint dibandingkan dan CI selesai. |
+
+### Asumsi teknis
+- Karena tidak ada checkout lokal Gradle/Android SDK, GitHub API dipakai untuk perubahan terarah dan CI menjadi validator compile/test. Tidak mengklaim git pull --rebase lokal; parent commit dan expected HEAD diperiksa sebelum update ref.
+- Rules profileMedia disiapkan lebih dahulu, tetapi belum ada client upload atau UI. Ini bukan klaim fitur foto sudah tersedia.
+- Foto publik hanya dapat dibaca saat profil publik; saklar mati membuat media tidak dapat dibaca pengguna lain. Data lokal tidak disentuh oleh penghapusan akun.
+- Drawable mono.xml tidak dihapus tanpa audit referensi penuh karena ikon notifikasi/atribusi harus dipertahankan sebagai bentuk monochrome Sonavia.
+- Tidak menambah Firebase Storage, Cloud Functions, layanan berbayar, secret, token, atau kredensial ke repository.
+
+### Tindakan pemilik setelah commit
+1. Setelah CI rules lulus, salin seluruh firebase/firestore.rules terbaru ke Firebase Console → Firestore Database → Rules → Publish.
+2. Uji build 2.9.9/76 hanya setelah Rilis uji sukses dan sertifikat sama dengan baseline.
+3. Uji perangkat untuk foto/sampul belum dapat dilakukan pada checkpoint ini karena pemilih album/cropper belum tersedia.

@@ -146,6 +146,7 @@ class SonaviaProfileClient {
         val writes = listOf(
             buildJsonObject { put("delete", documentsUrl("users/${session.uid}").removePrefix("https://firestore.googleapis.com/v1/")) },
             buildJsonObject { put("delete", profileName(session.uid)) },
+            buildJsonObject { put("delete", documentsUrl("profileMedia/${session.uid}").removePrefix("https://firestore.googleapis.com/v1/")) },
             buildJsonObject { put("delete", usernameName(username)) },
         )
         commit(reauthenticated, writes)

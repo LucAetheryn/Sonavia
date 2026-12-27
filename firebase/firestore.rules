@@ -2,7 +2,7 @@ rules_version = '2';
 
 // Aturan Firestore Sonavia.
 // users/{uid} tetap khusus cadangan: backup dan updatedAt.
-// Profil publik tidak menyimpan URL gambar atau sampul.
+// Media profil disimpan sebagai Base64 di profileMedia/{uid}; tidak memakai Firebase Storage.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedInAs(uid) { return request.auth != null && request.auth.uid == uid; }
@@ -63,6 +63,21 @@ service cloud.firestore {
       allow get: if signedInAs(uid) || resource.data.public == true;
       allow list: if signedInAs(uid);
       allow create, update: if signedInAs(uid) && validProfile(request.resource.data);
+      allow delete: if signedInAs(uid);
+    }
+    function validProfileMedia(d) {
+      return d.keys().hasOnly(['avatar', 'cover', 'updatedAt'])
+        && d.keys().hasAll(['updatedAt'])
+        && d.updatedAt is int
+        && (!('avatar' in d) || (d.avatar is string && d.avatar.size() <= 70000))
+        && (!('cover' in d) || (d.cover is string && d.cover.size() <= 300000));
+    }
+    match /profileMedia/{uid} {
+      allow get: if signedInAs(uid)
+        || (exists(/databases/$(database)/documents/profiles/$(uid))
+          && get(/databases/$(database)/documents/profiles/$(uid)).data.public == true);
+      allow list: if false;
+      allow create, update: if signedInAs(uid) && validProfileMedia(request.resource.data);
       allow delete: if signedInAs(uid);
     }
     match /usernames/{name} {

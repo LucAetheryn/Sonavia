@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Cegah dialog dan aset promosi upstream
+        run: bash scripts/ci/check-user-facing-brand.sh
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

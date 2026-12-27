@@ -19,7 +19,7 @@ Yang diperlukan aplikasi hanya dua nilai publik: **Web API Key** dan **Project I
 ## 3. Buat database
 1. Menu **Build → Firestore Database → Buat database**.
 2. Pilih lokasi terdekat (mis. `asia-southeast2` Jakarta), mode **produksi**.
-3. Tab **Rules** → tempel seluruh isi terbaru `firebase/firestore.rules` dari repository (menggantikan aturan lama) → **Publikasikan**. Aturan ini mempertahankan `users/{uid}` dan menambahkan `profiles/{uid}` serta `usernames/{username}`.
+3. Tab **Rules** → tempel seluruh isi terbaru `firebase/firestore.rules` dari repository (menggantikan aturan lama) → **Publikasikan**. Aturan ini mempertahankan users/{uid} dan mencakup profiles/{uid}, usernames/{username}, serta profileMedia/{uid}.
 
 ## 4. Ambil dua nilai publik
 1. Ikon roda gigi → **Project settings → General**.
@@ -56,11 +56,11 @@ Data profil disimpan terpisah dari dokumen cadangan:
 
 Profil publik mati secara bawaan. Saat saklar induk mati, aplikasi mengirim public=false dan menghapus semua field snapshot statistik dari dokumen profil. Saat aktif, hanya bagian yang saklarnya dinyalakan yang disimpan. Snapshot diperbarui ketika halaman Profil/Profil Publik dibuka dan ketika saklar berubah, bukan pada setiap putaran lagu. Judul lagu dan nama artis pada snapshot adalah teks dari riwayat lokal 30 hari terakhir; URL gambar/sampul tidak disimpan.
 
-Avatar dibuat lokal dari username dan salah satu dari enam gaya. Tidak ada foto profil yang diunggah. Fitur ini tidak menggunakan Firebase Storage, Cloud Functions, atau layanan berbayar; tetap pada paket Spark.
+Avatar bawaan tetap dibuat lokal dari username dan salah satu dari enam gaya. Aturan profileMedia/{uid} disiapkan untuk foto avatar dan sampul Base64 (avatar maksimal 70.000 karakter, sampul maksimal 300.000 karakter); pemilik dapat membaca/menulis dan pengguna lain membaca hanya saat profil publik. Pemilih album, cropper, penyimpanan berkas lokal, sinkronisasi Base64, dan composable foto bersama BELUM terhubung pada checkpoint ini. Tidak menggunakan Firebase Storage, Cloud Functions, atau layanan berbayar; tetap pada paket Spark.
 
 ### Menghapus akun
 1. Aplikasi meminta kata sandi dan melakukan autentikasi ulang ke Firebase Authentication.
-2. Aplikasi menghapus dokumen users/{uid}, profiles/{uid}, dan usernames/{username} dalam satu commit Firestore.
+2. Aplikasi menghapus dokumen users/{uid}, profiles/{uid}, profileMedia/{uid}, dan usernames/{username} dalam satu commit Firestore.
 3. Aplikasi meminta Firebase Authentication menghapus akun.
 4. Setelah berhasil, sesi akun di perangkat dihapus.
 
@@ -92,3 +92,11 @@ Workflow Debug menjalankan job **Uji aturan Firestore (Emulator)** memakai Fireb
 
 ### Batas paket dan privasi
 Tetap pada Firebase Spark. Tidak menggunakan Firebase Storage, Cloud Functions, layanan berbayar, atau upload foto profil. Avatar dihasilkan lokal dari username dan pilihan gaya. Kata sandi hanya dikirim untuk autentikasi ulang ke Firebase Authentication dan tidak dicatat ke log. Penghapusan akun menghapus dokumen cloud dan akun Auth; data lagu, playlist, unduhan, dan riwayat di perangkat tidak dihapus.
+
+
+### Media profil — perubahan aturan 27 Desember 2026
+
+- profileMedia/{uid} hanya mengizinkan field avatar, cover, updatedAt; avatar string maksimal 70.000 karakter, cover string maksimal 300.000 karakter, updatedAt integer.
+- Pemilik dapat get/create/update/delete. Pengguna lain hanya dapat get ketika profiles/{uid}.public == true; list selalu ditolak.
+- Setelah aturan ini masuk ke main, publikasikan ulang seluruh firebase/firestore.rules melalui Firestore Database → Rules → Publish. Emulator CI bukan publikasi server asli.
+- UI Android Photo Picker/crop, berkas lokal, sinkronisasi Base64, dan fallback gambar belum terimplementasi pada checkpoint ini.

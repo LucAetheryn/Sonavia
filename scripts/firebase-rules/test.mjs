@@ -60,6 +60,22 @@ try {
     });
     await assertFails(batch.commit());
   });
+  await check("profileMedia hanya dapat dibaca pemilik saat privat dan pengguna lain saat publik", async () => {
+    await setDoc(doc(alice, "profileMedia", "alice"), { avatar: "data-avatar", cover: "data-cover", updatedAt: 1796083200000 });
+    await assertSucceeds(getDoc(doc(alice, "profileMedia", "alice")));
+    await assertFails(getDoc(doc(bob, "profileMedia", "alice")));
+    await assertFails(getDocs(collection(alice, "profileMedia")));
+    await updateDoc(doc(alice, "profiles", "alice"), { public: true });
+    await assertSucceeds(getDoc(doc(bob, "profileMedia", "alice")));
+    await updateDoc(doc(alice, "profiles", "alice"), { public: false });
+    await assertFails(getDoc(doc(bob, "profileMedia", "alice")));
+  });
+  await check("profileMedia menolak gambar terlalu besar, tipe salah, dan field asing", async () => {
+    await assertFails(setDoc(doc(alice, "profileMedia", "bad_avatar"), { avatar: "a".repeat(70001), updatedAt: 1796083200000 }));
+    await assertFails(setDoc(doc(alice, "profileMedia", "bad_cover"), { cover: "c".repeat(300001), updatedAt: 1796083200000 }));
+    await assertFails(setDoc(doc(alice, "profileMedia", "bad_type"), { avatar: 12, updatedAt: 1796083200000 }));
+    await assertFails(setDoc(doc(alice, "profileMedia", "bad_field"), { avatar: "x", unknown: true, updatedAt: 1796083200000 }));
+  });
   await check("username menolak format dan field salah, serta tidak dapat diperbarui", async () => {
     await assertFails(setDoc(doc(alice, "usernames", "Bad.Name"), { uid: "alice" }));
     await assertFails(setDoc(doc(alice, "usernames", "valid_name"), { uid: "alice", extra: true }));
@@ -97,11 +113,13 @@ try {
     const batch = writeBatch(alice);
     batch.delete(doc(alice, "users", "alice"));
     batch.delete(doc(alice, "profiles", "alice"));
+    batch.delete(doc(alice, "profileMedia", "alice"));
     batch.delete(doc(alice, "usernames", "alice_new"));
     await assertSucceeds(batch.commit());
     const retry = writeBatch(alice);
     retry.delete(doc(alice, "users", "alice"));
     retry.delete(doc(alice, "profiles", "alice"));
+    retry.delete(doc(alice, "profileMedia", "alice"));
     retry.delete(doc(alice, "usernames", "alice_new"));
     await assertSucceeds(retry.commit());
   });
