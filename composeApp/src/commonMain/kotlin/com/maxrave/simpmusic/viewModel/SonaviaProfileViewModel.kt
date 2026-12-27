@@ -16,6 +16,7 @@ import com.maxrave.simpmusic.data.account.SonaviaSession
 import com.maxrave.simpmusic.data.account.createProfileStatsSnapshot
 import com.maxrave.simpmusic.data.account.usernameDraftStatus
 import com.maxrave.simpmusic.data.account.UsernameDraftStatus
+import com.maxrave.simpmusic.ui.screen.home.analytics.currentListeningStreak
 import com.maxrave.simpmusic.viewModel.base.BaseViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -247,14 +248,8 @@ class SonaviaProfileViewModel(
             val days = analyticsRepository.getListeningYear(year - 1).playsByDay +
                 analyticsRepository.getListeningYear(year).playsByDay
             if (days.isNotEmpty()) {
-                var currentStreak = 0
-                var day = now().date
-                if ((days[day] ?: 0) == 0) day = day.minus(DatePeriod(days = 1))
-                while ((days[day] ?: 0) > 0) {
-                    currentStreak++
-                    day = day.minus(DatePeriod(days = 1))
-                }
-                streak = currentStreak
+                // Gunakan kalkulasi yang sama persis dengan bagian Rangkaian Harian AnalyticsScreen.
+                streak = currentListeningStreak(days, now().date)
             }
         }
         val period = if (show.minutes) analyticsRepository.getPeriodStats(start, end).takeUnless { it.isEmpty } else null
