@@ -44,17 +44,17 @@ data class ProfileStatsSnapshot(
 fun createProfileStatsSnapshot(
     public: Boolean,
     show: ProfileVisibility,
-    streakDays: Int,
-    minutes30d: Int,
-    plays30d: Int,
+    streakDays: Int?,
+    minutes30d: Int?,
+    plays30d: Int?,
     topSongs: List<PublicSong>,
     topArtists: List<String>,
 ): ProfileStatsSnapshot {
     if (!public) return ProfileStatsSnapshot()
     return ProfileStatsSnapshot(
-        streakDays = streakDays.coerceAtLeast(0).takeIf { show.streak },
-        minutes30d = minutes30d.coerceAtLeast(0).takeIf { show.minutes },
-        plays30d = plays30d.coerceAtLeast(0).takeIf { show.minutes },
+        streakDays = streakDays?.coerceAtLeast(0).takeIf { show.streak },
+        minutes30d = minutes30d?.coerceAtLeast(0).takeIf { show.minutes },
+        plays30d = plays30d?.coerceAtLeast(0).takeIf { show.minutes },
         topSongs = topSongs.takeIf { show.topSongs }.orEmpty().take(5),
         topArtists = topArtists.takeIf { show.topArtists }.orEmpty().take(5),
     )
@@ -126,9 +126,9 @@ object SonaviaProfileRules {
         val snapshot = createProfileStatsSnapshot(
             public = profile.public,
             show = profile.show,
-            streakDays = profile.streakDays ?: 0,
-            minutes30d = profile.minutes30d ?: 0,
-            plays30d = profile.plays30d ?: 0,
+            streakDays = profile.streakDays,
+            minutes30d = profile.minutes30d,
+            plays30d = profile.plays30d,
             topSongs = profile.topSongs,
             topArtists = profile.topArtists,
         )

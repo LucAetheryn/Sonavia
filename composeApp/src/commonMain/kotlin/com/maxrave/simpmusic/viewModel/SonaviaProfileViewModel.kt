@@ -230,19 +230,23 @@ class SonaviaProfileViewModel(
         val start = now().date.minus(DatePeriod(days = 29)).atTime(0, 0)
         val end = now().date.atTime(23, 59, 59)
         val show = profile.show
-        var streak = 0
+        var streak: Int? = null
         if (show.streak) {
             val year = now().year
             val days = analyticsRepository.getListeningYear(year - 1).playsByDay +
                 analyticsRepository.getListeningYear(year).playsByDay
-            var day = now().date
-            if ((days[day] ?: 0) == 0) day = day.minus(DatePeriod(days = 1))
-            while ((days[day] ?: 0) > 0) {
-                streak++
-                day = day.minus(DatePeriod(days = 1))
+            if (days.isNotEmpty()) {
+                var currentStreak = 0
+                var day = now().date
+                if ((days[day] ?: 0) == 0) day = day.minus(DatePeriod(days = 1))
+                while ((days[day] ?: 0) > 0) {
+                    currentStreak++
+                    day = day.minus(DatePeriod(days = 1))
+                }
+                streak = currentStreak
             }
         }
-        val period = if (show.minutes) analyticsRepository.getPeriodStats(start, end) else null
+        val period = if (show.minutes) analyticsRepository.getPeriodStats(start, end).takeUnless { it.isEmpty } else null
         val songs = if (show.topSongs) {
             analyticsRepository.queryTopPlayedSongsInRange(start, end).lastOrNull().orEmpty().take(5)
                 .mapNotNull { songRepository.getSongById(it.videoId).lastOrNull() }
@@ -254,8 +258,8 @@ class SonaviaProfileViewModel(
         } else emptyList()
         val snapshot = createProfileStatsSnapshot(
             public = profile.public, show = show, streakDays = streak,
-            minutes30d = ((period?.listenedSeconds ?: 0L) / 60L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
-            plays30d = (period?.plays ?: 0L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
+            minutes30d = period?.let { (it.listenedSeconds / 60L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt() },
+            plays30d = period?.let { it.plays.coerceAtMost(Int.MAX_VALUE.toLong()).toInt() },
             topSongs = songs, topArtists = artists,
         )
         return profile.copy(

@@ -73,6 +73,18 @@ class SonaviaProfileTest {
         assertEquals(5, snapshot.topArtists.size)
     }
 
+    @Test fun snapshotLeavesMissingAnalyticsAsMissing() {
+        val snapshot = createProfileStatsSnapshot(
+            public = true,
+            show = ProfileVisibility(streak = true, minutes = true),
+            streakDays = null, minutes30d = null, plays30d = null,
+            topSongs = emptyList(), topArtists = emptyList(),
+        )
+        assertEquals(null, snapshot.streakDays)
+        assertEquals(null, snapshot.minutes30d)
+        assertEquals(null, snapshot.plays30d)
+    }
+
     @Test fun masterPublicSwitchOffProducesAnEmptySnapshot() {
         val snapshot = createProfileStatsSnapshot(
             public = false,
