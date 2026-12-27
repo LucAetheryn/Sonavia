@@ -468,3 +468,12 @@ HEAD awal diverifikasi: bb60b81bba0ef2ae96b8cb67a7db7d16165ede4a; package app.so
 - Enam desain sampul lokal memakai Canvas dan gradasi hangat. Penghapusan akun membersihkan file sampul dan avatar lokal.
 - Tes JVM ditambah untuk pemilih kualitas/batas 200 KB, updateMask terpisah, dan Base64 rusak. Firestore rules menerima `coverStyle` opsional.
 - Status akhir build, Emulator, screenshot, dan sertifikat APK menunggu Actions commit ini; belum dinyatakan lolos.
+
+
+## Perbaikan tata letak Kamu dan sheet Sampul — 27 Desember 2026
+
+- Sampul halaman Kamu edge-to-edge hingga status bar; avatar overlap setengah tepi bawah dan nama/username berjarak 12 dp.
+- Tombol Ubah profil dan Profil publik sama lebar dengan tinggi minimum 48 dp.
+- Keadaan belum masuk menampilkan judul dan tombol setelah inset status bar tanpa sampul/avatar kosong.
+- Sheet Sampul menampilkan pratinjau 3:1 bersudut 16 dp; palet terang diarahkan ke champagne/ivory/bronze.
+- Backend dan aturan Firestore tidak diubah. jvmTest dan CI visual menjadi validasi commit ini.

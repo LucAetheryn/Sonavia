@@ -88,6 +88,9 @@ fun SonaviaProfileCiPreview(kind: String) {
         ModalBottomSheet(onDismissRequest = {}) {
             Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Sampul", fontFamily = FontFamily.Serif, fontSize = 22.sp)
+                Box(Modifier.fillMaxWidth().height(100.dp).clip(RoundedCornerShape(16.dp))) {
+                    SonaviaGeneratedCover(2, Modifier.fillMaxSize(), 100.dp)
+                }
                 OutlinedButton(onClick = {}) { Text("Pilih dari album") }
                 (0..5).chunked(3).forEach { styles -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     styles.forEach { style -> Box(Modifier.weight(1f)) { SonaviaGeneratedCover(style, Modifier, 56.dp) } }
@@ -100,26 +103,37 @@ fun SonaviaProfileCiPreview(kind: String) {
     }
     if (kind == "profile-kamu-in" || kind == "profile-kamu-cover-photo" || kind == "profile-kamu-out") {
         val signedIn = kind != "profile-kamu-out"
-        Column(Modifier.fillMaxSize().background(colors.background).verticalScroll(rememberScrollState()).padding(20.dp),
+        Column(Modifier.fillMaxSize().background(colors.background).verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(Modifier.fillMaxWidth().height(208.dp)) {
-                SonaviaGeneratedCover(2, Modifier, 160.dp)
-                if (kind == "profile-kamu-cover-photo") Canvas(Modifier.fillMaxWidth().height(160.dp)) {
-                    drawRect(Brush.linearGradient(listOf(colors.primary, colors.tertiary, colors.surfaceContainerHigh)))
-                    repeat(5) { drawLine(colors.onSurface.copy(alpha = .22f), Offset(0f, size.height * (.2f + it * .16f)), Offset(size.width, size.height * (.16f + it * .16f)), 2.dp.toPx()) }
+            if (signedIn) {
+                Box(Modifier.fillMaxWidth().height(208.dp)) {
+                    SonaviaGeneratedCover(2, Modifier.fillMaxWidth().height(160.dp))
+                    if (kind == "profile-kamu-cover-photo") Canvas(Modifier.fillMaxWidth().height(160.dp)) {
+                        drawRect(Brush.linearGradient(listOf(Color(0xFF8B765B), Color(0xFFF1E6D2), Color(0xFF6D5140))))
+                        repeat(5) { drawLine(Color.White.copy(alpha = .28f), Offset(0f, size.height * (.2f + it * .16f)), Offset(size.width, size.height * (.16f + it * .16f)), 2.dp.toPx()) }
+                    }
+                    Column(Modifier.align(Alignment.BottomCenter), horizontalAlignment = Alignment.CenterHorizontally) {
+                        SonaviaGeneratedAvatar(profile.username, profile.displayName, profile.avatarStyle, size = 96.dp)
+                        Spacer(Modifier.height(12.dp))
+                        Text(profile.displayName, color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 25.sp)
+                        Text("@${profile.username}", color = colors.onSurfaceVariant)
+                    }
                 }
-                if (signedIn) Column(Modifier.align(Alignment.BottomCenter), horizontalAlignment = Alignment.CenterHorizontally) {
-                    SonaviaGeneratedAvatar(profile.username, profile.displayName, profile.avatarStyle, size = 96.dp)
-                    Text(profile.displayName, color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 25.sp)
-                    Text("@${profile.username}", color = colors.onSurfaceVariant)
-                } else Text("Masuk atau buat akun", color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 24.sp)
+                Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    PreviewGoldButton("Ubah profil")
+                    PreviewGoldButton("Profil publik")
+                }
+            } else {
+                Spacer(Modifier.height(32.dp))
+                Text("Masuk atau buat akun", color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 24.sp)
+                PreviewGoldButton("Masuk atau buat akun")
             }
-            if (signedIn) { PreviewGoldButton("Ubah profil"); PreviewGoldButton("Profil publik") }
-            else PreviewGoldButton("Masuk atau buat akun")
-            PreviewPanel("JALUR AKTIF") { Text("Mode tamu", color = colors.onSurface) }
-            PreviewPanel("LEVEL PENDENGAR") { Text("Level 1", color = colors.onSurface) }
-            PreviewPanel("RANGKAIAN HARIAN") { Text("Belum cukup data", color = colors.onSurfaceVariant) }
-            PreviewPanel("JALAN PINTAS") { Text("Wrapped & statistik", color = colors.onSurface) }
+            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                PreviewPanel("JALUR AKTIF") { Text("Mode tamu", color = colors.onSurface) }
+                PreviewPanel("LEVEL PENDENGAR") { Text("Level 1", color = colors.onSurface) }
+                PreviewPanel("RANGKAIAN HARIAN") { Text("Belum cukup data", color = colors.onSurfaceVariant) }
+                PreviewPanel("JALAN PINTAS") { Text("Wrapped & statistik", color = colors.onSurface) }
+            }
         }
         return
     }

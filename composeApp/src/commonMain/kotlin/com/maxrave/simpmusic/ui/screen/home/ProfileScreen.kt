@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -101,35 +102,33 @@ fun ProfileScreen(
                 .fillMaxSize()
                 .background(Bg)
                 .verticalScroll(rememberScrollState())
-                .padding(innerPadding)
-                .padding(horizontal = 20.dp, vertical = 12.dp),
+                .padding(bottom = innerPadding.calculateBottomPadding()),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         if (sonaviaSignedIn) {
-            Box(Modifier.fillMaxWidth().height(208.dp)) {
-                SonaviaCover(accountProfile.uid, accountProfile.profile?.coverStyle ?: accountProfile.profile?.avatarStyle ?: 0, 160.dp,
+            Box(Modifier.fillMaxWidth().height(208.dp + innerPadding.calculateTopPadding())) {
+                SonaviaCover(accountProfile.uid, accountProfile.profile?.coverStyle ?: accountProfile.profile?.avatarStyle ?: 0, 160.dp + innerPadding.calculateTopPadding(),
                     modifier = Modifier.align(Alignment.TopCenter), revision = accountProfile.coverRevision)
                 Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     SonaviaAvatar(accountProfile.uid, sonaviaUsername.orEmpty(), sonaviaDisplayName.orEmpty(), accountProfile.profile?.avatarStyle ?: 0, size = 96.dp)
+                    Spacer(Modifier.height(12.dp))
                     Text(sonaviaDisplayName.orEmpty(), color = Ink, fontSize = 26.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     Text("@${sonaviaUsername.orEmpty()}", color = Muted, fontSize = 13.sp)
                 }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedButton(onClick = { navController.navigate(ProfileEditDestination) }, modifier = Modifier.weight(1f)) { Text("Ubah profil", maxLines = 1) }
-                OutlinedButton(onClick = { navController.navigate(PublicProfileDestination) }, modifier = Modifier.weight(1f)) { Text("Profil publik", maxLines = 1) }
+            Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedButton(onClick = { navController.navigate(ProfileEditDestination) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("Ubah profil", maxLines = 1) }
+                OutlinedButton(onClick = { navController.navigate(PublicProfileDestination) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("Profil publik", maxLines = 1) }
             }
         } else {
-            Box(Modifier.fillMaxWidth().height(184.dp)) {
-                SonaviaCover(null, 0, 160.dp, modifier = Modifier.align(Alignment.TopCenter))
-                SonaviaAvatar(null, "", "Pendengar Sonavia", 0, size = 88.dp, modifier = Modifier.align(Alignment.BottomCenter))
-            }
-            Text("Masuk atau buat akun", color = Ink, fontSize = 24.sp, fontFamily = FontFamily.Serif, modifier = Modifier.align(Alignment.CenterHorizontally))
-            Button(onClick = { navController.navigate(AccountDestination) }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
+            Spacer(Modifier.height(innerPadding.calculateTopPadding()))
+            Text("Masuk atau buat akun", color = Ink, fontSize = 24.sp, fontFamily = FontFamily.Serif, modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 24.dp))
+            Button(onClick = { navController.navigate(AccountDestination) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).heightIn(min = 48.dp), colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
                 Text("Masuk atau buat akun", color = colors.onPrimary)
             }
         }
 
+        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         ProfileCard {
             Text("JALUR AKTIF", color = Muted, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
             Spacer(Modifier.height(6.dp))
@@ -223,6 +222,8 @@ fun ProfileScreen(
             }
         }
         Spacer(Modifier.height(24.dp))
+        }
+
     }
 }
 

@@ -28,10 +28,10 @@ fun SonaviaGeneratedCover(style: Int, modifier: Modifier = Modifier, height: Dp 
     val palettes = listOf(
         listOf(Color(0xFF725426), Color(0xFFE2C27C)),
         listOf(Color(0xFF653D2D), Color(0xFFC18A5B)),
-        listOf(Color(0xFF8A7657), Color(0xFFE9D9B8)),
+        listOf(Color(0xFF8B765B), Color(0xFFF1E6D2)),
         listOf(Color(0xFF6F592F), Color(0xFFD8B66B)),
         listOf(Color(0xFF80503B), Color(0xFFD7A36E)),
-        listOf(Color(0xFF807052), Color(0xFFE7D2A5)),
+        listOf(Color(0xFF9A8060), Color(0xFFF5EBDD)),
     )
     val palette = palettes[style.coerceIn(0, 5)]
     Canvas(modifier.fillMaxWidth().height(height)) {

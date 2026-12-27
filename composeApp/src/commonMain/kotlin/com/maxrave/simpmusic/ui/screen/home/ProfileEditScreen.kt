@@ -251,6 +251,9 @@ fun ProfileEditScreen(
         ProfileSheet.COVER -> ModalBottomSheet(onDismissRequest = { sheet = null }) {
             Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Sampul", fontFamily = FontFamily.Serif, fontSize = 22.sp)
+                Box(Modifier.fillMaxWidth().height(100.dp).clip(RoundedCornerShape(16.dp))) {
+                    SonaviaCover(state.uid, coverDraft, 100.dp, modifier = Modifier.fillMaxSize(), revision = state.coverRevision)
+                }
                 OutlinedButton(onClick = { cropForCover = true; photoPicker.launch() }, modifier = Modifier.fillMaxWidth()) { Text("Pilih dari album") }
                 (0..5).chunked(3).forEach { styles ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
