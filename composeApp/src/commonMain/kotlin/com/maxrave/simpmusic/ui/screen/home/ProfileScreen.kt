@@ -23,6 +23,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.maxrave.simpmusic.viewModel.ProfileViewModel
+import com.maxrave.simpmusic.viewModel.SonaviaProfileViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
@@ -64,6 +66,9 @@ fun ProfileScreen(
     val name by viewModel.accountName.collectAsStateWithLifecycle()
     val thumb by viewModel.accountThumbnail.collectAsStateWithLifecycle()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val sonaviaProfileViewModel: SonaviaProfileViewModel = koinViewModel()
+    val accountProfile by sonaviaProfileViewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(accountProfile.email) { if (accountProfile.email != null) sonaviaProfileViewModel.loadExistingProfile() }
     val colors = MaterialTheme.colorScheme
     val Bg = colors.background
     val Card = colors.surfaceContainerLow
@@ -101,11 +106,11 @@ fun ProfileScreen(
             ) {
                 if (signedIn) {
                     val email = name.orEmpty()
-                    val username = SonaviaProfileRules.usernameFromEmail(email)
+                    val username = accountProfile.profile?.username ?: SonaviaProfileRules.usernameFromEmail(email)
                     SonaviaGeneratedAvatar(
                         username = username,
-                        displayName = SonaviaProfileRules.displayNameFromEmail(email),
-                        style = 0,
+                        displayName = accountProfile.profile?.displayName ?: SonaviaProfileRules.displayNameFromEmail(email),
+                        style = accountProfile.profile?.avatarStyle ?: 0,
                         size = 76.dp,
                     )
                 } else {
