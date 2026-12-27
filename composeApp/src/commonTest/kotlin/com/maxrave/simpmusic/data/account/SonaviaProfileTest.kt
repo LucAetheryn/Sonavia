@@ -5,6 +5,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 class SonaviaProfileTest {
     @Test fun usernameValidationEnforcesPatternAndBounds() {
@@ -58,6 +60,15 @@ class SonaviaProfileTest {
         val songs = fields["topSongs"]!!.toString()
         assertTrue(songs.contains("Track 5"))
         assertFalse(songs.contains("Track 6"))
+
+        assertEquals("Lucky", fields["displayName"]?.jsonObject?.get("stringValue")?.jsonPrimitive?.content)
+        assertEquals("lucky", fields["username"]?.jsonObject?.get("stringValue")?.jsonPrimitive?.content)
+        assertEquals("2", fields["avatarStyle"]?.jsonObject?.get("integerValue")?.jsonPrimitive?.content)
+        assertEquals("1", fields["joinedAt"]?.jsonObject?.get("integerValue")?.jsonPrimitive?.content)
+        assertEquals("true", fields["public"]?.jsonObject?.get("booleanValue")?.jsonPrimitive?.content)
+        val showFields = fields["show"]!!.jsonObject["mapValue"]!!.jsonObject["fields"]!!.jsonObject
+        assertEquals("true", showFields["streak"]!!.jsonObject["booleanValue"]!!.jsonPrimitive.content)
+        assertEquals("false", showFields["minutes"]!!.jsonObject["booleanValue"]!!.jsonPrimitive.content)
 
         val privateFields = buildFirestoreProfileFields(profile.copy(public = false))
         assertFalse("streakDays" in privateFields)

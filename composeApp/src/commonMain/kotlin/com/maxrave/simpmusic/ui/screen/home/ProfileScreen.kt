@@ -77,6 +77,11 @@ fun ProfileScreen(
     val Muted = colors.onSurfaceVariant
     val Accent = colors.primary
     val signedIn = name != null
+    val sonaviaSignedIn = accountProfile.email != null
+    val sonaviaDisplayName = accountProfile.profile?.displayName
+        ?: accountProfile.email?.let(SonaviaProfileRules::displayNameFromEmail)
+    val sonaviaUsername = accountProfile.profile?.username
+        ?: accountProfile.email?.let(SonaviaProfileRules::usernameFromEmail)
     val dayLabels = listOf("S", "S", "R", "K", "J", "S", "M")
 
     Column(
@@ -100,16 +105,14 @@ fun ProfileScreen(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier.size(76.dp).clip(CircleShape)
-                    .then(if (signedIn) Modifier.clickable { navController.navigate(ProfileEditDestination) } else Modifier)
+                    .then(if (sonaviaSignedIn) Modifier.clickable { navController.navigate(ProfileEditDestination) } else Modifier)
                     .border(2.dp, Accent, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                if (signedIn) {
-                    val email = name.orEmpty()
-                    val username = accountProfile.profile?.username ?: SonaviaProfileRules.usernameFromEmail(email)
+                if (sonaviaSignedIn) {
                     SonaviaGeneratedAvatar(
-                        username = username,
-                        displayName = accountProfile.profile?.displayName ?: SonaviaProfileRules.displayNameFromEmail(email),
+                        username = sonaviaUsername.orEmpty(),
+                        displayName = sonaviaDisplayName.orEmpty(),
                         style = accountProfile.profile?.avatarStyle ?: 0,
                         size = 76.dp,
                     )
@@ -119,11 +122,14 @@ fun ProfileScreen(
             }
             Spacer(Modifier.width(16.dp))
             Column {
-                Text(name ?: "Pendengar Sonavia", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                 Text(
-                    if (signedIn) "Masuk dengan akun Sonavia" else "Belum masuk. Masuk atau buat akun Sonavia di bawah.",
-                    color = Muted,
-                    fontSize = 12.sp,
+                    if (sonaviaSignedIn) sonaviaDisplayName.orEmpty() else "Pendengar Sonavia",
+                    color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    if (sonaviaSignedIn) "@${sonaviaUsername.orEmpty()}"
+                    else "Belum masuk. Masuk atau buat akun Sonavia di bawah.",
+                    color = Muted, fontSize = 12.sp,
                 )
             }
         }

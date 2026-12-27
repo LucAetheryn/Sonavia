@@ -74,7 +74,7 @@ fun SonaviaGeneratedAvatar(
         }
         Text(
             initials,
-            color = colors.onPrimary,
+            color = colors.onSurface,
             fontFamily = FontFamily.Serif,
             fontWeight = FontWeight.SemiBold,
             fontSize = (size.value * .27f).sp,
