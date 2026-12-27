@@ -48,9 +48,7 @@ fun decodeProfileMediaBase64(value: String, maxBytes: Int = 40000): ByteArray? {
 }
 fun buildProfileMediaFields(avatarBase64: String?, updatedAt: Long): kotlinx.serialization.json.JsonObject =
     kotlinx.serialization.json.buildJsonObject {
-        if (avatarBase64 == null) put("avatar", kotlinx.serialization.json.buildJsonObject {
-            put("nullValue", kotlinx.serialization.json.JsonNull)
-        }) else {
+        if (avatarBase64 != null) {
             require(avatarBase64.length <= 70000) { "Foto terlalu besar. Pilih foto lain." }
             put("avatar", kotlinx.serialization.json.buildJsonObject { put("stringValue", avatarBase64) })
         }

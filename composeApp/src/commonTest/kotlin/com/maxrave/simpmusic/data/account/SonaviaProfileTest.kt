@@ -128,6 +128,7 @@ class SonaviaProfileTest {
     @Test fun firestoreMediaFieldsAreBoundedAndPreserveCoverByOmission() {
         val fields = buildProfileMediaFields("YWJj", 123L)
         assertTrue("avatar" in fields); assertTrue("updatedAt" in fields); assertFalse("cover" in fields)
+        assertFalse("avatar" in buildProfileMediaFields(null, 124L))
         assertEquals("123", fields["updatedAt"]!!.jsonObject["integerValue"]!!.jsonPrimitive.content)
         kotlin.test.assertFails { buildProfileMediaFields("x".repeat(70001), 1L) }
     }
