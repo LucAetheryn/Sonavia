@@ -26,3 +26,23 @@ actual suspend fun persistPickedImage(bytes: ByteArray, fileName: String): Strin
         NSURL.fileURLWithPath(file.toString()).absoluteString
     }.getOrNull()
 }
+
+private fun profileAvatarPath(uid: String) =
+    "${fileDir()}/profile_avatars/profile_avatar_${uid.filter { it.isLetterOrDigit() || it == '-' || it == '_' }.take(128)}.jpg"
+actual fun profileAvatarUri(uid: String): String? = runCatching {
+    val path = profileAvatarPath(uid)
+    path.takeIf { fileSystem().exists(it.toPath()) }?.let { NSURL.fileURLWithPath(it).absoluteString }
+}.getOrNull()
+actual suspend fun persistProfileAvatar(uid: String, bytes: ByteArray): String? = withContext(Dispatchers.IO) {
+    runCatching {
+        require(bytes.isNotEmpty() && bytes.size <= 40000)
+        val path = profileAvatarPath(uid).toPath()
+        fileSystem().createDirectories(path.parent!!)
+        fileSystem().write(path) { write(bytes) }
+        NSURL.fileURLWithPath(path.toString()).absoluteString
+    }.getOrNull()
+}
+actual suspend fun deleteProfileAvatar(uid: String): Boolean = withContext(Dispatchers.IO) {
+    runCatching { val path = profileAvatarPath(uid).toPath(); if (fileSystem().exists(path)) fileSystem().delete(path); true }.getOrDefault(false)
+}
+actual suspend fun createAvatarJpeg(uri: String, zoom: Float, panX: Float, panY: Float): ByteArray? = null

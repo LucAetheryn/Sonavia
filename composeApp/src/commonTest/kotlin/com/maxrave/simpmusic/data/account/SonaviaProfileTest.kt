@@ -113,6 +113,24 @@ class SonaviaProfileTest {
         assertEquals(ProfileStatsSnapshot(), snapshot)
     }
 
+    @Test fun avatarJpegQualityAndLimitsAreEnforced() {
+        assertEquals(70, selectAvatarJpegQuality { q -> when (q) { 90 -> 52000; 80 -> 43000; 70 -> 39000; else -> 10000 } })
+        assertEquals(null, selectAvatarJpegQuality { 45000 })
+        assertTrue(validateAvatarJpeg(ByteArray(40000) { 1 }))
+        assertFalse(validateAvatarJpeg(ByteArray(40001) { 1 }))
+        assertFalse(validateAvatarJpeg(byteArrayOf()))
+    }
+    @Test fun profileMediaBase64RoundTripsAndRejectsCorruption() {
+        val bytes = byteArrayOf(0, 1, 2, 3, -1, 100)
+        assertEquals(bytes.toList(), decodeProfileMediaBase64(encodeProfileMediaBase64(bytes))?.toList())
+        assertEquals(null, decodeProfileMediaBase64("###="))
+    }
+    @Test fun firestoreMediaFieldsAreBoundedAndPreserveCoverByOmission() {
+        val fields = buildProfileMediaFields("YWJj", 123L)
+        assertTrue("avatar" in fields); assertTrue("updatedAt" in fields); assertFalse("cover" in fields)
+        assertEquals("123", fields["updatedAt"]!!.jsonObject["integerValue"]!!.jsonPrimitive.content)
+        kotlin.test.assertFails { buildProfileMediaFields("x".repeat(70001), 1L) }
+    }
     @Test fun joinedMonthUsesIndonesianMonthName() {
         // 1 Desember 2026 00:00 UTC
         assertEquals("Bergabung Desember 2026", SonaviaProfileRules.joinedMonthYear(1796083200000L))

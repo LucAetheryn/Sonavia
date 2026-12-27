@@ -43,6 +43,28 @@ class SonaviaProfileClient {
     private fun commitUrl() =
         "https://firestore.googleapis.com/v1/projects/${SonaviaCloudConfig.PROJECT_ID}/databases/(default)/documents:commit"
 
+    suspend fun putProfileMedia(session: SonaviaSession, avatarBase64: String?) {
+        val fields = buildProfileMediaFields(avatarBase64, kotlin.time.Clock.System.now().toEpochMilliseconds())
+        val response = http.request {
+            method = HttpMethod.Patch
+            url(documentsUrl("profileMedia/${session.uid}") + "?updateMask.fieldPaths=avatar&updateMask.fieldPaths=updatedAt")
+            header(HttpHeaders.Authorization, "Bearer ${session.idToken}")
+            contentType(ContentType.Application.Json)
+            setBody(buildJsonObject { put("fields", fields) }.toString())
+        }
+        parse(response)
+    }
+
+    suspend fun getProfileMedia(session: SonaviaSession): String? {
+        val response = http.request {
+            method = HttpMethod.Get
+            url(documentsUrl("profileMedia/${session.uid}"))
+            header(HttpHeaders.Authorization, "Bearer ${session.idToken}")
+        }
+        if (response.status == HttpStatusCode.NotFound) return null
+        return parse(response)["fields"]?.jsonObject?.get("avatar")?.jsonObject?.get("stringValue")?.jsonPrimitive?.content
+    }
+
     suspend fun getProfile(session: SonaviaSession): SonaviaProfile? {
         val response = http.request {
             method = HttpMethod.Get

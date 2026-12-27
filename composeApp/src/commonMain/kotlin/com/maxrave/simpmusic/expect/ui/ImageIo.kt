@@ -23,3 +23,8 @@ expect suspend fun persistPickedImage(
     bytes: ByteArray,
     fileName: String,
 ): String?
+
+expect suspend fun createAvatarJpeg(uri: String, zoom: Float, panX: Float, panY: Float): ByteArray?
+expect fun profileAvatarUri(uid: String): String?
+expect suspend fun persistProfileAvatar(uid: String, bytes: ByteArray): String?
+expect suspend fun deleteProfileAvatar(uid: String): Boolean
