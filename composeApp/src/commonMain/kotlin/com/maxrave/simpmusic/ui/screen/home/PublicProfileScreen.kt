@@ -54,6 +54,7 @@ import com.maxrave.simpmusic.data.account.ProfileVisibility
 import com.maxrave.simpmusic.data.account.SonaviaProfile
 import com.maxrave.simpmusic.ui.component.PlaceholderArt
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
+import com.maxrave.simpmusic.ui.component.SonaviaAvatar
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.icon.ArrowBackIosNew
 import com.maxrave.simpmusic.ui.component.ShareImageSheet
@@ -104,7 +105,7 @@ fun PublicProfileScreen(
                 Box(Modifier.clip(CircleShape).border(1.dp, colors.primary.copy(alpha = .72f), CircleShape).padding(horizontal = 12.dp, vertical = 6.dp)) {
                     Text("Pratinjau: begini orang lain melihatnya", color = colors.primary, style = MaterialTheme.typography.labelSmall)
                 }
-                SonaviaGeneratedAvatar(profile.username, profile.displayName, profile.avatarStyle, size = 104.dp)
+                SonaviaAvatar(state.uid, profile.username, profile.displayName, profile.avatarStyle, size = 104.dp)
                 Text(profile.displayName, color = colors.onSurface, fontSize = 24.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold)
                 Text("@${profile.username}", color = colors.onSurfaceVariant)
                 Text(com.maxrave.simpmusic.data.account.SonaviaProfileRules.joinedMonthYear(profile.joinedAt), color = colors.onSurfaceVariant, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
@@ -166,7 +167,7 @@ fun PublicProfileScreen(
             onDismiss = { share = false },
             shareText = "@${profile.username} di Sonavia",
             image = { capture ->
-                ProfileShareCard(profile, capture)
+                ProfileShareCard(profile, capture, state.uid)
             },
         )
     }
@@ -198,12 +199,12 @@ private fun PublicProfileToggle(label: String, checked: Boolean, enabled: Boolea
 }
 
 @Composable
-private fun ProfileShareCard(profile: SonaviaProfile, modifier: Modifier = Modifier) {
+private fun ProfileShareCard(profile: SonaviaProfile, modifier: Modifier = Modifier, uid: String? = null) {
     val colors = MaterialTheme.colorScheme
     Column(modifier.width(320.dp).clip(RoundedCornerShape(26.dp)).background(colors.surfaceContainerLow)
         .border(1.dp, colors.primary, RoundedCornerShape(26.dp)).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("SONAVIA", color = colors.primary, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
-        SonaviaGeneratedAvatar(profile.username, profile.displayName, profile.avatarStyle, size = 92.dp)
+        SonaviaAvatar(uid, profile.username, profile.displayName, profile.avatarStyle, size = 92.dp)
         Text(profile.displayName, color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Text("@${profile.username}", color = colors.onSurfaceVariant)
         if (profile.show.streak) Text("Rangkaian: ${profile.streakDays ?: "—"} hari", color = colors.onSurface)

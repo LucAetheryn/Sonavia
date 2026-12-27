@@ -37,6 +37,7 @@ import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileEditDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.PublicProfileDestination
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
+import com.maxrave.simpmusic.ui.component.SonaviaAvatar
 import com.maxrave.simpmusic.data.account.SonaviaProfileRules
 import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherDestination
@@ -117,7 +118,8 @@ fun ProfileScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 if (sonaviaSignedIn) {
-                    SonaviaGeneratedAvatar(
+                    SonaviaAvatar(
+                        uid = accountProfile.uid,
                         username = sonaviaUsername.orEmpty(),
                         displayName = sonaviaDisplayName.orEmpty(),
                         style = accountProfile.profile?.avatarStyle ?: 0,

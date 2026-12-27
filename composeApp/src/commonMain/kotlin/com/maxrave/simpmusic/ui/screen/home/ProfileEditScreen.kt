@@ -59,6 +59,16 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.maxrave.simpmusic.data.account.SonaviaProfileRules
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
+import com.maxrave.simpmusic.ui.component.SonaviaAvatar
+import com.maxrave.simpmusic.expect.ui.photoPickerResult
+import com.maxrave.simpmusic.expect.ui.createAvatarJpeg
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.window.Dialog
+import coil3.compose.AsyncImage
 import com.maxrave.simpmusic.ui.component.SonaviaIcon
 import com.maxrave.simpmusic.ui.component.SonaviaIconData
 import com.maxrave.simpmusic.ui.component.SonaviaIconLayer
@@ -88,6 +98,12 @@ fun ProfileEditScreen(
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
     var confirmSignOut by remember { mutableStateOf(false) }
+    var cropUri by remember { mutableStateOf<String?>(null) }
+    var cropZoom by remember { mutableStateOf(1f) }
+    var cropPanX by remember { mutableStateOf(0f) }
+    var cropPanY by remember { mutableStateOf(0f) }
+    val scope = rememberCoroutineScope()
+    val photoPicker = photoPickerResult { uri -> cropUri = uri; cropZoom = 1f; cropPanX = 0f; cropPanY = 0f }
 
     LaunchedEffect(state.email) { if (state.email != null) viewModel.openProfile() }
     val colors = MaterialTheme.colorScheme
@@ -124,7 +140,7 @@ fun ProfileEditScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                SonaviaGeneratedAvatar(profile.username, profile.displayName, profile.avatarStyle, size = 124.dp)
+                SonaviaAvatar(state.uid, profile.username, profile.displayName, profile.avatarStyle, size = 124.dp)
                 OutlinedButton(onClick = { avatarDraft = profile.avatarStyle; sheet = ProfileSheet.AVATAR }) {
                     Text("Ganti avatar", color = colors.primary)
                 }
@@ -190,10 +206,42 @@ fun ProfileEditScreen(
         )
     }
 
+    cropUri?.let { uri ->
+        Dialog(onDismissRequest = { cropUri = null }) {
+            Column(Modifier.fillMaxWidth().background(colors.surface, RoundedCornerShape(22.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text("Atur foto profil", fontFamily = FontFamily.Serif, fontSize = 22.sp, color = colors.onSurface)
+                Box(Modifier.size(280.dp).clip(CircleShape).border(2.dp, colors.primary, CircleShape).pointerInput(uri) {
+                    detectTransformGestures { _, pan, zoom, _ ->
+                        cropZoom = (cropZoom * zoom).coerceIn(1f, 4f)
+                        cropPanX = (cropPanX + pan.x / size.width * 2f).coerceIn(-1f, 1f)
+                        cropPanY = (cropPanY + pan.y / size.height * 2f).coerceIn(-1f, 1f)
+                    }
+                }, contentAlignment = Alignment.Center) {
+                    AsyncImage(model = uri, contentDescription = "Pratinjau foto", modifier = Modifier.fillMaxSize().graphicsLayer {
+                        scaleX = cropZoom; scaleY = cropZoom
+                        translationX = cropPanX * size.width * .25f; translationY = cropPanY * size.height * .25f
+                    })
+                }
+                Text("Geser dan cubit untuk menyesuaikan foto.", color = colors.onSurfaceVariant)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    OutlinedButton(onClick = { cropUri = null }, modifier = Modifier.weight(1f)) { Text("Batal") }
+                    ProfileGoldButton("Simpan", modifier = Modifier.weight(1f)) {
+                        cropUri = null
+                        scope.launch {
+                            val jpeg = createAvatarJpeg(uri, cropZoom, cropPanX, cropPanY)
+                            if (jpeg == null) viewModel.saveProfileAvatar(byteArrayOf()) else viewModel.saveProfileAvatar(jpeg)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     when (sheet) {
         ProfileSheet.AVATAR -> ModalBottomSheet(onDismissRequest = { sheet = null }) {
             Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                Text("Pilih avatar", fontFamily = FontFamily.Serif, fontSize = 22.sp)
+                Text("Ganti avatar", fontFamily = FontFamily.Serif, fontSize = 22.sp)
+                OutlinedButton(onClick = { photoPicker.launch() }, modifier = Modifier.fillMaxWidth()) { Text("Pilih dari album") }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     (0..2).forEach { style ->
                         Box(Modifier.clip(CircleShape).border(if (avatarDraft == style) 3.dp else 1.dp, if (avatarDraft == style) colors.primary else colors.outlineVariant, CircleShape).clickable { avatarDraft = style }) {
@@ -208,8 +256,9 @@ fun ProfileEditScreen(
                         }
                     }
                 }
+                TextButton(onClick = { viewModel.removeProfileAvatar() }, enabled = !state.busy) { Text("Hapus foto", color = colors.error) }
                 if (state.isError) Text(state.message.orEmpty(), color = colors.error, textAlign = TextAlign.Center)
-                ProfileGoldButton("Simpan", enabled = !state.busy) { viewModel.saveAvatar(avatarDraft) }
+                ProfileGoldButton("Simpan avatar", enabled = !state.busy) { viewModel.saveAvatar(avatarDraft) }
                 Spacer(Modifier.height(12.dp))
             }
         }

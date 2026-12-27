@@ -26,6 +26,7 @@ import androidx.navigation.NavController
 import com.maxrave.simpmusic.ui.component.SettingHubCard
 import com.maxrave.simpmusic.ui.component.SettingHubRow
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
+import com.maxrave.simpmusic.ui.component.SonaviaAvatar
 import com.maxrave.simpmusic.ui.component.SonaviaIcon
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.simpmusic.data.account.SonaviaProfileRules
@@ -59,7 +60,8 @@ fun SonaviaAccountHubCard(
                 Modifier.fillMaxWidth().clickable { navController.navigate(ProfileEditDestination) }.padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SonaviaGeneratedAvatar(
+                SonaviaAvatar(
+                    uid = profileState.uid,
                     username = profile?.username ?: SonaviaProfileRules.usernameFromEmail(profileState.email!!),
                     displayName = profile?.displayName ?: SonaviaProfileRules.displayNameFromEmail(profileState.email!!),
                     style = profile?.avatarStyle ?: 0,

@@ -36,6 +36,8 @@ enum class UsernameAvailability { IDLE, INVALID, CHECKING, AVAILABLE, TAKEN, UNC
 
 data class SonaviaProfileUiState(
     val email: String? = null,
+    val uid: String? = null,
+    val avatarRevision: Long = 0L,
     val profile: SonaviaProfile? = null,
     val loading: Boolean = true,
     val busy: Boolean = false,
@@ -68,7 +70,7 @@ class SonaviaProfileViewModel(
                     _state.value = _state.value.copy(loading = false)
                 } else if (decoded?.uid != session?.uid) {
                     session = decoded
-                    _state.value = SonaviaProfileUiState(email = decoded?.email, loading = false)
+                    _state.value = SonaviaProfileUiState(email = decoded?.email, uid = decoded?.uid, loading = false)
                 }
             }
         }
@@ -87,6 +89,7 @@ class SonaviaProfileViewModel(
             runCatching {
                 val current = freshSession() ?: return@launch
                 val found = client.getProfile(current)
+                syncAvatarFromCloud(current)
                 _state.value = _state.value.copy(profile = found, loading = false)
             }.onFailure(::showError)
         }
@@ -98,6 +101,7 @@ class SonaviaProfileViewModel(
         val current = freshSession() ?: return
         try {
             val found = client.getProfile(current)
+            syncAvatarFromCloud(current)
             val profile = found ?: createInitialProfile(current)
             _state.value = _state.value.copy(profile = profile, usernameDraft = profile.username, loading = false)
             refreshSnapshotIfPublic(profile)
@@ -133,6 +137,54 @@ class SonaviaProfileViewModel(
     }
 
     fun saveDisplayName(value: String) = updateProfile("Nama tampilan disimpan.") { it.copy(displayName = value.trim()) }
+
+    private suspend fun syncAvatarFromCloud(current: SonaviaSession) {
+        val encoded = runCatching { client.getProfileMedia(current) }.getOrNull() ?: return
+        val bytes = com.maxrave.simpmusic.data.account.decodeProfileMediaBase64(encoded) ?: return
+        if (com.maxrave.simpmusic.expect.ui.persistProfileAvatar(current.uid, bytes) != null) {
+            _state.value = _state.value.copy(avatarRevision = _state.value.avatarRevision + 1L)
+        }
+    }
+
+    fun saveProfileAvatar(bytes: ByteArray) {
+        val uid = session?.uid ?: return
+        if (!com.maxrave.simpmusic.data.account.validateAvatarJpeg(bytes)) {
+            _state.value = _state.value.copy(message = "Foto terlalu besar. Pilih foto lain.", isError = true)
+            return
+        }
+        viewModelScope.launch {
+            if (com.maxrave.simpmusic.expect.ui.persistProfileAvatar(uid, bytes) == null) {
+                _state.value = _state.value.copy(message = "Foto gagal disimpan di perangkat.", isError = true)
+                return@launch
+            }
+            _state.value = _state.value.copy(
+                avatarRevision = _state.value.avatarRevision + 1L,
+                message = "Foto tersimpan di perangkat. Sinkron ke awan menunggu.",
+                isError = false,
+            )
+            runCatching {
+                freshSession()?.let {
+                    client.putProfileMedia(it, com.maxrave.simpmusic.data.account.encodeProfileMediaBase64(bytes))
+                }
+            }.onSuccess {
+                _state.value = _state.value.copy(message = "Foto profil disimpan.", isError = false)
+            }
+        }
+    }
+
+    fun removeProfileAvatar() {
+        val uid = session?.uid ?: return
+        viewModelScope.launch {
+            val removed = com.maxrave.simpmusic.expect.ui.deleteProfileAvatar(uid)
+            if (removed) _state.value = _state.value.copy(avatarRevision = _state.value.avatarRevision + 1L)
+            _state.value = _state.value.copy(
+                message = "Foto tersimpan di perangkat. Sinkron ke awan menunggu.",
+                isError = false,
+            )
+            runCatching { freshSession()?.let { client.putProfileMedia(it, null) } }
+                .onSuccess { _state.value = _state.value.copy(message = "Foto dihapus.", isError = false) }
+        }
+    }
 
     fun saveAvatar(style: Int) {
         if (style !in 0..5) return
@@ -196,6 +248,7 @@ class SonaviaProfileViewModel(
             val result = runCatching {
                 val current = freshSession() ?: throw SonaviaAccountException("Masuk lagi untuk melanjutkan.")
                 client.deleteAccount(current, password, profile.username)
+                com.maxrave.simpmusic.expect.ui.deleteProfileAvatar(current.uid)
                 dataStoreManager.putString(SESSION_KEY, "")
                 session = null
             }
