@@ -61,7 +61,9 @@ class SonaviaProfileViewModel(
             dataStoreManager.getString(SESSION_KEY).collect { encoded ->
                 val decoded = encoded?.takeIf { it.isNotBlank() }
                     ?.let { runCatching { json.decodeFromString<SonaviaSession>(it) }.getOrNull() }
-                if (decoded?.uid != session?.uid) {
+                if (decoded == null && session == null) {
+                    _state.value = _state.value.copy(loading = false)
+                } else if (decoded?.uid != session?.uid) {
                     session = decoded
                     _state.value = SonaviaProfileUiState(email = decoded?.email, loading = false)
                 }

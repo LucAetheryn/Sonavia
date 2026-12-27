@@ -22,6 +22,7 @@ import com.maxrave.simpmusic.ui.component.SettingHubCard
 import com.maxrave.simpmusic.ui.component.SettingHubRow
 import com.maxrave.simpmusic.ui.component.SonaviaGeneratedAvatar
 import com.maxrave.simpmusic.ui.component.SonaviaIcons
+import com.maxrave.simpmusic.data.account.SonaviaProfileRules
 import com.maxrave.simpmusic.ui.navigation.destination.home.AccountDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ProfileEditDestination
 import com.maxrave.simpmusic.viewModel.AccountViewModel
@@ -53,14 +54,14 @@ fun SonaviaAccountHubCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 SonaviaGeneratedAvatar(
-                    username = profile?.username ?: profileState.email!!.substringBefore('@'),
-                    displayName = profile?.displayName ?: profileState.email!!.substringBefore('@'),
+                    username = profile?.username ?: SonaviaProfileRules.usernameFromEmail(profileState.email!!),
+                    displayName = profile?.displayName ?: SonaviaProfileRules.displayNameFromEmail(profileState.email!!),
                     style = profile?.avatarStyle ?: 0,
                     size = 44.dp,
                 )
                 Column(Modifier.weight(1f).padding(start = 14.dp)) {
-                    Text(profile?.displayName ?: "Profil Sonavia", color = MaterialTheme.colorScheme.onSurface)
-                    Text(profile?.username?.let { "@$it" } ?: profileState.email.orEmpty(), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                    Text(profile?.displayName ?: SonaviaProfileRules.displayNameFromEmail(profileState.email.orEmpty()), color = MaterialTheme.colorScheme.onSurface)
+                    Text(profile?.username?.let { "@$it" } ?: "@${SonaviaProfileRules.usernameFromEmail(profileState.email.orEmpty())}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                 }
                 Text("›", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 24.sp)
             }
