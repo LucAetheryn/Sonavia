@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -87,7 +88,7 @@ fun SonaviaProfileCiPreview(kind: String) {
     )
     if (kind == "profile-cover-sheet") {
         ModalBottomSheet(onDismissRequest = {}) {
-            Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.fillMaxWidth().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Sampul", fontFamily = FontFamily.Serif, fontSize = 22.sp)
                 Box(Modifier.fillMaxWidth().height(100.dp).clip(RoundedCornerShape(16.dp))) {
                     SonaviaGeneratedCover(2, Modifier.fillMaxSize(), 100.dp)
@@ -315,7 +316,7 @@ fun SonaviaProfileCiPreview(kind: String) {
     }
     when (kind) {
         "profile-avatar", "profile-avatar-sheet" -> ModalBottomSheet(onDismissRequest = {}) {
-            Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.fillMaxWidth().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Ganti avatar", fontFamily = FontFamily.Serif, fontSize = 22.sp)
                 OutlinedButton(onClick = {}) { Text("Pilih dari album") }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(16.dp)) {

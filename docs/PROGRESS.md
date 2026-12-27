@@ -477,3 +477,13 @@ HEAD awal diverifikasi: bb60b81bba0ef2ae96b8cb67a7db7d16165ede4a; package app.so
 - Keadaan belum masuk menampilkan judul dan tombol setelah inset status bar tanpa sampul/avatar kosong.
 - Sheet Sampul menampilkan pratinjau 3:1 bersudut 16 dp; palet terang diarahkan ke champagne/ivory/bronze.
 - Backend dan aturan Firestore tidak diubah. jvmTest dan CI visual menjadi validasi commit ini.
+
+
+## Perbaikan sheet Sampul/Foto profil — 28 Desember 2026
+
+- Sheet Sampul dan Foto profil kini memakai area konten vertikal yang dapat di-scroll serta padding navigation bar. Tombol tindakan berada dalam area scroll yang sama sehingga tetap dapat dijangkau penuh pada layar pendek dan tidak tertutup garis navigasi.
+- Pratinjau Sampul tetap ringkas; pemilih gaya, Hapus sampul, dan Simpan sampul ikut dalam alur scroll. Preview offline CI untuk kedua sheet memakai modifier safe-area/scroll yang sama.
+- Baris Ubah profil dan Profil publik menegaskan pembagian lebar setara melalui weight(1f) + fillMaxWidth() dan tinggi minimum 48 dp.
+- Jarak setelah avatar pada hero Kamu dipertahankan 12 dp; hero memberi ruang overlap avatar sehingga nama tidak menempel pada tepi sampul.
+- Skrip screenshot CI telah mencakup profile-cover-sheet, profile-avatar-sheet, dan profile-kamu-in untuk tema gelap dan terang. Hasil PNG commit ini menunggu job screenshot Debug.
+- Tidak ada perubahan backend, Firestore, atau aturan.

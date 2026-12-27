@@ -117,8 +117,8 @@ fun ProfileScreen(
                 }
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedButton(onClick = { navController.navigate(ProfileEditDestination) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("Ubah profil", maxLines = 1) }
-                OutlinedButton(onClick = { navController.navigate(PublicProfileDestination) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("Profil publik", maxLines = 1) }
+                OutlinedButton(onClick = { navController.navigate(ProfileEditDestination) }, modifier = Modifier.weight(1f).fillMaxWidth().heightIn(min = 48.dp)) { Text("Ubah profil", maxLines = 1) }
+                OutlinedButton(onClick = { navController.navigate(PublicProfileDestination) }, modifier = Modifier.weight(1f).fillMaxWidth().heightIn(min = 48.dp)) { Text("Profil publik", maxLines = 1) }
             }
         } else {
             Spacer(Modifier.height(innerPadding.calculateTopPadding()))

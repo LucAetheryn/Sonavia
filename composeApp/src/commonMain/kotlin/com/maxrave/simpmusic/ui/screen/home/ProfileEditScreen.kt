@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -249,7 +250,7 @@ fun ProfileEditScreen(
 
     when (sheet) {
         ProfileSheet.COVER -> ModalBottomSheet(onDismissRequest = { sheet = null }) {
-            Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(Modifier.fillMaxWidth().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Sampul", fontFamily = FontFamily.Serif, fontSize = 22.sp)
                 Box(Modifier.fillMaxWidth().height(100.dp).clip(RoundedCornerShape(16.dp))) {
                     SonaviaCover(state.uid, coverDraft, 100.dp, modifier = Modifier.fillMaxSize(), revision = state.coverRevision)
@@ -271,7 +272,7 @@ fun ProfileEditScreen(
             }
         }
         ProfileSheet.AVATAR -> ModalBottomSheet(onDismissRequest = { sheet = null }) {
-            Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
+            Column(Modifier.fillMaxWidth().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
                 Text("Ganti avatar", fontFamily = FontFamily.Serif, fontSize = 22.sp)
                 OutlinedButton(onClick = { cropForCover = false; photoPicker.launch() }, modifier = Modifier.fillMaxWidth()) { Text("Pilih dari album") }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
