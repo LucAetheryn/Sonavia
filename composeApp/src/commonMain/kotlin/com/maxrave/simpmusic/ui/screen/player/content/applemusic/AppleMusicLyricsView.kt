@@ -229,7 +229,7 @@ internal fun AppleMusicLyricsView(
                                 )
                             }
                             // One line per fact, not one line joined by a bullet. "Word by word"
-                            // and "Lyrics provided by SimpMusic Lyrics" are two different things,
+                            // and "Lyrics provided by Sonavia Lyrics" are two different things,
                             // and glued together they make a single line long enough to run the
                             // width of the screen.
                             //
@@ -294,7 +294,7 @@ internal fun AppleMusicLyricsView(
                                 AppleMusicFloatingCircleButton(icon = SimpIcons.AvTimer, onClick = onClick)
                             }
                         }
-                        // Only when the lyrics (or the translation) actually came from SimpMusic
+                        // Only when the lyrics (or the translation) actually came from Sonavia
                         // Lyrics — the sole provider that accepts a vote. Classic and M3E have
                         // always gated theirs; this one did not, so it invited a rating on
                         // YouTube/LRCLIB/Spotify lyrics that had nowhere to go.

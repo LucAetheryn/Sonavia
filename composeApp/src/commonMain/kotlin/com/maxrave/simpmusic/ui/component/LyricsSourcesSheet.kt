@@ -244,7 +244,7 @@ fun LyricsSource.label(): String =
         },
     )
 
-/** "SimpMusic Lyrics, LRCLIB, BetterLyrics, +3": the sources that will be asked, for the Settings row. */
+/** "Sonavia Lyrics, LRCLIB, BetterLyrics, +3": the sources that will be asked, for the Settings row. */
 @Composable
 fun List<LyricsSourceSetting>.summary(spotifyLoggedIn: Boolean): String {
     val names = filter { it.enabled && (it.source != LyricsSource.SPOTIFY || spotifyLoggedIn) }.map { it.source.label() }

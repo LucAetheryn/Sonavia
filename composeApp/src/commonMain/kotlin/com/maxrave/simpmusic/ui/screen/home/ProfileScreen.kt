@@ -42,6 +42,7 @@ import com.maxrave.simpmusic.ui.navigation.destination.home.InfoSonaviaDestinati
 import com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.SpotifyLibraryDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.WrappedDestination
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
@@ -223,6 +224,9 @@ fun ProfileScreen(
             }
             ProfileShortcut(SonaviaIcons.Settings, "Setelan", "Pemutaran, tampilan, data, layanan") {
                 navController.navigate(SettingsDestination)
+            }
+            ProfileShortcut(SonaviaIcons.Library, "Wrapped & statistik", "Riwayat dan ringkasan mendengarkan") {
+                navController.navigate(WrappedDestination)
             }
             ProfileShortcut(SonaviaIcons.Note, "Info Sonavia", "Pembuat, lisensi, dan kredit") {
                 navController.navigate(InfoSonaviaDestination)
