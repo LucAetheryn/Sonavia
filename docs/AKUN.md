@@ -68,3 +68,27 @@ Lagu, playlist, unduhan, dan riwayat yang tersimpan lokal tidak dihapus oleh alu
 
 ### Pemeriksaan aturan
 Aturan terbaru harus dipublikasikan ulang secara manual dari firebase/firestore.rules di Firebase Console → Firestore Database → Rules → Publikasikan. Sampai aturan baru dipublikasikan, aplikasi menampilkan pesan ramah: “Aturan basis data belum diperbarui. Coba lagi nanti.” Aturan baru belum dianggap teruji terhadap server asli sebelum pemilik melakukan publikasi dan uji manual.
+
+
+## Model data profil dan uji aturan
+
+Bentuk data profil baru (terpisah dari cadangan):
+- `profiles/{uid}`: `displayName` string 1–40 karakter; `username` string 3–20 karakter (huruf kecil, angka, titik, garis bawah; tidak boleh titik di awal/akhir atau titik berurutan); `avatarStyle` integer 0–5; `joinedAt` integer epoch-milliseconds; `public` boolean (default false); `show` map empat boolean: `streak`, `minutes`, `topSongs`, `topArtists`.
+- Snapshot opsional: `streakDays`, `minutes30d`, `plays30d`, `topSongs` (maksimal lima map teks `title` dan `artist`), dan `topArtists` (maksimal lima string). Field snapshot hanya ditulis saat `public=true` dan saklar bagian terkait aktif. Tidak ada URL gambar/sampul.
+- `usernames/{username}`: hanya satu field `uid` string. Reservasi dan perubahan nama pengguna memakai precondition dan commit atomik.
+- `users/{uid}` tetap hanya untuk `backup` dan `updatedAt`; jangan menambahkan profil ke dokumen cadangan.
+
+### Publikasikan ulang aturan Firestore
+Setelah perubahan kode masuk ke main:
+1. Buka Firebase Console dan pilih project Sonavia.
+2. Buka **Firestore Database → Rules**.
+3. Salin seluruh isi file `firebase/firestore.rules` dari branch `main`, tempel menggantikan aturan lama, lalu tekan **Publish**.
+4. Tunggu aturan aktif, kemudian jalankan checklist akun di perangkat. Jangan mengirim kata sandi atau token kepada siapa pun.
+
+Jika aturan belum dipublikasikan, aplikasi menampilkan “Aturan basis data belum diperbarui. Coba lagi nanti.” Dokumen cadangan tidak berubah.
+
+### Uji Firebase Emulator di CI
+Workflow Debug menjalankan job **Uji aturan Firestore (Emulator)** memakai Firebase CLI dan `@firebase/rules-unit-testing`. Skenario mencakup pemilik vs pengguna lain, profil privat/publik, larangan list username, dua pengguna berebut nama yang sama, rename atomik, batas field/snapshot, akses ditolak, serta retry penghapusan tiga dokumen. Uji Emulator tidak mempublikasikan aturan ke project Firebase asli dan tidak menggantikan uji manual setelah Publish.
+
+### Batas paket dan privasi
+Tetap pada Firebase Spark. Tidak menggunakan Firebase Storage, Cloud Functions, layanan berbayar, atau upload foto profil. Avatar dihasilkan lokal dari username dan pilihan gaya. Kata sandi hanya dikirim untuk autentikasi ulang ke Firebase Authentication dan tidak dicatat ke log. Penghapusan akun menghapus dokumen cloud dan akun Auth; data lagu, playlist, unduhan, dan riwayat di perangkat tidak dihapus.
