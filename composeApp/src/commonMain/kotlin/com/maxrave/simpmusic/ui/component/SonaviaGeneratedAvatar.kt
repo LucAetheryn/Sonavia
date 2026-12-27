@@ -38,9 +38,12 @@ fun SonaviaGeneratedAvatar(
     val colors = MaterialTheme.colorScheme
     val seed = SonaviaProfileRules.avatarSeed(username, style.coerceIn(0, 5))
     val phase = ((seed and 0x7fffffff) % 360) / 360f * (2f * PI.toFloat())
-    val initials = displayName.trim().split(Regex("\\s+")).filter(String::isNotBlank)
-        .take(2).mapNotNull { it.firstOrNull()?.uppercaseChar() }.joinToString("")
-        .ifBlank { username.take(2).uppercase() }
+    val words = displayName.trim().split(Regex("\\s+")).filter(String::isNotBlank)
+    val initials = when {
+        words.size >= 2 -> words.take(2).mapNotNull { it.firstOrNull()?.uppercaseChar() }.joinToString("")
+        words.size == 1 -> words.first().take(2).uppercase()
+        else -> username.take(2).uppercase()
+    }
     Box(
         modifier = modifier.size(size).clip(CircleShape)
             .border(if (style in 0..5) 1.5.dp else 1.dp, colors.primary, CircleShape),

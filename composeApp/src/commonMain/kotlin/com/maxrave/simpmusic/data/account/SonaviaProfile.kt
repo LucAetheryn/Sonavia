@@ -32,6 +32,14 @@ data class ProfileVisibility(
 
 data class PublicSong(val title: String, val artist: String)
 
+enum class UsernameDraftStatus { INVALID, UNCHANGED, NEEDS_AVAILABILITY_CHECK }
+
+fun usernameDraftStatus(value: String, currentUsername: String?): UsernameDraftStatus = when {
+    currentUsername != null && value == currentUsername -> UsernameDraftStatus.UNCHANGED
+    !SonaviaProfileRules.validUsername(value) -> UsernameDraftStatus.INVALID
+    else -> UsernameDraftStatus.NEEDS_AVAILABILITY_CHECK
+}
+
 data class ProfileStatsSnapshot(
     val streakDays: Int? = null,
     val minutes30d: Int? = null,

@@ -14,6 +14,12 @@ class SonaviaProfileTest {
         }
     }
 
+    @Test fun usernameDraftStatusDistinguishesInvalidUnchangedAndCheckable() {
+        assertEquals(UsernameDraftStatus.UNCHANGED, usernameDraftStatus("current_name", "current_name"))
+        assertEquals(UsernameDraftStatus.INVALID, usernameDraftStatus("ab", "current_name"))
+        assertEquals(UsernameDraftStatus.NEEDS_AVAILABILITY_CHECK, usernameDraftStatus("new_name", "current_name"))
+    }
+
     @Test fun displayNameIsTrimmedAndBounded() {
         assertTrue(SonaviaProfileRules.validDisplayName("  Sonavia  "))
         assertFalse(SonaviaProfileRules.validDisplayName("   "))

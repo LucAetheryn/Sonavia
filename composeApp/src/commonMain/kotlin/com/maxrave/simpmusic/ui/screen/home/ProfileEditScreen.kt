@@ -145,10 +145,13 @@ fun ProfileEditScreen(
         }
     }
 
-    LaunchedEffect(state.accountDeleted) {
-        if (state.accountDeleted) {
-            navController.navigate(ProfileDestination) { popUpTo(ProfileEditDestinationRouteId) { inclusive = true } }
-        }
+    if (state.accountDeleted) {
+        AlertDialog(
+            onDismissRequest = { navController.navigate(ProfileDestination) { popUpTo(ProfileEditDestinationRouteId) { inclusive = true } } },
+            title = { Text("Akun dihapus.", fontFamily = FontFamily.Serif) },
+            text = { Text("Lagu dan playlist di perangkat ini tetap ada.") },
+            confirmButton = { TextButton(onClick = { navController.navigate(ProfileDestination) { popUpTo(ProfileEditDestinationRouteId) { inclusive = true } } }) { Text("Kembali ke Kamu") } },
+        )
     }
 
     if (confirmSignOut) {

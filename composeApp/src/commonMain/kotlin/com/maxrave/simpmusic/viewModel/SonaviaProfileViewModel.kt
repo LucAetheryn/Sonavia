@@ -14,6 +14,8 @@ import com.maxrave.simpmusic.data.account.SonaviaProfileClient
 import com.maxrave.simpmusic.data.account.SonaviaProfileRules
 import com.maxrave.simpmusic.data.account.SonaviaSession
 import com.maxrave.simpmusic.data.account.createProfileStatsSnapshot
+import com.maxrave.simpmusic.data.account.usernameDraftStatus
+import com.maxrave.simpmusic.data.account.UsernameDraftStatus
 import com.maxrave.simpmusic.viewModel.base.BaseViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -129,22 +131,21 @@ class SonaviaProfileViewModel(
     }
 
     fun setPublic(enabled: Boolean) {
-        updateProfile(if (enabled) "Statistik profil publik dinyalakan." else "Profil publik dimatikan.") {
+        updateProfile(if (enabled) "Statistik profil publik dinyalakan." else "Profil publik dimatikan.", refreshStats = true) {
             it.copy(public = enabled)
         }
     }
 
-    fun setVisibility(show: ProfileVisibility) = updateProfile("Tampilan profil diperbarui.") { it.copy(show = show) }
+    fun setVisibility(show: ProfileVisibility) = updateProfile("Tampilan profil diperbarui.", refreshStats = true) { it.copy(show = show) }
 
     fun onUsernameDraftChanged(value: String) {
         val draft = value.removePrefix("@").lowercase()
         usernameJob?.cancel()
         val current = _state.value.profile
-        val status = when {
-            current == null -> UsernameAvailability.IDLE
-            draft == current.username -> UsernameAvailability.UNCHANGED
-            !SonaviaProfileRules.validUsername(draft) -> UsernameAvailability.INVALID
-            else -> UsernameAvailability.CHECKING
+        val status = if (current == null) UsernameAvailability.IDLE else when (usernameDraftStatus(draft, current.username)) {
+            UsernameDraftStatus.INVALID -> UsernameAvailability.INVALID
+            UsernameDraftStatus.UNCHANGED -> UsernameAvailability.UNCHANGED
+            UsernameDraftStatus.NEEDS_AVAILABILITY_CHECK -> UsernameAvailability.CHECKING
         }
         _state.value = _state.value.copy(usernameDraft = draft, usernameAvailability = status, message = null)
         if (status != UsernameAvailability.CHECKING) return
@@ -197,7 +198,7 @@ class SonaviaProfileViewModel(
         }
     }
 
-    private fun updateProfile(success: String, transform: (SonaviaProfile) -> SonaviaProfile) {
+    private fun updateProfile(success: String, refreshStats: Boolean = false, transform: (SonaviaProfile) -> SonaviaProfile) {
         if (_state.value.busy) return
         val before = _state.value.profile ?: return
         val after = transform(before)
@@ -205,9 +206,11 @@ class SonaviaProfileViewModel(
         viewModelScope.launch {
             val result = runCatching {
                 val current = freshSession() ?: throw SonaviaAccountException("Masuk lagi untuk melanjutkan.")
-                val candidate = if (after.public) withSnapshot(after) else after.copy(
-                    streakDays = null, minutes30d = null, plays30d = null, topSongs = emptyList(), topArtists = emptyList(),
-                )
+                val candidate = when {
+                    after.public && refreshStats -> withSnapshot(after)
+                    !after.public -> after.copy(streakDays = null, minutes30d = null, plays30d = null, topSongs = emptyList(), topArtists = emptyList())
+                    else -> after
+                }
                 client.saveProfile(current, candidate, previousUsername = before.username)
                 candidate
             }
