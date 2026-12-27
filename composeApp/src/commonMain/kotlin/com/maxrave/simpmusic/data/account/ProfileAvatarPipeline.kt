@@ -4,7 +4,7 @@ import kotlinx.serialization.json.put
 
 private const val ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 fun avatarJpegQualities() = listOf(90, 80, 70, 60, 50, 40)
-fun selectAvatarJpegQuality(sizeAtQuality: (Int) -> Int, maxBytes: Int = 40000): Int? {
+fun selectAvatarJpegQuality(maxBytes: Int = 40000, sizeAtQuality: (Int) -> Int): Int? {
     require(maxBytes > 0)
     return avatarJpegQualities().firstOrNull { sizeAtQuality(it) in 1..maxBytes }
 }
