@@ -19,7 +19,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DatePeriod
@@ -58,10 +58,14 @@ class SonaviaProfileViewModel(
 
     init {
         viewModelScope.launch {
-            val encoded = dataStoreManager.getString(SESSION_KEY).first()
-            session = encoded?.takeIf(String::isNotBlank)
-                ?.let { runCatching { json.decodeFromString<SonaviaSession>(it) }.getOrNull() }
-            _state.value = _state.value.copy(email = session?.email, loading = false)
+            dataStoreManager.getString(SESSION_KEY).collect { encoded ->
+                val decoded = encoded?.takeIf { it.isNotBlank() }
+                    ?.let { runCatching { json.decodeFromString<SonaviaSession>(it) }.getOrNull() }
+                if (decoded?.uid != session?.uid) {
+                    session = decoded
+                    _state.value = SonaviaProfileUiState(email = decoded?.email, loading = false)
+                }
+            }
         }
     }
 
