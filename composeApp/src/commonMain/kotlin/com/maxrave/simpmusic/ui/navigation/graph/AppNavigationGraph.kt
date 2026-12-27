@@ -80,9 +80,9 @@ fun AppNavigationGraph(
         navController,
         startDestination = startDestination,
         // Sonavia: perpindahan layar hanya pudar singkat, tanpa geser atau zoom.
-        enterTransition = { fadeIn(tween(150)) },
+        enterTransition = { fadeIn(tween(120)) },
         exitTransition = { fadeOut(tween(100)) },
-        popEnterTransition = { fadeIn(tween(150)) },
+        popEnterTransition = { fadeIn(tween(120)) },
         popExitTransition = { fadeOut(tween(100)) },
     ) {
         // Bottom bar destinations

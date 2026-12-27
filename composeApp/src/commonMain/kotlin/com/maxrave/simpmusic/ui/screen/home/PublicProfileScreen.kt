@@ -31,7 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -70,7 +70,10 @@ fun PublicProfileScreen(
     LaunchedEffect(state.email) { if (state.email != null) viewModel.openProfile() }
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize().background(colors.background)) {
-        TopAppBar(
+        Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(width = 36.dp, height = 4.dp).clip(CircleShape).background(colors.outlineVariant))
+        }
+        CenterAlignedTopAppBar(
             title = { Text("Profil Publik", fontFamily = FontFamily.Serif, fontSize = 24.sp) },
             navigationIcon = { TextButton(onClick = { navController.navigateUp() }) { Text("‹", fontSize = 28.sp) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background, titleContentColor = colors.onBackground),
@@ -84,11 +87,20 @@ fun PublicProfileScreen(
                 Button(onClick = { navController.navigate(ProfileEditDestination) }, colors = ButtonDefaults.buttonColors(containerColor = colors.primary)) {
                     Text("Buka pengaturan profil", color = LocalContentColor.current)
                 }
+                PublicProfilePanel("YANG TAMPIL") {
+                    Text("Nyalakan statistik di Profil dulu", color = colors.onSurfaceVariant, fontSize = 12.sp)
+                    PublicProfileToggle("Rangkaian harian", false, {}, enabled = false)
+                    PublicProfileToggle("Waktu dengar", false, {}, enabled = false)
+                    PublicProfileToggle("Lagu andalan", false, {}, enabled = false)
+                    PublicProfileToggle("Artis andalan", false, {}, enabled = false)
+                }
             }
         } else {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).windowInsetsPadding(WindowInsets.navigationBars)
                 .padding(horizontal = 20.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text("PRATINJAU: BEGINI ORANG LAIN MELIHATNYA", color = colors.primary, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                Box(Modifier.clip(CircleShape).border(1.dp, colors.primary, CircleShape).padding(horizontal = 14.dp, vertical = 6.dp)) {
+                    Text("Pratinjau: begini orang lain melihatnya", color = colors.primary, fontSize = 10.sp)
+                }
                 SonaviaGeneratedAvatar(profile.username, profile.displayName, profile.avatarStyle, size = 104.dp)
                 Text(profile.displayName, color = colors.onSurface, fontSize = 24.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold)
                 Text("@${profile.username}", color = colors.onSurfaceVariant)
@@ -171,10 +183,10 @@ private fun PublicProfileValue(label: String, value: String) {
 }
 
 @Composable
-private fun PublicProfileToggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun PublicProfileToggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean = true) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface)
-        Switch(checked = checked, onCheckedChange = onChange)
+        Switch(checked = checked, onCheckedChange = onChange, enabled = enabled)
     }
 }
 

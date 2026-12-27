@@ -36,7 +36,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -84,7 +84,7 @@ fun ProfileEditScreen(
     LaunchedEffect(state.email) { if (state.email != null) viewModel.openProfile() }
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize().background(colors.background)) {
-        TopAppBar(
+        CenterAlignedTopAppBar(
             title = { Text("Profil", fontFamily = FontFamily.Serif, fontSize = 25.sp) },
             navigationIcon = { IconButton(onClick = { navController.navigateUp() }) { Text("‹", fontSize = 32.sp) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.background, titleContentColor = colors.onBackground),
@@ -218,6 +218,7 @@ fun ProfileEditScreen(
                             })
                     },
                 )
+                state.message?.let { Text(it, color = colors.error, fontSize = 12.sp) }
                 ProfileGoldButton("Simpan", enabled = state.usernameAvailability == UsernameAvailability.AVAILABLE) {
                     viewModel.saveUsername(); sheet = null
                 }
