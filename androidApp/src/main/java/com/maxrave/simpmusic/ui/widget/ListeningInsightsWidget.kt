@@ -117,11 +117,12 @@ class ListeningInsightsWidget : GlanceAppWidget(), KoinComponent {
                         verticalAlignment = Alignment.Bottom,
                     ) {
                         dailyPlays.forEachIndexed { index, count ->
-                            if (index > 0) Spacer(GlanceModifier.width(5.dp))
-                            val barHeight = 12.dp + (17.dp * (count.toFloat() / maxPlays.toFloat()))
+                            if (index > 0) Spacer(GlanceModifier.width(4.dp))
+                            val barHeight = 10.dp + (20.dp * (count.toFloat() / maxPlays.toFloat()))
+                            // Weighted columns keep all seven bars (and today's orange bar) visible at any widget width.
                             Box(
-                                modifier = GlanceModifier.width(16.dp).height(barHeight)
-                                    .background(ColorProvider(if (index == 6) palette.accent else palette.elevated))
+                                modifier = GlanceModifier.defaultWeight().height(barHeight)
+                                    .background(ColorProvider(if (index == 6) palette.accent else palette.chartBar))
                                     .cornerRadius(4.dp),
                             ) {}
                         }
@@ -138,11 +139,16 @@ class ListeningInsightsWidget : GlanceAppWidget(), KoinComponent {
                                 modifier = GlanceModifier.size(32.dp).cornerRadius(8.dp),
                             )
                         } else {
-                            Image(
-                                provider = ImageProvider(R.drawable.holder),
-                                contentDescription = "Sampul lagu",
-                                modifier = GlanceModifier.size(32.dp).cornerRadius(8.dp),
-                            )
+                            Box(
+                                modifier = GlanceModifier.size(32.dp).background(ColorProvider(palette.elevated)).cornerRadius(8.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Image(
+                                    provider = ImageProvider(R.drawable.sonavia_logo_transparent),
+                                    contentDescription = "Sampul lagu",
+                                    modifier = GlanceModifier.size(20.dp),
+                                )
+                            }
                         }
                         Column(modifier = GlanceModifier.defaultWeight().padding(start = 8.dp)) {
                             Text("Baru ditemukan", style = TextStyle(color = ColorProvider(palette.secondaryText), fontSize = 10.sp))

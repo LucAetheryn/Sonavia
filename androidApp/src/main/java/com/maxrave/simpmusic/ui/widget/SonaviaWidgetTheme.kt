@@ -11,6 +11,7 @@ data class SonaviaWidgetPalette(
     val primaryText: Color,
     val secondaryText: Color,
     val accent: Color,
+    val chartBar: Color = Color(0xFF34464F),
 )
 
 object SonaviaWidgetTheme {
@@ -34,6 +35,7 @@ object SonaviaWidgetTheme {
         primaryText = Color(0xFF162229),
         secondaryText = Color(0xFF50636D),
         accent = Color(0xFFE4502A),
+        chartBar = Color(0xFFD3DADF),
     )
 
     /** Select from the host's current system appearance; no independent app theme override. */
