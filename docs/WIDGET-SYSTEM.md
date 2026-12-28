@@ -65,3 +65,12 @@ Each provider must define a truthful static preview layout, not reuse another wi
 - Menampilkan dua baris pada tinggi widget ringkas atau hingga empat baris pada ukuran lebih tinggi. Menekan lagu memulai playback melalui player aplikasi.
 - Preview picker terpisah; tidak menggunakan lagu contoh sebagai data runtime.
 - Perlu diuji pada launcher dan ukuran sel nyata; CI belum memverifikasi interaksi RemoteViews.
+
+
+### Recently Played — 4×2
+
+- Provider `Sonavia Baru diputar` menampilkan tiga event pemutaran terakhir dari `SongRepository.getRecentlyPlayedTracks(3)`: sampul, judul, artis, dan waktu. Baris pertama diberi label “Baru saja”; keadaan kosong menampilkan “Belum ada riwayat putar”.
+- Mengetuk baris mengambil `SongEntity` lokal berdasarkan `videoId`, mengubahnya menjadi `Track`, lalu menyerahkannya ke player melalui `SharedViewModel.loadMediaItemFromTrack`.
+- Sampul hanya dibaca dari memory/disk cache Coil yang sudah ada. Kebijakan network dinonaktifkan untuk widget ini; bila cache belum berisi gambar, tile memakai placeholder lokal dan tidak mengunduh gambar.
+- Provider memakai `SonaviaWidgetTheme`, target picker 4×2, preview statis privat, dan `updatePeriodMillis=0`.
+- Update dipicu saat judul/artis lagu yang sedang diputar berubah. Tidak ada timer atau polling per detik. Uji ukuran, cold-start playback, cache sampul, dan launcher fisik tetap diperlukan.

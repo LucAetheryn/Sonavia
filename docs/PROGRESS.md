@@ -487,3 +487,12 @@ HEAD awal diverifikasi: bb60b81bba0ef2ae96b8cb67a7db7d16165ede4a; package app.so
 - Jarak setelah avatar pada hero Kamu dipertahankan 12 dp; hero memberi ruang overlap avatar sehingga nama tidak menempel pada tepi sampul.
 - Skrip screenshot CI telah mencakup profile-cover-sheet, profile-avatar-sheet, dan profile-kamu-in untuk tema gelap dan terang. Hasil PNG commit ini menunggu job screenshot Debug.
 - Tidak ada perubahan backend, Firestore, atau aturan.
+
+
+## Widget Sonavia — PUSH 3: Baru diputar (28 Desember 2026)
+
+- Ditambahkan provider Glance `RecentlyPlayedWidget` berukuran target 4×2, receiver, metadata XML, preview picker statis, string label/deskripsi, dan registrasi manifest.
+- Isi memakai tiga entri lokal dari `SongRepository.getRecentlyPlayedTracks(3)`. Setiap baris menampilkan sampul (hanya dari cache Coil yang sudah tersedia; tanpa permintaan jaringan), judul, artis, dan waktu; item pertama menampilkan “Baru saja”.
+- Ketuk baris mengambil entitas lagu lokal berdasarkan video ID dan memulai playback lewat `SharedViewModel.loadMediaItemFromTrack(song.toTrack(), Config.SONG_CLICK)`.
+- Keadaan kosong: “Belum ada riwayat putar”. Palet mengikuti `SonaviaWidgetTheme`. Provider tidak menjadwalkan update periodik; pemicu update mengikuti perubahan judul/artis lagu aktif.
+- Dokumentasi katalog widget diperbarui. Verifikasi kompilasi, JVM tests, Firestore, screenshot, dan build APK harus dicatat setelah workflow Debug dan Rilis uji commit ini selesai; interaksi widget/launcher nyata tetap perlu diuji di perangkat.
