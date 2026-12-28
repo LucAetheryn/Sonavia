@@ -7,6 +7,7 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -42,6 +43,12 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import coil3.SingletonImageLoader
+import coil3.request.CachePolicy
+import coil3.request.ImageRequest
+import coil3.request.SuccessResult
+import coil3.request.allowHardware
+import coil3.toBitmap
 import com.maxrave.domain.data.entities.LocalPlaylistEntity
 import com.maxrave.domain.repository.LocalPlaylistRepository
 import com.maxrave.domain.utils.FilterState
@@ -116,7 +123,7 @@ class PlaylistsWidget : GlanceAppWidget(), KoinComponent {
 
                 if (items.isEmpty()) {
                     Box(
-                        modifier = GlanceModifier.fillMaxWidth().defaultWeight()
+                        modifier = GlanceModifier.fillMaxWidth().height(80.dp)
                             .clickable(actionStartActivity<MainActivity>()),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -242,4 +249,24 @@ private fun Context.openLocalPlaylist(playlistId: Long) {
         MainActivity::class.java,
     ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     startActivity(intent)
+}
+
+/** Decodes a cover for the widget; null when there is no URL or the fetch fails. */
+internal suspend fun Context.loadBitmap(
+    url: String?,
+    cacheKey: String,
+    sizePx: Int? = null,
+): Bitmap? {
+    if (url.isNullOrBlank()) return null
+    val request =
+        ImageRequest
+            .Builder(this)
+            .data(url)
+            .diskCachePolicy(CachePolicy.ENABLED)
+            .diskCacheKey(cacheKey)
+            .allowHardware(false)
+            // Decode at draw size: every bitmap is copied into RemoteViews, which caps ~20 MB per update.
+            .apply { if (sizePx != null) size(sizePx, sizePx) }
+            .build()
+    return (SingletonImageLoader.get(this).execute(request) as? SuccessResult)?.image?.toBitmap()
 }
