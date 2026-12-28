@@ -169,7 +169,7 @@ private fun PlaylistTile(
             .padding(6.dp),
     ) {
         Image(
-            provider = ImageProvider(item.cover ?: R.drawable.sonavia_logo_transparent),
+            provider = item.cover?.let { ImageProvider(it) } ?: ImageProvider(R.drawable.sonavia_logo_transparent),
             contentDescription = "Sampul playlist ${item.playlist.title}",
             contentScale = ContentScale.Crop,
             modifier = GlanceModifier
