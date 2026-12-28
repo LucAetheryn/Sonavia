@@ -74,3 +74,11 @@ Each provider must define a truthful static preview layout, not reuse another wi
 - Sampul hanya dibaca dari memory/disk cache Coil yang sudah ada. Kebijakan network dinonaktifkan untuk widget ini; bila cache belum berisi gambar, tile memakai placeholder lokal dan tidak mengunduh gambar.
 - Provider memakai `SonaviaWidgetTheme`, target picker 4×2, preview statis privat, dan `updatePeriodMillis=0`.
 - Update dipicu saat judul/artis lagu yang sedang diputar berubah. Tidak ada timer atau polling per detik. Uji ukuran, cold-start playback, cache sampul, dan launcher fisik tetap diperlukan.
+
+
+### B2a — penyempurnaan tiga widget baru
+
+- **Lirik 4×2:** hanya header LIRIK / SINKRON, tiga baris lirik di area tengah, batang aksen vertikal pada baris aktif, dan progres baca-saja yang mengisi ruang tersedia hingga blok waktu. Judul lagu dan artis tidak ditampilkan.
+- **Kontrol cepat 2×1:** header Kontrol cepat dan nama route audio aktif (fallback Speaker perangkat), dengan tombol putar/jeda, berikutnya, dan pemilih keluaran audio sistem. Setiap target tombol berukuran 48×48 dp. Provider Pemutar Ringkas lama tetap terpisah dan tidak diubah.
+- **Baru diputar 4×2:** waktu relatif hari ini (<2 menit Baru saja; berikutnya N mnt lalu; setelahnya HH:mm), baris yang tersedia ditata dari atas, dan petunjuk mengisi riwayat hanya muncul bila kurang dari tiga lagu. Keadaan kosong tetap Belum ada riwayat putar.
+- Font sistem tetap digunakan. Enam provider widget lama tidak diubah.

@@ -218,6 +218,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ui.widget.OutputPickerActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <!-- Selectable app icons (Settings > App icon): exactly one alias is enabled and it is the launcher
              entry; the app switches them with PackageManager.setComponentEnabledSetting. These names can
              never change after a release, or an installed copy is left pointing at a component that is gone.

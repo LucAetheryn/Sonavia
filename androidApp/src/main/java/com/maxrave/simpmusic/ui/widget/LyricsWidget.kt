@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.LocalSize
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.cornerRadius
@@ -39,7 +40,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.core.qualifier.named
 
-/** 4x2 lyric surface; line selection follows the player's real timestamped timeline. */
+/** 4x2 lyric surface; only the active timestamped line is emphasized. */
 class LyricsWidget : GlanceAppWidget(), KoinComponent {
     override val sizeMode: SizeMode = SizeMode.Exact
 
@@ -69,18 +70,19 @@ class LyricsWidget : GlanceAppWidget(), KoinComponent {
                     if (lines.isEmpty() || !synced || timeline.current < 0L) {
                         0
                     } else {
-                        lines.indexOfLast { (it.startTimeMs.toLongOrNull() ?: Long.MAX_VALUE) <= timeline.current }.coerceAtLeast(0)
+                        lines.indexOfLast {
+                            (it.startTimeMs.toLongOrNull() ?: Long.MAX_VALUE) <= timeline.current
+                        }.coerceAtLeast(0)
                     }
                 Triple(screen.nowPlayingTitle, lines.size, index)
-            }
-                .distinctUntilChanged()
-                .collectLatest { updateWidget(context) }
+            }.distinctUntilChanged().collectLatest { updateWidget(context) }
         }
 
         provideContent {
             GlanceTheme {
                 val screen by sharedViewModel.nowPlayingScreenData.collectAsState()
                 val timeline by sharedViewModel.timeline.collectAsState()
+                val widgetSize = LocalSize.current
                 val darkMode =
                     (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
                         Configuration.UI_MODE_NIGHT_YES
@@ -105,11 +107,13 @@ class LyricsWidget : GlanceAppWidget(), KoinComponent {
                 val activeLine = lines.getOrNull(currentIndex)?.words.orEmpty()
                 val nextLine = lines.getOrNull(currentIndex + 1)?.words.orEmpty()
                 val progress =
-                    if (timeline.total > 0L) {
+                    (if (timeline.total > 0L) {
                         timeline.current.coerceIn(0L, timeline.total).toFloat() / timeline.total
                     } else {
                         0f
-                    }
+                    }).coerceIn(0f, 1f)
+                val progressTrackWidth =
+                    (widgetSize.width - 32.dp - 8.dp - 84.dp).coerceAtLeast(1.dp)
 
                 Column(
                     modifier =
@@ -118,7 +122,6 @@ class LyricsWidget : GlanceAppWidget(), KoinComponent {
                             .background(ColorProvider(palette.surface))
                             .cornerRadius(24.dp)
                             .padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Row(
                         modifier = GlanceModifier.fillMaxWidth(),
@@ -126,91 +129,85 @@ class LyricsWidget : GlanceAppWidget(), KoinComponent {
                     ) {
                         Text(
                             text = "LIRIK",
-                            style =
-                                TextStyle(
-                                    color = ColorProvider(palette.secondaryText),
-                                    fontSize = 9.sp,
-                                    fontWeight = FontWeight.Bold,
-                                ),
+                            style = TextStyle(
+                                color = ColorProvider(palette.secondaryText),
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold,
+                            ),
                         )
                         Spacer(GlanceModifier.defaultWeight())
                         if (isSynced) {
                             Text(
                                 text = "● SINKRON",
-                                style =
-                                    TextStyle(
-                                        color = ColorProvider(palette.accent),
-                                        fontSize = 9.sp,
-                                        fontWeight = FontWeight.Bold,
-                                    ),
+                                style = TextStyle(
+                                    color = ColorProvider(palette.accent),
+                                    fontSize = 9.sp,
+                                    fontWeight = FontWeight.Bold,
+                                ),
                             )
                         }
                     }
-                    Text(
-                        text = screen.nowPlayingTitle.ifBlank { "Belum ada yang diputar" },
-                        maxLines = 1,
-                        style =
-                            TextStyle(
-                                color = ColorProvider(palette.primaryText),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                    )
-                    Text(
-                        text = screen.artistName.ifBlank { " " },
-                        maxLines = 1,
-                        style =
-                            TextStyle(
-                                color = ColorProvider(palette.secondaryText),
-                                fontSize = 9.sp,
-                            ),
-                    )
-                    Spacer(GlanceModifier.height(7.dp))
+
+                    Spacer(GlanceModifier.defaultWeight())
                     if (lines.isNotEmpty()) {
-                        if (previousLine.isNotBlank()) {
+                        Column(
+                            modifier = GlanceModifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
                             Text(
-                                text = previousLine,
+                                text = previousLine.ifBlank { " " },
                                 maxLines = 1,
-                                style =
-                                    TextStyle(
-                                        color = ColorProvider(palette.secondaryText),
-                                        fontSize = 10.sp,
-                                    ),
-                            )
-                        }
-                        Text(
-                            text = activeLine.ifBlank { "…" },
-                            maxLines = 2,
-                            style =
-                                TextStyle(
-                                    color = ColorProvider(palette.primaryText),
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.Bold,
+                                style = TextStyle(
+                                    color = ColorProvider(palette.secondaryText),
+                                    fontSize = 10.sp,
                                 ),
-                        )
-                        if (nextLine.isNotBlank()) {
-                            Text(
-                                text = nextLine,
-                                maxLines = 1,
-                                style =
-                                    TextStyle(
-                                        color = ColorProvider(palette.secondaryText),
-                                        fontSize = 10.sp,
+                            )
+                            Row(
+                                modifier = GlanceModifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Box(
+                                    modifier = GlanceModifier.width(3.dp).height(24.dp)
+                                        .background(ColorProvider(palette.accent))
+                                        .cornerRadius(2.dp),
+                                ) {}
+                                Spacer(GlanceModifier.width(9.dp))
+                                Text(
+                                    text = activeLine.ifBlank { "…" },
+                                    maxLines = 2,
+                                    style = TextStyle(
+                                        color = ColorProvider(palette.primaryText),
+                                        fontSize = 15.sp,
+                                        fontWeight = FontWeight.Bold,
                                     ),
+                                )
+                            }
+                            Text(
+                                text = nextLine.ifBlank { " " },
+                                maxLines = 1,
+                                style = TextStyle(
+                                    color = ColorProvider(palette.secondaryText),
+                                    fontSize = 10.sp,
+                                ),
                             )
                         }
                     } else {
-                        Text(
-                            text = if (hasTrack) "Lirik belum tersedia" else "Belum ada yang diputar",
-                            maxLines = 2,
-                            style =
-                                TextStyle(
+                        Column(
+                            modifier = GlanceModifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = if (hasTrack) "Lirik belum tersedia" else "Belum ada yang diputar",
+                                maxLines = 2,
+                                style = TextStyle(
                                     color = ColorProvider(palette.secondaryText),
                                     fontSize = 13.sp,
                                 ),
-                        )
+                            )
+                        }
                     }
                     Spacer(GlanceModifier.defaultWeight())
+
                     Row(
                         modifier = GlanceModifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -218,7 +215,8 @@ class LyricsWidget : GlanceAppWidget(), KoinComponent {
                         Box(
                             modifier =
                                 GlanceModifier
-                                    .width(140.dp)
+                                    .fillMaxWidth()
+                                    .defaultWeight()
                                     .height(3.dp)
                                     .background(ColorProvider(palette.border))
                                     .cornerRadius(2.dp),
@@ -226,20 +224,19 @@ class LyricsWidget : GlanceAppWidget(), KoinComponent {
                             Box(
                                 modifier =
                                     GlanceModifier
-                                        .width((140f * progress).dp)
+                                        .width(progressTrackWidth * progress)
                                         .height(3.dp)
                                         .background(ColorProvider(palette.accent))
                                         .cornerRadius(2.dp),
                             ) {}
                         }
-                        Spacer(GlanceModifier.defaultWeight())
+                        Spacer(GlanceModifier.width(8.dp))
                         Text(
                             text = "${timeline.current.coerceAtLeast(0L).asClock()} / ${timeline.total.coerceAtLeast(0L).asClock()}",
-                            style =
-                                TextStyle(
-                                    color = ColorProvider(palette.secondaryText),
-                                    fontSize = 8.sp,
-                                ),
+                            style = TextStyle(
+                                color = ColorProvider(palette.secondaryText),
+                                fontSize = 8.sp,
+                            ),
                         )
                     }
                 }

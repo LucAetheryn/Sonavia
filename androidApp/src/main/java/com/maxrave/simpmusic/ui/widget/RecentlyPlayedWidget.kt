@@ -2,6 +2,7 @@ package com.maxrave.simpmusic.ui.widget
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.content.res.Configuration
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -12,9 +13,9 @@ import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
-import androidx.glance.action.clickable
 import androidx.glance.Image
 import androidx.glance.ImageProvider
+import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.SizeMode
@@ -55,9 +56,15 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toLocalDateTime
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.core.qualifier.named
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.minutes
 
 /** Three most recent local playback events; artwork is read from Coil's cache only. */
 class RecentlyPlayedWidget : GlanceAppWidget(), KoinComponent {
@@ -114,9 +121,12 @@ class RecentlyPlayedWidget : GlanceAppWidget(), KoinComponent {
                 }
 
                 val palette = SonaviaWidgetTheme.forSystemDarkMode(
-                    (context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
-                        android.content.res.Configuration.UI_MODE_NIGHT_YES,
+                    (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                        Configuration.UI_MODE_NIGHT_YES,
                 )
+                val timeZone = TimeZone.currentSystemDefault()
+                val now = Clock.System.now()
+                val localNow = now.toLocalDateTime(timeZone)
 
                 Column(
                     modifier =
@@ -148,7 +158,6 @@ class RecentlyPlayedWidget : GlanceAppWidget(), KoinComponent {
                             ),
                         )
                     }
-                    Spacer(GlanceModifier.height(4.dp))
 
                     if (recentTracks.isEmpty()) {
                         Column(
@@ -165,12 +174,12 @@ class RecentlyPlayedWidget : GlanceAppWidget(), KoinComponent {
                             )
                         }
                     } else {
-                        recentTracks.forEachIndexed { index, track ->
+                        recentTracks.forEach { track ->
                             Row(
                                 modifier =
                                     GlanceModifier
                                         .fillMaxWidth()
-                                        .height(48.dp)
+                                        .height(44.dp)
                                         .clickable {
                                             serviceScope.launch {
                                                 songRepository.getSongById(track.videoId)
@@ -191,14 +200,14 @@ class RecentlyPlayedWidget : GlanceAppWidget(), KoinComponent {
                                         provider = ImageProvider(bitmap),
                                         contentDescription = "Sampul ${track.title}",
                                         contentScale = ContentScale.Crop,
-                                        modifier = GlanceModifier.size(40.dp).cornerRadius(7.dp),
+                                        modifier = GlanceModifier.size(36.dp).cornerRadius(7.dp),
                                     )
                                 } else {
                                     Image(
                                         provider = ImageProvider(R.drawable.holder),
                                         contentDescription = "Sampul ${track.title}",
                                         contentScale = ContentScale.Crop,
-                                        modifier = GlanceModifier.size(40.dp).cornerRadius(7.dp),
+                                        modifier = GlanceModifier.size(36.dp).cornerRadius(7.dp),
                                     )
                                 }
                                 Column(
@@ -225,13 +234,24 @@ class RecentlyPlayedWidget : GlanceAppWidget(), KoinComponent {
                                 }
                                 Spacer(GlanceModifier.width(6.dp))
                                 Text(
-                                    text = track.timeLabel(index),
+                                    text = track.timeLabel(now, localNow, timeZone),
                                     style = TextStyle(
                                         color = ColorProvider(palette.secondaryText),
                                         fontSize = 8.sp,
                                     ),
                                 )
                             }
+                        }
+                        if (recentTracks.size < 3) {
+                            Text(
+                                text = "Putar lagu lain untuk mengisi riwayat",
+                                maxLines = 1,
+                                modifier = GlanceModifier.padding(top = 2.dp),
+                                style = TextStyle(
+                                    color = ColorProvider(palette.secondaryText),
+                                    fontSize = 8.sp,
+                                ),
+                            )
                         }
                     }
                 }
@@ -240,9 +260,18 @@ class RecentlyPlayedWidget : GlanceAppWidget(), KoinComponent {
     }
 }
 
-private fun RecentlyPlayedTrack.timeLabel(index: Int): String =
-    if (index == 0) {
-        "Baru saja"
-    } else {
-        "${playedAt.hour.toString().padStart(2, '0')}:${playedAt.minute.toString().padStart(2, '0')}"
+private fun RecentlyPlayedTrack.timeLabel(
+    now: kotlin.time.Instant,
+    localNow: LocalDateTime,
+    timeZone: TimeZone,
+): String {
+    if (playedAt.date != localNow.date) {
+        return "%02d:%02d".format(playedAt.hour, playedAt.minute)
     }
+    val elapsed = now - playedAt.toInstant(timeZone)
+    return when {
+        elapsed < 2.minutes -> "Baru saja"
+        elapsed < 60.minutes -> "${elapsed.inWholeMinutes.coerceAtLeast(2)} mnt lalu"
+        else -> "%02d:%02d".format(playedAt.hour, playedAt.minute)
+    }
+}
