@@ -82,3 +82,12 @@ Each provider must define a truthful static preview layout, not reuse another wi
 - **Kontrol cepat 2×1:** header Kontrol cepat dan nama route audio aktif (fallback Speaker perangkat), dengan tombol putar/jeda, berikutnya, dan pemilih keluaran audio sistem. Setiap target tombol berukuran 48×48 dp. Provider Pemutar Ringkas lama tetap terpisah dan tidak diubah.
 - **Baru diputar 4×2:** waktu relatif hari ini (<2 menit Baru saja; berikutnya N mnt lalu; setelahnya HH:mm), baris yang tersedia ditata dari atas, dan petunjuk mengisi riwayat hanya muncul bila kurang dari tiga lagu. Keadaan kosong tetap Belum ada riwayat putar.
 - Font sistem tetap digunakan. Enam provider widget lama tidak diubah.
+
+
+### PUSH A — komponen bersama dan player 2×1 / 4×1
+
+- Komponen reusable berada di `SonaviaWidgetComponents.kt`: kartu surface bergaris 1dp bersudut 24dp, header ikon vektor, kontrol putar/jeda 36dp dalam target sentuh 48dp, pemilih keluaran audio elevated 34dp, serta progres baca-saja 3dp dengan waktu di bawahnya.
+- Pemutar ringkas 2×1 memakai sampul 33dp, judul/artis, indikator “Diputar”, tombol putar/jeda dan berikutnya. Kontrol cepat 2×1 menampilkan route audio aktif dengan fallback “Speaker perangkat”, dan tiga kontrol dengan target 48dp.
+- Playback 4×1 memakai sampul 64dp, teks 16/12sp, kontrol sebelumnya/putar/berikutnya, serta progres dari snapshot timeline aktual. Widget tidak menjadwalkan tick per detik dan request artwork menonaktifkan akses jaringan.
+- Preview 2×1 dan 4×1 memiliki layout masing-masing serta previewImage fallback untuk launcher lama; warna preview menggunakan resource terang dan values-night gelap.
+- Validasi CI dan uji launcher fisik dicatat terpisah dari implementasi; preview XML tidak dianggap bukti visual launcher.

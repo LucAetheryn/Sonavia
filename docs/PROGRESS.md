@@ -496,3 +496,12 @@ HEAD awal diverifikasi: bb60b81bba0ef2ae96b8cb67a7db7d16165ede4a; package app.so
 - Ketuk baris mengambil entitas lagu lokal berdasarkan video ID dan memulai playback lewat `SharedViewModel.loadMediaItemFromTrack(song.toTrack(), Config.SONG_CLICK)`.
 - Keadaan kosong: “Belum ada riwayat putar”. Palet mengikuti `SonaviaWidgetTheme`. Provider tidak menjadwalkan update periodik; pemicu update mengikuti perubahan judul/artis lagu aktif.
 - Dokumentasi katalog widget diperbarui. Verifikasi kompilasi, JVM tests, Firestore, screenshot, dan build APK harus dicatat setelah workflow Debug dan Rilis uji commit ini selesai; interaksi widget/launcher nyata tetap perlu diuji di perangkat.
+
+
+## 28 Desember 2026 — Widget PUSH A (player 2×1/4×1)
+
+- Main ditarik dari HEAD `6378163` (perbaikan FontWeight Glance oleh pemilik). Implementasi komponen bersama, ikon vektor, Pemutar ringkas, Kontrol cepat, Playback 4×1, metadata picker, previewLayout, previewImage fallback, serta resource warna terang/gelap dimasukkan pada checkpoint `ed8c002`.
+- Pemutar ringkas menampilkan thumbnail 33dp, judul 13sp, artis 11sp, label Diputar, kontrol play/pause 36dp dan next. Kontrol cepat menampilkan nama output aktif/fallback Speaker perangkat serta 3 kontrol 48dp. Playback memakai artwork 64dp, judul 16sp, artis 12sp, kontrol transport, progress snapshot dan waktu.
+- Artwork untuk tiga widget ini dibaca dari cache Coil tanpa request jaringan. Playback progress adalah snapshot timeline saat widget di-update; tidak ada polling/tick per detik.
+- Preview static menggunakan data ilustrasi hanya pada XML preview, bukan data runtime. values memakai Porselen; values-night memakai Grafit.
+- Build, jvmTest, dan pemeriksaan CI pada commit final harus dibaca dari workflow yang SHA-nya sama dengan HEAD; belum dianggap lolos sebelum status run selesai.

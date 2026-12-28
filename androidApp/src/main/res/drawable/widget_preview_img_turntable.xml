@@ -1,54 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fallback preview for launchers that use previewImage instead of previewLayout. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#FF100E0B" />
-            <corners android:radius="16dp" />
-            <stroke android:width="1dp" android:color="#554C5B65" />
-            <size android:width="280dp" android:height="72dp" />
+            <solid android:color="@color/sonavia_widget_surface" />
+            <corners android:radius="24dp" />
+            <stroke android:width="1dp" android:color="@color/sonavia_widget_border" />
+            <size android:width="372dp" android:height="88dp" />
         </shape>
     </item>
-    <item
-        android:width="48dp"
-        android:height="48dp"
-        android:left="8dp"
-        android:gravity="center_vertical|left">
+    <item android:width="64dp" android:height="64dp" android:left="12dp" android:gravity="center_vertical|left">
         <shape android:shape="rectangle">
-            <solid android:color="#33323A" />
-            <corners android:radius="8dp" />
+            <solid android:color="@color/sonavia_widget_elevated" />
+            <corners android:radius="10dp" />
         </shape>
     </item>
-    <item
-        android:width="82dp"
-        android:height="5dp"
-        android:left="66dp"
-        android:top="25dp"
-        android:gravity="top|left">
-        <shape android:shape="rectangle">
-            <solid android:color="#B3E8EEF1" />
-            <corners android:radius="3dp" />
-        </shape>
+    <item android:width="105dp" android:height="6dp" android:left="88dp" android:top="25dp" android:gravity="top|left">
+        <shape android:shape="rectangle"><solid android:color="@color/sonavia_widget_primary" /><corners android:radius="3dp" /></shape>
     </item>
-    <item
-        android:width="58dp"
-        android:height="4dp"
-        android:left="66dp"
-        android:top="37dp"
-        android:gravity="top|left">
-        <shape android:shape="rectangle">
-            <solid android:color="#668FA0AA" />
-            <corners android:radius="3dp" />
-        </shape>
+    <item android:width="70dp" android:height="4dp" android:left="88dp" android:top="37dp" android:gravity="top|left">
+        <shape android:shape="rectangle"><solid android:color="@color/sonavia_widget_secondary" /><corners android:radius="3dp" /></shape>
     </item>
-    <item
-        android:width="78dp"
-        android:height="26dp"
-        android:right="8dp"
-        android:gravity="center_vertical|right">
-        <shape android:shape="rectangle">
-            <solid android:color="#33283038" />
-            <corners android:radius="13dp" />
-        </shape>
+    <item android:width="36dp" android:height="36dp" android:right="76dp" android:gravity="center_vertical|right">
+        <shape android:shape="oval"><solid android:color="@color/sonavia_widget_accent" /></shape>
+    </item>
+    <item android:width="18dp" android:height="18dp" android:right="85dp" android:gravity="center_vertical|right">
+        <bitmap android:src="@drawable/rounded_play_arrow_24" android:tint="@color/sonavia_widget_canvas" />
     </item>
 </layer-list>

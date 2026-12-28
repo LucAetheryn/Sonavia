@@ -8,8 +8,9 @@ import androidx.glance.ColorFilter
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
-import androidx.glance.background
+import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
+import androidx.glance.background
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
@@ -27,35 +28,26 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 
-/**
- * Reusable building blocks for Sonavia's Android Glance widgets.
- *
- * The outer 1dp border layer is deliberately separate from the surface layer: this keeps
- * the 24dp silhouette and border visible on both Graphite and Porcelain without changing
- * the application's champagne-gold palette.
- */
 @Composable
 fun SonaviaWidgetCard(
     palette: SonaviaWidgetPalette,
     modifier: GlanceModifier = GlanceModifier,
+    contentPadding: Dp = 14.dp,
+    contentPaddingVertical: Dp = contentPadding,
     content: @Composable () -> Unit,
 ) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
+        modifier = modifier.fillMaxSize()
             .background(ColorProvider(palette.border))
             .cornerRadius(24.dp)
             .padding(1.dp),
     ) {
         Column(
-            modifier = GlanceModifier
-                .fillMaxSize()
+            modifier = GlanceModifier.fillMaxSize()
                 .background(ColorProvider(palette.surface))
                 .cornerRadius(23.dp)
-                .padding(14.dp),
-        ) {
-            content()
-        }
+                .padding(horizontal = contentPadding, vertical = contentPaddingVertical),
+        ) { content() }
     }
 }
 
@@ -65,6 +57,7 @@ fun SonaviaWidgetHeader(
     icon: Int,
     palette: SonaviaWidgetPalette,
     trailing: String? = null,
+    titleSize: Float = 15f,
 ) {
     Row(
         modifier = GlanceModifier.fillMaxWidth(),
@@ -82,7 +75,7 @@ fun SonaviaWidgetHeader(
             maxLines = 1,
             style = TextStyle(
                 color = ColorProvider(palette.primaryText),
-                fontSize = 15.sp,
+                fontSize = titleSize.sp,
                 fontWeight = FontWeight.Medium,
             ),
         )
@@ -101,7 +94,6 @@ fun SonaviaWidgetHeader(
     }
 }
 
-/** 36dp orange play/pause disc; its 48dp parent is the actual touch target. */
 @Composable
 fun SonaviaWidgetPlayPause(
     isPlaying: Boolean,
@@ -110,15 +102,11 @@ fun SonaviaWidgetPlayPause(
     onClick: () -> Unit,
 ) {
     Box(
-        modifier = GlanceModifier
-            .size(48.dp)
-            .clickable(onClick)
-            .padding(6.dp),
+        modifier = GlanceModifier.size(48.dp).clickable(onClick).padding(6.dp),
         contentAlignment = Alignment.Center,
     ) {
         Box(
-            modifier = GlanceModifier
-                .size(36.dp)
+            modifier = GlanceModifier.size(36.dp)
                 .background(ColorProvider(palette.accent))
                 .cornerRadius(18.dp),
             contentAlignment = Alignment.Center,
@@ -136,22 +124,16 @@ fun SonaviaWidgetPlayPause(
     }
 }
 
-/** 34dp elevated output disc inside a 48dp accessible touch target. */
 @Composable
 fun SonaviaWidgetOutputButton(
     palette: SonaviaWidgetPalette,
-    onClick: () -> Unit,
 ) {
     Box(
-        modifier = GlanceModifier
-            .size(48.dp)
-            .clickable(onClick)
-            .padding(7.dp),
+        modifier = GlanceModifier.size(48.dp).clickable(actionStartActivity<OutputPickerActivity>()).padding(7.dp),
         contentAlignment = Alignment.Center,
     ) {
         Box(
-            modifier = GlanceModifier
-                .size(34.dp)
+            modifier = GlanceModifier.size(34.dp)
                 .background(ColorProvider(palette.elevated))
                 .cornerRadius(17.dp),
             contentAlignment = Alignment.Center,
@@ -166,7 +148,6 @@ fun SonaviaWidgetOutputButton(
     }
 }
 
-/** Read-only playback progress with elapsed and duration labels underneath. */
 @Composable
 fun SonaviaWidgetProgress(
     progress: Float,
@@ -177,20 +158,14 @@ fun SonaviaWidgetProgress(
 ) {
     Column(modifier = GlanceModifier.fillMaxWidth()) {
         Box(
-            modifier = GlanceModifier
-                .fillMaxWidth()
-                .height(3.dp)
-                .background(ColorProvider(palette.border))
-                .cornerRadius(2.dp),
+            modifier = GlanceModifier.fillMaxWidth().height(3.dp)
+                .background(ColorProvider(palette.border)).cornerRadius(2.dp),
         ) {
             val fraction = progress.coerceIn(0f, 1f)
             if (fraction > 0f) {
                 Box(
-                    modifier = GlanceModifier
-                        .width(progressWidth * fraction)
-                        .height(3.dp)
-                        .background(ColorProvider(palette.accent))
-                        .cornerRadius(2.dp),
+                    modifier = GlanceModifier.width(progressWidth * fraction).height(3.dp)
+                        .background(ColorProvider(palette.accent)).cornerRadius(2.dp),
                 ) {}
             }
         }
@@ -198,15 +173,9 @@ fun SonaviaWidgetProgress(
             modifier = GlanceModifier.fillMaxWidth().padding(top = 3.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = elapsed,
-                style = TextStyle(color = ColorProvider(palette.secondaryText), fontSize = 10.sp),
-            )
+            Text(elapsed, style = TextStyle(color = ColorProvider(palette.secondaryText), fontSize = 10.sp))
             Spacer(GlanceModifier.defaultWeight())
-            Text(
-                text = duration,
-                style = TextStyle(color = ColorProvider(palette.secondaryText), fontSize = 10.sp),
-            )
+            Text(duration, style = TextStyle(color = ColorProvider(palette.secondaryText), fontSize = 10.sp))
         }
     }
 }
