@@ -83,7 +83,7 @@ fun SonaviaWidgetHeader(
             style = TextStyle(
                 color = ColorProvider(palette.primaryText),
                 fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
             ),
         )
         if (trailing != null) {
