@@ -18,6 +18,8 @@ import com.maxrave.data.radio.withoutBlocked
 import com.maxrave.domain.data.entities.QueueEntity
 import com.maxrave.domain.data.entities.DownloadState
 import com.maxrave.domain.data.entities.SongEntity
+import com.maxrave.domain.data.model.RecentlyPlayedTrack
+import com.maxrave.domain.data.model.mapRecentlyPlayedTracks
 import com.maxrave.domain.data.entities.SongInfoEntity
 import com.maxrave.domain.data.entities.analytics.query.SongPlaySample
 import com.maxrave.domain.data.model.browse.album.Track
@@ -115,6 +117,14 @@ internal class SongRepositoryImpl(
             val byId = songs.associateBy { it.videoId }
             emit(listVideoId.mapNotNull { byId[it] })
         }.flowOn(Dispatchers.IO)
+
+    override suspend fun getRecentlyPlayedTracks(limit: Int): List<RecentlyPlayedTrack> = withContext(Dispatchers.IO) {
+        require(limit >= 0) { "limit must not be negative" }
+        if (limit == 0) return@withContext emptyList()
+        val events = localDataSource.getPlaybackEventsByOffset(offset = 0, limit = limit)
+        val songs = localDataSource.getSongByListVideoIdFull(events.map { it.videoId }.distinct())
+        mapRecentlyPlayedTracks(events, songs)
+    }
 
     override fun getDownloadedSongs(): Flow<List<SongEntity>?> =
         flow {

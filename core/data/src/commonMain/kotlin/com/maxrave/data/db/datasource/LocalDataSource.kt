@@ -175,6 +175,8 @@ internal class LocalDataSource(
 
     suspend fun getSong(videoId: String) = databaseDao.getSong(videoId)
 
+    suspend fun getPlaybackEventsByOffset(offset: Int, limit: Int) = databaseDao.getPlaybackEventsByOffset(offset, limit)
+
     suspend fun getSongPlaysSince(from: LocalDateTime) = databaseDao.getSongPlaysSince(from)
 
     suspend fun getSongsByCategory(category: String) = databaseDao.getSongsByCategory(category)
