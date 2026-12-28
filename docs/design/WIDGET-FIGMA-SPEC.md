@@ -41,3 +41,28 @@ Kiri: sampul 64dp sudut 10dp (dari kiri, tengah vertikal). Kanan sampul, atas: j
 
 ## Fallback
 Sampul kosong: ikon bar sinyal pada latar elevated. Tanpa data: pesan Indonesia yang jelas. Tema mengikuti mode sistem (gelap = Grafit, terang = Porselen).
+
+---
+# KOREKSI: ukuran terukur dari render 2x (akurat ±1dp). Bila bertentangan dengan angka di atas, PAKAI BAGIAN INI.
+
+Semua kartu: tinggi 88dp (1 baris) / 188dp (2 baris), lebar 180dp / 372dp, sudut 24dp, garis tepi 1dp, padding isi 12-14dp (4x1: 12dp; 4x2: 14dp; Favorit/Wawasan: 16dp).
+
+## Ukuran huruf (sp) — Inter-like; di Android pakai font sistem
+- Judul lagu: 2x1 = 13 semibold; 4x1 = 16 semibold; baris Favorit/Playlist = 13 semibold; baris Baru diputar = 14 semibold; pil Album = 13 semibold.
+- Artis/sekunder: 11-12 (2x1 = 11; 4x1 = 12; Favorit = 11; Baru diputar = 12; Album = 11).
+- Judul header kartu ("Favorit", "Wawasan", "Koleksi playlist", "Lirik", "Baru diputar", "Kontrol cepat"): 15 semibold (Kontrol cepat 2x1: 14).
+- Label kapital (SINKRON, HARI INI, 3 PLAYLIST): 10 bold, jarak huruf ±1sp, sekunder.
+- Waktu/label kecil: 10; waktu baris riwayat 12.
+- Wawasan: angka "128" 30 bold; "menit" 13 sekunder (sebaris, rata baseline); "Didengar minggu ini" 11 sekunder; "Baru ditemukan" 10 sekunder; "Judul · Artis" 13 semibold.
+- Lirik: baris sebelum/sesudah 13 sekunder; baris aktif 17 semibold oranye; baris "Judul · Artis" 12 sekunder.
+
+## Per widget
+**Pemutar ringkas 180x88:** thumbnail 33dp (sudut 8dp) di kiri atas; judul+artis di kanan thumbnail (jarak 12dp); baris bawah: ikon bar sinyal oranye 12dp + "Diputar" 12sp sekunder di kiri; lingkaran oranye putar/jeda 36dp dan glyph berikutnya 14dp di kanan (jarak antar-kontrol ±12dp).
+**Kontrol cepat 180x88:** header: "Kontrol cepat" kiri, nama keluaran kanan (11sp sekunder). Kontrol: lingkaran oranye 36dp (kiri), glyph berikutnya 14dp (tengah), lingkaran elevated 34dp berisi ikon headphone 16dp (kanan); tersebar merata dengan padding 14dp.
+**Playback 372x88:** sampul 64dp sudut 10dp (padding kiri 12dp), teks mulai 12dp di kanan sampul. Judul 16sp + artis 12sp di kiri-atas; kontrol di kanan-atas: sebelumnya (glyph 16dp), lingkaran oranye 36dp, berikutnya, jarak ±14dp. Bilah progres 3dp tinggi dari tepi teks sampai 12dp sebelum tepi kanan; waktu 10sp di bawah bilah.
+**Album Artwork 180x188:** sampul penuh, sudut 24dp. Pil: inset 8dp kiri/kanan/bawah, tinggi 46dp, sudut 16dp, latar elevated ±85% opak; di dalamnya ikon bar sinyal oranye 12dp (padding kiri 12dp), judul 13sp + artis 11sp (jarak ikon-teks 10dp).
+**Favorit 180x188:** header (hati oranye 14dp + judul 15sp) di y=16dp; tiga baris dengan jarak antar-baris (pitch) 48dp: thumbnail 34dp sudut 8dp, teks 10dp di kanan thumbnail.
+**Wawasan 180x188:** header sama. Angka+menit di bawah header. Grafik 7 batang: lebar 16dp, jarak 5dp, tinggi dp = [12, 24, 16, 29, 21, 29(oranye, hari ini), 19], sudut 4dp, baseline sama, warna batang = elevated lebih terang (#34464F gelap / #D9E0E4 terang), batang hari ini oranye. Bawah: thumbnail 32dp sudut 8dp + dua baris teks.
+**Koleksi playlist 372x188:** header di y=16dp. Tiga petak (lebar ±109dp, tinggi ±132dp, jarak 8dp, latar elevated sudut 12dp); di tiap petak: sampul 97x77dp sudut 8dp (inset 6dp), nama 13sp semibold di bawah sampul, "N lagu" 11sp sekunder. Padding kartu 14dp.
+**Lirik 372x188:** header di y=14dp; "Judul · Artis" 12sp di bawahnya (jarak 6dp); baris sebelumnya 13sp; kotak sorot tinggi 36dp, sudut 8dp, latar elevated, padding horizontal 10dp, batang aksen 3x17dp sudut 2dp di kiri, jarak batang-teks 10dp; baris berikutnya 13sp; bilah progres 3dp tinggi penuh lebar isi; waktu 10sp di bawahnya.
+**Baru diputar 372x188:** header; tiga baris dengan pitch 48dp: thumbnail 34dp sudut 8dp, teks 10dp di kanan thumbnail; waktu di kanan, rata kanan, tengah vertikal baris, 12sp sekunder.
