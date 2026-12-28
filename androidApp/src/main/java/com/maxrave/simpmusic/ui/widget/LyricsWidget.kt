@@ -33,6 +33,7 @@ import com.maxrave.simpmusic.viewModel.SharedViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -42,15 +43,37 @@ import org.koin.core.qualifier.named
 class LyricsWidget : GlanceAppWidget(), KoinComponent {
     override val sizeMode: SizeMode = SizeMode.Exact
 
+    private suspend fun updateWidget(context: Context) {
+        val manager = androidx.glance.appwidget.GlanceAppWidgetManager(context)
+        manager.getGlanceIds(this@LyricsWidget.javaClass).forEach { glanceId ->
+            this@LyricsWidget.update(context, glanceId)
+        }
+    }
+
     private val sharedViewModel by inject<SharedViewModel>()
     private val serviceScope by inject<CoroutineScope>(named(Config.SERVICE_SCOPE))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         serviceScope.launch {
+            // Rebuild only when the track, its lyrics or the active line changes (never per tick).
             combine(
                 sharedViewModel.nowPlayingScreenData,
                 sharedViewModel.timeline,
-            ) { screen, timeline -> screen to timeline }
+            ) { screen, timeline ->
+                val payload = screen.lyricsData?.lyrics
+                val lines = payload?.lines.orEmpty()
+                val synced =
+                    payload?.syncType.equals("LINE_SYNCED", ignoreCase = true) ||
+                        payload?.syncType.equals("SYLLABLE_SYNCED", ignoreCase = true)
+                val index =
+                    if (lines.isEmpty() || !synced || timeline.current < 0L) {
+                        0
+                    } else {
+                        lines.indexOfLast { (it.startTimeMs.toLongOrNull() ?: Long.MAX_VALUE) <= timeline.current }.coerceAtLeast(0)
+                    }
+                Triple(screen.nowPlayingTitle, lines.size, index)
+            }
+                .distinctUntilChanged()
                 .collectLatest { updateWidget(context) }
         }
 
@@ -62,7 +85,7 @@ class LyricsWidget : GlanceAppWidget(), KoinComponent {
                     (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
                         Configuration.UI_MODE_NIGHT_YES
                 val palette = SonaviaWidgetTheme.forSystemDarkMode(darkMode)
-                val lyricPayload = screen.lyricsData?.lyrics?.lyrics
+                val lyricPayload = screen.lyricsData?.lyrics
                 val lines = lyricPayload?.lines.orEmpty()
                 val hasTrack = screen.nowPlayingTitle.isNotBlank()
                 val isSynced =

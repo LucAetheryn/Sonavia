@@ -48,6 +48,13 @@ import org.koin.core.qualifier.named
 class QuickControlsWidget : GlanceAppWidget(), KoinComponent {
     override val sizeMode: SizeMode = SizeMode.Exact
 
+    private suspend fun updateWidget(context: Context) {
+        val manager = androidx.glance.appwidget.GlanceAppWidgetManager(context)
+        manager.getGlanceIds(this@QuickControlsWidget.javaClass).forEach { glanceId ->
+            this@QuickControlsWidget.update(context, glanceId)
+        }
+    }
+
     private val sharedViewModel by inject<SharedViewModel>()
     private val serviceScope by inject<CoroutineScope>(named(Config.SERVICE_SCOPE))
 
