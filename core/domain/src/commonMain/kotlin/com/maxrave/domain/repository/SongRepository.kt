@@ -17,6 +17,8 @@ import kotlinx.datetime.LocalDateTime
 import com.maxrave.domain.data.entities.PendingDownloadEntity
 
 interface SongRepository {
+    suspend fun getRecentlyPlayedTracks(limit: Int): List<RecentlyPlayedTrack>
+
     fun getAllSongs(limit: Int): Flow<List<SongEntity>>
 
     suspend fun setInLibrary(
