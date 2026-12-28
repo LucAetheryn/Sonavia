@@ -36,7 +36,7 @@
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:orientation="horizontal">
-            <Space
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1" />
@@ -51,7 +51,7 @@
                     android:src="@drawable/rounded_play_arrow_24"
                     android:tint="@color/sonavia_widget_canvas" />
             </FrameLayout>
-            <Space
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1" />
@@ -61,7 +61,7 @@
                 android:padding="16dp"
                 android:src="@drawable/rounded_fast_forward_24"
                 android:tint="@color/sonavia_widget_primary" />
-            <Space
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1" />
@@ -76,7 +76,7 @@
                     android:src="@drawable/rounded_graphic_eq_24"
                     android:tint="@color/sonavia_widget_primary" />
             </FrameLayout>
-            <Space
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1" />
