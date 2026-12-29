@@ -21,7 +21,10 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
+import androidx.glance.background
 import androidx.glance.layout.Alignment
+import androidx.glance.layout.Box
+import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
@@ -94,14 +97,22 @@ class FavoritesWidget : GlanceAppWidget(), KoinComponent {
                                     Image(
                                         provider = ImageProvider(cover),
                                         contentDescription = "Sampul ${song.title}",
+                                        contentScale = ContentScale.Crop,
                                         modifier = GlanceModifier.size(34.dp).cornerRadius(8.dp),
                                     )
                                 } else {
-                                    Image(
-                                        provider = ImageProvider(R.drawable.holder),
-                                        contentDescription = "Sampul ${song.title}",
-                                        modifier = GlanceModifier.size(34.dp).cornerRadius(8.dp),
-                                    )
+                                    Box(
+                                        modifier = GlanceModifier.size(34.dp)
+                                            .background(ColorProvider(palette.elevated))
+                                            .cornerRadius(8.dp),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Image(
+                                            provider = ImageProvider(R.drawable.sonavia_logo_transparent),
+                                            contentDescription = "Sampul ${song.title}",
+                                            modifier = GlanceModifier.size(20.dp),
+                                        )
+                                    }
                                 }
                                 Column(
                                     modifier = GlanceModifier.defaultWeight().padding(start = 10.dp),

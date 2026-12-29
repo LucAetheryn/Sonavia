@@ -2,6 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:minWidth="150dp"
+    android:minHeight="150dp"
     android:background="@drawable/widget_preview_surface"
     android:orientation="vertical"
     android:padding="16dp">
@@ -30,7 +32,7 @@
         android:layout_height="48dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
-        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/widget_preview_art" android:contentDescription="@null" />
+        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/widget_preview_fav_a" android:contentDescription="@null" />
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:text="Midnight City" android:textColor="#E8EEF1" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:text="M83" android:textColor="#8FA0AA" android:textSize="11sp" />
@@ -41,7 +43,7 @@
         android:layout_height="48dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
-        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/widget_shortcut_tile" android:contentDescription="@null" />
+        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/widget_preview_fav_b" android:contentDescription="@null" />
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:text="After Dark" android:textColor="#E8EEF1" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:text="Mr.Kitty" android:textColor="#8FA0AA" android:textSize="11sp" />
@@ -52,7 +54,7 @@
         android:layout_height="48dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
-        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/widget_preview_circle" android:contentDescription="@null" />
+        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/widget_preview_fav_c" android:contentDescription="@null" />
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:text="Sunset Lover" android:textColor="#E8EEF1" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:text="Petit Biscuit" android:textColor="#8FA0AA" android:textSize="11sp" />

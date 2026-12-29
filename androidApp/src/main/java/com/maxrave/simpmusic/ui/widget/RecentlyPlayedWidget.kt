@@ -23,6 +23,7 @@ import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
+import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Row
@@ -203,12 +204,18 @@ class RecentlyPlayedWidget : GlanceAppWidget(), KoinComponent {
                                         modifier = GlanceModifier.size(36.dp).cornerRadius(7.dp),
                                     )
                                 } else {
-                                    Image(
-                                        provider = ImageProvider(R.drawable.holder),
-                                        contentDescription = "Sampul ${track.title}",
-                                        contentScale = ContentScale.Crop,
-                                        modifier = GlanceModifier.size(36.dp).cornerRadius(7.dp),
-                                    )
+                                    Box(
+                                        modifier = GlanceModifier.size(36.dp)
+                                            .background(ColorProvider(palette.elevated))
+                                            .cornerRadius(7.dp),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Image(
+                                            provider = ImageProvider(R.drawable.sonavia_logo_transparent),
+                                            contentDescription = "Sampul ${track.title}",
+                                            modifier = GlanceModifier.size(22.dp),
+                                        )
+                                    }
                                 }
                                 Column(
                                     modifier = GlanceModifier.defaultWeight().padding(start = 8.dp),
