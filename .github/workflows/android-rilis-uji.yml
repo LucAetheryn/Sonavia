@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: "Publikasikan APK rilis sebagai pra-rilis GitHub (perlu persetujuan eksplisit)"
+        description: "Simpan APK rilis sebagai draf rilis GitHub (privat, hanya terlihat pemilik repo; APK dapat diunduh langsung tanpa zip)"
         required: false
         type: boolean
         default: false
@@ -111,7 +111,7 @@ jobs:
           printf '%s\n' "${APKS[@]}"
           TAG=rilis-uji-terbaru
           gh release delete "$TAG" --cleanup-tag --yes -R "$GITHUB_REPOSITORY" || true
-          gh release create "$TAG" --prerelease --target "$GITHUB_SHA" \
+          gh release create "$TAG" --draft --prerelease --target "$GITHUB_SHA" \
             --title "Sonavia rilis uji (lebih ringan)" \
             --notes "Build rilis teroptimasi (R8) dari commit ${GITHUB_SHA::7}, ditandatangani dengan kunci tetap pemilik. APK berikutnya dengan kunci yang sama dapat memperbarui instalasi tanpa uninstall selama package ID tetap dan versionCode meningkat. Belum dianggap lulus uji perangkat. Pasang arm64-v8a. Sonavia gratis; unduh hanya dari repositori ini." \
             -R "$GITHUB_REPOSITORY" "${APKS[@]}"
