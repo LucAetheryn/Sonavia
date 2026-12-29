@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stand-in album cover for the Sampul album picker preview; the intrinsic size keeps the preview from collapsing. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#FF3A5560"
+                android:centerColor="#FF1E2E36"
+                android:endColor="#FF0F1A20" />
+            <size android:width="144dp" android:height="144dp" />
+        </shape>
+    </item>
+    <item android:width="56dp" android:height="56dp" android:gravity="center" android:top="-14dp">
+        <shape android:shape="oval">
+            <solid android:color="#FFFF6A45" />
+        </shape>
+    </item>
+</layer-list>

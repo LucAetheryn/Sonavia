@@ -89,8 +89,8 @@ open class TurntableWidget : GlanceAppWidget(), KoinComponent {
                         .diskCachePolicy(CachePolicy.ENABLED)
                         .networkCachePolicy(CachePolicy.DISABLED)
                         .diskCacheKey(track.thumbnailURL + "BIGGER")
-                        .placeholder(R.drawable.holder)
-                        .error(R.drawable.holder)
+                        .placeholder(R.drawable.sonavia_logo_transparent)
+                        .error(R.drawable.sonavia_logo_transparent)
                         .allowHardware(false)
                         .build()
                     artwork = (SingletonImageLoader.get(context).execute(request) as? SuccessResult)
@@ -120,7 +120,7 @@ open class TurntableWidget : GlanceAppWidget(), KoinComponent {
                                                 modifier = GlanceModifier.fillMaxSize().cornerRadius(8.dp),
                                             )
                                         } ?: Image(
-                                            ImageProvider(R.drawable.holder),
+                                            ImageProvider(R.drawable.sonavia_logo_transparent),
                                             contentDescription = "Sampul Sonavia",
                                             modifier = GlanceModifier.size(20.dp),
                                         )
@@ -203,7 +203,7 @@ open class TurntableWidget : GlanceAppWidget(), KoinComponent {
                                             modifier = GlanceModifier.fillMaxSize().cornerRadius(10.dp),
                                         )
                                     } ?: Image(
-                                        ImageProvider(R.drawable.holder),
+                                        ImageProvider(R.drawable.sonavia_logo_transparent),
                                         contentDescription = "Sampul Sonavia",
                                         modifier = GlanceModifier.size(28.dp),
                                     )
@@ -292,7 +292,7 @@ open class TurntableWidget : GlanceAppWidget(), KoinComponent {
                                     modifier = GlanceModifier.fillMaxSize(),
                                 )
                             } ?: Image(
-                                ImageProvider(R.drawable.holder),
+                                ImageProvider(R.drawable.sonavia_logo_transparent),
                                 contentDescription = "Sampul Sonavia",
                                 modifier = GlanceModifier.fillMaxSize(),
                             )

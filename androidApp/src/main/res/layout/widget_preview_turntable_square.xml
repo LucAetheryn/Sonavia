@@ -2,13 +2,15 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:minWidth="144dp"
+    android:minHeight="144dp"
     android:background="@drawable/widget_preview_surface">
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/widget_preview_art"
         android:contentDescription="@null"
-        android:scaleType="centerCrop" />
+        android:scaleType="centerCrop"
+        android:src="@drawable/widget_preview_cover" />
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="46dp"
