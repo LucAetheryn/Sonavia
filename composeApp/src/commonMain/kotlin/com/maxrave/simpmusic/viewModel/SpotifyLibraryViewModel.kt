@@ -34,6 +34,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
+import kotlin.time.Clock
 
 @Serializable
 data class SpotifyPlaylistItem(
@@ -91,6 +92,7 @@ class SpotifyLibraryViewModel(
                 return@launch
             }
             runCatching {
+                requireNoCooldown()
                 token =
                     spotify
                         .getPersonalTokenWithTotp(spdc)
@@ -195,6 +197,7 @@ class SpotifyLibraryViewModel(
                             url = root["next"]?.takeIf { it !is JsonNull }?.jsonPrimitive?.contentOrNull
                             pages++
                             _state.value = _state.value.copy(progress = "Mengambil lagu… ${keys.size}")
+                            if (url != null) delay(400L)
                         }
                     }.onSuccess {
                         done = true
@@ -204,6 +207,7 @@ class SpotifyLibraryViewModel(
                         keys.clear()
                     }
                     if (done) break
+                    if (lastError?.message?.contains("(429)") == true) break
                 }
                 if (!done) throw lastError ?: IllegalStateException("Gagal mengambil lagu.")
                 if (songs.isEmpty()) throw IllegalStateException("Playlist ini tidak punya lagu yang bisa diimpor.")
@@ -232,32 +236,54 @@ class SpotifyLibraryViewModel(
         }
     }
 
+    private fun nowMs(): Long = Clock.System.now().toEpochMilliseconds()
+
+    private fun waitText(wait: Long): String =
+        when {
+            wait >= 3600 -> "sekitar ${(wait + 1800) / 3600} jam"
+            wait > 60 -> "${wait / 60} menit"
+            else -> "$wait detik"
+        }
+
+    /** Sisa detik blokir Spotify yang tersimpan; 0 bila tidak ada. Dipakai agar aplikasi berhenti menekan saat sedang diblokir. */
+    private suspend fun cooldownSeconds(): Long {
+        val until = runCatching { dataStoreManager.getString(COOLDOWN_KEY).first()?.toLongOrNull() }.getOrNull() ?: return 0L
+        return ((until - nowMs()) / 1000L).coerceAtLeast(0L)
+    }
+
+    private suspend fun startCooldown(seconds: Long) {
+        runCatching { dataStoreManager.putString(COOLDOWN_KEY, (nowMs() + seconds * 1000L).toString()) }
+    }
+
+    private suspend fun requireNoCooldown() {
+        val left = cooldownSeconds()
+        if (left > 0) throw IllegalStateException("Spotify masih membatasi permintaan dari akun atau jaringan ini (429). Coba lagi dalam ${waitText(left)}. Aplikasi berhenti mengirim permintaan supaya blokirnya tidak makin lama. Sementara itu kamu bisa mengimpor lewat file.")
+    }
+
     private suspend fun getJson(url: String): JsonObject {
         var attempt = 0
+        requireNoCooldown()
         while (true) {
             val response: HttpResponse = http.get(url) { header(HttpHeaders.Authorization, "Bearer $token") }
             val text = response.bodyAsText()
             if (response.status.isSuccess()) return json.parseToJsonElement(text).jsonObject
             if (response.status.value == 429) {
                 // Spotify memberi tahu berapa detik harus menunggu; hormati itu, jangan menekan terus.
-                val wait = response.headers["Retry-After"]?.trim()?.toIntOrNull() ?: 5
-                if (attempt < 2 && wait <= 20) {
+                val wait = response.headers["Retry-After"]?.trim()?.toLongOrNull() ?: 5L
+                if (attempt < 1 && wait <= 10) {
                     attempt++
                     _state.value = _state.value.copy(progress = "Spotify meminta menunggu ${wait} detik…")
                     delay(wait * 1000L + 500L)
                     continue
                 }
-                val lama =
-                    when {
-                        wait >= 3600 -> "sekitar ${(wait + 1800) / 3600} jam"
-                        wait > 60 -> "${wait / 60} menit"
-                        else -> "$wait detik"
-                    }
+                // Ingat blokirnya (minimal 2 menit) supaya layar ini dan impor berikutnya tidak memperpanjangnya.
+                val hold = maxOf(wait, 120L)
+                startCooldown(hold)
                 throw IllegalStateException(
                     if (wait >= 600) {
-                        "Spotify memblokir sementara permintaan dari akun atau jaringan ini (429). Coba lagi dalam $lama. Sementara itu, kamu bisa mengimpor lewat file."
+                        "Spotify memblokir sementara permintaan dari akun atau jaringan ini (429). Coba lagi dalam ${waitText(wait)}. Sementara itu, kamu bisa mengimpor lewat file."
                     } else {
-                        "Spotify membatasi permintaan (429). Tunggu $lama lalu coba lagi."
+                        "Spotify membatasi permintaan (429). Tunggu ${waitText(hold)} lalu coba lagi."
                     },
                 )
             }
@@ -273,5 +299,6 @@ class SpotifyLibraryViewModel(
 
     private companion object {
         const val CACHE_KEY = "SonaviaSpotifyPlaylists"
+        const val COOLDOWN_KEY = "SonaviaSpotifyBlockedUntil"
     }
 }

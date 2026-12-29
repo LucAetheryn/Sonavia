@@ -12,6 +12,7 @@ import com.maxrave.data.mapping.toListTrack
 import com.maxrave.data.mapping.toYouTubeComment
 import com.maxrave.data.mapping.toYouTubeCommentsPage
 import com.maxrave.data.mapping.toSongItemForDownload
+import com.maxrave.data.radio.ScriptCoherence
 import com.maxrave.data.mapping.toWatchEndpoint
 import com.maxrave.data.radio.AiArtistFilter
 import com.maxrave.data.radio.withoutBlocked
@@ -542,6 +543,10 @@ internal class SongRepositoryImpl(
         if (isRadio) aiArtistFilter.skipAiArtists(this) { song -> song.artists.map { it.name } } else this
 
     /** Drops the songs and artists the user blocked, in the same queues [skipAiArtists] covers. */
+    /** Keeps a radio in the writing system it is mostly in, so an Indonesian radio does not drift into Arabic. */
+    private fun List<SongItem>.keepHomeScript(isRadio: Boolean): List<SongItem> =
+        if (isRadio) ScriptCoherence.filter(this) else this
+
     private suspend fun List<SongItem>.skipBlocked(isRadio: Boolean): List<SongItem> =
         if (isRadio) withoutBlocked(blockedContentRepository.blocked.first()) else this
 
@@ -577,7 +582,8 @@ internal class SongRepositoryImpl(
                                 next.items
                                     .preferAudioWhenRadioAudioOnly(isRadio)
                                     .skipAiArtists(playlistId.startsWith("RRDAMVM") || playlistId.isEndlessQueueId())
-                                    .skipBlocked(playlistId.startsWith("RRDAMVM") || playlistId.isEndlessQueueId()),
+                                    .skipBlocked(playlistId.startsWith("RRDAMVM") || playlistId.isEndlessQueueId())
+                                    .keepHomeScript(playlistId.startsWith("RRDAMVM") || playlistId.isEndlessQueueId()),
                             )
                             newContinuation = next.continuation
                             emit(Pair(data.toListTrack(), newContinuation))
@@ -614,6 +620,7 @@ internal class SongRepositoryImpl(
                                     dataMore
                                         .skipAiArtists(playlistId.isEndlessQueueId())
                                         .skipBlocked(playlistId.isEndlessQueueId())
+                                        .keepHomeScript(playlistId.isEndlessQueueId())
                                         .toListTrack(),
                                     newContinuation,
                                 ),
@@ -792,7 +799,8 @@ internal class SongRepositoryImpl(
                                 .toList()
                                 .preferAudioWhenRadioAudioOnly(isRadio = true)
                                 .skipAiArtists(isRadio = true)
-                                .skipBlocked(isRadio = true),
+                                .skipBlocked(isRadio = true)
+                                .keepHomeScript(isRadio = true),
                         )
                         val nextContinuation = next.continuation
                         emit(Resource.Success<Pair<List<Track>, String?>>(Pair(data.toListTrack().toList(), nextContinuation)))
@@ -886,6 +894,7 @@ internal class SongRepositoryImpl(
                                     isRadio = endpoint.playlistId?.isRadioQueueId() == true,
                                 ).skipAiArtists(isRadio = endpoint.playlistId?.isEndlessQueueId() == true)
                                 .skipBlocked(isRadio = endpoint.playlistId?.isEndlessQueueId() == true)
+                                .keepHomeScript(isRadio = endpoint.playlistId?.isEndlessQueueId() == true)
                         emit(Resource.Success(Pair(items.toListTrack(), next.continuation)))
                     }.onFailure {
                         it.printStackTrace()
