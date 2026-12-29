@@ -70,7 +70,7 @@ object NotificationHandler {
 
                     else -> {
                         AppCompatResources
-                            .getDrawable(context, R.drawable.holder)
+                            .getDrawable(context, R.drawable.sonavia_logo_notification)
                             ?.toBitmap(128, 128)
                     }
                 }
@@ -78,7 +78,7 @@ object NotificationHandler {
         val builder =
             NotificationCompat
                 .Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.drawable.mono)
+                .setSmallIcon(R.drawable.sonavia_notification)
                 .setContentTitle(noti.name)
                 .setContentText(
                     if (noti.single.isNotEmpty()) {
@@ -171,7 +171,7 @@ object NotificationHandler {
         val builder =
             NotificationCompat
                 .Builder(context, BLOG_CHANNEL_ID)
-                .setSmallIcon(R.drawable.mono)
+                .setSmallIcon(R.drawable.sonavia_notification)
                 .setContentTitle(title)
                 .setContentText(text)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(text))
