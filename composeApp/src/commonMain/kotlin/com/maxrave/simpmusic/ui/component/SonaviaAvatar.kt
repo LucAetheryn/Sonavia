@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.component
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -17,7 +19,7 @@ fun SonaviaAvatar(uid: String?, username: String, displayName: String, style: In
     val painter = rememberAsyncImagePainter(uri)
     val painterState by painter.state.collectAsState()
     if (uri != null && painterState is AsyncImagePainter.State.Success) {
-        Image(painter, contentDescription = "Foto profil", modifier = modifier.size(size), contentScale = ContentScale.Crop)
+        Image(painter, contentDescription = "Foto profil", modifier = modifier.size(size).clip(CircleShape), contentScale = ContentScale.Crop)
     } else {
         SonaviaGeneratedAvatar(username, displayName, style.coerceIn(0, 5), modifier = modifier, size = size)
     }

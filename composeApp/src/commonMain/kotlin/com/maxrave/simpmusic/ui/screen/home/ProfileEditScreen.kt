@@ -49,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -221,14 +222,14 @@ fun ProfileEditScreen(
         Dialog(onDismissRequest = { cropUri = null }) {
             Column(Modifier.fillMaxWidth().background(colors.surface, RoundedCornerShape(22.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(if (cropForCover) "Atur sampul" else "Atur foto profil", fontFamily = FontFamily.Serif, fontSize = 22.sp, color = colors.onSurface)
-                Box(Modifier.fillMaxWidth().height(if (cropForCover) 112.dp else 280.dp).clip(if (cropForCover) RoundedCornerShape(12.dp) else CircleShape).border(2.dp, colors.primary, if (cropForCover) RoundedCornerShape(12.dp) else CircleShape).pointerInput(uri) {
+                Box((if (cropForCover) Modifier.fillMaxWidth().height(112.dp) else Modifier.size(260.dp)).clip(if (cropForCover) RoundedCornerShape(12.dp) else CircleShape).border(2.dp, colors.primary, if (cropForCover) RoundedCornerShape(12.dp) else CircleShape).pointerInput(uri) {
                     detectTransformGestures { _, pan, zoom, _ ->
                         cropZoom = (cropZoom * zoom).coerceIn(1f, 4f)
                         cropPanX = (cropPanX + pan.x / size.width * 2f).coerceIn(-1f, 1f)
                         cropPanY = (cropPanY + pan.y / size.height * 2f).coerceIn(-1f, 1f)
                     }
                 }, contentAlignment = Alignment.Center) {
-                    AsyncImage(model = uri, contentDescription = "Pratinjau foto", modifier = Modifier.fillMaxSize().graphicsLayer {
+                    AsyncImage(model = uri, contentDescription = "Pratinjau foto", contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer {
                         scaleX = cropZoom; scaleY = cropZoom
                         translationX = cropPanX * size.width * .25f; translationY = cropPanY * size.height * .25f
                     })
