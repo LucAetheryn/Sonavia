@@ -16,10 +16,22 @@ service cloud.firestore {
         && s.keys().hasAll(['streak', 'minutes', 'topSongs', 'topArtists'])
         && s.streak is bool && s.minutes is bool && s.topSongs is bool && s.topArtists is bool;
     }
+    function validImage(u) {
+      return u is string && u.size() <= 400 && u.matches('^https://.*');
+    }
+    function validArtistImages(a) {
+      return a is list && a.size() <= 5
+        && (a.size() == 0 || (a[0] is string && a[0].size() <= 400 && (a[0] == '' || a[0].matches('^https://.*'))))
+        && (a.size() < 2 || (a[1] is string && a[1].size() <= 400 && (a[1] == '' || a[1].matches('^https://.*'))))
+        && (a.size() < 3 || (a[2] is string && a[2].size() <= 400 && (a[2] == '' || a[2].matches('^https://.*'))))
+        && (a.size() < 4 || (a[3] is string && a[3].size() <= 400 && (a[3] == '' || a[3].matches('^https://.*'))))
+        && (a.size() < 5 || (a[4] is string && a[4].size() <= 400 && (a[4] == '' || a[4].matches('^https://.*'))));
+    }
     function validSong(song) {
-      return song is map && song.keys().hasOnly(['title', 'artist']) && song.keys().hasAll(['title', 'artist'])
+      return song is map && song.keys().hasOnly(['title', 'artist', 'thumbnail']) && song.keys().hasAll(['title', 'artist'])
         && song.title is string && song.title.size() <= 160
-        && song.artist is string && song.artist.size() <= 120;
+        && song.artist is string && song.artist.size() <= 120
+        && (!('thumbnail' in song) || validImage(song.thumbnail));
     }
     function validSongs(s) {
       return s is list && s.size() <= 5
@@ -38,7 +50,7 @@ service cloud.firestore {
         && (a.size() < 5 || (a[4] is string && a[4].size() <= 120));
     }
     function validProfile(d) {
-      return d.keys().hasOnly(['displayName', 'username', 'avatarStyle', 'coverStyle', 'joinedAt', 'public', 'show', 'streakDays', 'minutes30d', 'plays30d', 'topSongs', 'topArtists'])
+      return d.keys().hasOnly(['displayName', 'username', 'avatarStyle', 'coverStyle', 'joinedAt', 'public', 'show', 'streakDays', 'minutes30d', 'plays30d', 'topSongs', 'topArtists', 'topArtistImages'])
         && d.keys().hasAll(['displayName', 'username', 'avatarStyle', 'joinedAt', 'public', 'show'])
         && d.displayName is string && d.displayName.size() >= 1 && d.displayName.size() <= 40
         && d.username is string && d.username.matches('^[a-z0-9_][a-z0-9._]{1,18}[a-z0-9_]$')
@@ -53,7 +65,8 @@ service cloud.firestore {
         && (!('plays30d' in d) || (d.plays30d is int && d.plays30d >= 0 && d.plays30d <= 100000 && d.public && d.show.minutes))
         && (!('topSongs' in d) || (d.public && d.show.topSongs && validSongs(d.topSongs)))
         && (!('topArtists' in d) || (d.public && d.show.topArtists && validArtists(d.topArtists)))
-        && (d.public || (!('streakDays' in d) && !('minutes30d' in d) && !('plays30d' in d) && !('topSongs' in d) && !('topArtists' in d)));
+        && (!('topArtistImages' in d) || (d.public && d.show.topArtists && validArtistImages(d.topArtistImages)))
+        && (d.public || (!('topArtistImages' in d) && !('streakDays' in d) && !('minutes30d' in d) && !('plays30d' in d) && !('topSongs' in d) && !('topArtists' in d)));
     }
     match /users/{uid} {
       allow get, list: if signedInAs(uid);

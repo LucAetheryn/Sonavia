@@ -8,6 +8,7 @@ import com.maxrave.domain.repository.ArtistRepository
 import com.maxrave.domain.repository.SongRepository
 import com.maxrave.simpmusic.data.account.ProfileVisibility
 import com.maxrave.simpmusic.data.account.PublicSong
+import com.maxrave.simpmusic.data.account.publicImageUrl
 import com.maxrave.simpmusic.data.account.SonaviaAccountException
 import com.maxrave.simpmusic.data.account.SonaviaProfile
 import com.maxrave.simpmusic.data.account.SonaviaProfileClient
@@ -317,7 +318,7 @@ class SonaviaProfileViewModel(
                 val current = freshSession() ?: throw SonaviaAccountException("Masuk lagi untuk melanjutkan.")
                 val candidate = when {
                     after.public && refreshStats -> withSnapshot(after)
-                    !after.public -> after.copy(streakDays = null, minutes30d = null, plays30d = null, topSongs = emptyList(), topArtists = emptyList())
+                    !after.public -> after.copy(streakDays = null, minutes30d = null, plays30d = null, topSongs = emptyList(), topArtists = emptyList(), topArtistImages = emptyList())
                     else -> after
                 }
                 client.saveProfile(current, candidate, previousUsername = before.username)
@@ -364,21 +365,23 @@ class SonaviaProfileViewModel(
         val songs = if (show.topSongs) {
             analyticsRepository.queryTopPlayedSongsInRange(start, end).lastOrNull().orEmpty().take(5)
                 .mapNotNull { songRepository.getSongById(it.videoId).lastOrNull() }
-                .map { PublicSong(it.title, it.artistName?.joinToString(", ").orEmpty()) }
+                .map { PublicSong(it.title, it.artistName?.joinToString(", ").orEmpty(), publicImageUrl(it.thumbnails)) }
         } else emptyList()
-        val artists = if (show.topArtists) {
+        val artistEntities = if (show.topArtists) {
             analyticsRepository.queryTopArtistsInRange(start, end).lastOrNull().orEmpty().take(5)
-                .mapNotNull { artistRepository.getArtistById(it.channelId).lastOrNull()?.name }
+                .mapNotNull { artistRepository.getArtistById(it.channelId).lastOrNull() }
         } else emptyList()
+        val artists = artistEntities.map { it.name }
+        val artistImages = artistEntities.map { publicImageUrl(it.thumbnails).orEmpty() }
         val snapshot = createProfileStatsSnapshot(
             public = profile.public, show = show, streakDays = streak,
             minutes30d = period?.let { (it.listenedSeconds / 60L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt() },
             plays30d = period?.let { it.plays.coerceAtMost(Int.MAX_VALUE.toLong()).toInt() },
-            topSongs = songs, topArtists = artists,
+            topSongs = songs, topArtists = artists, topArtistImages = artistImages,
         )
         return profile.copy(
             streakDays = snapshot.streakDays, minutes30d = snapshot.minutes30d, plays30d = snapshot.plays30d,
-            topSongs = snapshot.topSongs, topArtists = snapshot.topArtists,
+            topSongs = snapshot.topSongs, topArtists = snapshot.topArtists, topArtistImages = snapshot.topArtistImages,
         )
     }
 

@@ -22,6 +22,7 @@ data class SonaviaProfile(
     val plays30d: Int? = null,
     val topSongs: List<PublicSong> = emptyList(),
     val topArtists: List<String> = emptyList(),
+    val topArtistImages: List<String> = emptyList(),
 )
 
 data class ProfileVisibility(
@@ -31,7 +32,10 @@ data class ProfileVisibility(
     val topArtists: Boolean = false,
 )
 
-data class PublicSong(val title: String, val artist: String)
+data class PublicSong(val title: String, val artist: String, val thumbnail: String? = null)
+
+/** Foto yang boleh dipublikasikan: hanya https dan tidak berlebihan panjangnya (batas yang sama dengan aturan Firestore). */
+fun publicImageUrl(url: String?): String? = url?.trim()?.takeIf { it.startsWith("https://") && it.length <= 400 }
 
 enum class UsernameDraftStatus { INVALID, UNCHANGED, NEEDS_AVAILABILITY_CHECK }
 
@@ -47,6 +51,7 @@ data class ProfileStatsSnapshot(
     val plays30d: Int? = null,
     val topSongs: List<PublicSong> = emptyList(),
     val topArtists: List<String> = emptyList(),
+    val topArtistImages: List<String> = emptyList(),
 )
 
 /** Membentuk snapshot privat-safe dari statistik lokal sesuai saklar publik. */
@@ -58,6 +63,7 @@ fun createProfileStatsSnapshot(
     plays30d: Int?,
     topSongs: List<PublicSong>,
     topArtists: List<String>,
+    topArtistImages: List<String> = emptyList(),
 ): ProfileStatsSnapshot {
     if (!public) return ProfileStatsSnapshot()
     return ProfileStatsSnapshot(
@@ -66,6 +72,7 @@ fun createProfileStatsSnapshot(
         plays30d = plays30d?.coerceAtLeast(0).takeIf { show.minutes },
         topSongs = topSongs.takeIf { show.topSongs }.orEmpty().take(5),
         topArtists = topArtists.takeIf { show.topArtists }.orEmpty().take(5),
+        topArtistImages = topArtistImages.takeIf { show.topArtists }.orEmpty().take(5).map { publicImageUrl(it).orEmpty() },
     )
 }
 
@@ -140,6 +147,7 @@ object SonaviaProfileRules {
             plays30d = profile.plays30d,
             topSongs = profile.topSongs,
             topArtists = profile.topArtists,
+            topArtistImages = profile.topArtistImages,
         )
         return profile.copy(
             displayName = normalizedDisplayName(profile.displayName),
@@ -148,6 +156,7 @@ object SonaviaProfileRules {
             plays30d = snapshot.plays30d,
             topSongs = snapshot.topSongs,
             topArtists = snapshot.topArtists,
+            topArtistImages = snapshot.topArtistImages,
         )
     }
 }
@@ -187,6 +196,7 @@ fun buildFirestoreProfileFields(input: SonaviaProfile): JsonObject {
                                 put("fields", buildJsonObject {
                                     put("title", buildJsonObject { put("stringValue", song.title.take(160)) })
                                     put("artist", buildJsonObject { put("stringValue", song.artist.take(120)) })
+                                    publicImageUrl(song.thumbnail)?.let { put("thumbnail", buildJsonObject { put("stringValue", it) }) }
                                 })
                             })
                         }
@@ -202,6 +212,15 @@ fun buildFirestoreProfileFields(input: SonaviaProfile): JsonObject {
                     }))
                 })
             })
+            if (profile.topArtistImages.any { it.isNotBlank() }) {
+                put("topArtistImages", buildJsonObject {
+                    put("arrayValue", buildJsonObject {
+                        put("values", JsonArray(profile.topArtists.take(5).indices.map { i ->
+                            buildJsonObject { put("stringValue", publicImageUrl(profile.topArtistImages.getOrNull(i)).orEmpty()) }
+                        }))
+                    })
+                })
+            }
         }
     }
 }

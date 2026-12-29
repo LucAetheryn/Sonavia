@@ -47,6 +47,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -128,7 +130,10 @@ fun PublicProfileScreen(
                     profile.topSongs.take(5).forEachIndexed { index, song ->
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text((index + 1).toString(), color = colors.onSurfaceVariant, fontFamily = FontFamily.Monospace)
-                            PlaceholderArt(song.title, Modifier.size(42.dp).clip(RoundedCornerShape(8.dp)))
+                            if (song.thumbnail != null) {
+                                AsyncImage(model = song.thumbnail, contentDescription = song.title, contentScale = ContentScale.Crop,
+                                    modifier = Modifier.size(42.dp).clip(RoundedCornerShape(8.dp)))
+                            } else PlaceholderArt(song.title, Modifier.size(42.dp).clip(RoundedCornerShape(8.dp)))
                             Column(Modifier.weight(1f)) {
                                 Text(song.title, color = colors.onSurface, maxLines = 2)
                                 Text(song.artist, color = colors.onSurfaceVariant, fontSize = 12.sp)
@@ -139,9 +144,13 @@ fun PublicProfileScreen(
                 if (profile.show.topArtists) PublicProfilePanel("ARTIS ANDALAN") {
                     if (profile.topArtists.isEmpty()) Text("Belum cukup data", color = colors.onSurfaceVariant)
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        profile.topArtists.take(5).forEach { artist ->
+                        profile.topArtists.take(5).forEachIndexed { artistIndex, artist ->
                             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                                SonaviaGeneratedAvatar(artist, artist, 0, size = 48.dp)
+                                val artistImage = profile.topArtistImages.getOrNull(artistIndex)?.takeIf { it.isNotBlank() }
+                                if (artistImage != null) {
+                                    AsyncImage(model = artistImage, contentDescription = artist, contentScale = ContentScale.Crop,
+                                        modifier = Modifier.size(48.dp).clip(CircleShape).border(1.dp, colors.primary.copy(alpha = .6f), CircleShape))
+                                } else SonaviaGeneratedAvatar(artist, artist, 0, size = 48.dp)
                                 Text(artist, color = colors.onSurfaceVariant, fontSize = 10.sp, maxLines = 2, textAlign = TextAlign.Center)
                             }
                         }

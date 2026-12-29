@@ -108,10 +108,12 @@ class SonaviaProfileClient {
                 val song = item.jsonObject["mapValue"]?.jsonObject?.get("fields")?.jsonObject ?: return@mapNotNull null
                 val title = song.string("title") ?: return@mapNotNull null
                 val artist = song.string("artist") ?: return@mapNotNull null
-                PublicSong(title, artist)
+                PublicSong(title, artist, publicImageUrl(song.string("thumbnail")))
             }.take(5)
         val artists = fields["topArtists"]?.jsonObject?.get("arrayValue")?.jsonObject
             ?.get("values")?.jsonArray.orEmpty().mapNotNull { it.jsonObject["stringValue"]?.jsonPrimitive?.content }.take(5)
+        val artistImages = fields["topArtistImages"]?.jsonObject?.get("arrayValue")?.jsonObject
+            ?.get("values")?.jsonArray.orEmpty().map { publicImageUrl(it.jsonObject["stringValue"]?.jsonPrimitive?.content).orEmpty() }.take(5)
         return SonaviaProfile(
             displayName = fields.string("displayName").orEmpty(),
             username = fields.string("username").orEmpty(),
@@ -125,6 +127,7 @@ class SonaviaProfileClient {
             plays30d = fields.int("plays30d"),
             topSongs = songs,
             topArtists = artists,
+            topArtistImages = artistImages,
         )
     }
 
