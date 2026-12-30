@@ -65,6 +65,9 @@ import com.maxrave.simpmusic.expect.ui.decodeImageBitmap
 import com.maxrave.simpmusic.expect.ui.photoPickerResult
 import com.maxrave.simpmusic.expect.ui.rememberSaveImagePermission
 import com.maxrave.simpmusic.expect.ui.toPngByteArray
+import com.maxrave.simpmusic.ui.component.SonaviaIcon
+import com.maxrave.simpmusic.ui.component.SonaviaIconData
+import com.maxrave.simpmusic.ui.component.SonaviaIcons
 import com.maxrave.simpmusic.ui.component.capture.capturable
 import com.maxrave.simpmusic.ui.component.capture.rememberCaptureController
 import com.maxrave.simpmusic.viewModel.PosterViewModel
@@ -168,7 +171,9 @@ fun PosterScreen(
                     .border(1.dp, colors.primary.copy(alpha = 0.65f), CircleShape)
                     .clickable { navController.navigateUp() },
                 contentAlignment = Alignment.Center,
-            ) { Text("‹", color = colors.primary, fontSize = 28.sp) }
+            ) {
+                SonaviaIcon(SonaviaIcons.Chevron, "Kembali", modifier = Modifier.rotate(180f), size = 22.dp, tint = colors.primary)
+            }
             Text("Poster lagu", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 30.sp)
         }
 
@@ -189,7 +194,7 @@ fun PosterScreen(
             PosterRatio.entries.forEach {
                 Pill(it.label, selected = ratio == it) { ratio = it }
             }
-            Pill("Acak desain", selected = false) { seed += 1 }
+            Pill("Acak desain", selected = false, icon = SonaviaIcons.Shuffle) { seed += 1 }
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -266,7 +271,11 @@ fun PosterScreen(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                Text(if (on) "✓" else "+", color = colors.primary, fontSize = 20.sp)
+                if (on) {
+                    SonaviaIcon(SonaviaIcons.Check, "Dipilih", size = 22.dp, tint = colors.primary)
+                } else {
+                    Text("+", color = colors.primary, fontSize = 20.sp)
+                }
             }
         }
         Spacer(Modifier.height(24.dp))
@@ -355,10 +364,14 @@ private fun PosterCard(
 private fun Pill(
     text: String,
     selected: Boolean,
+    icon: SonaviaIconData? = null,
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    Box(
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier =
         Modifier
             .clip(RoundedCornerShape(50))
             .background(if (selected) colors.primary else colors.surface)
@@ -366,7 +379,9 @@ private fun Pill(
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 10.dp),
     ) {
-        Text(text, color = if (selected) colors.onPrimary else colors.primary, fontSize = 14.sp)
+        val tint = if (selected) colors.onPrimary else colors.primary
+        if (icon != null) SonaviaIcon(icon, null, size = 16.dp, tint = tint)
+        Text(text, color = tint, fontSize = 14.sp)
     }
 }
 

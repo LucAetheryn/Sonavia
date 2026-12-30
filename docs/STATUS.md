@@ -38,3 +38,21 @@ Legenda: **HP** = sudah dicoba pemilik di HP. **Kode** = ada di source dan build
 | Logo Sonavia di notifikasi, placeholder, ikon | Kode | Siluet S+not di ikon kecil notifikasi |
 
 Belum diperiksa tuntas karena batas pemakaian: kolom lossless, parametrik, Android Auto, Cast, backup terenkripsi.
+
+
+## Ketentuan tetap
+
+- Application ID `app.sonavia`, signing key sama, `versionCode` naik tiap rilis, APK pembaruan bisa dipasang di atas versi lama.
+- GPL-3.0 dan atribusi upstream dipertahankan; branding upstream hanya di About/README/lisensi.
+- Tanpa data statistik palsu. Hi-Res/DSD/bit-perfect tidak ditampilkan aktif sebelum terbukti.
+- Setiap fitur baru wajib punya tombol atau menu. Auvalys hanya referensi ide, bukan salinan.
+
+## Urutan prioritas
+
+1. Widget (uji di HP, polish Lirik dan Baru diputar, cache artwork lokal)
+2. Fondasi Wrapped
+3. Sound Lab (parametrik, ReplayGain, info jalur audio yang jujur)
+4. Pemutar dan pustaka (file lokal, tag editor, impor M3U/CSV, Time Machine)
+5. Integrasi dan pengujian menyeluruh
+
+Belum ada jejaknya di kode: alarm musik, multi-antrean, CUE, Chromecast, visualizer. Belum jelas: chord, karaoke, Dynamic Island, Kenali lagu. Ada tapi perlu validasi: Last.fm, ListenBrainz, tile Pengaturan Cepat, Android Auto, podcast, video, mode ambient.
