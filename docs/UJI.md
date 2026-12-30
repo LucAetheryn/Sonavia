@@ -2,6 +2,20 @@
 
 <div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
 
+<!-- CARDS -->
+<div align="center">
+<img src="../assets/docs/uji/01.svg" width="100%" alt="Daftar uji Sonavia (di HP)">
+<img src="../assets/docs/uji/02.svg" width="100%" alt="A. Dasar">
+<img src="../assets/docs/uji/03.svg" width="100%" alt="B. Pemutaran (butuh internet)">
+<img src="../assets/docs/uji/04.svg" width="100%" alt="C. Fitur">
+<img src="../assets/docs/uji/05.svg" width="100%" alt="D. Belum dibangun (jangan diuji, belum ada)">
+<img src="../assets/docs/uji/06.svg" width="100%" alt="E. Hal yang perlu perangkat keras atau akun Anda">
+</div>
+
+<!-- SUMBER (teks asli; dipakai skrip scripts/docs/render_docs.py untuk membuat ulang kartu) -->
+<details>
+<summary>Teks biasa</summary>
+
 # Daftar uji Sonavia (di HP)
 
 Semua yang tercantum di bawah **belum pernah dijalankan di perangkat nyata**. Emulator CI tidak punya
@@ -50,3 +64,6 @@ Tulis hasilnya (OK / aneh / rusak) beserta foto layar kalau aneh.
 
 ## E. Hal yang perlu perangkat keras atau akun Anda
 Tidak bisa diuji dari lingkungan pengembangan: USB DAC, akun YouTube Music, akun Spotify, Cast.
+
+</details>
+<!-- /SUMBER -->

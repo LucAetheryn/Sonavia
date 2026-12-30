@@ -2,6 +2,23 @@
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
+<!-- CARDS -->
+<div align="center">
+<img src="assets/docs/lisensi/01.svg" width="100%" alt="NOTICE">
+<img src="assets/docs/lisensi/02.svg" width="100%" alt="Basis kode">
+<img src="assets/docs/lisensi/03.svg" width="100%" alt="Struktur pemasukan">
+<img src="assets/docs/lisensi/04.svg" width="100%" alt="Perubahan identitas Fase 0">
+<img src="assets/docs/lisensi/05.svg" width="100%" alt="Catatan modul">
+<img src="assets/docs/lisensi/06.svg" width="100%" alt="Lisensi">
+<img src="assets/docs/lisensi/07.svg" width="100%" alt="Pemilik Sonavia">
+<img src="assets/docs/lisensi/08.svg" width="100%" alt="Kredit dan afiliasi">
+<img src="assets/docs/lisensi/09.svg" width="100%" alt="Status">
+</div>
+
+<!-- SUMBER (teks asli; dipakai skrip scripts/docs/render_docs.py untuk membuat ulang kartu) -->
+<details>
+<summary>Teks biasa</summary>
+
 # NOTICE
 
 Sonavia dibangun di atas karya open-source. Dokumen ini mencatat asal kode, lisensi, struktur pemasukan, serta perubahan identitas proyek.
@@ -61,3 +78,6 @@ Sonavia tidak berafiliasi dengan, tidak didukung oleh, dan tidak diresmikan oleh
 ## Status
 
 Fase 0 masih berlangsung. Nama aplikasi, applicationId Android utama, ikon launcher, string resource, kredit Tentang, README, dan inventaris metadata lisensi telah diperbarui. `vivoAndroidApp` memakai `app.sonavia`; kompatibilitas Origin Island tidak dijanjikan. Build Android dan uji jalan aplikasi belum dijalankan; lima entri lisensi belum memiliki metadata. Lisensi `core` sudah diverifikasi GPL-3.0 melalui `core/LICENSE`. Tidak ada klaim bahwa proyek sudah berhasil dibangun.
+
+</details>
+<!-- /SUMBER -->

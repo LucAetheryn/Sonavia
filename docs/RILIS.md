@@ -2,6 +2,19 @@
 
 <div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
 
+<!-- CARDS -->
+<div align="center">
+<img src="../assets/docs/rilis/01.svg" width="100%" alt="Rilis dengan kunci tetap (langkah untuk pemilik)">
+<img src="../assets/docs/rilis/02.svg" width="100%" alt="1. Buat kunci (di HP lewat Termux)">
+<img src="../assets/docs/rilis/03.svg" width="100%" alt="2. Ubah menjadi teks">
+<img src="../assets/docs/rilis/04.svg" width="100%" alt="3. Simpan di GitHub Secrets">
+<img src="../assets/docs/rilis/05.svg" width="100%" alt="4. Selesai">
+</div>
+
+<!-- SUMBER (teks asli; dipakai skrip scripts/docs/render_docs.py untuk membuat ulang kartu) -->
+<details>
+<summary>Teks biasa</summary>
+
 # Rilis dengan kunci tetap (langkah untuk pemilik)
 
 Selama kunci penandatangan berganti di setiap build, pengguna harus **menghapus** Sonavia lama
@@ -37,3 +50,6 @@ Repositori → Settings → Secrets and variables → Actions → New repository
 ## 4. Selesai
 Build rilis berikutnya otomatis memakai kunci itu (lognya menulis "Memakai kunci tetap pemilik").
 Hapus `sonavia.b64` dari HP setelah disimpan.
+
+</details>
+<!-- /SUMBER -->

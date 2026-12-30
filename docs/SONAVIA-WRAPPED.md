@@ -2,6 +2,25 @@
 
 <div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
 
+<!-- CARDS -->
+<div align="center">
+<img src="../assets/docs/wrapped/01.svg" width="100%" alt="Sonavia Wrapped — Product &amp; Data Specification">
+<img src="../assets/docs/wrapped/02.svg" width="100%" alt="Audit implementasi source (26 Desember 2026)">
+<img src="../assets/docs/wrapped/03.svg" width="100%" alt="Product goal">
+<img src="../assets/docs/wrapped/04.svg" width="100%" alt="Experience surfaces">
+<img src="../assets/docs/wrapped/05.svg" width="100%" alt="Story cards">
+<img src="../assets/docs/wrapped/06.svg" width="100%" alt="Event model (local database)">
+<img src="../assets/docs/wrapped/07.svg" width="100%" alt="Counting rules (initial proposal)">
+<img src="../assets/docs/wrapped/08.svg" width="100%" alt="Reliability and privacy">
+<img src="../assets/docs/wrapped/09.svg" width="100%" alt="Performance and accessibility">
+<img src="../assets/docs/wrapped/10.svg" width="100%" alt="Implementation sequence">
+<img src="../assets/docs/wrapped/11.svg" width="100%" alt="Acceptance criteria">
+</div>
+
+<!-- SUMBER (teks asli; dipakai skrip scripts/docs/render_docs.py untuk membuat ulang kartu) -->
+<details>
+<summary>Teks biasa</summary>
+
 # Sonavia Wrapped — Product & Data Specification
 
 Status: **Parsial** — YTD, kartu cerita dasar, poster share-image, event analytics, dan kontrol tracking lokal ada; model event dan statistik belum memenuhi seluruh acceptance criteria.  
@@ -126,3 +145,6 @@ Do not store raw audio, microphone recordings, contact data, or precise location
 - Unit tests cover counting boundaries and calendar boundaries.
 - No measurable playback jank or excessive battery use from analytics.
 - UI labels data coverage and the first date from which history is available.
+
+</details>
+<!-- /SUMBER -->

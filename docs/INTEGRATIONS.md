@@ -2,6 +2,18 @@
 
 <div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
 
+<!-- CARDS -->
+<div align="center">
+<img src="../assets/docs/integrasi/01.svg" width="100%" alt="Integrasi eksternal Sonavia">
+<img src="../assets/docs/integrasi/02.svg" width="100%" alt="Spotify">
+<img src="../assets/docs/integrasi/03.svg" width="100%" alt="Discord Rich Presence">
+<img src="../assets/docs/integrasi/04.svg" width="100%" alt="Batas verifikasi">
+</div>
+
+<!-- SUMBER (teks asli; dipakai skrip scripts/docs/render_docs.py untuk membuat ulang kartu) -->
+<details>
+<summary>Teks biasa</summary>
+
 # Integrasi eksternal Sonavia
 
 Dokumen ini membedakan jalur kode yang tersedia dari layanan yang masih memerlukan konfigurasi atau verifikasi akun nyata.
@@ -29,3 +41,6 @@ Tanpa Client ID, Discord OAuth tidak aktif dan aplikasi menggunakan jalur login 
 ## Batas verifikasi
 
 Build sukses hanya membuktikan kode berhasil dikompilasi. Spotify perlu diuji dengan akun yang dapat mengakses playlist. Discord perlu diuji setelah Client ID dan Redirect URI didaftarkan. Jangan menandai integrasi selesai sebelum login, pembaruan sesi, pengiriman Rich Presence, logout, dan kegagalan jaringan diuji.
+
+</details>
+<!-- /SUMBER -->

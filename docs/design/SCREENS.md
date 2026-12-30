@@ -2,6 +2,18 @@
 
 <div align="center"><img src="../../assets/line.svg" width="100%" alt=""></div>
 
+<!-- CARDS -->
+<div align="center">
+<img src="../../assets/docs/layar/01.svg" width="100%" alt="Desain target layar Sonavia">
+<img src="../../assets/docs/layar/02.svg" width="100%" alt="Aturan penerapan">
+<img src="../../assets/docs/layar/03.svg" width="100%" alt="Keputusan pemilik: navigasi bawah (21 Des 2026)">
+<img src="../../assets/docs/layar/04.svg" width="100%" alt="Aturan wajib: ikon Sonavia (21 Des 2026)">
+</div>
+
+<!-- SUMBER (teks asli; dipakai skrip scripts/docs/render_docs.py untuk membuat ulang kartu) -->
+<details>
+<summary>Teks biasa</summary>
+
 # Desain target layar Sonavia
 
 Sebelas mockup di `docs/design/screens/` adalah **desain target** (gambar rancangan, isi berupa data contoh seperti "Judul Lagu"). Ini bukan tangkapan layar aplikasi. Implementasi harus mengikuti tata letak, hierarki, dan token di `DESIGN.md`, tetapi data harus asli dan fitur yang belum ada tidak boleh ditampilkan seolah-olah ada.
@@ -44,3 +56,6 @@ Semua ikon antarmuka memakai set di `docs/design/icons/` (25 ikon: home, search,
 - Implementasi: satu berkas `SonaviaIcons.kt` berisi `ImageVector` (path stroke) per ikon, dua lapis warna (utama dan aksen). Pakai lewat `Icon(imageVector = SonaviaIcons.Home, ...)`. Ukuran: 24 dp navigasi bawah, 28 dp kontrol pemutar, 20 dp daftar, terbaca di 16 dp.
 - Ikon di luar set (misalnya Spotify, YouTube) hanya sebagai penanda sumber, lihat aturan 5.
 - Urutan penggantian: navigasi bawah, header Beranda/Pustaka/Cari, kontrol pemutar mini dan penuh, Setelan, Playlist, Antrean, Lirik.
+
+</details>
+<!-- /SUMBER -->

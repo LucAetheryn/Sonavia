@@ -1,3 +1,5 @@
+<div align="center"><img src="assets/brand/logo-animated.svg" width="150" alt="Logo Sonavia"></div>
+
 <div align="center"><picture><source media="(max-width: 600px)" srcset="assets/brand/banner-mobile.svg"><img src="assets/brand/banner-desktop.svg" width="100%" alt="Sonavia — Jalur suara milikmu sendiri."></picture></div>
 
 <div align="center">

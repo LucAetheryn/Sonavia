@@ -2,6 +2,17 @@
 
 <div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
 
+<!-- CARDS -->
+<div align="center">
+<img src="../assets/docs/privasi/01.svg" width="100%" alt="Privasi Sonavia">
+<img src="../assets/docs/privasi/02.svg" width="100%" alt="Yang tidak dilakukan">
+<img src="../assets/docs/privasi/03.svg" width="100%" alt="Catatan jujur">
+</div>
+
+<!-- SUMBER (teks asli; dipakai skrip scripts/docs/render_docs.py untuk membuat ulang kartu) -->
+<details>
+<summary>Teks biasa</summary>
+
 # Privasi Sonavia
 
 Sonavia tidak punya server sendiri untuk memutar musik, dan tidak menjual atau membagikan data
@@ -34,3 +45,6 @@ tahu ke mana data pergi. Layanan bertanda **opsional** hanya aktif jika Anda men
   tampilan.
 - Aplikasi ini memakai layanan tidak resmi YouTube Music dan Spotify. Layanan itu bisa berubah atau
   membatasi akses kapan saja, dan memakainya bisa bertentangan dengan ketentuan layanan masing-masing.
+
+</details>
+<!-- /SUMBER -->

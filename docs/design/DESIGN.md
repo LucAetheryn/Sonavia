@@ -2,6 +2,20 @@
 
 <div align="center"><img src="../../assets/line.svg" width="100%" alt=""></div>
 
+<!-- CARDS -->
+<div align="center">
+<img src="../../assets/docs/desain/01.svg" width="100%" alt="Sonavia — Identitas visual">
+<img src="../../assets/docs/desain/02.svg" width="100%" alt="Warna resmi Sonavia Kit">
+<img src="../../assets/docs/desain/03.svg" width="100%" alt="Tipografi">
+<img src="../../assets/docs/desain/04.svg" width="100%" alt="Ikon">
+<img src="../../assets/docs/desain/05.svg" width="100%" alt="Logo">
+<img src="../../assets/docs/desain/06.svg" width="100%" alt="Aturan">
+</div>
+
+<!-- SUMBER (teks asli; dipakai skrip scripts/docs/render_docs.py untuk membuat ulang kartu) -->
+<details>
+<summary>Teks biasa</summary>
+
 # Sonavia — Identitas visual
 
 Tagline: **Jalur suara milikmu sendiri.** (nama dari *sonus* + *via*)
@@ -42,3 +56,6 @@ File `logo/jalur.svg` tetap merupakan glyph konsep/mark internal yang terpisah. 
 - Satu aksen utama per layar: emas champagne, kecuali pengguna memilih aksen kustom.
 - Gunakan warna semantik dari `MaterialTheme.colorScheme`; hindari warna gelap/terang hard-coded pada halaman biasa.
 - Pertahankan kredit, NOTICE, dan lisensi GPL-3.0 dari basis kode.
+
+</details>
+<!-- /SUMBER -->

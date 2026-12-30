@@ -2,6 +2,20 @@
 
 <div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
 
+<!-- CARDS -->
+<div align="center">
+<img src="../assets/docs/widget/01.svg" width="100%" alt="Sonavia Android Widget System">
+<img src="../assets/docs/widget/02.svg" width="100%" alt="Existing widget providers">
+<img src="../assets/docs/widget/03.svg" width="100%" alt="Target catalog">
+<img src="../assets/docs/widget/04.svg" width="100%" alt="Design rules">
+<img src="../assets/docs/widget/05.svg" width="100%" alt="Preview requirements">
+<img src="../assets/docs/widget/06.svg" width="100%" alt="Acceptance checklist">
+</div>
+
+<!-- SUMBER (teks asli; dipakai skrip scripts/docs/render_docs.py untuk membuat ulang kartu) -->
+<details>
+<summary>Teks biasa</summary>
+
 # Sonavia Android Widget System
 
 Status: **Parsial** — provider Turntable Wide, Cover, Compact, Playlists, dan Listening Insights ada di source; ukuran lain serta uji launcher masih tertunda.  
@@ -95,3 +109,6 @@ Each provider must define a truthful static preview layout, not reuse another wi
 - Playback 4×1 memakai sampul 64dp, teks 16/12sp, kontrol sebelumnya/putar/berikutnya, serta progres dari snapshot timeline aktual. Widget tidak menjadwalkan tick per detik dan request artwork menonaktifkan akses jaringan.
 - Preview 2×1 dan 4×1 memiliki layout masing-masing serta previewImage fallback untuk launcher lama; warna preview menggunakan resource terang dan values-night gelap.
 - Validasi CI dan uji launcher fisik dicatat terpisah dari implementasi; preview XML tidak dianggap bukti visual launcher.
+
+</details>
+<!-- /SUMBER -->

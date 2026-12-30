@@ -2,6 +2,24 @@
 
 <div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
 
+<!-- CARDS -->
+<div align="center">
+<img src="../assets/docs/akun/01.svg" width="100%" alt="Akun Sonavia (Firebase) — langkah untuk pemilik">
+<img src="../assets/docs/akun/02.svg" width="100%" alt="1. Buat proyek">
+<img src="../assets/docs/akun/03.svg" width="100%" alt="2. Aktifkan login email">
+<img src="../assets/docs/akun/04.svg" width="100%" alt="3. Buat database">
+<img src="../assets/docs/akun/05.svg" width="100%" alt="4. Ambil dua nilai publik">
+<img src="../assets/docs/akun/06.svg" width="100%" alt="5. Publikasikan ulang aturan profil">
+<img src="../assets/docs/akun/07.svg" width="100%" alt="Batas gratis (Spark)">
+<img src="../assets/docs/akun/08.svg" width="100%" alt="Yang disimpan dan tidak">
+<img src="../assets/docs/akun/09.svg" width="100%" alt="Profil Sonavia, privasi, dan penghapusan akun">
+<img src="../assets/docs/akun/10.svg" width="100%" alt="Model data profil dan uji aturan">
+</div>
+
+<!-- SUMBER (teks asli; dipakai skrip scripts/docs/render_docs.py untuk membuat ulang kartu) -->
+<details>
+<summary>Teks biasa</summary>
+
 # Akun Sonavia (Firebase) — langkah untuk pemilik
 
 Akun Sonavia memakai **email + kata sandi** lewat Firebase Authentication, dan cadangan pustaka
@@ -104,3 +122,6 @@ Tetap pada Firebase Spark. Tidak menggunakan Firebase Storage, Cloud Functions, 
 - Pemilik dapat get/create/update/delete. Pengguna lain hanya dapat get ketika profiles/{uid}.public == true; list selalu ditolak.
 - Setelah aturan ini masuk ke main, publikasikan ulang seluruh firebase/firestore.rules melalui Firestore Database → Rules → Publish. Emulator CI bukan publikasi server asli.
 - UI Android Photo Picker/crop, berkas lokal, sinkronisasi Base64, dan fallback gambar belum terimplementasi pada checkpoint ini.
+
+</details>
+<!-- /SUMBER -->

@@ -1,3 +1,5 @@
+<div align="center"><img src="../assets/brand/logo-animated.svg" width="130" alt="Logo Sonavia"></div>
+
 <div align="center"><picture><source media="(max-width: 600px)" srcset="../assets/status/header-mobile.svg"><img src="../assets/status/header-desktop.svg" width="100%" alt="Status Sonavia"></picture></div>
 
 <div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
