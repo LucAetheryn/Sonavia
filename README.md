@@ -25,42 +25,11 @@ Sonavia adalah pemutar musik pribadi yang sedang dikembangkan untuk Android, den
 
 <div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/fitur-mobile.svg"><img src="assets/header/fitur-desktop.svg" width="100%" alt="Fitur Sonavia"></picture></div>
 
-### Yang sudah ada di build uji
+<div align="center"><img src="assets/status/readme-build.svg" width="100%" alt="Yang sudah ada di build uji"></div>
 
-Dibangun dan dicek lewat emulator CI; **belum diuji menyeluruh di banyak perangkat nyata**.
+<div align="center"><img src="assets/status/readme-basis.svg" width="100%" alt="Kemampuan dari basis SimpMusic"></div>
 
-| Bagian | Keadaan |
-|---|---|
-| Tema emas champagne di hitam pekat, judul bergaya serif, transisi layar pudar singkat | Terlihat di emulator |
-| Bar navigasi melayang: Beranda, Pustaka, Kamu, dan Cari terpisah | Terlihat di emulator |
-| Setelan sebagai daftar bagian (Akun, Pemutaran, Lirik, Tampilan, Umum, Data, Layanan terhubung) | Terlihat di emulator |
-| Pemutar Sedang Diputar dan **Jalur Sinyal** (format, codec, bitrate, sample rate sungguhan) | Terlihat di emulator |
-| Akun Sonavia (email + kata sandi, cadangan dan pulihkan pustaka) | Kode selesai; **belum diuji dengan server** |
-| Pustaka Spotify (daftar playlist dan impor ke pustaka) | **Eksperimen**: Spotify bisa menolak atau membatasi permintaan |
-
-### Dari basis (SimpMusic)
-
-Fitur berikut merupakan kemampuan yang tercantum pada proyek basis. **Belum semuanya diverifikasi pada build Sonavia.**
-
-| Kemampuan | Status di Sonavia |
-|---|---|
-| Streaming YouTube Music dan pemutaran latar | Diwarisi dari basis; belum diverifikasi |
-| Impor playlist Spotify | Diwarisi dari basis; belum diverifikasi |
-| Lirik tersinkron kata per kata dan romanisasi | Diwarisi dari basis; belum diverifikasi |
-| SponsorBlock | Diwarisi dari basis; belum diverifikasi |
-| Equalizer 10 band dan AutoEq | Diwarisi dari basis; belum diverifikasi |
-| Crossfade | Diwarisi dari basis; belum diverifikasi |
-| Listen Together | Diwarisi dari basis; belum diverifikasi |
-| Sinkronisasi pustaka dan playlist | Diwarisi dari basis; belum diverifikasi |
-| Unduhan dan pemutaran offline | Diwarisi dari basis; belum diverifikasi |
-| Aplikasi desktop | Ada dalam basis; belum diverifikasi |
-
-### Akan dibangun
-
-| Kemampuan | Status |
-|---|---|
-| USB DAC bit-perfect hingga target 24-bit / 192 kHz | Belum dibangun |
-| Penyedia sumber lossless Tidal dan Qobuz dengan akun pengguna | Belum dibangun |
+<div align="center"><img src="assets/status/readme-target.svg" width="100%" alt="Akan dibangun"></div>
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
@@ -116,12 +85,7 @@ Delapan kemampuan di atas merupakan arah desain dan pembeda yang ingin dikembang
 
 Build uji tersedia di halaman **[Rilis](https://github.com/LucAetheryn/Sonavia/releases)**. Pasang **[rilis uji (lebih ringan dan mulus, R8)](https://github.com/LucAetheryn/Sonavia/releases/tag/rilis-uji-terbaru)** untuk pemakaian sehari-hari; **[APK debug](https://github.com/LucAetheryn/Sonavia/releases/tag/debug-terbaru)** hanya untuk pengembang karena lebih berat.
 
-| Berkas | Untuk |
-|---|---|
-| `arm64-v8a` | Hampir semua HP Android modern (disarankan) |
-| `armeabi-v7a` | HP 32-bit lama |
-| `x86_64` | Emulator dan perangkat Intel |
-| `universal` | Semua jenis prosesor, ukuran lebih besar |
+<div align="center"><img src="assets/status/readme-unduh.svg" width="100%" alt="Pilihan berkas APK"></div>
 
 > Privasi: lihat [docs/PRIVASI.md](docs/PRIVASI.md) untuk daftar layanan pihak lain yang dihubungi aplikasi ini, termasuk server Dengarkan Bersama milik pihak ketiga. Daftar uji untuk penguji ada di [docs/UJI.md](docs/UJI.md).
 
