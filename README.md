@@ -1,21 +1,12 @@
-<div align="center"><img src="assets/brand/logo-animated.svg" width="150" alt="Logo Sonavia"></div>
-
 <div align="center"><picture><source media="(max-width: 600px)" srcset="assets/brand/banner-mobile.svg"><img src="assets/brand/banner-desktop.svg" width="100%" alt="Sonavia — Jalur suara milikmu sendiri."></picture></div>
 
-<div align="center">
-
-![Android](https://img.shields.io/badge/Android-0A0907?logo=android&logoColor=C9A96A)
-![Kotlin](https://img.shields.io/badge/Kotlin-0A0907?logo=kotlin&logoColor=C9A96A)
-![GPL--3.0](https://img.shields.io/badge/License-GPL--3.0-0A0907?logo=gnu&logoColor=C9A96A)
-![Status](https://img.shields.io/badge/Status-Dalam%20pengembangan-0A0907?logo=git&logoColor=C9A96A)
-
-</div>
+<div align="center"><img src="assets/brand/lencana.svg" alt="Android, Kotlin, GPL-3.0, Dalam pengembangan"></div>
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
-## Tentang
-
-Sonavia adalah pemutar musik pribadi yang sedang dikembangkan untuk Android, dengan arah pengembangan lintas desktop. Namanya menggabungkan *sonus* (suara) dan *via* (jalur): audio bergerak sejernih mungkin dari sumber menuju telinga. Fokus Sonavia adalah kendali pengguna atas sumber, kualitas, dan jalur audio. Tagline Sonavia adalah **“Jalur suara milikmu sendiri.”**
+<div align="center">
+<img src="assets/readme/01.svg" width="100%" alt="Tentang">
+</div>
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
@@ -51,8 +42,9 @@ Sonavia adalah pemutar musik pribadi yang sedang dikembangkan untuk Android, den
 </div>
 
 </details>
-
-> Gambar di atas adalah **tangkapan layar asli** build uji terbaru, diambil otomatis di emulator CI: datanya kosong dan tanpa jaringan, jadi layar seperti Pustaka tampak sepi. Tampilan terus disempurnakan; Beranda, Cari, dan layar lain akan difoto ulang setelah penyempurnaannya selesai. Rancangan target awal (mockup) ada di [`docs/design/SCREENS.md`](docs/design/SCREENS.md).
+<div align="center">
+<img src="assets/readme/02.svg" width="100%" alt="Sonavia">
+</div>
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
@@ -69,11 +61,56 @@ Sonavia adalah pemutar musik pribadi yang sedang dikembangkan untuk Android, den
 <img src="assets/cards/privasi.svg" width="48%" alt="Privacy Ledger">
 </div>
 
-Delapan kemampuan di atas merupakan arah desain dan pembeda yang ingin dikembangkan, bukan klaim bahwa belum ada aplikasi lain yang menawarkan kemampuan serupa. Seluruhnya masih berstatus target desain.
+<div align="center">
+<img src="assets/readme/03.svg" width="100%" alt="Sonavia">
+</div>
 
 <div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
 
 <div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/peta-mobile.svg"><img src="assets/header/peta-desktop.svg" width="100%" alt="Peta jalan pengembangan Sonavia"></picture></div>
+
+<div align="center">
+<img src="assets/readme/04.svg" width="100%" alt="Sonavia">
+</div>
+
+<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
+
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/unduh-mobile.svg"><img src="assets/header/unduh-desktop.svg" width="100%" alt="Unduh dan coba Sonavia"></picture></div>
+
+<div align="center">
+<img src="assets/readme/05.svg" width="100%" alt="Sonavia">
+</div>
+
+<div align="center"><img src="assets/status/readme-unduh.svg" width="100%" alt="Pilihan berkas APK"></div>
+
+<div align="center">
+<img src="assets/readme/06.svg" width="100%" alt="Sonavia">
+</div>
+
+<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
+
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/kredit-mobile.svg"><img src="assets/header/kredit-desktop.svg" width="100%" alt="Kredit dan lisensi"></picture></div>
+
+<div align="center">
+<img src="assets/readme/07.svg" width="100%" alt="Basis kode">
+<img src="assets/readme/08.svg" width="100%" alt="Pemilik proyek">
+<img src="assets/readme/09.svg" width="100%" alt="Lisensi">
+<img src="assets/readme/10.svg" width="100%" alt="Kredit pustaka">
+<img src="assets/readme/11.svg" width="100%" alt="Pernyataan afiliasi">
+</div>
+
+<div align="center"><img src="assets/footer.svg" width="100%" alt="Sonavia"></div>
+
+<details>
+<summary>Teks biasa</summary>
+
+## Tentang
+
+Sonavia adalah pemutar musik pribadi yang sedang dikembangkan untuk Android, dengan arah pengembangan lintas desktop. Namanya menggabungkan *sonus* (suara) dan *via* (jalur): audio bergerak sejernih mungkin dari sumber menuju telinga. Fokus Sonavia adalah kendali pengguna atas sumber, kualitas, dan jalur audio. Tagline Sonavia adalah **“Jalur suara milikmu sendiri.”**
+
+> Gambar di atas adalah **tangkapan layar asli** build uji terbaru, diambil otomatis di emulator CI: datanya kosong dan tanpa jaringan, jadi layar seperti Pustaka tampak sepi. Tampilan terus disempurnakan; Beranda, Cari, dan layar lain akan difoto ulang setelah penyempurnaannya selesai. Rancangan target awal (mockup) ada di [`docs/design/SCREENS.md`](docs/design/SCREENS.md).
+
+Delapan kemampuan di atas merupakan arah desain dan pembeda yang ingin dikembangkan, bukan klaim bahwa belum ada aplikasi lain yang menawarkan kemampuan serupa. Seluruhnya masih berstatus target desain.
 
 - [ ] **Fase 0 — Basis dan rebrand:** basis kode, identitas Sonavia, dokumentasi, serta verifikasi build.
 - [ ] **Fase 1 — USB DAC bit-perfect:** jalur audio USB langsung dan bypass pemrosesan yang mengubah sinyal.
@@ -81,21 +118,11 @@ Delapan kemampuan di atas merupakan arah desain dan pembeda yang ingin dikembang
 - [ ] **Fase 3 — Kendali kualitas:** Signal Path Inspector, Quality Ladder, dan Device Profiles.
 - [ ] **Fase 4 — Fitur pembeda:** Jam Bersama, Harmonic Mix, Time Notes, Library Time Machine, dan Privacy Ledger.
 
-<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
-
-<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/unduh-mobile.svg"><img src="assets/header/unduh-desktop.svg" width="100%" alt="Unduh dan coba Sonavia"></picture></div>
-
 Build uji tersedia di halaman **[Rilis](https://github.com/LucAetheryn/Sonavia/releases)**. Pasang **[rilis uji (lebih ringan dan mulus, R8)](https://github.com/LucAetheryn/Sonavia/releases/tag/rilis-uji-terbaru)** untuk pemakaian sehari-hari; **[APK debug](https://github.com/LucAetheryn/Sonavia/releases/tag/debug-terbaru)** hanya untuk pengembang karena lebih berat.
-
-<div align="center"><img src="assets/status/readme-unduh.svg" width="100%" alt="Pilihan berkas APK"></div>
 
 > Privasi: lihat [docs/PRIVASI.md](docs/PRIVASI.md) untuk daftar layanan pihak lain yang dihubungi aplikasi ini, termasuk server Dengarkan Bersama milik pihak ketiga. Daftar uji untuk penguji ada di [docs/UJI.md](docs/UJI.md).
 
 > Ini build pra-rilis uji (ditandatangani kunci sementara), bukan versi stabil. Sonavia gratis: jangan membayar siapa pun untuk aplikasi ini, dan unduh hanya dari repositori resmi ini. Bug dapat dilaporkan di [Issues](https://github.com/LucAetheryn/Sonavia/issues).
-
-<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
-
-<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/header/kredit-mobile.svg"><img src="assets/header/kredit-desktop.svg" width="100%" alt="Kredit dan lisensi"></picture></div>
 
 ### Basis kode
 
@@ -117,4 +144,4 @@ Sonavia menggunakan pustaka pihak ketiga dari ekosistem Android, Kotlin, Compose
 
 Sonavia adalah proyek independen dan tidak berafiliasi dengan, tidak didukung oleh, serta tidak diresmikan oleh YouTube, Google, Spotify, Tidal, atau Qobuz. Nama dan merek dagang pihak ketiga tetap menjadi milik pemiliknya masing-masing. Penggunaan layanan tersebut harus mematuhi ketentuan layanan yang berlaku.
 
-<div align="center"><img src="assets/footer.svg" width="100%" alt="Sonavia"></div>
+</details>

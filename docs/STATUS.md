@@ -12,6 +12,13 @@
 
 <div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
 
+<div align="center"><img src="../assets/status/catatan.svg" width="100%" alt="Catatan"></div>
+
+<details>
+<summary>Teks biasa</summary>
+
 Diperiksa langsung dari kode (30 Des 2026), bukan dari catatan lama. **Success** berarti sudah jadi dan build berhasil. Hi-Res, DSD, dan bit-perfect tidak akan ditampilkan sebagai aktif sebelum terbukti.
 
 Ketentuan tetap: Application ID `app.sonavia`, signing key sama, `versionCode` naik tiap rilis, GPL-3.0 dan atribusi upstream dipertahankan, tanpa data statistik palsu, dan setiap fitur baru wajib punya menu. Urutan prioritas: widget, fondasi Wrapped, Sound Lab, pemutar dan pustaka, lalu integrasi.
+
+</details>

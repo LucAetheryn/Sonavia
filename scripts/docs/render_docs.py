@@ -119,10 +119,10 @@ def parse(md):
         else: i += 1
     return blocks
 
-def sections(blocks):
+def sections(blocks, maxlevel=2):
     secs, cur = [], None
     for b in blocks:
-        if b[0] == "h" and b[1] <= 2:
+        if b[0] == "h" and b[1] <= maxlevel:
             cur = {"title": b[2], "body": []}; secs.append(cur)
         elif b[0] == "h":
             if cur is None: cur = {"title": "", "body": []}; secs.append(cur)
