@@ -40,7 +40,7 @@ class ImportViewModel(
             viewModelScope.launch {
                 _importState.value = ImportProgress.Preparing
                 val invalidFileMessage = getString(Res.string.import_invalid_file)
-                val json =
+                val text =
                     withContext(Dispatchers.IO) {
                         runCatching { readPickedFile(uri).decodeToString() }
                     }.getOrElse { throwable ->
@@ -48,6 +48,18 @@ class ImportViewModel(
                         _importState.value = ImportProgress.Error(invalidFileMessage)
                         return@launch
                     }
+                // A converted .json goes straight through; an M3U or CSV playlist is turned into the
+                // same kind of link file first, so its tracks are searched on YouTube Music.
+                val json =
+                    if (text.trimStart('\uFEFF', ' ', '\n', '\r', '\t').startsWith("{")) {
+                        text
+                    } else {
+                        PlaylistFileParser.toLinkJson(text)
+                    }
+                if (json == null) {
+                    _importState.value = ImportProgress.Error(invalidFileMessage)
+                    return@launch
+                }
                 importRepository.import(json, invalidFileMessage).collect { progress ->
                     _importState.value = progress
                 }

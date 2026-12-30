@@ -3232,6 +3232,15 @@ fun SettingScreen(
                         },
                     )
                     SettingItem(
+                        title = "Impor playlist M3U / CSV",
+                        subtitle = "Pilih file M3U atau CSV; tiap lagu dicari di YouTube Music lalu disimpan sebagai playlist.",
+                        onClick = {
+                            coroutineScope.launch {
+                                importLauncher.launch()
+                            }
+                        },
+                    )
+                    SettingItem(
                         title = "Impor Spotify",
                         subtitle = "Pilih file ekspor Spotify (JSON) untuk mencocokkan dan menyimpan playlist.",
                         onClick = {
