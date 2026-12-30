@@ -1,6 +1,6 @@
 # Status fitur Sonavia
 
-Diperbarui: 30 Des 2026. Disusun dari pemeriksaan langsung ke source (bukan dari `FEATURES.md`/`PROGRESS.md`, yang sebagian sudah usang).
+Diperbarui: 30 Des 2026 (sore). Disusun dari pemeriksaan langsung ke source (bukan dari `FEATURES.md`/`PROGRESS.md`, yang sebagian sudah usang).
 
 Legenda: **HP** = sudah dicoba pemilik di HP. **Kode** = ada di source dan build hijau, belum dicoba di HP. **Sebagian** = ada tetapi kurang. **Belum** = tidak ditemukan di source.
 
@@ -21,7 +21,10 @@ Legenda: **HP** = sudah dicoba pemilik di HP. **Kode** = ada di source dan build
 | Impor playlist Spotify | Sebagian | Terkena blokir 429 dari Spotify; sekarang berhenti otomatis saat diblokir |
 | Listen Together | Kode | Antrean bersama + voting belum ada |
 | Wrapped (tahun berjalan, kartu, poster) | Kode | |
-| Wrapped All-Time, sesi privat, pengecualian, ekspor | Belum | |
+| Sesi privat | Kode | Setelan → Riwayat mendengarkan → Sesi privat; saat aktif, pemutaran tidak dicatat |
+| Statistik "Semua waktu" | Kode | Statistik → pilihan rentang → Semua waktu (hanya data perangkat ini) |
+| Wrapped pengecualian, ekspor | Belum | |
+| Cadangan otomatis ke Download/Sonavia (sonavia_backup_*.zip) | Kode | |
 | Profil publik + foto lagu/artis andalan | Kode | Perlu rules Firestore terbaru dipublikasikan |
 | Pemutar file lokal | Belum | Tidak ada jalur MediaStore/SAF lengkap |
 | Editor tag | Belum | |
