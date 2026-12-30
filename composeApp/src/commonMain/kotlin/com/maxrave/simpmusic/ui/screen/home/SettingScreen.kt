@@ -700,6 +700,7 @@ fun SettingScreen(
     val smartDownloadsCount by viewModel.smartDownloadsCount.collectAsStateWithLifecycle()
     val keepYoutubePlaylistOffline by viewModel.keepYouTubePlaylistOffline.collectAsStateWithLifecycle()
     val localTrackingEnabled by viewModel.localTrackingEnabled.collectAsStateWithLifecycle(initialValue = false)
+    val privateSessionEnabled by viewModel.privateSessionEnabled.collectAsStateWithLifecycle(initialValue = false)
     val blogNotificationEnabled by viewModel.blogNotificationEnabled.collectAsStateWithLifecycle()
     val combineLocalAndYouTubeLiked by viewModel.combineLocalAndYouTubeLiked.collectAsStateWithLifecycle()
     val playVideo by remember { viewModel.playVideoInsteadOfAudio.map { it == TRUE } }.collectAsStateWithLifecycle(initialValue = false)
@@ -2164,6 +2165,12 @@ fun SettingScreen(
                         title = stringResource(Res.string.local_tracking_title),
                         subtitle = stringResource(Res.string.local_tracking_description),
                         switch = (localTrackingEnabled to { viewModel.setLocalTrackingEnabled(it) }),
+                    )
+                    SettingItem(
+                        title = stringResource(Res.string.private_session_title),
+                        subtitle = stringResource(Res.string.private_session_description),
+                        switch = (privateSessionEnabled to { viewModel.setPrivateSessionEnabled(it) }),
+                        isEnable = localTrackingEnabled,
                     )
                     SettingItem(
                         title = stringResource(Res.string.clear_listening_history),

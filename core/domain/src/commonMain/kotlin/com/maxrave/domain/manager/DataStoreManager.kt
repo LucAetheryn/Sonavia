@@ -10,6 +10,7 @@ import com.maxrave.domain.data.player.ModulationType
 import com.maxrave.domain.data.player.NightLevel
 import com.maxrave.domain.data.player.ReverbPreset
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 
 interface DataStoreManager {
     val appVersion: Flow<String>
@@ -746,6 +747,14 @@ interface DataStoreManager {
     val localTrackingEnabled: Flow<String>
 
     suspend fun setLocalTrackingEnabled(enabled: Boolean)
+
+    /** While on, nothing played is written to the listening history (Wrapped, statistics, widgets). */
+    val privateSessionEnabled: Flow<String>
+
+    suspend fun setPrivateSessionEnabled(enabled: Boolean)
+
+    /** Listening is recorded only when tracking is on and no private session is running. */
+    suspend fun shouldRecordListening(): Boolean = localTrackingEnabled.first() == TRUE && privateSessionEnabled.first() != TRUE
 
     val blogNotificationEnabled: Flow<String>
 

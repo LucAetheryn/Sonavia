@@ -2978,7 +2978,7 @@ internal class MediaServiceHandlerImpl(
         val listenedMs = audiblePlayback.finish()
         if (song == null || listenedMs <= 0L || song.durationSeconds <= 0) return
         coroutineScope.launch {
-            if (dataStoreManager.localTrackingEnabled.first() != TRUE) return@launch
+            if (!dataStoreManager.shouldRecordListening()) return@launch
             val durationMs = song.durationSeconds * 1_000L
             if (!AudiblePlaybackAccumulator.qualifies(listenedMs, durationMs)) return@launch
             analyticsRepository.insertPlaybackEvent(

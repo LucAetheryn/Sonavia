@@ -2023,6 +2023,19 @@ internal class DataStoreManagerImpl(
         }
     }
 
+    override val privateSessionEnabled: Flow<String> =
+        settingsDataStore.data.map { preferences ->
+            preferences[PRIVATE_SESSION_ENABLED] ?: FALSE
+        }
+
+    override suspend fun setPrivateSessionEnabled(enabled: Boolean) {
+        withContext(Dispatchers.IO) {
+            settingsDataStore.edit { settings ->
+                settings[PRIVATE_SESSION_ENABLED] = if (enabled) TRUE else FALSE
+            }
+        }
+    }
+
     override val blogNotificationEnabled: Flow<String> =
         settingsDataStore.data.map { preferences ->
             preferences[BLOG_NOTIFICATION_ENABLED] ?: TRUE
@@ -2247,6 +2260,7 @@ internal class DataStoreManagerImpl(
         val LISTENBRAINZ_SCROBBLE_ENABLED = stringPreferencesKey("listenbrainz_scrobble_enabled")
 
         val LOCAL_TRACKING_ENABLED = stringPreferencesKey("local_tracking_enabled")
+        val PRIVATE_SESSION_ENABLED = stringPreferencesKey("private_session_enabled")
 
         val BLOG_NOTIFICATION_ENABLED = stringPreferencesKey("blog_notification_enabled")
 

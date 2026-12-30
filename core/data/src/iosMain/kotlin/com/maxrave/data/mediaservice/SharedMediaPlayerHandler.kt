@@ -2913,7 +2913,7 @@ class SharedMediaPlayerHandler(
         currentPositionMillis: Long,
     ) {
         coroutineScope.launch {
-            val trackingEnabled = dataStoreManager.localTrackingEnabled.first() == TRUE
+            val trackingEnabled = dataStoreManager.shouldRecordListening()
             if (!trackingEnabled) {
                 return@launch
             }

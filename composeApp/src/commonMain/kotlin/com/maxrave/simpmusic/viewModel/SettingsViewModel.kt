@@ -341,6 +341,9 @@ class SettingsViewModel(
     private val _videoDownloadQuality = MutableStateFlow<String?>(null)
     val videoDownloadQuality: StateFlow<String?> = _videoDownloadQuality
 
+    private val _privateSessionEnabled = MutableStateFlow(false)
+    val privateSessionEnabled: StateFlow<Boolean> = _privateSessionEnabled
+
     private val _localTrackingEnabled = MutableStateFlow<Boolean>(false)
     val localTrackingEnabled: StateFlow<Boolean> = _localTrackingEnabled
 
@@ -484,6 +487,9 @@ class SettingsViewModel(
         getDownloadQuality()
         getVideoDownloadQuality()
         getLocalTrackingEnabled()
+        viewModelScope.launch {
+            dataStoreManager.privateSessionEnabled.collect { _privateSessionEnabled.value = it == DataStoreManager.TRUE }
+        }
         getBlogNotificationEnabled()
         getAutoBackupEnabled()
         getAutoBackupFrequency()
@@ -504,6 +510,10 @@ class SettingsViewModel(
                 _localTrackingEnabled.value = enabled == DataStoreManager.TRUE
             }
         }
+    }
+
+    fun setPrivateSessionEnabled(enabled: Boolean) {
+        viewModelScope.launch { dataStoreManager.setPrivateSessionEnabled(enabled) }
     }
 
     fun setLocalTrackingEnabled(enabled: Boolean) {
