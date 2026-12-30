@@ -551,9 +551,32 @@ class AnalyticsViewModel(
             it.copy(
                 customRange = AnalyticsUiState.CustomRange(from, to),
                 periodOffset = 0,
+                allTime = false,
             )
         }
         loadPeriod()
+    }
+
+    /**
+     * Everything this device has recorded: from the day of the oldest play to today. Built on the
+     * custom range, which already buckets any span, so no preset had to learn about open-ended ranges.
+     */
+    fun setAllTime() {
+        viewModelScope.launch {
+            val total = analyticsRepository.getTotalPlaybackEventCount().firstOrNull() ?: 0L
+            val oldest =
+                if (total > 0L) {
+                    analyticsRepository
+                        .getPlaybackEventsByOffset((total - 1L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), 1)
+                        .firstOrNull()
+                        ?.firstOrNull()
+                } else {
+                    null
+                }
+            val today = now().date
+            setCustomRange(oldest?.timestamp?.date ?: today, today)
+            _analyticsUIState.update { it.copy(allTime = true) }
+        }
     }
 
     /**
@@ -595,6 +618,7 @@ class AnalyticsViewModel(
             it.copy(
                 dayRange = dayRange,
                 customRange = null,
+                allTime = false,
                 periodOffset = 0,
             )
         }
@@ -626,6 +650,8 @@ data class AnalyticsUiState(
     val listeningYear: LocalResource<ListeningYear> = LocalResource.Loading(),
     /** A span the user picked; when set it replaces [dayRange] and [periodOffset] steps by its length. */
     val customRange: CustomRange? = null,
+    /** The custom range is the whole history, so the pill can say so rather than "Custom". */
+    val allTime: Boolean = false,
     val genres: LocalResource<GenreStats> = LocalResource.Loading(),
     /** Songs of the period still waiting for a genre lookup while the screen is open. */
     val genreLookupRemaining: Int = 0,

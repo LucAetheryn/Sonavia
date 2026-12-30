@@ -154,6 +154,7 @@ import com.maxrave.domain.extension.now
 import kotlinx.datetime.LocalDate
 import simpmusic.composeapp.generated.resources.Res
 import simpmusic.composeapp.generated.resources.custom_range
+import simpmusic.composeapp.generated.resources.analytics_all_time
 import simpmusic.composeapp.generated.resources.analytics_custom
 import simpmusic.composeapp.generated.resources.analytics_top_genres
 import simpmusic.composeapp.generated.resources.analytics_longest_session
@@ -567,6 +568,7 @@ fun AnalyticsScreen(
                 backdrop = headerBackdrop,
                 onPick = { analyticsViewModel.setDayRange(it) },
                 onPickCustom = { start, end -> analyticsViewModel.setCustomRange(start, end) },
+                onPickAllTime = { analyticsViewModel.setAllTime() },
             )
         }
 
@@ -592,6 +594,7 @@ private fun DayRangePill(
     backdrop: PlatformBackdrop,
     onPick: (AnalyticsUiState.DayRange) -> Unit,
     onPickCustom: (LocalDate, LocalDate) -> Unit,
+    onPickAllTime: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
@@ -601,7 +604,7 @@ private fun DayRangePill(
     val label =
         stringResource(
             if (uiState.customRange != null) {
-                Res.string.analytics_custom
+                if (uiState.allTime) Res.string.analytics_all_time else Res.string.analytics_custom
             } else {
                 when (uiState.dayRange) {
                     AnalyticsUiState.DayRange.LAST_7_DAYS -> Res.string.last_7_days
@@ -667,6 +670,13 @@ private fun DayRangePill(
                     },
                 )
             }
+            DropdownMenuItem(
+                text = { Text(stringResource(Res.string.analytics_all_time), style = typo().labelSmall) },
+                onClick = {
+                    expanded = false
+                    onPickAllTime()
+                },
+            )
             DropdownMenuItem(
                 text = { Text(stringResource(Res.string.custom_range), style = typo().labelSmall) },
                 onClick = {
