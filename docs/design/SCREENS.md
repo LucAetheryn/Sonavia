@@ -1,3 +1,7 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="../../assets/docs/layar-mobile.svg"><img src="../../assets/docs/layar-desktop.svg" width="100%" alt="Layar"></picture></div>
+
+<div align="center"><img src="../../assets/line.svg" width="100%" alt=""></div>
+
 # Desain target layar Sonavia
 
 Sebelas mockup di `docs/design/screens/` adalah **desain target** (gambar rancangan, isi berupa data contoh seperti "Judul Lagu"). Ini bukan tangkapan layar aplikasi. Implementasi harus mengikuti tata letak, hierarki, dan token di `DESIGN.md`, tetapi data harus asli dan fitur yang belum ada tidak boleh ditampilkan seolah-olah ada.

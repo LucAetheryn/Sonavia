@@ -1,3 +1,9 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="../assets/docs/progres-mobile.svg"><img src="../assets/docs/progres-desktop.svg" width="100%" alt="Progres"></picture></div>
+
+<div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
+
+> Catatan kerja lama. Status terbaru ada di [STATUS.md](STATUS.md).
+
 # Sonavia — Engineering Progress
 
 Tanggal audit: 27 Desember 2026  

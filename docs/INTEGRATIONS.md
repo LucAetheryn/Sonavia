@@ -1,3 +1,7 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="../assets/docs/integrasi-mobile.svg"><img src="../assets/docs/integrasi-desktop.svg" width="100%" alt="Integrasi"></picture></div>
+
+<div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
+
 # Integrasi eksternal Sonavia
 
 Dokumen ini membedakan jalur kode yang tersedia dari layanan yang masih memerlukan konfigurasi atau verifikasi akun nyata.

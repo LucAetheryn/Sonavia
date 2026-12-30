@@ -1,3 +1,7 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="../assets/docs/widget-mobile.svg"><img src="../assets/docs/widget-desktop.svg" width="100%" alt="Widget"></picture></div>
+
+<div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
+
 # Sonavia Android Widget System
 
 Status: **Parsial** — provider Turntable Wide, Cover, Compact, Playlists, dan Listening Insights ada di source; ukuran lain serta uji launcher masih tertunda.  

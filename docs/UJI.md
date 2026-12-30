@@ -1,3 +1,7 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="../assets/docs/uji-mobile.svg"><img src="../assets/docs/uji-desktop.svg" width="100%" alt="Uji"></picture></div>
+
+<div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
+
 # Daftar uji Sonavia (di HP)
 
 Semua yang tercantum di bawah **belum pernah dijalankan di perangkat nyata**. Emulator CI tidak punya

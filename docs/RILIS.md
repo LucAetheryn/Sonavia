@@ -1,3 +1,7 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="../assets/docs/rilis-mobile.svg"><img src="../assets/docs/rilis-desktop.svg" width="100%" alt="Rilis"></picture></div>
+
+<div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
+
 # Rilis dengan kunci tetap (langkah untuk pemilik)
 
 Selama kunci penandatangan berganti di setiap build, pengguna harus **menghapus** Sonavia lama

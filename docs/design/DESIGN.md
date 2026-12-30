@@ -1,3 +1,7 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="../../assets/docs/desain-mobile.svg"><img src="../../assets/docs/desain-desktop.svg" width="100%" alt="Desain"></picture></div>
+
+<div align="center"><img src="../../assets/line.svg" width="100%" alt=""></div>
+
 # Sonavia — Identitas visual
 
 Tagline: **Jalur suara milikmu sendiri.** (nama dari *sonus* + *via*)

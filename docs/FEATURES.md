@@ -1,3 +1,9 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="../assets/docs/fitur-lama-mobile.svg"><img src="../assets/docs/fitur-lama-desktop.svg" width="100%" alt="Fitur"></picture></div>
+
+<div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
+
+> Sebagian isi dokumen ini sudah usang. Status terbaru ada di [STATUS.md](STATUS.md).
+
 # Peta fitur Sonavia
 
 Tujuan: semua fitur penting yang ada di pemutar musik lain tersedia di Sonavia, ditambah pembeda yang belum ada. Ini daftar kebutuhan, bukan klaim bahwa semuanya sudah jadi.

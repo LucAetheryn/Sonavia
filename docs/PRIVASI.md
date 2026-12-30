@@ -1,3 +1,7 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="../assets/docs/privasi-mobile.svg"><img src="../assets/docs/privasi-desktop.svg" width="100%" alt="Privasi"></picture></div>
+
+<div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
+
 # Privasi Sonavia
 
 Sonavia tidak punya server sendiri untuk memutar musik, dan tidak menjual atau membagikan data

@@ -1,3 +1,7 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="../assets/docs/akun-mobile.svg"><img src="../assets/docs/akun-desktop.svg" width="100%" alt="Akun"></picture></div>
+
+<div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
+
 # Akun Sonavia (Firebase) — langkah untuk pemilik
 
 Akun Sonavia memakai **email + kata sandi** lewat Firebase Authentication, dan cadangan pustaka

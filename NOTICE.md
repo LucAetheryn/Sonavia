@@ -1,3 +1,7 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="assets/docs/lisensi-mobile.svg"><img src="assets/docs/lisensi-desktop.svg" width="100%" alt="Lisensi"></picture></div>
+
+<div align="center"><img src="assets/line.svg" width="100%" alt=""></div>
+
 # NOTICE
 
 Sonavia dibangun di atas karya open-source. Dokumen ini mencatat asal kode, lisensi, struktur pemasukan, serta perubahan identitas proyek.

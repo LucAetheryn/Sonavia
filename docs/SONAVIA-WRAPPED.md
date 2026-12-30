@@ -1,3 +1,7 @@
+<div align="center"><picture><source media="(max-width: 600px)" srcset="../assets/docs/wrapped-mobile.svg"><img src="../assets/docs/wrapped-desktop.svg" width="100%" alt="Wrapped"></picture></div>
+
+<div align="center"><img src="../assets/line.svg" width="100%" alt=""></div>
+
 # Sonavia Wrapped — Product & Data Specification
 
 Status: **Parsial** — YTD, kartu cerita dasar, poster share-image, event analytics, dan kontrol tracking lokal ada; model event dan statistik belum memenuhi seluruh acceptance criteria.  
