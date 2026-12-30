@@ -31,6 +31,7 @@ Legenda: **HP** = sudah dicoba pemilik di HP. **Kode** = ada di source dan build
 | Library Time Machine | Belum | Backup ZIP otomatis ada |
 | Kurangi yang seperti ini + reset selera | Belum | Blokir lagu/artis ada |
 | ReplayGain | Belum | Normalisasi volume ada |
+| Poster lagu (gambar, sampai 5 lagu di atas foto) | Kode | Setelan → Poster lagu. Potong latar otomatis dan ekspor video: belum |
 | Ekspor playlist M3U dan CSV | Kode | Buka playlist → titik tiga → Ekspor playlist (M3U) / (CSV) |
 | Impor M3U/CSV, playlist pintar (editor aturan) | Belum | Playlist dinamis bawaan ada |
 | Radio URL | Belum | |
