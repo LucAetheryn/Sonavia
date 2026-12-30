@@ -119,6 +119,12 @@ fun AppNavigationGraph(
                 navController = navController,
             )
         }
+        screen<com.maxrave.simpmusic.ui.navigation.destination.home.PosterDestination> {
+            com.maxrave.simpmusic.ui.screen.home.PosterScreen(
+                innerPadding = innerPadding,
+                navController = navController,
+            )
+        }
         screen<SonaviaPreviewDestination> { entry ->
             val previewKind = entry.toRoute<SonaviaPreviewDestination>().kind
             if (previewKind.startsWith("profile") || previewKind.startsWith("public-profile") || previewKind.startsWith("account-hub")) {

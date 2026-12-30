@@ -946,6 +946,7 @@ fun SettingScreen(
                         SettingHubCard {
                             SettingHubRow(SonaviaIcons.Note, "Wrapped & statistik", "Ringkasan mendengarkan dan cerita tahunan") { navController.navigate(AnalyticsDestination) }
                             SettingHubRow(SonaviaIcons.Profile, "Listen Together", "Dengarkan musik bersama dan kelola sesi") { navController.navigate(ListenTogetherDestination) }
+                            SettingHubRow(SonaviaIcons.Note, "Poster lagu", "Susun sampai 5 lagu di atas foto, simpan atau bagikan") { navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.home.PosterDestination) }
                         }
                         SettingHubCard {
                             SettingHubRow(SonaviaIcons.Palette, "Tampilan", "Tema, warna, dan bentuk antarmuka") { navController.navigate(SettingsSectionDestination("tampilan")) }
