@@ -24,7 +24,7 @@ Navigasi bawah: lihat bagian "Keputusan pemilik: navigasi bawah" di akhir berkas
 
 ## Aturan penerapan
 1. **Data asli.** Jangan memasang teks contoh. Kartu kosong tampil hanya saat memang kosong.
-2. **Jangan menampilkan klaim yang tidak benar.** Chip "FLAC 24-bit / 96 kHz", label "Lokal", saklar Bit-perfect, dan "Kualitas unduhan FLAC" hanya boleh muncul atau aktif jika fiturnya sudah ada dan datanya terbaca (lihat `FEATURES.md`). Sampai itu, sembunyikan atau tandai "segera".
+2. **Jangan menampilkan klaim yang tidak benar.** Chip "FLAC 24-bit / 96 kHz", label "Lokal", saklar Bit-perfect, dan "Kualitas unduhan FLAC" hanya boleh muncul atau aktif jika fiturnya sudah ada dan datanya terbaca (lihat `STATUS.md`). Sampai itu, sembunyikan atau tandai "segera".
 3. **Equalizer.** Mockup menampilkan 11 slider dengan label "4k" dua kali. Itu salah gambar. Pakai jumlah pita yang sebenarnya dari mesin audio (10 pita: 31, 62, 125, 250, 500, 1k, 2k, 4k, 8k, 16k).
 4. **Warna aksen.** Aksen bawaan dan identitas merek adalah oranye `#C9A96A`. Pilihan warna lain di Setelan boleh ada sebagai kustomisasi, tetapi layar, ikon, dan gambar promosi tetap memakai oranye.
 5. **Logo pihak ketiga.** Ikon YouTube dan Spotify di mockup hanya penanda sumber. Pakai glyph netral atau teks, jangan tampilkan seolah Sonavia produk mereka, dan pertahankan pernyataan non-afiliasi.
