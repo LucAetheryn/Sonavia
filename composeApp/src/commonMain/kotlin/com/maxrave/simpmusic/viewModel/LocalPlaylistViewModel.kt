@@ -31,6 +31,8 @@ import com.maxrave.domain.mediaservice.handler.QueueData
 import com.maxrave.domain.repository.LocalPlaylistRepository
 import com.maxrave.domain.repository.SongRepository
 import com.maxrave.domain.utils.FilterState
+import simpmusic.composeapp.generated.resources.playlist_export_success
+import simpmusic.composeapp.generated.resources.playlist_export_failed
 import com.maxrave.domain.utils.collectLatestResource
 import com.maxrave.domain.utils.collectResource
 import com.maxrave.domain.utils.toArrayListTrack
@@ -41,6 +43,7 @@ import com.maxrave.logger.Logger
 import com.maxrave.simpmusic.pagination.PagingActions
 import com.maxrave.simpmusic.viewModel.base.BaseViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -64,6 +67,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDateTime
 import org.koin.core.component.inject
+import org.jetbrains.compose.resources.getString
 import simpmusic.composeapp.generated.resources.Res
 import simpmusic.composeapp.generated.resources.add_to_queue
 import simpmusic.composeapp.generated.resources.added_to_playlist
@@ -455,6 +459,28 @@ class LocalPlaylistViewModel(
 //            }
 //        }
 //    }
+
+    /** Writes the whole playlist, in its saved order, as M3U or CSV to the file the user picked. */
+    fun exportPlaylist(
+        uri: com.eygraber.uri.Uri,
+        asCsv: Boolean,
+    ) {
+        viewModelScope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    val songs = localPlaylistRepository.getFullPlaylistTracks(id = uiState.value.id, filterState = FilterState.CustomOrder)
+                    val text = if (asCsv) PlaylistExport.csv(songs) else PlaylistExport.m3u(uiState.value.title, songs)
+                    // A BOM keeps Excel reading the CSV as UTF-8.
+                    val bytes = (if (asCsv) "\uFEFF" else "").encodeToByteArray() + text.encodeToByteArray()
+                    writePickedFile(uri, bytes)
+                }
+            }.onSuccess {
+                makeToast(getString(Res.string.playlist_export_success))
+            }.onFailure {
+                makeToast(getString(Res.string.playlist_export_failed))
+            }
+        }
+    }
 
     fun updatePlaylistTitle(
         title: String,

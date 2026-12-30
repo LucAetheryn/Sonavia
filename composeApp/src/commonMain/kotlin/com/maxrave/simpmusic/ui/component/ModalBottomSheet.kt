@@ -277,6 +277,8 @@ import simpmusic.composeapp.generated.resources.downloading_audio
 import simpmusic.composeapp.generated.resources.downloading_video
 import simpmusic.composeapp.generated.resources.edit_thumbnail
 import simpmusic.composeapp.generated.resources.edit_title
+import simpmusic.composeapp.generated.resources.export_playlist_csv
+import simpmusic.composeapp.generated.resources.export_playlist_m3u
 import simpmusic.composeapp.generated.resources.endless_queue
 import simpmusic.composeapp.generated.resources.error_occurred
 import simpmusic.composeapp.generated.resources.extract_source
@@ -3416,6 +3418,8 @@ fun LocalPlaylistBottomSheet(
     onDelete: () -> Unit,
     // What "Share as image" draws. Needs no YouTube link, so it works before the playlist is synced.
     shareCard: ShareCardItem? = null,
+    onExportM3u: (() -> Unit)? = null,
+    onExportCsv: (() -> Unit)? = null,
 ) {
     val coroutineScope = rememberCoroutineScope()
     var showEditTitle by remember { mutableStateOf(false) }
@@ -3592,6 +3596,18 @@ fun LocalPlaylistBottomSheet(
                     if (shareCard != null) {
                         ActionButton(icon = SimpIcons.Photo, text = Res.string.share_as_image) {
                             shareImage = true
+                        }
+                    }
+                    if (onExportM3u != null) {
+                        ActionButton(icon = SimpIcons.DownloadForOffline, text = Res.string.export_playlist_m3u) {
+                            onExportM3u()
+                            hideModalBottomSheet()
+                        }
+                    }
+                    if (onExportCsv != null) {
+                        ActionButton(icon = SimpIcons.DownloadForOffline, text = Res.string.export_playlist_csv) {
+                            onExportCsv()
+                            hideModalBottomSheet()
                         }
                     }
                     EndOfModalBottomSheet()

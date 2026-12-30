@@ -139,3 +139,9 @@ internal fun resolveDesktopLocale(
 actual fun changeLanguageNative(code: String) {
     Locale.setDefault(resolveDesktopLocale(code))
 }
+actual suspend fun writePickedFile(
+    uri: Uri,
+    bytes: ByteArray,
+) {
+    File(uri.toString()).writeBytes(bytes)
+}

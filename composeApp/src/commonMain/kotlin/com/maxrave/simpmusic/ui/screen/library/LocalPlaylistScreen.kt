@@ -139,6 +139,8 @@ import com.maxrave.simpmusic.ui.component.DraggableItem
 import com.maxrave.simpmusic.ui.component.EndOfPage
 import com.maxrave.simpmusic.ui.component.LiquidGlassIconButton
 import com.maxrave.simpmusic.ui.component.LoadingDialog
+import com.eygraber.uri.toKmpUri
+import com.maxrave.simpmusic.expect.ui.fileSaverResult
 import com.maxrave.simpmusic.ui.component.LocalPlaylistBottomSheet
 import com.maxrave.simpmusic.ui.component.NowPlayingBottomSheet
 import com.maxrave.simpmusic.ui.component.RippleIconButton
@@ -1522,6 +1524,14 @@ fun LocalPlaylistScreen(
             song = track,
         )
     }
+    val m3uLauncher =
+        fileSaverResult("${uiState.title.ifBlank { "playlist" }.replace(Regex("[^\\p{L}\\p{N} ._-]"), "")}.m3u", "audio/x-mpegurl") { uri ->
+            uri?.let { viewModel.exportPlaylist(it.toKmpUri(), asCsv = false) }
+        }
+    val csvLauncher =
+        fileSaverResult("${uiState.title.ifBlank { "playlist" }.replace(Regex("[^\\p{L}\\p{N} ._-]"), "")}.csv", "text/csv") { uri ->
+            uri?.let { viewModel.exportPlaylist(it.toKmpUri(), asCsv = true) }
+        }
     if (playlistBottomSheetShow) {
         Logger.w("PlaylistScreen", "PlaylistBottomSheet")
         LocalPlaylistBottomSheet(
@@ -1560,6 +1570,8 @@ fun LocalPlaylistScreen(
                 viewModel.deletePlaylist(uiState.id)
                 navController.navigateUp()
             },
+            onExportM3u = { m3uLauncher.launch() },
+            onExportCsv = { csvLauncher.launch() },
         )
     }
     if (showSyncAlertDialog) {

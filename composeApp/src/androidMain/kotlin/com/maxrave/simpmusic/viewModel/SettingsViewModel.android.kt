@@ -344,3 +344,11 @@ actual fun changeLanguageNative(code: String) {
         e.printStackTrace()
     }
 }
+actual suspend fun writePickedFile(
+    uri: Uri,
+    bytes: ByteArray,
+) {
+    val application: Context = getKoin().get()
+    application.contentResolver.openOutputStream(uri.toAndroidUri())?.use { it.write(bytes) }
+        ?: error("Cannot open $uri")
+}

@@ -229,3 +229,8 @@ internal suspend fun writeBackupZip(commonRepository: CommonRepository, uri: Uri
             .writeIntLe((written - centralStart).toInt()).writeIntLe(centralStart.toInt()).writeShortLe(0)
     }
 }
+
+actual suspend fun writePickedFile(
+    uri: Uri,
+    bytes: ByteArray,
+) = withContext(Dispatchers.IO) { fs.write(path(uri)) { write(bytes) } }
