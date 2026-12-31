@@ -128,7 +128,7 @@ class ListeningInsightsWidget : GlanceAppWidget(), KoinComponent {
                         }
                     }
                     Row(
-                        modifier = GlanceModifier.fillMaxWidth().padding(top = 4.dp),
+                        modifier = GlanceModifier.fillMaxWidth().padding(top = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (discoveredArt != null) {

@@ -1150,9 +1150,15 @@ private fun QuickFactsSection(
 private fun DailyStreakSection(uiState: AnalyticsUiState, gutter: Dp) {
     val today = remember { now().date }
     val playsByDay = uiState.listeningYear.data?.playsByDay.orEmpty()
-    val streak = currentListeningStreak(playsByDay, today)
+    val streakViewModel: com.maxrave.simpmusic.viewModel.StreakViewModel = koinViewModel()
+    val streakStatus by streakViewModel.status.collectAsStateWithLifecycle()
     Column {
-        SectionHeader("RANGKAIAN HARIAN", gutter, trailing = "$streak hari")
+        SectionHeader("RANGKAIAN HARIAN", gutter, trailing = "${streakStatus.count} hari")
+        com.maxrave.simpmusic.ui.component.StreakCard(
+            status = streakStatus,
+            onRestore = streakViewModel::restore,
+            modifier = Modifier.padding(horizontal = gutter, vertical = 8.dp),
+        )
         if (playsByDay.isEmpty()) {
             Text(
                 "Belum cukup data",

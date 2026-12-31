@@ -76,6 +76,9 @@ fun ProfileScreen(
     val thumb by viewModel.accountThumbnail.collectAsStateWithLifecycle()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val sonaviaProfileViewModel: SonaviaProfileViewModel = koinViewModel()
+    val streakViewModel: com.maxrave.simpmusic.viewModel.StreakViewModel = koinViewModel()
+    val streakStatus by streakViewModel.status.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(Unit) { streakViewModel.refresh() }
     val accountProfile by sonaviaProfileViewModel.state.collectAsStateWithLifecycle()
     val currentEntry by navController.currentBackStackEntryAsState()
     LaunchedEffect(accountProfile.email, currentEntry) {
@@ -175,7 +178,14 @@ fun ProfileScreen(
         ProfileCard {
             Text("RANGKAIAN HARIAN", color = Muted, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
             Spacer(Modifier.height(4.dp))
-            Text("${state.streakDays} hari berturut-turut", color = Ink, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(8.dp))
+            com.maxrave.simpmusic.ui.component.StreakCard(
+                status = streakStatus,
+                onRestore = streakViewModel::restore,
+                ink = Ink,
+                muted = Muted,
+            )
+            Spacer(Modifier.height(10.dp))
             Text("${state.activeDaysThisWeek}/7 hari aktif minggu ini", color = Muted, fontSize = 12.sp)
             Spacer(Modifier.height(14.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

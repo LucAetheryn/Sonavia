@@ -28,6 +28,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import com.maxrave.simpmusic.ui.component.WrappedEntryCard
+import com.maxrave.simpmusic.ui.navigation.destination.home.WrappedDestination
+import com.maxrave.simpmusic.viewModel.WrappedUiState
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -279,6 +282,7 @@ fun HomeScreen(
     onScrolling: (onTop: Boolean) -> Unit = {},
     viewModel: HomeViewModel =
         koinViewModel(),
+    wrappedViewModel: com.maxrave.simpmusic.viewModel.WrappedViewModel = koinViewModel(),
     sharedViewModel: SharedViewModel =
         koinInject(),
     navController: NavController,
@@ -291,6 +295,8 @@ fun HomeScreen(
     // Any shelf YouTube heads with the listener's own avatar over its title (Listen again is one of
     // several). Home's header already shows the avatar, so those shelves drop it and keep their name
     // and title. Matched on the name rather than on any shelf title, the way the old Welcome back row did.
+    val wrappedHomeState by wrappedViewModel.uiState.collectAsStateWithLifecycle()
+    val wrappedHomeIsDecember = remember { now().month.ordinal == 11 }
     val homeShelves =
         remember(homeData, accountInfo) {
             val accountName = accountInfo?.first
@@ -728,6 +734,7 @@ fun HomeScreen(
                         itemsIndexed(homeShelves, key = { _, item ->
                             item.hashCode().toString() + (mainHomeThumbnail ?: "nothumb")
                         }) { index, item ->
+                            Column {
                             Box {
                                 if (index == 0) {
                                     Box(
@@ -859,6 +866,17 @@ fun HomeScreen(
                                         )
                                     }
                                 }
+                            }
+                            if (index == 0) {
+                                val wrappedReady = wrappedHomeState as? WrappedUiState.Ready
+                                if (wrappedReady != null && wrappedHomeIsDecember) {
+                                    WrappedEntryCard(
+                                        wrapped = wrappedReady.wrapped,
+                                        onClick = { navController.navigate(WrappedDestination) },
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                                    )
+                                }
+                            }
                             }
                         }
                         item {

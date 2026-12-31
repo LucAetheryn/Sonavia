@@ -248,6 +248,7 @@ val viewModelModule =
             )
         }
         viewModel { SonaviaProfileViewModel(get(), get(), get(), get()) }
+        viewModel { com.maxrave.simpmusic.viewModel.StreakViewModel(get(), get()) }
         viewModel { com.maxrave.simpmusic.viewModel.PosterViewModel(get()) }
         viewModel {
             AnalyticsViewModel(

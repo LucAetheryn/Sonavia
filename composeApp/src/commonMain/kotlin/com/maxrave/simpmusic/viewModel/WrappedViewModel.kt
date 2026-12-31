@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.daysUntil
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.atTime
 
@@ -48,6 +49,12 @@ class WrappedViewModel(
         flow { emit(composeYear(now().date.year)) }
             .stateIn(viewModelScope, SharingStarted.Lazily, WrappedUiState.Loading)
 
+    private suspend fun daysSinceFirstListen(year: Int): Int {
+        val first = analyticsRepository.getListeningYear(year).playsByDay.keys.minOrNull() ?: return 1
+        val today = now().date
+        return (first.daysUntil(today) + 1).coerceAtLeast(1)
+    }
+
     private suspend fun composeYear(year: Int): WrappedUiState {
         val (start, end) = yearRange(year)
         val stats = analyticsRepository.getPeriodStats(start, end)
@@ -74,7 +81,9 @@ class WrappedViewModel(
             WrappedYear(
                 year = year,
                 isYearToDate = year == now().date.year,
-                daysInYear = LocalDate(year, 12, 31).dayOfYear,
+                // Not 365: Sonavia has only existed for part of the year, so the lead counts the days
+                // since the first listen to today.
+                daysInYear = daysSinceFirstListen(year),
                 stats = stats,
                 previousStats = previousStats,
                 topTracks = topTracksOf(start, end),

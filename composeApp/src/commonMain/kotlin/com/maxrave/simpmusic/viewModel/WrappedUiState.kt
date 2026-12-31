@@ -87,8 +87,11 @@ data class WrappedYear(
         /** Below this, card 09 is dropped rather than drawn from a minority of plays. */
         const val DECADE_COVERAGE_FLOOR = 0.5f
 
-        /** Days of listening before Wrapped says anything at all. */
-        const val REQUIRED_ACTIVE_DAYS = 30
+        /**
+         * Sonavia is young, so Wrapped starts from the very first day of listening instead of
+         * waiting for a month of data.
+         */
+        const val REQUIRED_ACTIVE_DAYS = 1
     }
 }
 
