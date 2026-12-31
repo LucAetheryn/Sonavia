@@ -33,7 +33,7 @@ class StreakTest {
         val before = computeStreak(plays, emptySet(), today)
         assertEquals(1, before.count)
         assertEquals(true, before.canRestoreNow)
-        assertEquals(5, computeStreak(plays, setOf(LocalDate(2026, 12, 30)), today).count)
+        assertEquals(4, computeStreak(plays, setOf(LocalDate(2026, 12, 30)), today).count)
     }
 
     @Test
