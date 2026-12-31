@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.home.wrapped.cards
 
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -59,12 +60,20 @@ fun WrappedTopAlbumsCard(
             Spacer(Modifier.weight(SPACE_ABOVE_MOSAIC))
             Column(Modifier.weight(MOSAIC_BANNER_WEIGHT + runnersUp.mosaicRowWeight())) {
                 LeaderBanner(leader, Modifier.weight(MOSAIC_BANNER_WEIGHT))
-                runnersUp.chunked(MOSAIC_ROW_TILES).forEach { row ->
+                runnersUp.chunked(MOSAIC_ROW_TILES).forEachIndexed { rowIndex, row ->
                     Row(Modifier.fillMaxWidth().weight(MOSAIC_ROW_WEIGHT)) {
-                        row.forEach { album ->
+                        row.forEachIndexed { column, album ->
                             WrappedArtwork(
                                 url = album.album.thumbnails,
-                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                                modifier =
+                                    Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight()
+                                        .wrappedReveal(
+                                            rememberWrappedReveal(450 + (rowIndex * MOSAIC_ROW_TILES + column) * 130, 600),
+                                            rise = 0.dp,
+                                            fromScale = 0.78f,
+                                        ),
                             )
                         }
                     }
@@ -116,10 +125,10 @@ private fun LeaderBanner(
     modifier: Modifier,
 ) {
     val ground = MaterialTheme.colorScheme.background
-    Box(modifier.fillMaxWidth()) {
+    Box(modifier.fillMaxWidth().clipToBounds()) {
         WrappedArtwork(
             url = album.album.thumbnails,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().wrappedDrift(),
         )
         Box(
             Modifier.fillMaxSize().background(
@@ -136,7 +145,8 @@ private fun LeaderBanner(
                 Modifier
                     .align(Alignment.BottomStart)
                     .padding(horizontal = WrappedTokens.ScreenPadding)
-                    .padding(bottom = TITLE_INSET),
+                    .padding(bottom = TITLE_INSET)
+                    .wrappedReveal(rememberWrappedReveal(250, 800), rise = 30.dp),
         ) {
             Text(
                 text = album.album.title,

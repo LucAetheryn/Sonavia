@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.home.wrapped.cards
 
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,11 +68,12 @@ fun WrappedTopArtistsCard(
             Modifier
                 .align(Alignment.TopStart)
                 .fillMaxWidth()
-                .fillMaxHeight(PORTRAIT_FRACTION),
+                .fillMaxHeight(PORTRAIT_FRACTION)
+                .clipToBounds(),
         ) {
             WrappedArtwork(
                 url = leader.artist.thumbnails,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().wrappedDrift(),
             )
             Box(Modifier.fillMaxSize().background(portraitScrim(MaterialTheme.colorScheme.background)))
         }
@@ -79,7 +81,7 @@ fun WrappedTopArtistsCard(
             Spacer(Modifier.height(14.dp))
             WrappedEyebrow(
                 text = stringResource(Res.string.wrapped_artists_title),
-                modifier = Modifier.padding(horizontal = WrappedTokens.ScreenPadding),
+                modifier = Modifier.padding(horizontal = WrappedTokens.ScreenPadding).wrappedReveal(rememberWrappedReveal(0, 600), rise = 8.dp),
             )
             Spacer(Modifier.weight(SPACE_ABOVE_NAME))
             BasicText(
@@ -98,16 +100,18 @@ fun WrappedTopArtistsCard(
                         lineHeight = 0.98.em,
                         letterSpacing = (-0.025).em,
                     ),
-                modifier = Modifier.padding(start = 16.dp, end = WrappedTokens.ScreenPadding),
+                modifier = Modifier.padding(start = 16.dp, end = WrappedTokens.ScreenPadding).wrappedReveal(rememberWrappedReveal(250, 850), rise = 40.dp, fromScale = 0.92f),
             )
             Spacer(Modifier.height(12.dp))
-            LeaderMeta(leader)
+            Box(Modifier.wrappedReveal(rememberWrappedReveal(550, 700), rise = 14.dp)) { LeaderMeta(leader) }
             Spacer(Modifier.weight(SPACE_NAME_TO_LIST))
             Column(
                 modifier = Modifier.padding(horizontal = WrappedTokens.ScreenPadding),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                runnersUp.forEach { artist -> RunnerUpRow(artist) }
+                runnersUp.forEachIndexed { i, artist ->
+                    Box(Modifier.wrappedReveal(rememberWrappedReveal(800 + i * 160, 650), rise = 0.dp, fromScale = 0.9f, slideX = 40.dp)) { RunnerUpRow(artist) }
+                }
             }
             Spacer(Modifier.weight(SPACE_BELOW_LIST))
         }

@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.home.wrapped.cards
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -90,10 +92,11 @@ fun WrappedOpeningCard(
                 ),
             )
             Spacer(Modifier.height(10.dp))
-            YearFigure(wrapped.year)
+            Box(Modifier.wrappedReveal(rememberWrappedReveal(300, 900), rise = 48.dp, fromScale = 0.88f)) { YearFigure(wrapped.year) }
             Spacer(Modifier.height(16.dp))
-            OpeningLead(wrapped)
+            Box(Modifier.wrappedReveal(rememberWrappedReveal(800, 800), rise = 18.dp)) { OpeningLead(wrapped) }
         }
+        WrappedSonaviaMark(Modifier.align(Alignment.TopEnd).padding(top = 84.dp, end = 20.dp).size(60.dp))
     }
 }
 
@@ -190,7 +193,11 @@ private fun WrappedArtworkMosaic(
                         val index = row * MOSAIC_COLUMNS + column
                         WrappedArtwork(
                             url = urls[index % urls.size],
-                            modifier = Modifier.width(tileWidth).height(tileHeight),
+                            modifier =
+                                Modifier
+                                    .width(tileWidth)
+                                    .height(tileHeight)
+                                    .wrappedReveal(rememberWrappedReveal((index * 55).coerceAtMost(1400), 550), rise = 0.dp, fromScale = 0.8f),
                         )
                     }
                 }

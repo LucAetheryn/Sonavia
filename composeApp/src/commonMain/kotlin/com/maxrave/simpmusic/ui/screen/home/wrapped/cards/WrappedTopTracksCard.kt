@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.home.wrapped.cards
 
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -64,11 +65,12 @@ fun WrappedTopTracksCard(
             Modifier
                 .align(Alignment.TopStart)
                 .fillMaxWidth()
-                .fillMaxHeight(HERO_FRACTION),
+                .fillMaxHeight(HERO_FRACTION)
+                .clipToBounds(),
         ) {
             WrappedArtwork(
                 url = leader.song.thumbnails,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().wrappedDrift(),
             )
             Box(Modifier.fillMaxSize().background(heroScrim(MaterialTheme.colorScheme.background)))
         }
@@ -76,11 +78,11 @@ fun WrappedTopTracksCard(
             Spacer(Modifier.height(14.dp))
             WrappedEyebrow(
                 text = stringResource(Res.string.wrapped_tracks_title),
-                modifier = Modifier.padding(horizontal = WrappedTokens.ScreenPadding),
+                modifier = Modifier.padding(horizontal = WrappedTokens.ScreenPadding).wrappedReveal(rememberWrappedReveal(0, 600), rise = 8.dp),
             )
             Spacer(Modifier.weight(SPACE_ABOVE_LEADER))
             Column(Modifier.padding(horizontal = WrappedTokens.ScreenPadding)) {
-                LeaderRow(leader)
+                Box(Modifier.wrappedReveal(rememberWrappedReveal(250, 850), rise = 44.dp, fromScale = 0.9f)) { LeaderRow(leader) }
                 if (runnersUp.isNotEmpty()) {
                     Spacer(Modifier.height(22.dp))
                     // The app's own rule rather than a 1dp Box with a hand-mixed alpha on it:
@@ -89,7 +91,9 @@ fun WrappedTopTracksCard(
                     HorizontalDivider()
                     Spacer(Modifier.height(18.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(13.dp)) {
-                        runnersUp.forEach { track -> RunnerUpRow(track) }
+                        runnersUp.forEachIndexed { i, track ->
+                            Box(Modifier.wrappedReveal(rememberWrappedReveal(700 + i * 160, 650), rise = 0.dp, fromScale = 1f, slideX = 40.dp)) { RunnerUpRow(track) }
+                        }
                     }
                 }
             }

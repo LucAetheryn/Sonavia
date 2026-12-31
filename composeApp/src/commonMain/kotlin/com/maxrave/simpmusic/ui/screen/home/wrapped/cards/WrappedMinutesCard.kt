@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.home.wrapped.cards
 
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -79,10 +80,10 @@ fun WrappedMinutesCard(
 @Composable
 private fun MinutesBand(wrapped: WrappedYear) {
     val ground = MaterialTheme.colorScheme.background
-    Box(Modifier.fillMaxWidth()) {
+    Box(Modifier.fillMaxWidth().clipToBounds()) {
         WrappedArtwork(
             url = wrapped.topTracks.firstOrNull()?.song?.thumbnails,
-            modifier = Modifier.matchParentSize(),
+            modifier = Modifier.matchParentSize().wrappedDrift(),
         )
         Box(
             Modifier.matchParentSize().background(
@@ -95,7 +96,7 @@ private fun MinutesBand(wrapped: WrappedYear) {
         )
         Column(Modifier.padding(start = 16.dp, top = 8.dp, bottom = BAND_UNDERHANG)) {
             BasicText(
-                text = formatCount(wholeMinutes(wrapped.stats.listenedSeconds)),
+                text = formatCount(rememberCountUp(wholeMinutes(wrapped.stats.listenedSeconds))),
                 maxLines = 1,
                 autoSize =
                     TextAutoSize.StepBased(
@@ -136,7 +137,7 @@ private fun MinutesCaption(wrapped: WrappedYear) {
     Text(
         text = "$days $caveat",
         style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 1.55.em),
-        modifier = Modifier.padding(start = WrappedTokens.ScreenPadding, end = 24.dp),
+        modifier = Modifier.padding(start = WrappedTokens.ScreenPadding, end = 24.dp).wrappedReveal(rememberWrappedReveal(1100, 800), rise = 16.dp),
     )
 }
 
