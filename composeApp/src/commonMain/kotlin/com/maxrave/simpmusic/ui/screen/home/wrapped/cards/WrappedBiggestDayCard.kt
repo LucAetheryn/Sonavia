@@ -16,6 +16,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
@@ -56,6 +58,10 @@ fun WrappedBiggestDayCard(
     // assuming it away.
     val day = wrapped.biggestDay ?: return
 
+    val dateReveal = rememberWrappedReveal(delayMillis = 150)
+    val countReveal = rememberWrappedReveal(delayMillis = 650)
+    val captionReveal = rememberWrappedReveal(delayMillis = 1500)
+
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Spacer(Modifier.height(CARD_TOP_GAP))
         WrappedEyebrow(
@@ -77,17 +83,17 @@ fun WrappedBiggestDayCard(
             // Four dp tighter than every other block: at this size the numerals' own side bearing
             // is already doing the job of the margin, and matching it optically means undercutting
             // it metrically.
-            modifier = Modifier.padding(start = WrappedTokens.ScreenPadding - 4.dp),
+            modifier = Modifier.padding(start = WrappedTokens.ScreenPadding - 4.dp).wrappedReveal(dateReveal, rise = 40.dp, fromScale = 0.85f),
         )
 
         Spacer(Modifier.weight(0.70f))
-        PlayCountLine(day)
+        Box(Modifier.wrappedReveal(countReveal)) { PlayCountLine(day) }
 
         Spacer(Modifier.weight(0.60f))
         DayAgainstTypical(day)
 
         Spacer(Modifier.weight(1.00f))
-        day.topTrack?.let { TopTrackLine(it, day.topTrackPlays) }
+        day.topTrack?.let { Box(Modifier.wrappedReveal(captionReveal)) { TopTrackLine(it, day.topTrackPlays) } }
         Spacer(Modifier.height(CARD_BOTTOM_GAP))
     }
 }
@@ -100,7 +106,7 @@ private fun PlayCountLine(day: WrappedBiggestDay) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(
-            text = formatCount(day.plays),
+            text = formatCount(rememberCountUp(day.plays.toLong(), delayMillis = 650, durationMillis = 1300).toInt()),
             // Straight off the scale at its own size: the date above is what carries the card, and
             // a second enlarged figure would compete with it rather than rank under it. The accent
             // is the one thing named here, and it is the artwork's own — the same `primary` the
@@ -146,6 +152,7 @@ private fun DayAgainstTypical(day: WrappedBiggestDay) {
             (day.typicalPlays.toFloat() / day.plays).coerceIn(TYPICAL_BAR_FLOOR, 1f)
         }
 
+    val grow = rememberWrappedReveal(delayMillis = 900, durationMillis = 1000)
     Row(
         modifier = Modifier.fillMaxWidth().height(COMPARISON_HEIGHT),
         horizontalArrangement = Arrangement.spacedBy(3.dp),
@@ -155,12 +162,14 @@ private fun DayAgainstTypical(day: WrappedBiggestDay) {
             Modifier
                 .weight(1f)
                 .fillMaxHeight()
+                .graphicsLayer { scaleY = grow.value; transformOrigin = TransformOrigin(0.5f, 1f) }
                 .background(MaterialTheme.colorScheme.primary),
         )
         Box(
             Modifier
                 .weight(1f)
                 .fillMaxHeight(typicalFraction)
+                .graphicsLayer { scaleY = grow.value; transformOrigin = TransformOrigin(0.5f, 1f) }
                 .background(MaterialTheme.colorScheme.surfaceContainerHighest),
         )
     }

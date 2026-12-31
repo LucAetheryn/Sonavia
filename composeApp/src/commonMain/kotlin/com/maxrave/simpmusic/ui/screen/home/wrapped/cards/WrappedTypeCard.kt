@@ -91,6 +91,8 @@ fun WrappedTypeCard(
     val theWord = stringResource(Res.string.wrapped_type_the)
     val archetypeName = stringResource(wrapped.archetype.nameRes())
 
+    val radarReveal = rememberWrappedReveal(delayMillis = 100, durationMillis = 1100)
+    val textReveal = rememberWrappedReveal(delayMillis = 900)
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Spacer(Modifier.height(CARD_TOP_GAP))
         WrappedEyebrow(
@@ -107,11 +109,11 @@ fun WrappedTypeCard(
                 current = wrapped.stats.fingerprint,
                 previous = previous,
                 diameter = diameter,
-                modifier = Modifier.size(diameter),
+                modifier = Modifier.size(diameter).wrappedReveal(radarReveal, rise = 0.dp, fromScale = 0.6f),
             )
         }
 
-        Column(Modifier.padding(horizontal = WrappedTokens.ScreenPadding)) {
+        Column(Modifier.padding(horizontal = WrappedTokens.ScreenPadding).wrappedReveal(textReveal)) {
             RadarLegend(year = wrapped.year, hasPrevious = previous != null)
             Spacer(Modifier.height(12.dp))
             Text(

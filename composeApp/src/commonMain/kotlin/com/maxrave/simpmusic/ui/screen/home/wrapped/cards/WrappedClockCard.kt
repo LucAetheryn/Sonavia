@@ -80,6 +80,8 @@ fun WrappedClockCard(
     val youAre = stringResource(Res.string.wrapped_clock_you_are)
     val bandLabel = stringResource(clock.band.labelRes())
 
+    val ringReveal = rememberWrappedReveal(delayMillis = 100, durationMillis = 1100)
+    val textReveal = rememberWrappedReveal(delayMillis = 900)
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Spacer(Modifier.height(CARD_TOP_GAP))
         WrappedEyebrow(
@@ -97,11 +99,11 @@ fun WrappedClockCard(
                 playsByHour = clock.playsByHour,
                 peakHour = clock.peakHour,
                 use24Hour = use24Hour,
-                modifier = Modifier.size(min(maxWidth * RING_BLEED, maxHeight)),
+                modifier = Modifier.size(min(maxWidth * RING_BLEED, maxHeight)).wrappedReveal(ringReveal, rise = 0.dp, fromScale = 0.7f),
             )
         }
 
-        Column(Modifier.padding(horizontal = WrappedTokens.ScreenPadding)) {
+        Column(Modifier.padding(horizontal = WrappedTokens.ScreenPadding).wrappedReveal(textReveal)) {
             Text(
                 // Two deliberate lines rather than free wrapping: the band phrase is one unit in
                 // every language, and breaking before it keeps the block the shape it is drawn as.

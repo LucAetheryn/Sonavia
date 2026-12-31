@@ -100,11 +100,13 @@ private fun ColumnScope.DecadeBar(
     // what the scale's title colour is already correct against, so it passes nothing.
     val onBar = if (isWinner) MaterialTheme.colorScheme.onPrimary else Color.Unspecified
 
+    val reveal = rememberWrappedReveal(delayMillis = 150 + rank * 160)
     Row(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .weight(share + BAR_WEIGHT_FLOOR)
+                .wrappedReveal(reveal, rise = 0.dp, fromScale = 1f, slideX = (-80).dp)
                 .background(barFill(rank))
                 .padding(horizontal = WrappedTokens.ScreenPadding),
         verticalAlignment = Alignment.CenterVertically,

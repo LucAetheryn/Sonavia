@@ -133,7 +133,6 @@ import com.maxrave.simpmusic.ui.component.selection.SongSelectionTopAppBar
 import com.maxrave.simpmusic.ui.component.selection.rememberSongSelectionState
 import com.maxrave.simpmusic.ui.icon.ArrowBackIosNew
 import com.maxrave.simpmusic.ui.icon.KeyboardArrowDown
-import com.maxrave.simpmusic.ui.icon.ReceiptLong
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.navigation.destination.home.WrappedDestination
 import com.maxrave.simpmusic.ui.navigation.destination.library.LibraryDynamicPlaylistDestination
@@ -164,7 +163,6 @@ import simpmusic.composeapp.generated.resources.analytics_sessions
 import simpmusic.composeapp.generated.resources.artists
 import simpmusic.composeapp.generated.resources.date_range
 import simpmusic.composeapp.generated.resources.last_30_days
-import simpmusic.composeapp.generated.resources.receipt_open
 import simpmusic.composeapp.generated.resources.last_7_days
 import simpmusic.composeapp.generated.resources.last_90_days
 import simpmusic.composeapp.generated.resources.listened_time
@@ -231,9 +229,6 @@ fun AnalyticsScreen(
         val end = uiState.periodEnd
         if (start != null && end != null) analyticsViewModel.loadGenres(start, end)
     }
-    var showReceipt by rememberSaveable { mutableStateOf(false) }
-    // The receipt has something to print once the period's top tracks and its totals are both in.
-    val receiptReady = uiState.topTracks.data != null && uiState.stats.data != null
     // Outside the items so a year with no play leaves no section gap behind.
     val hasListeningYear = uiState.listeningYear.data?.playsByDay?.isNotEmpty() == true
     // Held only to decide whether the Wrapped banner has anything to point at. The entry needs
@@ -392,7 +387,7 @@ fun AnalyticsScreen(
             // and the list's 32dp SECTION_GAP would leave a hole where no banner is shown. The two
             // banners share ONE item so they sit 12dp apart as a pair, not a section gap apart.
             val wrappedReady = wrappedState as? WrappedUiState.Ready
-            if (receiptReady || wrappedReady != null) {
+            if (wrappedReady != null) {
                 item {
                     Column(
                         modifier =
@@ -401,13 +396,6 @@ fun AnalyticsScreen(
                             ),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        if (receiptReady) {
-                            ReceiptEntryCard(
-                                uiState = uiState,
-                                accountName = accountName,
-                                onClick = { showReceipt = true },
-                            )
-                        }
                         wrappedReady?.let { ready ->
                             WrappedEntryCard(
                                 wrapped = ready.wrapped,
@@ -558,17 +546,6 @@ fun AnalyticsScreen(
                     .padding(end = pillGutter, top = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (receiptReady) {
-                val receiptLabel = stringResource(Res.string.receipt_open)
-                LiquidGlassIconButton(
-                    backdrop = headerBackdrop,
-                    imageVector = SimpIcons.ReceiptLong,
-                    highlight = Highlight(width = 1.dp),
-                    modifier = Modifier.size(48.dp).semantics { contentDescription = receiptLabel },
-                ) {
-                    showReceipt = true
-                }
-            }
             DayRangePill(
                 uiState = uiState,
                 backdrop = headerBackdrop,
@@ -579,15 +556,6 @@ fun AnalyticsScreen(
             )
         }
 
-        if (showReceipt) {
-            ShareReceiptSheet(
-                uiState = uiState,
-                accountName = accountName,
-                seedColor = pageBackground,
-                onDismiss = { showReceipt = false },
-                onPeriodChange = analyticsViewModel::setCustomRange,
-            )
-        }
     }
 }
 
