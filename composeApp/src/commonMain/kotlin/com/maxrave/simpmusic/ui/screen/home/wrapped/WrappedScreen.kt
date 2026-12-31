@@ -192,33 +192,10 @@ private fun WrappedTheme(
     // rather than constructed inline the way those two do it — this composable reads the resolved
     // colour during composition, so a fresh client every pass would key a fresh loader and a fresh
     // state, and the colour would reset to the fallback on the very recomposition it caused.
-    val httpClient = remember { HttpClient(getEngine()) }
-    val networkLoader = rememberNetworkLoader(httpClient)
-    val dominantColorState =
-        rememberDominantColorState(
-            defaultColor = seed,
-            defaultOnColor = seed,
-            loader = networkLoader,
-        )
-    LaunchedEffect(artworkUrl) {
-        artworkUrl?.takeIf { it.isNotBlank() }?.let { dominantColorState.updateFrom(Url(it)) }
-    }
-    // The seed arrives in one step, and a whole tonal scheme snapping at once reads as a flash.
-    val animatedSeed by animateColorAsState(
-        targetValue = dominantColorState.color,
-        animationSpec = tween(durationMillis = 800),
-        label = "wrappedSeed",
-    )
     // Its cards are shared as pictures, so the reel ignores the Text size setting.
     CompositionLocalProvider(LocalTextScale provides 1f) {
         MaterialExpressiveTheme(
-            colorScheme =
-                rememberDynamicColorScheme(
-                    seedColor = animatedSeed,
-                    isDark = true,
-                    isAmoled = false,
-                    style = PaletteStyle.Vibrant,
-                ),
+            colorScheme = wrappedColorScheme(),
             // The ambient typography — the ForceDarkContent one the nav graph wraps this destination in —
             // at the default size. That is what makes titles land white over muted body copy without a
             // card asking for a colour.
@@ -431,18 +408,38 @@ private fun WrappedCardSlot(
 ) {
     val isShareCard = card == WrappedCard.SHARE
     val capture = Modifier.capturable(captureController)
-    val slot =
+    val accent = card.accent()
+    val frame =
         Modifier
             .fillMaxSize()
-            // The share card owns the footer band as well, and gets it here rather than from the
-            // pager's box so no other page changes size when it arrives. The footer draws nothing
-            // over it, so its Save and Share pills land where every other card's footer row sits.
-            // Applied BEFORE background and capture, so both see the slot's real bounds — after
-            // them, a captured card would carry 74dp of empty ground along the bottom.
+            // The share card owns the footer band as well (its Save and Share pills sit there).
+            // Applied BEFORE capture, so a captured card carries no empty ground along the bottom.
             .padding(bottom = if (isShareCard) 0.dp else WrappedTokens.FooterHeight)
-            .background(MaterialTheme.colorScheme.background)
             .then(if (isShareCard) Modifier else capture)
+    val slot = Modifier.fillMaxSize()
 
+    MaterialTheme(
+        colorScheme = wrappedColorScheme(accent),
+        typography = MaterialTheme.typography,
+        shapes = MaterialTheme.shapes,
+    ) {
+        Box(frame) {
+            WrappedAurora(card)
+            WrappedCardContent(card, wrapped, onSave, onShare, slot, capture)
+            if (!isShareCard) WrappedBrandFooter(accent, Modifier.align(Alignment.BottomCenter))
+        }
+    }
+}
+
+@Composable
+private fun WrappedCardContent(
+    card: WrappedCard,
+    wrapped: WrappedYear,
+    onSave: () -> Unit,
+    onShare: () -> Unit,
+    slot: Modifier,
+    capture: Modifier,
+) {
     when (card) {
         WrappedCard.OPENING -> WrappedOpeningCard(wrapped = wrapped, modifier = slot)
         WrappedCard.MINUTES -> WrappedMinutesCard(wrapped = wrapped, modifier = slot)

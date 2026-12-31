@@ -50,7 +50,7 @@ fun WrappedMinutesCard(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+        modifier = modifier.fillMaxSize(),
     ) {
         Spacer(Modifier.weight(SPACE_ABOVE_EYEBROW))
         WrappedEyebrow(

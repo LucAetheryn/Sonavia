@@ -60,7 +60,7 @@ fun WrappedTopTracksCard(
 ) {
     val leader = wrapped.topTracks.firstOrNull() ?: return
     val runnersUp = wrapped.topTracks.drop(1)
-    Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Box(modifier.fillMaxSize()) {
         Box(
             Modifier
                 .align(Alignment.TopStart)

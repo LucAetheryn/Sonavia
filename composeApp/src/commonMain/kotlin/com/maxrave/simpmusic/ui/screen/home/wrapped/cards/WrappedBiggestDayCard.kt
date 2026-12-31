@@ -62,7 +62,7 @@ fun WrappedBiggestDayCard(
     val countReveal = rememberWrappedReveal(delayMillis = 650)
     val captionReveal = rememberWrappedReveal(delayMillis = 1500)
 
-    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Column(modifier.fillMaxSize()) {
         Spacer(Modifier.height(CARD_TOP_GAP))
         WrappedEyebrow(
             text = stringResource(Res.string.wrapped_biggest_day_title),

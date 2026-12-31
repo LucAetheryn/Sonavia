@@ -93,7 +93,7 @@ fun WrappedTypeCard(
 
     val radarReveal = rememberWrappedReveal(delayMillis = 100, durationMillis = 1100)
     val textReveal = rememberWrappedReveal(delayMillis = 900)
-    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Column(modifier.fillMaxSize()) {
         Spacer(Modifier.height(CARD_TOP_GAP))
         WrappedEyebrow(
             text = stringResource(Res.string.wrapped_type_title),
