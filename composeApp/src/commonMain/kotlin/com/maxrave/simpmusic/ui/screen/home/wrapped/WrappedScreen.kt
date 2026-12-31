@@ -75,17 +75,7 @@ import com.maxrave.simpmusic.ui.component.liquidGlass
 import com.maxrave.simpmusic.ui.icon.Close
 import com.maxrave.simpmusic.ui.icon.Share
 import com.maxrave.simpmusic.ui.icon.SimpIcons
-import com.maxrave.simpmusic.ui.screen.home.wrapped.cards.WrappedBiggestDayCard
-import com.maxrave.simpmusic.ui.screen.home.wrapped.cards.WrappedClockCard
-import com.maxrave.simpmusic.ui.screen.home.wrapped.cards.WrappedDecadesCard
 import com.maxrave.simpmusic.ui.screen.home.wrapped.cards.WrappedEyebrow
-import com.maxrave.simpmusic.ui.screen.home.wrapped.cards.WrappedMinutesCard
-import com.maxrave.simpmusic.ui.screen.home.wrapped.cards.WrappedOpeningCard
-import com.maxrave.simpmusic.ui.screen.home.wrapped.cards.WrappedShareCard
-import com.maxrave.simpmusic.ui.screen.home.wrapped.cards.WrappedTopAlbumsCard
-import com.maxrave.simpmusic.ui.screen.home.wrapped.cards.WrappedTopArtistsCard
-import com.maxrave.simpmusic.ui.screen.home.wrapped.cards.WrappedTopTracksCard
-import com.maxrave.simpmusic.ui.screen.home.wrapped.cards.WrappedTypeCard
 import com.maxrave.simpmusic.ui.theme.LocalTextScale
 import com.maxrave.simpmusic.ui.theme.seed
 import com.maxrave.simpmusic.ui.theme.typo
@@ -223,7 +213,6 @@ private fun WrappedReel(
     val scope = rememberCoroutineScope()
 
     val page = pagerState.currentPage
-    val isShareCard = cards[page] == WrappedCard.SHARE
     // Installs per card (count_unique(user.id)) form a funnel of how far into the reel people got.
     LaunchedEffect(page) { Telemetry.event("wrapped_card", "card" to cards[page].name.lowercase()) }
 
@@ -379,10 +368,7 @@ private fun WrappedReel(
 
         WrappedFooter(
             isFirstCard = page == 0,
-            // The share card carries its own Save and Share, so the footer stands down entirely
-            // there rather than offering a third button and a hint to tap past the thing the user
-            // was just invited to act on.
-            showActions = !isShareCard,
+            showActions = true,
             backdrop = backdrop,
             onShare = share.onShare,
             modifier = Modifier.align(Alignment.BottomCenter),
@@ -406,16 +392,13 @@ private fun WrappedCardSlot(
     onSave: () -> Unit,
     onShare: () -> Unit,
 ) {
-    val isShareCard = card == WrappedCard.SHARE
     val capture = Modifier.capturable(captureController)
     val accent = card.accent()
     val frame =
         Modifier
             .fillMaxSize()
-            // The share card owns the footer band as well (its Save and Share pills sit there).
-            // Applied BEFORE capture, so a captured card carries no empty ground along the bottom.
-            .padding(bottom = if (isShareCard) 0.dp else WrappedTokens.FooterHeight)
-            .then(if (isShareCard) Modifier else capture)
+            .padding(bottom = WrappedTokens.FooterHeight)
+            .then(capture)
     val slot = Modifier.fillMaxSize()
 
     MaterialTheme(
@@ -425,8 +408,7 @@ private fun WrappedCardSlot(
     ) {
         Box(frame) {
             WrappedAurora(card)
-            WrappedCardContent(card, wrapped, onSave, onShare, slot, capture)
-            if (!isShareCard) WrappedBrandFooter(accent, Modifier.align(Alignment.BottomCenter))
+            WrappedCardContent(card, wrapped, slot)
         }
     }
 }
@@ -435,29 +417,10 @@ private fun WrappedCardSlot(
 private fun WrappedCardContent(
     card: WrappedCard,
     wrapped: WrappedYear,
-    onSave: () -> Unit,
-    onShare: () -> Unit,
     slot: Modifier,
-    capture: Modifier,
 ) {
-    when (card) {
-        WrappedCard.OPENING -> WrappedOpeningCard(wrapped = wrapped, modifier = slot)
-        WrappedCard.MINUTES -> WrappedMinutesCard(wrapped = wrapped, modifier = slot)
-        WrappedCard.TOP_TRACKS -> WrappedTopTracksCard(wrapped = wrapped, modifier = slot)
-        WrappedCard.TOP_ARTISTS -> WrappedTopArtistsCard(wrapped = wrapped, modifier = slot)
-        WrappedCard.TOP_ALBUMS -> WrappedTopAlbumsCard(wrapped = wrapped, modifier = slot)
-        WrappedCard.CLOCK -> WrappedClockCard(wrapped = wrapped, modifier = slot)
-        WrappedCard.BIGGEST_DAY -> WrappedBiggestDayCard(wrapped = wrapped, modifier = slot)
-        WrappedCard.TYPE -> WrappedTypeCard(wrapped = wrapped, modifier = slot)
-        WrappedCard.DECADES -> WrappedDecadesCard(wrapped = wrapped, modifier = slot)
-        WrappedCard.SHARE ->
-            WrappedShareCard(
-                wrapped = wrapped,
-                onSave = onSave,
-                onShare = onShare,
-                modifier = slot,
-                posterModifier = capture,
-            )
+    Box(slot) {
+        WrappedDesignCard(card, wrapped, number = wrapped.cards.indexOf(card) + 1)
     }
 }
 

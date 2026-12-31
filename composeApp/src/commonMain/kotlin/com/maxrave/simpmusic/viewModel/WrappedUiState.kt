@@ -5,6 +5,7 @@ import com.maxrave.domain.data.entities.ArtistEntity
 import com.maxrave.domain.data.entities.SongEntity
 import com.maxrave.domain.data.model.analytics.AnalyticsPeriodStats
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 
 /**
  * Everything the Wrapped reel shows, resolved once, before the first card is drawn.
@@ -68,6 +69,7 @@ data class WrappedYear(
     val showDecades: Boolean,
     /** Share of plays whose album carried a usable year, 0..1. Printed on card 09 as a caveat. */
     val decadeCoverage: Float,
+    val firstSong: WrappedFirstSong? = null,
 ) {
     /** The reel's cards, in order, with the ones this year cannot fill already dropped. */
     val cards: List<WrappedCard>
@@ -76,7 +78,8 @@ data class WrappedYear(
                 when (card) {
                     WrappedCard.DECADES -> showDecades
                     WrappedCard.TOP_ALBUMS -> topAlbums.isNotEmpty()
-                    WrappedCard.TOP_TRACKS -> topTracks.isNotEmpty()
+                    WrappedCard.TOP_TRACKS, WrappedCard.TOP_TRACK -> topTracks.isNotEmpty()
+                    WrappedCard.FIRST_SONG -> firstSong != null
                     WrappedCard.TOP_ARTISTS -> topArtists.isNotEmpty()
                     WrappedCard.BIGGEST_DAY -> biggestDay != null
                     else -> true
@@ -99,15 +102,23 @@ data class WrappedYear(
 enum class WrappedCard {
     OPENING,
     MINUTES,
+    FIRST_SONG,
+    TOP_TRACK,
     TOP_TRACKS,
-    TOP_ARTISTS,
     TOP_ALBUMS,
+    TOP_ARTISTS,
     CLOCK,
     BIGGEST_DAY,
-    TYPE,
     DECADES,
+    TYPE,
     SHARE,
 }
+
+/** The first song ever played in Sonavia, and when. */
+data class WrappedFirstSong(
+    val song: SongEntity,
+    val at: LocalDateTime,
+)
 
 data class WrappedTrack(
     /** 1-based, as printed. */

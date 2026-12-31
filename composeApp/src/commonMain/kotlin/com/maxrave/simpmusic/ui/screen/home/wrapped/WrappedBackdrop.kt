@@ -74,8 +74,8 @@ internal fun wrappedColorScheme(accent: Color = WrappedPalette.Champagne): Color
 internal fun WrappedCard.accent(): Color =
     when (this) {
         WrappedCard.MINUTES, WrappedCard.BIGGEST_DAY -> WrappedPalette.Amber
-        WrappedCard.TOP_ARTISTS, WrappedCard.TYPE -> WrappedPalette.Rose
-        WrappedCard.DECADES -> WrappedPalette.Ivory
+        WrappedCard.FIRST_SONG, WrappedCard.TOP_ARTISTS, WrappedCard.TYPE -> WrappedPalette.Rose
+        WrappedCard.TOP_TRACKS, WrappedCard.DECADES -> WrappedPalette.Ivory
         else -> WrappedPalette.Champagne
     }
 
@@ -84,9 +84,11 @@ private fun WrappedCard.auroraIndex(): Int =
     when (this) {
         WrappedCard.OPENING -> 0
         WrappedCard.MINUTES -> 1
-        WrappedCard.TOP_TRACKS -> 3
-        WrappedCard.TOP_ARTISTS -> 6
+        WrappedCard.FIRST_SONG -> 2
+        WrappedCard.TOP_TRACK -> 3
+        WrappedCard.TOP_TRACKS -> 4
         WrappedCard.TOP_ALBUMS -> 5
+        WrappedCard.TOP_ARTISTS -> 6
         WrappedCard.CLOCK -> 7
         WrappedCard.BIGGEST_DAY -> 8
         WrappedCard.DECADES -> 9

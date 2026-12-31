@@ -14,6 +14,7 @@ import com.maxrave.simpmusic.viewModel.base.BaseViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.datetime.LocalDate
@@ -48,6 +49,22 @@ class WrappedViewModel(
     val uiState: StateFlow<WrappedUiState> =
         flow { emit(composeYear(now().date.year)) }
             .stateIn(viewModelScope, SharingStarted.Lazily, WrappedUiState.Loading)
+
+    /** The earliest play on record: events come newest first, so read the tail of the table. */
+    private suspend fun firstSongOf(): WrappedFirstSong? {
+        val total = analyticsRepository.getTotalPlaybackEventCount().firstOrNull() ?: return null
+        if (total <= 0L) return null
+        val offset = (total - 60).coerceAtLeast(0).toInt()
+        val event =
+            analyticsRepository
+                .getPlaybackEventsByOffset(offset, 60)
+                .lastOrNull()
+                .orEmpty()
+                .minByOrNull { it.timestamp }
+                ?: return null
+        val song = songRepository.getSongById(event.videoId).lastOrNull() ?: return null
+        return WrappedFirstSong(song, event.timestamp)
+    }
 
     private suspend fun daysSinceFirstListen(year: Int): Int {
         val first = analyticsRepository.getListeningYear(year).playsByDay.keys.minOrNull() ?: return 1
@@ -95,6 +112,7 @@ class WrappedViewModel(
                 decades = if (showDecades) decadeSharesOf(stats) else emptyList(),
                 showDecades = showDecades,
                 decadeCoverage = decadeCoverage,
+                firstSong = firstSongOf(),
             ),
         )
     }
