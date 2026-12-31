@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.flow.map
@@ -561,6 +562,44 @@ class AnalyticsViewModel(
      * Everything this device has recorded: from the day of the oldest play to today. Built on the
      * custom range, which already buckets any span, so no preset had to learn about open-ended ranges.
      */
+    /** Writes every play this device recorded as CSV (time, title, artists, video id, seconds listened). */
+    fun exportHistory(uri: com.eygraber.uri.Uri) {
+        viewModelScope.launch {
+            runCatching {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    val sb = StringBuilder("\uFEFFWaktu,Judul,Artis,ID video,Didengar (detik),Durasi (detik)\n")
+                    var offset = 0
+                    while (true) {
+                        val batch = analyticsRepository.getPlaybackEventsByOffset(offset, 500).first()
+                        if (batch.isEmpty()) break
+                        val songs =
+                            songRepository.getSongsByListVideoId(batch.map { it.videoId }.distinct()).first().associateBy { it.videoId }
+                        batch.forEach { e ->
+                            val song = songs[e.videoId]
+                            sb.append(
+                                listOf(
+                                    e.timestamp.toString().replace('T', ' '),
+                                    song?.title.orEmpty(),
+                                    song?.artistName?.joinToString(", ").orEmpty(),
+                                    e.videoId,
+                                    e.listenedSecond.toString(),
+                                    e.durationSecond.toString(),
+                                ).joinToString(",") { PlaylistExport.cell(it) },
+                            ).append('\n')
+                        }
+                        offset += batch.size
+                    }
+                    writePickedFile(uri, sb.toString().encodeToByteArray())
+                    offset
+                }
+            }.onSuccess { n ->
+                makeToast("Riwayat diekspor ($n pemutaran)")
+            }.onFailure {
+                makeToast("Gagal mengekspor riwayat")
+            }
+        }
+    }
+
     fun setAllTime() {
         viewModelScope.launch {
             val total = analyticsRepository.getTotalPlaybackEventCount().firstOrNull() ?: 0L

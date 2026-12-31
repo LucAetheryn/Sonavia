@@ -84,6 +84,8 @@ import simpmusic.composeapp.generated.resources.analytics_quick_facts
 import simpmusic.composeapp.generated.resources.analytics_vs_previous
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import com.eygraber.uri.toKmpUri
+import com.maxrave.simpmusic.expect.ui.fileSaverResult
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.CachePolicy
@@ -217,6 +219,10 @@ fun AnalyticsScreen(
     val screenSizeInfo = getScreenSizeInfo()
     val uiState by analyticsViewModel.analyticsUIState.collectAsStateWithLifecycle()
     val accountName by analyticsViewModel.accountName.collectAsStateWithLifecycle()
+    val exportLauncher =
+        fileSaverResult("riwayat_sonavia.csv", "text/csv") { uri ->
+            uri?.let { analyticsViewModel.exportHistory(it.toKmpUri()) }
+        }
     // Genres of the period on screen, and the lookup of its songs never asked. Run here and not by
     // the view model: Library's lists create the same view model, and leaving this screen (or
     // changing the period) must cancel the lookup.
@@ -569,6 +575,7 @@ fun AnalyticsScreen(
                 onPick = { analyticsViewModel.setDayRange(it) },
                 onPickCustom = { start, end -> analyticsViewModel.setCustomRange(start, end) },
                 onPickAllTime = { analyticsViewModel.setAllTime() },
+                onExport = { exportLauncher.launch() },
             )
         }
 
@@ -595,6 +602,7 @@ private fun DayRangePill(
     onPick: (AnalyticsUiState.DayRange) -> Unit,
     onPickCustom: (LocalDate, LocalDate) -> Unit,
     onPickAllTime: () -> Unit,
+    onExport: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
@@ -675,6 +683,13 @@ private fun DayRangePill(
                 onClick = {
                     expanded = false
                     onPickAllTime()
+                },
+            )
+            DropdownMenuItem(
+                text = { Text("Ekspor riwayat (CSV)", style = typo().labelSmall) },
+                onClick = {
+                    expanded = false
+                    onExport()
                 },
             )
             DropdownMenuItem(

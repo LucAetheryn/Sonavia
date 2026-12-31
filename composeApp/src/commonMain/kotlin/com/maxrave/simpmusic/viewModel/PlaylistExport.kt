@@ -22,7 +22,7 @@ object PlaylistExport {
             }
         }
 
-    private fun cell(value: String): String =
+    fun cell(value: String): String =
         if (value.any { it == ',' || it == '"' || it == '\n' || it == '\r' }) {
             "\"" + value.replace("\"", "\"\"") + "\""
         } else {
