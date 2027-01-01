@@ -17,7 +17,7 @@
 <details>
 <summary>Teks biasa</summary>
 
-Diperiksa langsung dari kode (30 Des 2026), bukan dari catatan lama. **Success** berarti sudah jadi dan build berhasil. Hi-Res, DSD, dan bit-perfect tidak akan ditampilkan sebagai aktif sebelum terbukti.
+Diperiksa langsung dari kode (1 Jan 2027), bukan dari catatan lama. **Success** berarti sudah jadi dan build berhasil. Hi-Res, DSD, dan bit-perfect tidak akan ditampilkan sebagai aktif sebelum terbukti.
 
 Ketentuan tetap: Application ID `app.sonavia`, signing key sama, `versionCode` naik tiap rilis, GPL-3.0 dan atribusi upstream dipertahankan, tanpa data statistik palsu, dan setiap fitur baru wajib punya menu. Urutan prioritas: widget, fondasi Wrapped, Sound Lab, pemutar dan pustaka, lalu integrasi.
 

@@ -5,7 +5,7 @@
 <!-- CARDS -->
 <div align="center">
 <img src="../assets/docs/wrapped/01.svg" width="100%" alt="Sonavia Wrapped — Product &amp; Data Specification">
-<img src="../assets/docs/wrapped/02.svg" width="100%" alt="Audit implementasi source (26 Desember 2026)">
+<img src="../assets/docs/wrapped/02.svg" width="100%" alt="Audit implementasi source (1 Januari 2027)">
 <img src="../assets/docs/wrapped/03.svg" width="100%" alt="Product goal">
 <img src="../assets/docs/wrapped/04.svg" width="100%" alt="Experience surfaces">
 <img src="../assets/docs/wrapped/05.svg" width="100%" alt="Story cards">
@@ -23,18 +23,20 @@
 
 # Sonavia Wrapped — Product & Data Specification
 
-Status: **Parsial** — YTD, kartu cerita dasar, poster share-image, event analytics, dan kontrol tracking lokal ada; model event dan statistik belum memenuhi seluruh acceptance criteria.  
+Status: **Parsial** — reel 12 kartu beranimasi, banner Beranda, share-image, event analytics, dan kontrol tracking lokal ada; model event dan statistik belum memenuhi seluruh acceptance criteria.  
 Owner: Sonavia  
 Product principle: local-first, private, explainable listening history.
 
 
-## Audit implementasi source (26 Desember 2026)
+## Audit implementasi source (1 Januari 2027)
 
-- `WrappedViewModel` dan `WrappedScreen` sudah membentuk reel YTD dengan kartu opening, minutes, top tracks/artists/albums, clock, biggest day, type, decades, dan poster.
-- `WrappedShareCard` serta capture/save/share helper sudah menyediakan poster gambar yang bisa disimpan dan dibagikan.
-- Event analytics dan `PlaybackEventEntity` sudah ada; `SettingScreen` menyediakan toggle tracking lokal dan tindakan clear listening history.
-- Kesenjangan penting: pencatatan lokal saat transisi menggunakan posisi playhead dan ambang persentase, bukan durasi audible akumulatif. Seek/pause/buffering dan proses mati dapat membuat data tidak akurat; belum ada session ID/idempotensi sesuai spesifikasi ini.
-- All-Time, private session, pengecualian track/playlist, export history, streak/kalender yang andal, dan year-over-year belum selesai. Data historis sebelum tracking aktif tidak boleh dibuat ulang.
+- `WrappedViewModel` dan `WrappedScreen` membentuk reel 12 kartu mengikuti desain Figma: opening, menit, lagu pertama, lagu teratas, 5 lagu teratas, album, artis, jam, hari terbesar, dekade, tipe pendengar, dan ringkasan. Semua kartu beranimasi dan digambar di kanvas 1080 x 1920 dengan koordinat dari desain.
+- Rangkuman dihitung sejak awal Sonavia dipakai (bukan menunggu satu tahun penuh). Ambang minimum 1 hari aktif; Statistik selera tetap memakai 30 hari.
+- Beranda menampilkan banner Wrapped setiap Desember. Setiap kartu bisa disimpan dan dibagikan sebagai gambar dari tombol Share.
+- Lembar struk sudah dihapus; diganti kartu Wrapped di atas.
+- Event analytics dan `PlaybackEventEntity` ada; `SettingScreen` menyediakan toggle tracking lokal dan tindakan clear listening history.
+- Belum: font Syne (sementara memakai font tebal bawaan), pengecualian track/playlist, ekspor riwayat, year-over-year. Pencatatan lokal saat transisi masih memakai posisi playhead dan ambang persentase, bukan durasi audible akumulatif. Data historis sebelum tracking aktif tidak boleh dibuat ulang.
+- Status uji: build CI berhasil; belum dibuktikan di banyak perangkat nyata.
 
 ## Product goal
 
