@@ -76,7 +76,10 @@ import com.maxrave.data.io.readLocalImageBytes
 import com.maxrave.domain.data.entities.SongEntity
 import com.maxrave.simpmusic.expect.saveImageToDevice
 import com.maxrave.simpmusic.expect.shareImage
+import com.maxrave.simpmusic.expect.ui.cutOutSubject
 import com.maxrave.simpmusic.expect.ui.decodeImageBitmap
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.Row as LayoutRow
 import com.maxrave.simpmusic.expect.ui.photoPickerResult
 import com.maxrave.simpmusic.expect.ui.rememberSaveImagePermission
 import com.maxrave.simpmusic.expect.ui.toPngByteArray
@@ -205,6 +208,10 @@ fun PosterScreen(
     var blur by remember { mutableFloatStateOf(0f) }
     var glow by remember { mutableFloatStateOf(0.30f) }
     var photo by remember { mutableStateOf<ImageBitmap?>(null) }
+    var photoBytes by remember { mutableStateOf<ByteArray?>(null) }
+    var cutout by remember { mutableStateOf<ImageBitmap?>(null) }
+    var cutting by remember { mutableStateOf(false) }
+    var curve by remember { mutableFloatStateOf(0f) }
     var busy by remember { mutableStateOf(false) }
     val controller = rememberCaptureController()
     val fileName = remember { "Sonavia_poster_${Random.nextInt(100_000, 999_999)}.png" }
@@ -212,7 +219,12 @@ fun PosterScreen(
     val photoPicker =
         photoPickerResult { uri ->
             uri?.let { picked ->
-                scope.launch { photo = readLocalImageBytes(picked)?.let { decodeImageBitmap(it) } }
+                scope.launch {
+                    val bytes = readLocalImageBytes(picked)
+                    photoBytes = bytes
+                    cutout = null
+                    photo = bytes?.let { decodeImageBitmap(it) }
+                }
             }
         }
 
@@ -288,6 +300,8 @@ fun PosterScreen(
                 captionSize = captionSize,
                 stickers = stickers.toList(),
                 photo = photo,
+                cutout = cutout,
+                curve = curve,
                 dark = dark,
                 blurAmount = blur,
                 glow = glow,
@@ -359,8 +373,30 @@ fun PosterScreen(
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Pill("Pilih foto latar", selected = false) { photoPicker.launch() }
-            if (photo != null) Pill("Hapus foto", selected = false) { photo = null }
+            if (photo != null) Pill("Hapus foto", selected = false) { photo = null; photoBytes = null; cutout = null }
         }
+        if (photo != null) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill(if (cutting) "Memotong…" else "Potong orang dari foto", selected = cutout != null) {
+                    val bytes = photoBytes
+                    if (!cutting && bytes != null) {
+                        cutting = true
+                        scope.launch {
+                            val png = cutOutSubject(bytes)
+                            val bmp = png?.let { decodeImageBitmap(it) }
+                            if (bmp == null) {
+                                showToast("Tidak bisa memotong. Pastikan online, modelnya diunduh sekali.", ToastGravity.Bottom)
+                            } else {
+                                cutout = bmp
+                            }
+                            cutting = false
+                        }
+                    }
+                }
+                if (cutout != null) Pill("Tanpa potong", selected = false) { cutout = null }
+            }
+        }
+        Labeled("Lengkung kartu", curve) { curve = it }
 
         Text("Teks", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
         PosterField(caption, "Judul (mis. Midnight Play)") { caption = it }
@@ -471,6 +507,8 @@ private fun PosterCanvas(
     captionSize: Float,
     stickers: List<String>,
     photo: ImageBitmap?,
+    cutout: ImageBitmap?,
+    curve: Float,
     dark: Float,
     blurAmount: Float,
     glow: Float,
@@ -530,7 +568,16 @@ private fun PosterCanvas(
                                 onMove(song.videoId, drag.x / widthPx, drag.y / heightPx)
                             }
                         },
-                ) { PosterCard(song, style, glow, index) }
+                ) { CurvedCard(maxWidth * w * tw.scale, curve) { PosterCard(song, style, glow, index) } }
+            }
+            if (cutout != null) {
+                // Same framing as the photo, drawn over the cards so the person stands in front of them.
+                Image(
+                    painter = BitmapPainter(cutout),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().clipToBounds().scale(if (blurAmount > 0f) 1.12f else 1f),
+                )
             }
             if (caption.isNotBlank() || subCaption.isNotBlank()) {
                 Column(Modifier.align(Alignment.TopCenter).padding(top = 18.dp, start = 16.dp, end = 16.dp)) {
@@ -735,5 +782,43 @@ private fun PosterField(
             cursorBrush = SolidColor(colors.primary),
             modifier = Modifier.fillMaxWidth(),
         )
+    }
+}
+
+/** Bends a card around a vertical axis by cutting it into slices that each lean a little more. */
+@Composable
+private fun CurvedCard(
+    width: androidx.compose.ui.unit.Dp,
+    curve: Float,
+    content: @Composable () -> Unit,
+) {
+    if (curve < 0.02f) {
+        content()
+        return
+    }
+    val slices = 14
+    val sliceWidth = width / slices
+    val step = curve * 6f
+    val density = LocalDensity.current.density
+    LayoutRow {
+        repeat(slices) { i ->
+            val angle = (i - (slices - 1) / 2f) * step
+            Box(
+                Modifier
+                    .width(sliceWidth)
+                    .clipToBounds()
+                    .graphicsLayer {
+                        rotationY = angle
+                        cameraDistance = 20f * density
+                    },
+            ) {
+                Box(
+                    Modifier
+                        .wrapContentSize(Alignment.TopStart, unbounded = true)
+                        .width(width)
+                        .offset(x = -sliceWidth * i),
+                ) { content() }
+            }
+        }
     }
 }

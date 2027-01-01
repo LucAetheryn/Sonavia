@@ -81,6 +81,8 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.commons.io)
+            // Cuts the person out of a poster photo; the model downloads on first use.
+            implementation(libs.mlkit.subject.segmentation)
             // Was in commonMain; androidx ui-tooling-preview ships no iOS variant.
             implementation(libs.ui.tooling.preview)
             api(libs.coil.network.okhttp)
