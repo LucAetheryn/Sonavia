@@ -128,6 +128,7 @@ private enum class PosterArrangement(val label: String) {
     Lengkung("Lengkung"),
     Kolom("Kolom"),
     Orbit("Orbit"),
+    Kelilingi("Kelilingi"),
 }
 
 /** Per-card adjustments made by dragging or with the sliders. Position is a fraction of the canvas. */
@@ -158,7 +159,7 @@ private enum class PosterBackdrop(val label: String, val colors: List<Color>) {
     Samudra("Samudra", listOf(Color(0xFF28466B), Color(0xFF14213A), Color(0xFF07090F))),
 }
 
-private data class CardSpot(val x: Float, val y: Float, val rotation: Float)
+private data class CardSpot(val x: Float, val y: Float, val rotation: Float, val tiltY: Float = 0f)
 
 /** Where each card sits, as fractions of the canvas. [w] is the card width fraction. */
 private fun layoutFor(
@@ -186,6 +187,16 @@ private fun layoutFor(
                 CardSpot(free / 2f + (random.nextFloat() - 0.5f) * 0.06f, 0.18f + 0.07f * i, if (i % 2 == 0) -6f else 6f)
             PosterArrangement.Lengkung -> CardSpot(free / 2f + free * 0.42f * sin(PI.toFloat() * wave / 1.4f), 0.07f + 0.64f * t, 10f * wave)
             PosterArrangement.Kolom -> CardSpot(free / 2f, 0.06f + 0.66f * t, 0f)
+            PosterArrangement.Kelilingi -> {
+                // Cards on both sides of the middle, turned in toward it, leaving the centre free for a person.
+                val left = i % 2 == 0
+                CardSpot(
+                    x = if (left) -0.05f + 0.03f * (i / 2) else free + 0.05f - 0.03f * (i / 2),
+                    y = 0.05f + 0.66f * t,
+                    rotation = if (left) -3f else 3f,
+                    tiltY = if (left) 32f else -32f,
+                )
+            }
             PosterArrangement.Orbit ->
                 CardSpot(if (i % 2 == 0) 0.03f else free - 0.03f, 0.06f + 0.64f * t, if (i % 2 == 0) -9f - 2f * i else 9f + 2f * i)
         }
@@ -629,7 +640,7 @@ private fun PosterCanvas(
                         .graphicsLayer {
                             rotationZ = spot.rotation + tw.rotation
                             rotationX = tw.tiltX
-                            rotationY = tw.tiltY
+                            rotationY = tw.tiltY + spot.tiltY
                             cameraDistance = 16f * density.density
                             shadowElevation = tw.lift * 60f
                             shape = RoundedCornerShape(20.dp)
@@ -716,8 +727,12 @@ private fun PosterCard(
     val card =
         Modifier
             .clip(shape)
-            .background(Brush.linearGradient(listOf(Color.White.copy(alpha = 0.10f + glow * 0.34f), Color.White.copy(alpha = 0.04f + glow * 0.14f))))
-            .border(1.dp, Color(0xFFD8B77A).copy(alpha = 0.25f + glow * 0.5f), shape)
+            .background(Brush.linearGradient(listOf(Color.White.copy(alpha = 0.06f + glow * 0.22f), Color.White.copy(alpha = 0.02f + glow * 0.08f))))
+            .border(
+                1.2.dp,
+                Brush.linearGradient(listOf(Color.White.copy(alpha = 0.35f + glow * 0.5f), Color(0xFFD8B77A).copy(alpha = 0.12f), Color.White.copy(alpha = 0.25f + glow * 0.4f))),
+                shape,
+            )
             .padding(10.dp)
     val artist = song.artistName?.joinToString(", ").orEmpty()
     val progress = 0.25f + (index * 0.17f) % 0.6f
