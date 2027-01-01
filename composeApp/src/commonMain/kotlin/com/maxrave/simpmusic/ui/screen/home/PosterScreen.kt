@@ -35,6 +35,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
@@ -129,6 +131,14 @@ private enum class PosterArrangement(val label: String) {
 }
 
 /** Per-card adjustments made by dragging or with the sliders. Position is a fraction of the canvas. */
+private enum class PosterTab(val label: String) {
+    Latar("Latar"),
+    Susun("Susun"),
+    Kartu("Kartu"),
+    Teks("Teks & stiker"),
+    Lagu("Lagu"),
+}
+
 private data class CardTweak(
     val dx: Float = 0f,
     val dy: Float = 0f,
@@ -250,176 +260,33 @@ fun PosterScreen(
             }
         }
 
+    var tab by remember { mutableStateOf(PosterTab.Latar) }
+    var ratioMenu by remember { mutableStateOf(false) }
+    LaunchedEffect(selected) { if (selected != null) tab = PosterTab.Kartu }
+
     Column(
         modifier =
             Modifier
                 .fillMaxSize()
                 .background(colors.background)
-                .verticalScroll(rememberScrollState())
                 .padding(innerPadding)
-                .padding(horizontal = 20.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        // Top bar stays put: the preview is what you are working on, so nothing scrolls it away.
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Box(
                 Modifier
-                    .size(44.dp)
+                    .size(40.dp)
                     .clip(CircleShape)
                     .background(colors.surface)
                     .border(1.dp, colors.primary.copy(alpha = 0.65f), CircleShape)
                     .clickable { navController.navigateUp() },
                 contentAlignment = Alignment.Center,
             ) {
-                SonaviaIcon(SonaviaIcons.Chevron, "Kembali", modifier = Modifier.rotate(180f), size = 22.dp, tint = colors.primary)
+                SonaviaIcon(SonaviaIcons.Chevron, "Kembali", modifier = Modifier.rotate(180f), size = 20.dp, tint = colors.primary)
             }
-            Text("Poster lagu", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 30.sp)
-        }
-
-        // The picture that gets saved. Sized by the chosen ratio; everything inside scales with it.
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxWidth(if (ratio.ratio < 0.7f) 0.72f else 1f)
-                    .align(Alignment.CenterHorizontally)
-                    .aspectRatio(ratio.ratio)
-                    .clip(RoundedCornerShape(20.dp))
-                    .capturable(controller),
-        ) {
-            PosterCanvas(
-                songs = chosen.toList(),
-                seed = seed,
-                style = style,
-                arrangement = arrangement,
-                backdrop = backdrop,
-                tweaks = tweaks,
-                selected = selected,
-                onSelect = { selected = it },
-                onMove = { id, ddx, ddy -> tweaks[id] = (tweaks[id] ?: CardTweak()).let { t -> t.copy(dx = t.dx + ddx, dy = t.dy + ddy) } },
-                caption = caption,
-                subCaption = subCaption,
-                captionSize = captionSize,
-                stickers = stickers.toList(),
-                photo = photo,
-                cutout = cutout,
-                curve = curve,
-                dark = dark,
-                blurAmount = blur,
-                glow = glow,
-            )
-        }
-
-        Text("Ukuran", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PosterRatio.entries.forEach { Pill(it.label, selected = ratio == it) { ratio = it } }
-        }
-        Text("Bentuk kartu", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PosterStyle.entries.forEach { Pill(it.label, selected = style == it) { style = it } }
-        }
-        Text("Susunan", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PosterArrangement.entries.forEach { Pill(it.label, selected = arrangement == it) { arrangement = it; seed += 1 } }
-            Pill("Acak", selected = false, icon = SonaviaIcons.Shuffle) {
-                arrangement = PosterArrangement.entries.random()
-                style = PosterStyle.entries.random()
-                seed += 1
-            }
-        }
-
-        val sel = chosen.firstOrNull { it.videoId == selected }
-        if (sel == null) {
-            Text("Ketuk kartu di poster untuk mengubahnya, seret untuk menggeser.", color = colors.onSurfaceVariant, fontSize = 13.sp)
-        } else {
-            val t = tweaks[sel.videoId] ?: CardTweak()
-            fun update(block: (CardTweak) -> CardTweak) {
-                tweaks[sel.videoId] = block(tweaks[sel.videoId] ?: CardTweak())
-            }
-            Text(sel.title, color = colors.primary, fontFamily = FontFamily.Serif, fontSize = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Pill("Ganti lagu", selected = false) {
-                    val next = library.firstOrNull { l -> chosen.none { it.videoId == l.videoId } }
-                    val at = chosen.indexOf(sel)
-                    if (next != null && at >= 0) {
-                        tweaks[next.videoId] = t
-                        tweaks.remove(sel.videoId)
-                        chosen[at] = next
-                        selected = next.videoId
-                    } else {
-                        showToast("Tidak ada lagu lain di pustaka", ToastGravity.Bottom)
-                    }
-                }
-                Pill("Ke depan", selected = false) {
-                    chosen.remove(sel)
-                    chosen.add(sel)
-                }
-                Pill("Luruskan", selected = false) { update { it.copy(rotation = 0f, tiltX = 0f, tiltY = 0f) } }
-                Pill("Kembalikan", selected = false) { tweaks.remove(sel.videoId) }
-                Pill("Hapus kartu", selected = false) {
-                    chosen.remove(sel)
-                    tweaks.remove(sel.videoId)
-                    selected = null
-                }
-            }
-            Labeled("Lebar", (t.scale - 0.6f) / 0.9f) { v -> update { it.copy(scale = 0.6f + v * 0.9f) } }
-            Labeled("Putar", (t.rotation + 30f) / 60f) { v -> update { it.copy(rotation = v * 60f - 30f) } }
-            Labeled("Miring kiri-kanan", (t.tiltY + 45f) / 90f) { v -> update { it.copy(tiltY = v * 90f - 45f) } }
-            Labeled("Miring atas-bawah", (t.tiltX + 45f) / 90f) { v -> update { it.copy(tiltX = v * 90f - 45f) } }
-            Labeled("Tinggi melayang", t.lift) { v -> update { it.copy(lift = v) } }
-        }
-
-        Text("Latar", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PosterBackdrop.entries.forEach { b -> Pill(b.label, selected = backdrop == b && photo == null) { backdrop = b; photo = null } }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill("Pilih foto latar", selected = false) { photoPicker.launch() }
-            if (photo != null) Pill("Hapus foto", selected = false) { photo = null; photoBytes = null; cutout = null }
-        }
-        if (photo != null) {
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Pill(if (cutting) "Memotong…" else "Potong orang dari foto", selected = cutout != null) {
-                    val bytes = photoBytes
-                    if (!cutting && bytes != null) {
-                        cutting = true
-                        scope.launch {
-                            val png = cutOutSubject(bytes)
-                            val bmp = png?.let { decodeImageBitmap(it) }
-                            if (bmp == null) {
-                                showToast("Tidak bisa memotong. Pastikan online, modelnya diunduh sekali.", ToastGravity.Bottom)
-                            } else {
-                                cutout = bmp
-                            }
-                            cutting = false
-                        }
-                    }
-                }
-                if (cutout != null) Pill("Tanpa potong", selected = false) { cutout = null }
-            }
-        }
-        Labeled("Lengkung kartu", curve) { curve = it }
-
-        Text("Teks", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
-        PosterField(caption, "Judul (mis. Midnight Play)") { caption = it }
-        PosterField(subCaption, "Teks kecil di bawahnya") { subCaption = it }
-        Labeled("Ukuran teks", captionSize) { captionSize = it }
-        Text("Stiker", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("\u266A", "\u2605", "\u2726", "\u263E", "\u2665", "SONAVIA", "NOW PLAYING", "REPLAY").forEach { st ->
-                Pill(st, selected = st in stickers) { if (st in stickers) stickers.remove(st) else stickers.add(st) }
-            }
-        }
-
-        Labeled("Gelap", dark) { dark = it }
-        Labeled("Kabur", blur) { blur = it }
-        Labeled("Cahaya kartu", glow) { glow = it }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill(if (busy) "Menyimpan…" else "Simpan", selected = true) {
-                if (!busy && chosen.isNotEmpty()) {
-                    busy = true
-                    savePermission.requestIfNeeded()
-                }
-            }
+            Text("Poster lagu", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 24.sp, modifier = Modifier.weight(1f))
             Pill("Bagikan", selected = false) {
                 if (!busy && chosen.isNotEmpty()) {
                     busy = true
@@ -433,61 +300,270 @@ fun PosterScreen(
                     }
                 }
             }
-        }
-
-        Text(
-            "Lagu di poster (${chosen.size}/$MAX_SONGS)",
-            color = colors.onBackground,
-            fontFamily = FontFamily.Serif,
-            fontSize = 20.sp,
-        )
-        if (library.isEmpty()) {
-            Text("Belum ada lagu di pustaka. Putar atau sukai beberapa lagu dulu.", color = colors.onSurfaceVariant, fontSize = 14.sp)
-        }
-        library.take(80).forEach { song ->
-            val on = chosen.any { it.videoId == song.videoId }
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (on) colors.primary.copy(alpha = 0.14f) else colors.surface)
-                        .clickable {
-                            if (on) {
-                                chosen.removeAll { it.videoId == song.videoId }
-                            } else if (chosen.size < MAX_SONGS) {
-                                chosen.add(song)
-                            } else {
-                                showToast("Maksimal $MAX_SONGS lagu", ToastGravity.Bottom)
-                            }
-                        }.padding(10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                AsyncImage(
-                    model = song.thumbnails,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)),
-                )
-                Column(Modifier.weight(1f)) {
-                    Text(song.title, color = colors.onSurface, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(
-                        song.artistName?.joinToString(", ").orEmpty(),
-                        color = colors.onSurfaceVariant,
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                if (on) {
-                    SonaviaIcon(SonaviaIcons.Check, "Dipilih", size = 22.dp, tint = colors.primary)
-                } else {
-                    Text("+", color = colors.primary, fontSize = 20.sp)
+            Pill(if (busy) "Menyimpan…" else "Simpan", selected = true) {
+                if (!busy && chosen.isNotEmpty()) {
+                    busy = true
+                    savePermission.requestIfNeeded()
                 }
             }
         }
-        Spacer(Modifier.height(24.dp))
+
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Box {
+                Pill(ratio.label + "  \u25BE", selected = false) { ratioMenu = true }
+                DropdownMenu(expanded = ratioMenu, onDismissRequest = { ratioMenu = false }) {
+                    PosterRatio.entries.forEach { r ->
+                        DropdownMenuItem(
+                            text = { Text(if (r == ratio) "\u2713  " + r.label else "     " + r.label) },
+                            onClick = {
+                                ratio = r
+                                ratioMenu = false
+                            },
+                        )
+                    }
+                }
+            }
+            Pill("Acak", selected = false, icon = SonaviaIcons.Shuffle) {
+                arrangement = PosterArrangement.entries.random()
+                style = PosterStyle.entries.random()
+                seed += 1
+            }
+        }
+
+        // The picture that gets saved, fitted into whatever room is left above the tool panel.
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+            val fitWidth = minOf(maxWidth, maxHeight * ratio.ratio)
+            Box(
+                modifier =
+                    Modifier
+                        .width(fitWidth)
+                        .aspectRatio(ratio.ratio)
+                        .clip(RoundedCornerShape(16.dp))
+                        .capturable(controller),
+            ) {
+                PosterCanvas(
+                    songs = chosen.toList(),
+                    seed = seed,
+                    style = style,
+                    arrangement = arrangement,
+                    backdrop = backdrop,
+                    tweaks = tweaks,
+                    selected = selected,
+                    onSelect = { selected = it },
+                    onMove = { id, ddx, ddy -> tweaks[id] = (tweaks[id] ?: CardTweak()).let { t -> t.copy(dx = t.dx + ddx, dy = t.dy + ddy) } },
+                    caption = caption,
+                    subCaption = subCaption,
+                    captionSize = captionSize,
+                    stickers = stickers.toList(),
+                    photo = photo,
+                    cutout = cutout,
+                    curve = curve,
+                    dark = dark,
+                    blurAmount = blur,
+                    glow = glow,
+                )
+            }
+        }
+
+        // Tool panel.
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .height(300.dp)
+                .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+                .background(colors.surface),
+        ) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 6.dp, vertical = 6.dp)) {
+                PosterTab.entries.forEach { t ->
+                    Text(
+                        t.label,
+                        color = if (tab == t) colors.primary else colors.onSurfaceVariant,
+                        fontWeight = if (tab == t) FontWeight.Bold else FontWeight.Normal,
+                        fontSize = 15.sp,
+                        modifier =
+                            Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(if (tab == t) colors.primary.copy(alpha = 0.14f) else Color.Transparent)
+                                .clickable { tab = t }
+                                .padding(horizontal = 14.dp, vertical = 8.dp),
+                    )
+                }
+            }
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                when (tab) {
+                    PosterTab.Latar -> {
+                    Text("Latar", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PosterBackdrop.entries.forEach { b -> Pill(b.label, selected = backdrop == b && photo == null) { backdrop = b; photo = null } }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Pill("Pilih foto latar", selected = false) { photoPicker.launch() }
+                        if (photo != null) Pill("Hapus foto", selected = false) { photo = null; photoBytes = null; cutout = null }
+                    }
+                    if (photo != null) {
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Pill(if (cutting) "Memotong…" else "Potong orang dari foto", selected = cutout != null) {
+                                val bytes = photoBytes
+                                if (!cutting && bytes != null) {
+                                    cutting = true
+                                    scope.launch {
+                                        val result = cutOutSubject(bytes)
+                            val bmp = result.getOrNull()?.let { decodeImageBitmap(it) }
+                            if (bmp == null) {
+                                val why = result.exceptionOrNull()?.message ?: "hasil kosong"
+                                showToast("Gagal memotong: $why", ToastGravity.Bottom)
+                            } else {
+                                cutout = bmp
+                            }
+                            cutting = false
+                                    }
+                                }
+                            }
+                            if (cutout != null) Pill("Tanpa potong", selected = false) { cutout = null }
+                        }
+                    }
+
+                        Labeled("Gelap", dark) { dark = it }
+                        Labeled("Kabur", blur) { blur = it }
+                    }
+                    PosterTab.Susun -> {
+                    Text("Bentuk kartu", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PosterStyle.entries.forEach { Pill(it.label, selected = style == it) { style = it } }
+                    }
+                    Text("Susunan", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PosterArrangement.entries.forEach { Pill(it.label, selected = arrangement == it) { arrangement = it; seed += 1 } }
+                        Pill("Acak", selected = false, icon = SonaviaIcons.Shuffle) {
+                            arrangement = PosterArrangement.entries.random()
+                            style = PosterStyle.entries.random()
+                            seed += 1
+                        }
+                    }
+
+
+                        Labeled("Lengkung kartu", curve) { curve = it }
+                        Labeled("Cahaya kartu", glow) { glow = it }
+                    }
+                    PosterTab.Kartu -> {
+                    val sel = chosen.firstOrNull { it.videoId == selected }
+                    if (sel == null) {
+                        Text("Ketuk kartu di poster untuk mengubahnya, seret untuk menggeser.", color = colors.onSurfaceVariant, fontSize = 13.sp)
+                    } else {
+                        val t = tweaks[sel.videoId] ?: CardTweak()
+                        fun update(block: (CardTweak) -> CardTweak) {
+                            tweaks[sel.videoId] = block(tweaks[sel.videoId] ?: CardTweak())
+                        }
+                        Text(sel.title, color = colors.primary, fontFamily = FontFamily.Serif, fontSize = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Pill("Ganti lagu", selected = false) {
+                                val next = library.firstOrNull { l -> chosen.none { it.videoId == l.videoId } }
+                                val at = chosen.indexOf(sel)
+                                if (next != null && at >= 0) {
+                                    tweaks[next.videoId] = t
+                                    tweaks.remove(sel.videoId)
+                                    chosen[at] = next
+                                    selected = next.videoId
+                                } else {
+                                    showToast("Tidak ada lagu lain di pustaka", ToastGravity.Bottom)
+                                }
+                            }
+                            Pill("Ke depan", selected = false) {
+                                chosen.remove(sel)
+                                chosen.add(sel)
+                            }
+                            Pill("Luruskan", selected = false) { update { it.copy(rotation = 0f, tiltX = 0f, tiltY = 0f) } }
+                            Pill("Kembalikan", selected = false) { tweaks.remove(sel.videoId) }
+                            Pill("Hapus kartu", selected = false) {
+                                chosen.remove(sel)
+                                tweaks.remove(sel.videoId)
+                                selected = null
+                            }
+                        }
+                        Labeled("Lebar", (t.scale - 0.6f) / 0.9f) { v -> update { it.copy(scale = 0.6f + v * 0.9f) } }
+                        Labeled("Putar", (t.rotation + 30f) / 60f) { v -> update { it.copy(rotation = v * 60f - 30f) } }
+                        Labeled("Miring kiri-kanan", (t.tiltY + 45f) / 90f) { v -> update { it.copy(tiltY = v * 90f - 45f) } }
+                        Labeled("Miring atas-bawah", (t.tiltX + 45f) / 90f) { v -> update { it.copy(tiltX = v * 90f - 45f) } }
+                        Labeled("Tinggi melayang", t.lift) { v -> update { it.copy(lift = v) } }
+                    }
+
+
+                    }
+                    PosterTab.Teks -> {
+                    Text("Teks", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+                    PosterField(caption, "Judul (mis. Midnight Play)") { caption = it }
+                    PosterField(subCaption, "Teks kecil di bawahnya") { subCaption = it }
+                    Labeled("Ukuran teks", captionSize) { captionSize = it }
+                    Text("Stiker", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("\u266A", "\u2605", "\u2726", "\u263E", "\u2665", "SONAVIA", "NOW PLAYING", "REPLAY").forEach { st ->
+                            Pill(st, selected = st in stickers) { if (st in stickers) stickers.remove(st) else stickers.add(st) }
+                        }
+                    }
+
+
+                    }
+                    PosterTab.Lagu -> {
+                    Text(
+                        "Lagu di poster (${chosen.size}/$MAX_SONGS)",
+                        color = colors.onBackground,
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 20.sp,
+                    )
+                    if (library.isEmpty()) {
+                        Text("Belum ada lagu di pustaka. Putar atau sukai beberapa lagu dulu.", color = colors.onSurfaceVariant, fontSize = 14.sp)
+                    }
+                    library.take(80).forEach { song ->
+                        val on = chosen.any { it.videoId == song.videoId }
+                        Row(
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(if (on) colors.primary.copy(alpha = 0.14f) else colors.surface)
+                                    .clickable {
+                                        if (on) {
+                                            chosen.removeAll { it.videoId == song.videoId }
+                                        } else if (chosen.size < MAX_SONGS) {
+                                            chosen.add(song)
+                                        } else {
+                                            showToast("Maksimal $MAX_SONGS lagu", ToastGravity.Bottom)
+                                        }
+                                    }.padding(10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            AsyncImage(
+                                model = song.thumbnails,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)),
+                            )
+                            Column(Modifier.weight(1f)) {
+                                Text(song.title, color = colors.onSurface, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    song.artistName?.joinToString(", ").orEmpty(),
+                                    color = colors.onSurfaceVariant,
+                                    fontSize = 12.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            if (on) {
+                                SonaviaIcon(SonaviaIcons.Check, "Dipilih", size = 22.dp, tint = colors.primary)
+                            } else {
+                                Text("+", color = colors.primary, fontSize = 20.sp)
+                            }
+                        }
+                    }
+
+                    }
+                }
+            }
+        }
     }
 }
 
