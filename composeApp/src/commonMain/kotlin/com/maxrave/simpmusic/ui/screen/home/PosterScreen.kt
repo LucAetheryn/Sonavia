@@ -545,6 +545,7 @@ private fun PosterCanvas(
                 val spot = spots[index]
                 val tw = tweaks[song.videoId] ?: CardTweak()
                 val isSel = selected == song.videoId
+                val cardWidthDp = maxWidth * w * tw.scale
                 Box(
                     Modifier
                         .offset(x = maxWidth * (spot.x + tw.dx), y = maxHeight * (spot.y + tw.dy))
@@ -568,7 +569,7 @@ private fun PosterCanvas(
                                 onMove(song.videoId, drag.x / widthPx, drag.y / heightPx)
                             }
                         },
-                ) { CurvedCard(maxWidth * w * tw.scale, curve) { PosterCard(song, style, glow, index) } }
+                ) { CurvedCard(cardWidthDp, curve) { PosterCard(song, style, glow, index) } }
             }
             if (cutout != null) {
                 // Same framing as the photo, drawn over the cards so the person stands in front of them.
