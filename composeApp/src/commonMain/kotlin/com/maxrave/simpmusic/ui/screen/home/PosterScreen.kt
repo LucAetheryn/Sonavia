@@ -3,6 +3,17 @@ package com.maxrave.simpmusic.ui.screen.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -114,6 +125,26 @@ private enum class PosterArrangement(val label: String) {
     Orbit("Orbit"),
 }
 
+/** Per-card adjustments made by dragging or with the sliders. Position is a fraction of the canvas. */
+private data class CardTweak(
+    val dx: Float = 0f,
+    val dy: Float = 0f,
+    val scale: Float = 1f,
+    val rotation: Float = 0f,
+    val tiltX: Float = 0f,
+    val tiltY: Float = 0f,
+    val lift: Float = 0.3f,
+)
+
+/** Backdrops for when there is no photo. */
+private enum class PosterBackdrop(val label: String, val colors: List<Color>) {
+    Malam("Malam", listOf(Color(0xFF2A2217), Color(0xFF0A0907))),
+    Emas("Emas", listOf(Color(0xFFE0A13A), Color(0xFF8C4A14), Color(0xFF3A0F0A))),
+    Senja("Senja", listOf(Color(0xFFE3A58F), Color(0xFF7A3B47), Color(0xFF1F1420))),
+    Gading("Gading", listOf(Color(0xFFF4EBDD), Color(0xFFD8B77A), Color(0xFF8A6A3E))),
+    Samudra("Samudra", listOf(Color(0xFF28466B), Color(0xFF14213A), Color(0xFF07090F))),
+}
+
 private data class CardSpot(val x: Float, val y: Float, val rotation: Float)
 
 /** Where each card sits, as fractions of the canvas. [w] is the card width fraction. */
@@ -162,6 +193,13 @@ fun PosterScreen(
     var ratio by remember { mutableStateOf(PosterRatio.Story) }
     var seed by remember { mutableIntStateOf(1) }
     var style by remember { mutableStateOf(PosterStyle.Wide) }
+    var backdrop by remember { mutableStateOf(PosterBackdrop.Malam) }
+    val tweaks = remember { mutableStateMapOf<String, CardTweak>() }
+    var selected by remember { mutableStateOf<String?>(null) }
+    var caption by remember { mutableStateOf("") }
+    var subCaption by remember { mutableStateOf("") }
+    var captionSize by remember { mutableFloatStateOf(0.5f) }
+    val stickers = remember { mutableStateListOf<String>() }
     var arrangement by remember { mutableStateOf(PosterArrangement.Sebar) }
     var dark by remember { mutableFloatStateOf(0.35f) }
     var blur by remember { mutableFloatStateOf(0f) }
@@ -191,6 +229,8 @@ fun PosterScreen(
                 return@rememberSaveImagePermission
             }
             scope.launch {
+                selected = null
+                delay(80)
                 val bytes = controller.captureAsync().await().toPngByteArray()
                 val ok = bytes != null && saveImageToDevice(bytes, fileName)
                 showToast(if (ok) "Poster disimpan" else "Gagal menyimpan poster", ToastGravity.Bottom)
@@ -233,7 +273,25 @@ fun PosterScreen(
                     .clip(RoundedCornerShape(20.dp))
                     .capturable(controller),
         ) {
-            PosterCanvas(chosen.toList(), seed, style, arrangement, photo, dark, blur, glow)
+            PosterCanvas(
+                songs = chosen.toList(),
+                seed = seed,
+                style = style,
+                arrangement = arrangement,
+                backdrop = backdrop,
+                tweaks = tweaks,
+                selected = selected,
+                onSelect = { selected = it },
+                onMove = { id, ddx, ddy -> tweaks[id] = (tweaks[id] ?: CardTweak()).let { t -> t.copy(dx = t.dx + ddx, dy = t.dy + ddy) } },
+                caption = caption,
+                subCaption = subCaption,
+                captionSize = captionSize,
+                stickers = stickers.toList(),
+                photo = photo,
+                dark = dark,
+                blurAmount = blur,
+                glow = glow,
+            )
         }
 
         Text("Ukuran", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
@@ -254,9 +312,65 @@ fun PosterScreen(
             }
         }
 
+        val sel = chosen.firstOrNull { it.videoId == selected }
+        if (sel == null) {
+            Text("Ketuk kartu di poster untuk mengubahnya, seret untuk menggeser.", color = colors.onSurfaceVariant, fontSize = 13.sp)
+        } else {
+            val t = tweaks[sel.videoId] ?: CardTweak()
+            fun update(block: (CardTweak) -> CardTweak) {
+                tweaks[sel.videoId] = block(tweaks[sel.videoId] ?: CardTweak())
+            }
+            Text(sel.title, color = colors.primary, fontFamily = FontFamily.Serif, fontSize = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill("Ganti lagu", selected = false) {
+                    val next = library.firstOrNull { l -> chosen.none { it.videoId == l.videoId } }
+                    val at = chosen.indexOf(sel)
+                    if (next != null && at >= 0) {
+                        tweaks[next.videoId] = t
+                        tweaks.remove(sel.videoId)
+                        chosen[at] = next
+                        selected = next.videoId
+                    } else {
+                        showToast("Tidak ada lagu lain di pustaka", ToastGravity.Bottom)
+                    }
+                }
+                Pill("Ke depan", selected = false) {
+                    chosen.remove(sel)
+                    chosen.add(sel)
+                }
+                Pill("Luruskan", selected = false) { update { it.copy(rotation = 0f, tiltX = 0f, tiltY = 0f) } }
+                Pill("Kembalikan", selected = false) { tweaks.remove(sel.videoId) }
+                Pill("Hapus kartu", selected = false) {
+                    chosen.remove(sel)
+                    tweaks.remove(sel.videoId)
+                    selected = null
+                }
+            }
+            Labeled("Lebar", (t.scale - 0.6f) / 0.9f) { v -> update { it.copy(scale = 0.6f + v * 0.9f) } }
+            Labeled("Putar", (t.rotation + 30f) / 60f) { v -> update { it.copy(rotation = v * 60f - 30f) } }
+            Labeled("Miring kiri-kanan", (t.tiltY + 45f) / 90f) { v -> update { it.copy(tiltY = v * 90f - 45f) } }
+            Labeled("Miring atas-bawah", (t.tiltX + 45f) / 90f) { v -> update { it.copy(tiltX = v * 90f - 45f) } }
+            Labeled("Tinggi melayang", t.lift) { v -> update { it.copy(lift = v) } }
+        }
+
+        Text("Latar", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PosterBackdrop.entries.forEach { b -> Pill(b.label, selected = backdrop == b && photo == null) { backdrop = b; photo = null } }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Pill("Pilih foto latar", selected = false) { photoPicker.launch() }
             if (photo != null) Pill("Hapus foto", selected = false) { photo = null }
+        }
+
+        Text("Teks", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+        PosterField(caption, "Judul (mis. Midnight Play)") { caption = it }
+        PosterField(subCaption, "Teks kecil di bawahnya") { subCaption = it }
+        Labeled("Ukuran teks", captionSize) { captionSize = it }
+        Text("Stiker", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("\u266A", "\u2605", "\u2726", "\u263E", "\u2665", "SONAVIA", "NOW PLAYING", "REPLAY").forEach { st ->
+                Pill(st, selected = st in stickers) { if (st in stickers) stickers.remove(st) else stickers.add(st) }
+            }
         }
 
         Labeled("Gelap", dark) { dark = it }
@@ -274,6 +388,8 @@ fun PosterScreen(
                 if (!busy && chosen.isNotEmpty()) {
                     busy = true
                     scope.launch {
+                        selected = null
+                        delay(80)
                         val bytes = controller.captureAsync().await().toPngByteArray()
                         val ok = bytes != null && shareImage(bytes, fileName, "Bagikan poster")
                         if (!ok) showToast("Gagal membagikan poster", ToastGravity.Bottom)
@@ -345,12 +461,21 @@ private fun PosterCanvas(
     seed: Int,
     style: PosterStyle,
     arrangement: PosterArrangement,
+    backdrop: PosterBackdrop,
+    tweaks: Map<String, CardTweak>,
+    selected: String?,
+    onSelect: (String) -> Unit,
+    onMove: (String, Float, Float) -> Unit,
+    caption: String,
+    subCaption: String,
+    captionSize: Float,
+    stickers: List<String>,
     photo: ImageBitmap?,
     dark: Float,
     blurAmount: Float,
     glow: Float,
 ) {
-    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF2A2217), Color(0xFF0A0907))))) {
+    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(backdrop.colors))) {
         if (photo != null) {
             Image(
                 painter = BitmapPainter(photo),
@@ -366,6 +491,9 @@ private fun PosterCanvas(
         }
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = dark)))
         BoxWithConstraints(Modifier.fillMaxSize()) {
+            val density = LocalDensity.current
+            val widthPx = with(density) { maxWidth.toPx() }
+            val heightPx = with(density) { maxHeight.toPx() }
             val landscape = maxWidth > maxHeight
             val base =
                 when (style) {
@@ -374,16 +502,73 @@ private fun PosterCanvas(
                     PosterStyle.Cover -> 0.36f
                 }
             val w = if (landscape) base * 0.55f else base
-            val cardWidth = maxWidth * w
             val spots = layoutFor(songs.size, seed, arrangement, w)
             songs.forEachIndexed { index, song ->
                 val spot = spots[index]
+                val tw = tweaks[song.videoId] ?: CardTweak()
+                val isSel = selected == song.videoId
                 Box(
                     Modifier
-                        .offset(x = maxWidth * spot.x, y = maxHeight * spot.y)
-                        .width(cardWidth)
-                        .rotate(spot.rotation),
+                        .offset(x = maxWidth * (spot.x + tw.dx), y = maxHeight * (spot.y + tw.dy))
+                        .width(maxWidth * w * tw.scale)
+                        .graphicsLayer {
+                            rotationZ = spot.rotation + tw.rotation
+                            rotationX = tw.tiltX
+                            rotationY = tw.tiltY
+                            cameraDistance = 16f * density.density
+                            shadowElevation = tw.lift * 60f
+                            shape = RoundedCornerShape(20.dp)
+                            clip = false
+                        }.then(if (isSel) Modifier.border(2.dp, Color.White, RoundedCornerShape(20.dp)) else Modifier)
+                        .pointerInput(song.videoId) {
+                            detectTapGestures { onSelect(song.videoId) }
+                        }.pointerInput(song.videoId) {
+                            detectDragGestures(
+                                onDragStart = { onSelect(song.videoId) },
+                            ) { change, drag ->
+                                change.consume()
+                                onMove(song.videoId, drag.x / widthPx, drag.y / heightPx)
+                            }
+                        },
                 ) { PosterCard(song, style, glow, index) }
+            }
+            if (caption.isNotBlank() || subCaption.isNotBlank()) {
+                Column(Modifier.align(Alignment.TopCenter).padding(top = 18.dp, start = 16.dp, end = 16.dp)) {
+                    if (caption.isNotBlank()) {
+                        Text(
+                            caption.uppercase(),
+                            color = Color.White,
+                            fontSize = (16 + captionSize * 22f).sp,
+                            fontWeight = FontWeight.Black,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    if (subCaption.isNotBlank()) {
+                        Text(
+                            subCaption,
+                            color = Color(0xFFD8B77A),
+                            fontSize = (10 + captionSize * 8f).sp,
+                            letterSpacing = 2.sp,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+            }
+            stickers.forEachIndexed { i, st ->
+                Text(
+                    st,
+                    color = Color(0xFFD8B77A),
+                    fontSize = if (st.length == 1) 34.sp else 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = if (st.length == 1) 0.sp else 2.sp,
+                    modifier =
+                        Modifier
+                            .align(Alignment.BottomStart)
+                            .offset(x = maxWidth * (0.06f + 0.16f * (i % 5)), y = -(maxHeight * (0.08f + 0.05f * (i / 5))))
+                            .rotate(if (i % 2 == 0) -8f else 7f),
+                )
             }
             Text(
                 "SONAVIA",
@@ -523,5 +708,32 @@ private fun Labeled(
             Text("${(value * 100).toInt()}%", color = colors.onSurfaceVariant, fontSize = 13.sp)
         }
         Slider(value = value, onValueChange = onChange)
+    }
+}
+
+@Composable
+private fun PosterField(
+    value: String,
+    hint: String,
+    onChange: (String) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(colors.surface)
+            .border(1.dp, colors.primary.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+            .padding(14.dp),
+    ) {
+        if (value.isEmpty()) Text(hint, color = colors.onSurfaceVariant, fontSize = 15.sp)
+        BasicTextField(
+            value = value,
+            onValueChange = { onChange(it.take(60)) },
+            singleLine = true,
+            textStyle = TextStyle(color = colors.onSurface, fontSize = 15.sp),
+            cursorBrush = SolidColor(colors.primary),
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
