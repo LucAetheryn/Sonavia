@@ -2,7 +2,9 @@ package com.maxrave.simpmusic.ui.screen.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -45,7 +47,9 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
@@ -75,32 +79,72 @@ import kotlinx.coroutines.launch
 import multiplatform.network.cmptoast.ToastGravity
 import multiplatform.network.cmptoast.showToast
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.math.PI
+import kotlin.math.sin
 import kotlin.random.Random
 
-private const val MAX_SONGS = 5
+private const val MAX_SONGS = 8
 
 private enum class PosterRatio(val label: String, val ratio: Float) {
-    Story("9:16", 9f / 16f),
-    Portrait("4:5", 4f / 5f),
-    Square("1:1", 1f),
+    Story("9:16 Story", 9f / 16f),
+    Pin("2:3 Pin", 2f / 3f),
+    Camera("3:4 Kamera", 3f / 4f),
+    Feed("4:5 Feed", 4f / 5f),
+    Square("1:1 Persegi", 1f),
+    Wide43("4:3 Mendatar", 4f / 3f),
+    Film("3:2 Film", 3f / 2f),
+    Video("16:9 Video", 16f / 9f),
+    Link("1.91:1 Tautan", 1.91f),
+}
+
+/** How a card looks. Wide is a full mini player, Tall a portrait one, Cover is the artwork alone. */
+private enum class PosterStyle(val label: String) {
+    Wide("Pemutar lebar"),
+    Tall("Pemutar tegak"),
+    Cover("Sampul"),
+}
+
+/** Ready-made arrangements; each one places the cards, Sebar also reshuffles with every seed. */
+private enum class PosterArrangement(val label: String) {
+    Sebar("Sebar"),
+    Tangga("Tangga"),
+    Tumpuk("Tumpuk"),
+    Lengkung("Lengkung"),
+    Kolom("Kolom"),
+    Orbit("Orbit"),
 }
 
 private data class CardSpot(val x: Float, val y: Float, val rotation: Float)
 
-/** Where each card sits, as fractions of the free space. A new seed gives a new arrangement. */
+/** Where each card sits, as fractions of the canvas. [w] is the card width fraction. */
 private fun layoutFor(
     count: Int,
     seed: Int,
+    arrangement: PosterArrangement,
+    w: Float,
 ): List<CardSpot> {
     val random = Random(seed)
+    val free = 1f - w
     return List(count) { i ->
-        val t = if (count == 1) 0.35f else i / (count - 1f)
-        val side = if ((i + seed) % 2 == 0) 0.04f else 0.50f
-        CardSpot(
-            x = (side + random.nextFloat() * 0.08f).coerceIn(0f, 0.58f),
-            y = 0.05f + 0.60f * t + random.nextFloat() * 0.03f,
-            rotation = (random.nextFloat() - 0.5f) * 14f,
-        )
+        val t = if (count == 1) 0.4f else i / (count - 1f)
+        val wave = t * 2f - 1f
+        when (arrangement) {
+            PosterArrangement.Sebar -> {
+                val side = if ((i + seed) % 2 == 0) 0.04f else free - 0.04f
+                CardSpot(
+                    x = (side + random.nextFloat() * 0.06f).coerceIn(0f, free),
+                    y = 0.06f + 0.62f * t + random.nextFloat() * 0.03f,
+                    rotation = (random.nextFloat() - 0.5f) * 14f,
+                )
+            }
+            PosterArrangement.Tangga -> CardSpot(0.04f + (free - 0.08f) * t, 0.07f + 0.62f * t, -4f)
+            PosterArrangement.Tumpuk ->
+                CardSpot(free / 2f + (random.nextFloat() - 0.5f) * 0.06f, 0.18f + 0.07f * i, if (i % 2 == 0) -6f else 6f)
+            PosterArrangement.Lengkung -> CardSpot(free / 2f + free * 0.42f * sin(PI.toFloat() * wave / 1.4f), 0.07f + 0.64f * t, 10f * wave)
+            PosterArrangement.Kolom -> CardSpot(free / 2f, 0.06f + 0.66f * t, 0f)
+            PosterArrangement.Orbit ->
+                CardSpot(if (i % 2 == 0) 0.03f else free - 0.03f, 0.06f + 0.64f * t, if (i % 2 == 0) -9f - 2f * i else 9f + 2f * i)
+        }
     }
 }
 
@@ -117,6 +161,8 @@ fun PosterScreen(
     val chosen = remember { mutableStateListOf<SongEntity>() }
     var ratio by remember { mutableStateOf(PosterRatio.Story) }
     var seed by remember { mutableIntStateOf(1) }
+    var style by remember { mutableStateOf(PosterStyle.Wide) }
+    var arrangement by remember { mutableStateOf(PosterArrangement.Sebar) }
     var dark by remember { mutableFloatStateOf(0.35f) }
     var blur by remember { mutableFloatStateOf(0f) }
     var glow by remember { mutableFloatStateOf(0.30f) }
@@ -181,20 +227,31 @@ fun PosterScreen(
         Box(
             modifier =
                 Modifier
-                    .fillMaxWidth(if (ratio == PosterRatio.Story) 0.72f else 1f)
+                    .fillMaxWidth(if (ratio.ratio < 0.7f) 0.72f else 1f)
                     .align(Alignment.CenterHorizontally)
                     .aspectRatio(ratio.ratio)
                     .clip(RoundedCornerShape(20.dp))
                     .capturable(controller),
         ) {
-            PosterCanvas(chosen.toList(), seed, photo, dark, blur, glow)
+            PosterCanvas(chosen.toList(), seed, style, arrangement, photo, dark, blur, glow)
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PosterRatio.entries.forEach {
-                Pill(it.label, selected = ratio == it) { ratio = it }
+        Text("Ukuran", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PosterRatio.entries.forEach { Pill(it.label, selected = ratio == it) { ratio = it } }
+        }
+        Text("Bentuk kartu", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PosterStyle.entries.forEach { Pill(it.label, selected = style == it) { style = it } }
+        }
+        Text("Susunan", color = colors.onBackground, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PosterArrangement.entries.forEach { Pill(it.label, selected = arrangement == it) { arrangement = it; seed += 1 } }
+            Pill("Acak", selected = false, icon = SonaviaIcons.Shuffle) {
+                arrangement = PosterArrangement.entries.random()
+                style = PosterStyle.entries.random()
+                seed += 1
             }
-            Pill("Acak desain", selected = false, icon = SonaviaIcons.Shuffle) { seed += 1 }
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -286,6 +343,8 @@ fun PosterScreen(
 private fun PosterCanvas(
     songs: List<SongEntity>,
     seed: Int,
+    style: PosterStyle,
+    arrangement: PosterArrangement,
     photo: ImageBitmap?,
     dark: Float,
     blurAmount: Float,
@@ -307,8 +366,16 @@ private fun PosterCanvas(
         }
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = dark)))
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val cardWidth = maxWidth * 0.42f
-            val spots = layoutFor(songs.size, seed)
+            val landscape = maxWidth > maxHeight
+            val base =
+                when (style) {
+                    PosterStyle.Wide -> 0.66f
+                    PosterStyle.Tall -> 0.40f
+                    PosterStyle.Cover -> 0.36f
+                }
+            val w = if (landscape) base * 0.55f else base
+            val cardWidth = maxWidth * w
+            val spots = layoutFor(songs.size, seed, arrangement, w)
             songs.forEachIndexed { index, song ->
                 val spot = spots[index]
                 Box(
@@ -316,7 +383,7 @@ private fun PosterCanvas(
                         .offset(x = maxWidth * spot.x, y = maxHeight * spot.y)
                         .width(cardWidth)
                         .rotate(spot.rotation),
-                ) { PosterCard(song, glow) }
+                ) { PosterCard(song, style, glow, index) }
             }
             Text(
                 "SONAVIA",
@@ -332,31 +399,89 @@ private fun PosterCanvas(
 @Composable
 private fun PosterCard(
     song: SongEntity,
+    style: PosterStyle,
     glow: Float,
+    index: Int,
 ) {
-    Column(
-        modifier =
-            Modifier
-                .clip(RoundedCornerShape(18.dp))
-                .background(Color.White.copy(alpha = 0.06f + glow * 0.34f))
-                .border(1.dp, Color.White.copy(alpha = 0.18f + glow * 0.3f), RoundedCornerShape(18.dp))
-                .padding(8.dp),
-    ) {
-        AsyncImage(
-            model = song.thumbnails,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp)),
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(song.title, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(
-            song.artistName?.joinToString(", ").orEmpty(),
-            color = Color.White.copy(alpha = 0.72f),
-            fontSize = 10.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+    val shape = RoundedCornerShape(20.dp)
+    val card =
+        Modifier
+            .clip(shape)
+            .background(Brush.linearGradient(listOf(Color.White.copy(alpha = 0.10f + glow * 0.34f), Color.White.copy(alpha = 0.04f + glow * 0.14f))))
+            .border(1.dp, Color(0xFFD8B77A).copy(alpha = 0.25f + glow * 0.5f), shape)
+            .padding(10.dp)
+    val artist = song.artistName?.joinToString(", ").orEmpty()
+    val progress = 0.25f + (index * 0.17f) % 0.6f
+    when (style) {
+        PosterStyle.Cover ->
+            Column(card) {
+                AsyncImage(song.thumbnails, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp)))
+                Spacer(Modifier.height(6.dp))
+                Text(song.title, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(artist, color = Color.White.copy(alpha = 0.72f), fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        PosterStyle.Tall ->
+            Column(card) {
+                AsyncImage(song.thumbnails, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxWidth().aspectRatio(1.15f).clip(RoundedCornerShape(12.dp)))
+                Spacer(Modifier.height(8.dp))
+                Text(song.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(artist, color = Color.White.copy(alpha = 0.72f), fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Spacer(Modifier.height(6.dp))
+                PosterProgress(progress)
+                Spacer(Modifier.height(6.dp))
+                PosterControls(Modifier.fillMaxWidth().height(18.dp))
+            }
+        PosterStyle.Wide ->
+            Column(card) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    AsyncImage(song.thumbnails, null, contentScale = ContentScale.Crop, modifier = Modifier.size(54.dp).clip(RoundedCornerShape(10.dp)))
+                    Column(Modifier.weight(1f)) {
+                        Text(song.title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(artist, color = Color.White.copy(alpha = 0.72f), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                PosterProgress(progress)
+                Spacer(Modifier.height(6.dp))
+                PosterControls(Modifier.fillMaxWidth().height(20.dp))
+            }
+    }
+}
+
+@Composable
+private fun PosterProgress(fraction: Float) {
+    Canvas(Modifier.fillMaxWidth().height(6.dp)) {
+        val y = size.height / 2f
+        drawLine(Color.White.copy(alpha = 0.28f), Offset(0f, y), Offset(size.width, y), strokeWidth = 3.dp.toPx())
+        drawLine(Color.White.copy(alpha = 0.9f), Offset(0f, y), Offset(size.width * fraction, y), strokeWidth = 3.dp.toPx())
+        drawCircle(Color.White, 4.dp.toPx(), Offset(size.width * fraction, y))
+    }
+}
+
+/** Previous, pause, next: drawn, not glyphs, so they look the same on every device. */
+@Composable
+private fun PosterControls(modifier: Modifier) {
+    Canvas(modifier) {
+        val h = size.height
+        val cy = h / 2f
+        val cx = size.width / 2f
+        val white = Color.White
+        fun tri(x: Float, dir: Float): Path =
+            Path().apply {
+                moveTo(x, cy - h * 0.3f)
+                lineTo(x + dir * h * 0.5f, cy)
+                lineTo(x, cy + h * 0.3f)
+                close()
+            }
+        val gap = size.width * 0.22f
+        drawPath(tri(cx - gap + h * 0.25f, -1f), white)
+        drawPath(tri(cx - gap + h * 0.55f, -1f), white)
+        drawPath(tri(cx + gap - h * 0.55f, 1f), white)
+        drawPath(tri(cx + gap - h * 0.25f, 1f), white)
+        drawCircle(white, h * 0.5f, Offset(cx, cy))
+        val bar = Color(0xFF14110E)
+        drawLine(bar, Offset(cx - h * 0.1f, cy - h * 0.2f), Offset(cx - h * 0.1f, cy + h * 0.2f), strokeWidth = h * 0.1f)
+        drawLine(bar, Offset(cx + h * 0.1f, cy - h * 0.2f), Offset(cx + h * 0.1f, cy + h * 0.2f), strokeWidth = h * 0.1f)
     }
 }
 
